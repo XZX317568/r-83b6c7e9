@@ -1,0 +1,25 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "touch-choices",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Touch smoke: Choice label missing or clipped index=0 text=[接受（-106信用点）] expected=[接受（-106信用点）] overflow=True rect=(x:-37.94, y:0.00, width:75.88, height:0.00) preferred=11.59\r\n  at ProbablyStolen.Port.OfflineTouchSmoke.Require (System.Boolean value, System.String message) [0x0000e] in <3beb025d700943a2bc59ef7d6602f6b7>:0 \r\n  at ProbablyStolen.Port.OfflineTouchSmoke+<Choices>d__22.MoveNext () [0x00586] in <3beb025d700943a2bc59ef7d6602f6b7>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <3beb025d700943a2bc59ef7d6602f6b7>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped.",
+        "Could not find GameItem identifier '$' when attempting to create GameItem! Creating dummy GameItem instead..."
+    ]
+}

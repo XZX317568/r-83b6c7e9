@@ -488,3 +488,9 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 替换旧macOS-only workflow：Ubuntu启动即iOS→BuildIOS项目校验/输入状态机/Addressables/导出→验证Data/Raw/aa与tar→macOS16.2设备ARM64 Release→固定build settings定位app→校验iPad/横屏/iOS12/Bundle ID/资源→逐Mach-O和framework/app ad-hoc签名并验证→Payload IPA。没有使用ldid、没有Apple开发者签名，设备安装仍待验收。
 - `tools/ci/test_ios_artifact.py`5项通过（真实打包检查函数的配置/路径/旧bundle/IPA结构/日志过滤），actionlint1.7.12通过。Python测试不替代Mac签名或iOS编译。完整Unity日志不直接上传，CI导出诊断逐行过滤许可/身份/凭据类信息。
 - P4新对话测试touch-choices-r1实际未通过：Unity构建成功、Player PID16996 exit1，提示“Choice label missing or clipped”；原鉴定师晋级分支还记录了`$`物品标识缺失。尚未确认裁剪根因。已将截图移到断言前并增加索引/文字/尺寸诊断，后续修复不放宽断言。测试走原CreatePromotionOffer的三项分支，计划核验资金不足禁用与“以后再说”真实回调；不保存fixture，不能宣称该项通过。
+
+### 远端交付与许可交互状态
+
+- `db3a9e6`已成功推送origin/master（仓库保持PRIVATE，默认分支master）。首次请求workflow_dispatch收到404，Actions workflows列表暂时为空；远端contents API已确认`.github/workflows/ios.yml`存在，Actions enabled=true、allowed_actions=all，仓库未归档/未禁用。尚未取得预检run，不能报告云端运行成功；后续检查GitHub对首次大体积推送的工作流登记状态。
+- GameCI官方`docs/03-github/02-activation.mdx`要求Hub许可证页Add→Get a free personal license生成ULF，即使已登录/已有许可也可能尚未生成。仅检查文件存在性：`C:/ProgramData/Unity/Unity_lic.ulf`与用户Roaming路径均不存在；没有读取凭据内容。用户已要求代操作，但Computer Use native pipe连续恢复尝试仍不可用，不能代点Hub。已请用户只完成Hub免费个人许可添加；没有该选项时发页面截图。不要求用户学GitHub，不在聊天索取密码。
+- 触屏对话r2：构建exit0，运行仍未通过。新增诊断定位原选项0的TMP rect.height=0，preferredHeight=11.59，text与预期一致但isTextOverflowing=true。实际截图里选项文字可见，因此此前泛称“裁剪”尚未证实；应检查原DialogBubbleWidth/布局容器的零高、可点击范围与44逻辑点要求，不能直接取消门禁。r2截图已查看，位于touch-choices-r2/touch-choices/choices-zh-1440.png。没有改原晋级数据/保存fixture。当前Windows包为r2；仅增加失败诊断，生产UI仍未修此问题。
