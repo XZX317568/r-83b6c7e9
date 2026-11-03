@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: NotoSansSC-VariableFont_wght
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   hashCode: -1720388562
   material: {fileID: 2100000, guid: 741525f6dfe091443a7b32eec4c735b8, type: 2}
   materialHashCode: 115630158
   m_Version: 1.1.0
-  m_SourceFontFileGUID: 8e5a06ba39ffe7745ada91302d4b7e2f
+  m_SourceFontFileGUID: 4b861f2e44008c94998c957f80625f65
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 4b861f2e44008c94998c957f80625f65, type: 3}
   m_SourceFontFile: {fileID: 12800000, guid: 4b861f2e44008c94998c957f80625f65, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
@@ -38679,7 +38680,7 @@ MonoBehaviour:
     m_Width: 164
     m_Height: 3494
   m_fontInfo:
-    Name:
+    Name: 
     PointSize: 0
     Scale: 0
     CharacterCount: 0
@@ -38713,8 +38714,8 @@ MonoBehaviour:
   fallbackFontAssets: []
   m_FallbackFontAssetTable: []
   m_CreationSettings:
-    sourceFontFileName:
-    sourceFontFileGUID: 8e5a06ba39ffe7745ada91302d4b7e2f
+    sourceFontFileName: 
+    sourceFontFileGUID: 4b861f2e44008c94998c957f80625f65
     pointSizeSamplingMode: 0
     pointSize: 90
     padding: 9
@@ -38723,8 +38724,8 @@ MonoBehaviour:
     atlasHeight: 4096
     characterSetSelectionMode: 6
     characterSequence: 20-23,25-5A,5F,61-7A,A0
-    referencedFontAssetGUID:
-    referencedTextAssetGUID:
+    referencedFontAssetGUID: 
+    referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
     renderMode: 4165

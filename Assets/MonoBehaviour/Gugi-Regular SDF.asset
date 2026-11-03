@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: Gugi-Regular SDF
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   hashCode: -864933062
   material: {fileID: 2100000, guid: 25634cdfe0ec94b47a57ae8e86d05207, type: 2}
   materialHashCode: -200052518
   m_Version: 1.1.0
-  m_SourceFontFileGUID: 7bc75cf344baaaf418419d64dee86a3a
+  m_SourceFontFileGUID: 9da275ee04c811c4898f145b937537ea
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 9da275ee04c811c4898f145b937537ea, type: 3}
   m_SourceFontFile: {fileID: 12800000, guid: 9da275ee04c811c4898f145b937537ea, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
@@ -51691,7 +51692,7 @@ MonoBehaviour:
     m_Width: 202
     m_Height: 2184
   m_fontInfo:
-    Name:
+    Name: 
     PointSize: 0
     Scale: 0
     CharacterCount: 0
@@ -51725,8 +51726,8 @@ MonoBehaviour:
   fallbackFontAssets: []
   m_FallbackFontAssetTable: []
   m_CreationSettings:
-    sourceFontFileName:
-    sourceFontFileGUID: 7bc75cf344baaaf418419d64dee86a3a
+    sourceFontFileName: 
+    sourceFontFileGUID: 9da275ee04c811c4898f145b937537ea
     pointSizeSamplingMode: 0
     pointSize: 90
     padding: 9
@@ -51736,7 +51737,7 @@ MonoBehaviour:
     characterSetSelectionMode: 6
     characterSequence: AC00-D7AF,1100-11FF,3130-318F,A960-A97F,D7B0-D7FF
     referencedFontAssetGUID: ad36a1cd6f1322c4593eec1d1a814a8b
-    referencedTextAssetGUID:
+    referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
     renderMode: 4165

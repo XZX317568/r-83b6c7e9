@@ -1,6 +1,6 @@
 # iPad 移植交接记录
 
-## 当前进度（2026-11-03）
+## 当前进度（2026-11-04）
 
 本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过，正在推进 P2。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | P0 可恢复基线 | 基线及本机许可已确认；云端条件未齐 | 镜像可取得，仓库/额度确认 |
 | P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
-| P2 资源恢复 | 本地化重建、内容构建和 packed-bundle PlayMode 已确认；阶段未通过 | 字体与效果实际可用、游戏场景视觉验收 |
+| P2 资源恢复 | 本地化 packed-bundle、23个剩余Shader恢复、字体和效果GPU检查、完整资源门禁已确认；阶段未通过 | 实际菜单/游戏场景视觉验收，Metal随P5/P6验证 |
 | P3 平台与存档 | 未执行 | 平台隔离和保存/重启回归 |
 | P4 触控 | 未执行 | 生产入口手势测试及触屏核心流程 |
 | P5 CI / IPA | 未执行 | Actions 成功运行链接、IPA 检查 |
@@ -215,3 +215,38 @@ PlayMode 入口不加 `-quit`，测试结束自动退出；其他同步验证入
 - 准确命令：固定Unity带 `-batchmode -quit -force-d3d11 -projectPath <ios-port> -executeMethod IOSOutlineShaderSmoke.Run -logFile <log>`。最终日志 `work/unity-outline-shaders-r4.log`，退出0。
 - 这是依据现存C#恢复的兼容实现；没有原Shader源码的逐像素一致性证据。18个均通过导入/支持检查，生产主路径已GPU运行；原C#未实际调用的辅助pass、复杂场景交叠、iOS Metal及完整游戏画面仍待对应验收。
 - 下一步：字体图集/源引用审计与恢复、实际菜单/游戏画面。不要因占位Shader已消除就宣布P2整体通过。
+
+## 2026-11-04 P2 字体恢复与 Windows 自测包检查点
+
+### 已确认
+
+- Unity 读取全部 **33 个 TMP FontAsset**，发现 YujiBoku 和 LiberationSans fallback 缺图集；二者原字形/字符表均为空且现有 TTF 可用，已原位重连新 Alpha8 图集，保留原字体资产与材质GUID。
+- YujiBoku 保持 **4096×4096**，fallback 保持 **512×512**。其他现有 **10 张动态图集**原被导入成BC7，已设置为可写Alpha8、关闭压缩/sRGB/mipmap，保留原4096尺寸、PNG和已有字形坐标；Windows/iPhone均有明确导入设置。
+- 依据现有Font对象恢复源字体GUID及EditorRef，没有按文件名猜字体。没有字体源的静态资产不重烘焙。
+- `fonts/preservation.json` 全文比较31份非空/静态字体的FaceInfo、GlyphTable、CharacterTable、AtlasTextures、Used/FreeGlyphRects；静态字体整文件未变。两份原空资产单独恢复。
+- `IOSFontSmoke.Run` 通过真实FontLoader选取中英文各11种角色，使用实际资产及图集的内存克隆运行TMP，避免测试字符串写回源文件。中英文字、数字标点、粗体/颜色、动态增字、fallback、红色描边、RectMask2D通过。已查看三张PNG，英文字体测试长行裁出屏幕的问题已通过缩短测试文本修正，未调整游戏布局。
+- `IOSBuildSetup.ValidateProject` 首次完整资源门禁通过：8,606脚本引用、67 prefab、2场景、0错误。字体检查已接入构建门禁。
+- `IOSBuildSetup.BuildWindowsSmoke` **实际成功**，固定Unity、Windows x64、Mono。成品位于 `build/windows-smoke/ProbablyStolenSmoke.exe`；报告体积808,061,569字节，第二次构建38.64秒。成品app.info确认为 `ProbablyStolenPortTests / ProbablyStolen-WindowsSmoke`，原company/product已恢复。
+- 未启动该exe。原SteamManager仍会尝试Steam初始化/RestartAppIfNecessary；先完成P3离线平台隔离及显式自测配置，再运行完整场景，不能把此包当可玩成品。
+
+### 真实构建暴露的字体修复
+
+- 第一次BuildPlayer成功，但TMP预构建清理将fallback的新Texture2D资产持久化为0×0，字体文件仍保留测试种子字形。已恢复该图集，并关闭两份恢复资产的 `m_ClearDynamicDataOnBuild`，其他现有字形不清空。
+- Build入口增加机器可读构建报告和**构建后**字体门禁。第二次构建成功且字体门禁通过；退出后重新启动Unity运行 `IOSFontSmoke.Run` 也通过，确认不是仅存于旧编辑器内存。
+- 第一次输出保存在 `build/windows-smoke-r1-before-font-build-fix`，不分发、不用它验收。最终候选为 `build/windows-smoke`。
+- Unity在构建时写入显式Standalone API设置（等同原默认值）并关闭未绑定的UnityConnect总开关；不能据此声称游戏Analytics初始化调用已隔离。P3仍需查实际业务调用。
+
+### 证据与恢复
+
+- `docs/evidence/fonts/audit.json`、`recovery.json`、`preservation.json`、`validation.json`、`smoke.json`，以及 `roles-en.png` / `roles-zh-Hans.png` / `fallback-outline-clipping.png`。
+- `docs/evidence/unity-project-validation-p2.json`、`windows-smoke-build.json`。
+- 原字体/材质/PNG和meta备份：`D:\Documents\深空当铺\work\font-backup-p2`。当前本地Git另保留前述恢复检查点。
+- 原日志：`work/unity-font-audit-r1.log`、`unity-font-recovery-r1.log`、`unity-font-recovery-r3.log`、`unity-font-smoke-r3.log`、`unity-font-smoke-after-build.log`、`unity-project-validation-p2-r1.log`、`unity-windows-smoke-r2.log`。完整日志不提交。
+- 准确GPU命令：固定Unity带 `-batchmode -quit -force-d3d11 -projectPath <ios-port> -executeMethod IOSFontSmoke.Run -logFile <log>`。构建命令见IOS-BUILD.md，必须Start-Process并等待退出。
+
+### 下一步（无需用户重复授权）
+
+P2资源隔离测试已通过，**完整场景视觉仍未执行**。为安全进入实际菜单/游戏，下一步先落地P3所要求的Steam/Workshop/Analytics/动态DLL Mod隔离和显式Windows离线自测开关（不改变正常Windows原用法），再用独立存档域启动完整场景补齐P2视觉验收。
+入口源码：`Assets/Scripts/Assembly-CSharp/SteamManager.cs`、`MainMenuUIController.cs`，以及实际Steam/Analytics/Mod调用消费者；必须先追完整调用链，不能只跳过SteamManager后留其他直接调用崩溃。
+保留三个GPU测试入口与有效证据。无需再重跑无关本地化全量测试。修复改变资源内容时才重建对应Addressables。
+P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未通过；用户设备、私有仓库授权/额度仍是对应后期环节的外部条件。

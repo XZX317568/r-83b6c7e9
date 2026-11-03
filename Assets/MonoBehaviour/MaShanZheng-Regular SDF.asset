@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: MaShanZheng-Regular SDF
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   hashCode: -722032864
   material: {fileID: 2100000, guid: abd8733149695da4396cb0b2885f30e1, type: 2}
   materialHashCode: 828777728
   m_Version: 1.1.0
-  m_SourceFontFileGUID: a736b40fbf322ea43bac5db3ac7ee9c4
+  m_SourceFontFileGUID: eef3c2a040688ab4ab5d1487d863fb9c
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: eef3c2a040688ab4ab5d1487d863fb9c, type: 3}
   m_SourceFontFile: {fileID: 12800000, guid: eef3c2a040688ab4ab5d1487d863fb9c, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
@@ -3038,7 +3039,7 @@ MonoBehaviour:
     m_Width: 3631
     m_Height: 3926
   m_fontInfo:
-    Name:
+    Name: 
     PointSize: 0
     Scale: 0
     CharacterCount: 0
@@ -3072,8 +3073,8 @@ MonoBehaviour:
   fallbackFontAssets: []
   m_FallbackFontAssetTable: []
   m_CreationSettings:
-    sourceFontFileName:
-    sourceFontFileGUID: a736b40fbf322ea43bac5db3ac7ee9c4
+    sourceFontFileName: 
+    sourceFontFileGUID: eef3c2a040688ab4ab5d1487d863fb9c
     pointSizeSamplingMode: 0
     pointSize: 90
     padding: 9
@@ -3083,7 +3084,7 @@ MonoBehaviour:
     characterSetSelectionMode: 6
     characterSequence: 20-7E,A0-103,108-109,112-115,11A-11B,12A-12D,131,141-144,147-148,14A-153,15C-15D,160-161,16A-16D,170-171,178,17D-17E,192,1CD-1DC,1F8-1F9,22E-231,401,410-44F,451,1E3E-1E3F,1E90-1E91,1EBE-1EC1
     referencedFontAssetGUID: ad36a1cd6f1322c4593eec1d1a814a8b
-    referencedTextAssetGUID:
+    referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
     renderMode: 4165

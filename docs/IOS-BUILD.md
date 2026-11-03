@@ -3,7 +3,7 @@
 ## 当前能做什么
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
-**已完成真实 Unity 导入、C# 编译、结构校验和桌面本地化内容构建；尚未通过 Windows 可玩验收、iOS 导出或 IPA 构建。** 最新状态见 `docs/HANDOFF.md`。
+**已完成真实 Unity 导入、C# 编译、完整资源门禁、桌面本地化内容构建，以及自定义效果/描边/字体的 GPU 检查；尚未通过完整游戏画面、Windows 可玩、iOS 导出或 IPA 验收。** 最新状态见 `docs/HANDOFF.md`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -43,24 +43,55 @@ PowerShell 启动 GUI 编辑器时要使用上面的等待方式，不能把启�
 `com.unity.mathematics 1.2.6`，只隔离明确被替代的七个 DLL/meta。不要升级到 1.8.18：
 旧插件使用的 ILPP 入口在该版会抛 `NotImplementedException`。详见交接记录的失败与修复证据。
 
-`IOSBuildSetup.ValidateProject` 是包含资源检查的构建门禁；当前会因尚未恢复的资源而失败。
-它检查包、场景顺序、脚本引用与 Missing Script、重复 GUID、占位 Shader、旧 Windows Addressables 等。
+`IOSBuildSetup.ValidateProject` 是包含资源检查的构建门禁，2026-11-04 在 Windows 目标实际执行为 0 错误。
+它检查包、场景顺序、脚本引用与 Missing Script、重复 GUID、占位 Shader、旧 Windows Addressables、字体图集/材质/尺寸/动态格式等。
 这仍不替代字体/手势/存档/真机验收。
+
+## 资源渲染检查
+
+23 个剩余占位 Shader 已恢复（5 个自定义、18 个 EPOOutline）；保留此前恢复的 TMP、后处理和 ComputeShader。
+以下入口在独立 batch Editor 中实际调用生产 Shader、材质或渲染链并保存 PNG。需要 GPU，**不加 `-nographics`**：
+
+```powershell
+$log = 'D:\Documents\深空当铺\work\unity-font-smoke-next.log'
+$process = Start-Process $unity -WindowStyle Hidden -PassThru -ArgumentList @(
+  '-batchmode', '-quit', '-force-d3d11', '-projectPath', ('"' + $project + '"'),
+  '-executeMethod', 'IOSFontSmoke.Run', '-logFile', ('"' + $log + '"'))
+$process.WaitForExit()
+$process.ExitCode
+```
+
+- `IOSCustomShaderSmoke.Run`：真实刮擦绘制方法、灰度/裁剪、顾客剪影、Camera GrabPass 模糊。
+- `IOSOutlineShaderSmoke.Run`：真实 Outliner 的 cutout、深度、信息缓冲、膨胀、模糊、填充和障碍物。
+- `IOSFontSmoke.Run`：FontLoader 的中英文全部角色选字、动态新增字形、fallback、富文本、描边和 RectMask2D。
+
+证据分别在 `docs/evidence/custom-shaders`、`outline-shaders`、`fonts`。
+字体测试克隆实际资产及其图集，避免把测试字符串烘焙回生产资产。
+两张缺失图集已从现有源恢复为原 4096/512 尺寸；十张现存动态图集改为 Alpha8，未缩小、未重烘焙已有字形。
+31 份其他字体的原字形/字符/坐标与图集引用有完整对比记录；无字体源的静态资产保持原文件。
+`IOSFontRecovery.Validate` 已接入构建门禁。恢复命令不是每次构建步骤，不要重复重烘焙。
+桌面 GPU 检查不能替代 iOS Metal 或实际游戏界面验收。
 
 ## Windows 自测入口
 
-本机需要 Windows Build Support。入口已写，**尚未实际执行**：
+2026-11-04 已用固定 Unity 实际生成 Windows x64 / Mono 自测包，构建报告为 Succeeded。
+这是编译/打包检查，**尚未启动或通过可玩验收**；先完成 Steam、Analytics、动态 Mod 等离线平台隔离，再运行完整场景。
 
 ```powershell
-& $unity -batchmode -quit -projectPath $project -buildTarget Win64 `
-  -executeMethod IOSBuildSetup.BuildWindowsSmoke `
-  -logFile 'D:\Documents\深空当铺\work\unity-windows-smoke.log'
+$log = 'D:\Documents\深空当铺\work\unity-windows-smoke-next.log'
+$process = Start-Process $unity -WindowStyle Hidden -PassThru -ArgumentList @(
+  '-batchmode', '-quit', '-buildTarget', 'Win64', '-projectPath', ('"' + $project + '"'),
+  '-executeMethod', 'IOSBuildSetup.BuildWindowsSmoke', '-logFile', ('"' + $log + '"'))
+$process.WaitForExit()
+$process.ExitCode
 ```
 
 输出为 `build/windows-smoke/ProbablyStolenSmoke.exe`。
 构建期间使用 `ProbablyStolenPortTests / ProbablyStolen-WindowsSmoke` 独立存档域，
 随后在 `finally` 中恢复原 company/product/API 设置。不得拿原 Windows 游戏存档做破坏性测试。
 已有输出目录非空时入口会停止；先归档上次构建，不自动递归删除。
+报告写入 `Logs/build-StandaloneWindows64.json`；已核对成品 `ProbablyStolenSmoke_Data/app.info` 的独立存档域。
+构建后再次验证字体资产，防止 TMP 预构建清理造成图集/字形表不一致；恢复图集已关闭这一自动清理选项。
 
 ## iOS 导出入口
 

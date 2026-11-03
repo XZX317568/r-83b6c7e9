@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: WDXLLubrifontJPN-Regular-Dynamic
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   hashCode: -1016097873
   material: {fileID: 2100000, guid: c08435250a3130d4e8aa3d8e3aef880f, type: 2}
   materialHashCode: 907834159
   m_Version: 1.1.0
-  m_SourceFontFileGUID: 2edff99ab42222a4c904bb449aef0a77
+  m_SourceFontFileGUID: 05c72b5770ecc1b4680ee812e493b1d4
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 05c72b5770ecc1b4680ee812e493b1d4, type: 3}
   m_SourceFontFile: {fileID: 12800000, guid: 05c72b5770ecc1b4680ee812e493b1d4, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
@@ -6247,7 +6248,7 @@ MonoBehaviour:
     m_Width: 3953
     m_Height: 824
   m_fontInfo:
-    Name:
+    Name: 
     PointSize: 0
     Scale: 0
     CharacterCount: 0
@@ -6281,8 +6282,8 @@ MonoBehaviour:
   fallbackFontAssets: []
   m_FallbackFontAssetTable: []
   m_CreationSettings:
-    sourceFontFileName:
-    sourceFontFileGUID: 2edff99ab42222a4c904bb449aef0a77
+    sourceFontFileName: 
+    sourceFontFileGUID: 05c72b5770ecc1b4680ee812e493b1d4
     pointSizeSamplingMode: 0
     pointSize: 90
     padding: 9
@@ -6290,9 +6291,9 @@ MonoBehaviour:
     atlasWidth: 4096
     atlasHeight: 4096
     characterSetSelectionMode: 7
-    characterSequence:
-    referencedFontAssetGUID:
-    referencedTextAssetGUID:
+    characterSequence: 
+    referencedFontAssetGUID: 
+    referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
     renderMode: 4165

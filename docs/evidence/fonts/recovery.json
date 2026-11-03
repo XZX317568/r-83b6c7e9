@@ -1,0 +1,560 @@
+{
+    "fonts": [
+        {
+            "path": "Assets/MonoBehaviour/BMREA.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/BMREA Material.mat",
+            "sourceGuid": "be668e97c8db7bd458407ab2c2ee5bc3",
+            "width": 512,
+            "height": 512,
+            "glyphs": 86,
+            "characters": 86,
+            "atlases": [
+                "Assets/Texture2D/BMREA Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Caveat-Medium SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Caveat-Medium SDF Material.mat",
+            "sourceGuid": "9f2f30c6e2351ad409d850e6dc0287ec",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 672,
+            "characters": 672,
+            "atlases": [
+                "Assets/Texture2D/Caveat-Medium SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Gugi-Regular SDF.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/Gugi-Regular.ttf",
+            "material": "Assets/Material/Gugi-Regular SDF Material.mat",
+            "sourceGuid": "9da275ee04c811c4898f145b937537ea",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 2401,
+            "characters": 2401,
+            "atlases": [
+                "Assets/Texture2D/Gugi-Regular SDF Atlas.png [4096x4096, Alpha8]",
+                "Assets/Texture2D/Gugi-Regular SDF Atlas 1.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/LcdPhone-wgZ2 SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/LcdPhone-wgZ2 SDF Material.mat",
+            "sourceGuid": "0e4641efadd38e040a02f81ac7a86a03",
+            "width": 512,
+            "height": 512,
+            "glyphs": 63,
+            "characters": 63,
+            "atlases": [
+                "Assets/Texture2D/LcdPhone-wgZ2 SDF Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/LcdSolid-VPzB SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/LcdSolid-VPzB SDF Material.mat",
+            "sourceGuid": "0c8c17f7d978995499f3342e95eeeb12",
+            "width": 512,
+            "height": 512,
+            "glyphs": 95,
+            "characters": 95,
+            "atlases": [
+                "Assets/Texture2D/LcdSolid-VPzB SDF Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/MaShanZheng-Regular SDF.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/MaShanZheng-Regular.ttf",
+            "material": "Assets/Material/MaShanZheng-Regular SDF Material.mat",
+            "sourceGuid": "eef3c2a040688ab4ab5d1487d863fb9c",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 113,
+            "characters": 113,
+            "atlases": [
+                "Assets/Texture2D/MaShanZheng-Regular SDF Atlas.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Mx437_Tandy2K_2 SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Mx437_Tandy2K_2 SDF Material.mat",
+            "sourceGuid": "11c7fc4c68e5ec64683076f2fa8e0401",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 211,
+            "characters": 211,
+            "atlases": [
+                "Assets/Texture2D/Mx437_Tandy2K_2 SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Notebook.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Notebook Material.mat",
+            "sourceGuid": "ef072a95ad9340c46a6a8ee3e5f7c4f1",
+            "width": 512,
+            "height": 512,
+            "glyphs": 84,
+            "characters": 84,
+            "atlases": [
+                "Assets/Texture2D/Notebook Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSans-Bold SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSans-Bold SDF Material.mat",
+            "sourceGuid": "0ecdff6222274be46a22168f7ff7665a",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 1831,
+            "characters": 1831,
+            "atlases": [
+                "Assets/Texture2D/NotoSans-Bold SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSans-BoldItalic SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSans-BoldItalic SDF Material.mat",
+            "sourceGuid": "facbd35c0dfe0e545905cab9c2e15bf1",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 1087,
+            "characters": 1087,
+            "atlases": [
+                "Assets/Texture2D/NotoSans-BoldItalic SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSans-Medium SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSans-Medium SDF Material.mat",
+            "sourceGuid": "638313f1edc40d948ba601db2f658755",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 1831,
+            "characters": 1831,
+            "atlases": [
+                "Assets/Texture2D/NotoSans-Medium SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSans-MediumItalic SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSans-MediumItalic SDF Material.mat",
+            "sourceGuid": "157c8cc2419922544bcfb15ab599ec09",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 1087,
+            "characters": 1087,
+            "atlases": [
+                "Assets/Texture2D/NotoSans-MediumItalic SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSans-VariableFont_wdth_wght SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSans-VariableFont_wdth_wght SDF Material.mat",
+            "sourceGuid": "f19745d28ca14304485fe63f95d53876",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 1087,
+            "characters": 1087,
+            "atlases": [
+                "Assets/Texture2D/NotoSans-VariableFont_wdth_wght SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSansJP-VariableFont_wght.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/NotoSansJP-VariableFont_wght.ttf",
+            "material": "Assets/Material/NotoSansJP-VariableFont_wght Material.mat",
+            "sourceGuid": "2c26c8cf108fbbe4aaf2e673b694dfdf",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 796,
+            "characters": 797,
+            "atlases": [
+                "Assets/Texture2D/NotoSansJP-VariableFont_wght Atlas.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSansKR-VariableFont_wght.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/NotoSansKR-VariableFont_wght.ttf",
+            "material": "Assets/Material/NotoSansKR-VariableFont_wght Material.mat",
+            "sourceGuid": "7b019861db4778946b007c05035af9a4",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 98,
+            "characters": 99,
+            "atlases": [
+                "Assets/Texture2D/NotoSansKR-VariableFont_wght Atlas.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSansSC-VariableFont_wght.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/NotoSansSC-VariableFont_wght.ttf",
+            "material": "Assets/Material/NotoSansSC-VariableFont_wght Material.mat",
+            "sourceGuid": "4b861f2e44008c94998c957f80625f65",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 1917,
+            "characters": 1918,
+            "atlases": [
+                "Assets/Texture2D/NotoSansSC-VariableFont_wght Atlas.png [4096x4096, Alpha8]",
+                "Assets/Texture2D/NotoSansSC-VariableFont_wght Atlas 1.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSerif-Bold SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSerif-Bold SDF Material.mat",
+            "sourceGuid": "7e7017aca06fa9e4f816f3f5093ae5a5",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 1831,
+            "characters": 1831,
+            "atlases": [
+                "Assets/Texture2D/NotoSerif-Bold SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSerif-Medium SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSerif-Medium SDF Material.mat",
+            "sourceGuid": "e5f6272ff8b62e344b9fa00b7d6dd36c",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 1831,
+            "characters": 1831,
+            "atlases": [
+                "Assets/Texture2D/NotoSerif-Medium SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/NotoSerif-VariableFont_wdth_wght SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/NotoSerif-VariableFont_wdth_wght SDF Material.mat",
+            "sourceGuid": "3e7619e3234969f41bb83c508bd1cee6",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 1087,
+            "characters": 1087,
+            "atlases": [
+                "Assets/Texture2D/NotoSerif-VariableFont_wdth_wght SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/OfficeCodePro-Regular SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/OfficeCodePro-Regular SDF Material.mat",
+            "sourceGuid": "eb42c3b8bd49c574bb98289bb3ea122c",
+            "width": 512,
+            "height": 512,
+            "glyphs": 208,
+            "characters": 208,
+            "atlases": [
+                "Assets/Texture2D/OfficeCodePro-Regular SDF Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Oxanium-Regular SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Oxanium-Regular SDF Material.mat",
+            "sourceGuid": "cfa6d79e9836d5643ade49e94740e09e",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 332,
+            "characters": 332,
+            "atlases": [
+                "Assets/Texture2D/Oxanium-Regular SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Paskowy.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Paskowy Material.mat",
+            "sourceGuid": "f7a1dfb860ba66a45a71ba31f776890a",
+            "width": 512,
+            "height": 512,
+            "glyphs": 95,
+            "characters": 95,
+            "atlases": [
+                "Assets/Texture2D/Paskowy Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Pixelary SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Pixelary SDF Material.mat",
+            "sourceGuid": "049600b9747f8394c9f3db969a5cc730",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 96,
+            "characters": 96,
+            "atlases": [
+                "Assets/Texture2D/Pixelary SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/RubikMonoOne-Regular SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/RubikMonoOne-Regular SDF Material.mat",
+            "sourceGuid": "1dd2957e13c4a0f47939b7342bdd0bad",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 441,
+            "characters": 441,
+            "atlases": [
+                "Assets/Texture2D/RubikMonoOne-Regular SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Sunset-Friday.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Sunset-Friday Material.mat",
+            "sourceGuid": "cefa0432202c3f64fa7e0ef1c695bbf7",
+            "width": 512,
+            "height": 512,
+            "glyphs": 84,
+            "characters": 84,
+            "atlases": [
+                "Assets/Texture2D/Sunset-Friday Atlas.png [512x512, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Tektur-Bold SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Tektur-Bold SDF Material.mat",
+            "sourceGuid": "270701f8cbbd52d4db03cf2ab74734bc",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 862,
+            "characters": 863,
+            "atlases": [
+                "Assets/Texture2D/Tektur-Bold SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/Tektur-SemiBold SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Material/Tektur-SemiBold SDF Material.mat",
+            "sourceGuid": "b508a2a6b9351dc4d852c92d602b0cbb",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 862,
+            "characters": 863,
+            "atlases": [
+                "Assets/Texture2D/Tektur-SemiBold SDF Atlas.png [4096x4096, BC7]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/WDXLLubrifontJPN-Regular-Dynamic.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/WDXLLubrifontJPN-Regular.ttf",
+            "material": "Assets/Material/WDXLLubrifontJPN-Regular Atlas Material.mat",
+            "sourceGuid": "05c72b5770ecc1b4680ee812e493b1d4",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 240,
+            "characters": 240,
+            "atlases": [
+                "Assets/Texture2D/WDXLLubrifontJPN-Regular Atlas.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/WDXLLubrifontSC-Regular SDF.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/WDXLLubrifontSC-Regular.ttf",
+            "material": "Assets/Material/WDXLLubrifontSC-Regular SDF Material.mat",
+            "sourceGuid": "7ec7fe9a0abc6eb41a07ca32c17686d7",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 773,
+            "characters": 773,
+            "atlases": [
+                "Assets/Texture2D/WDXLLubrifontSC-Regular SDF Atlas.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/YeonSung-Regular SDF.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/YeonSung-Regular.ttf",
+            "material": "Assets/Material/YeonSung-Regular SDF Material.mat",
+            "sourceGuid": "90cdf0fd033d09b4088d1dcf7d8f3430",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 1976,
+            "characters": 1976,
+            "atlases": [
+                "Assets/Texture2D/YeonSung-Regular SDF Atlas.png [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/MonoBehaviour/YujiBoku-Regular SDF.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/YujiBoku-Regular.ttf",
+            "material": "Assets/Material/YujiBoku-Regular Atlas Material.mat",
+            "sourceGuid": "f4e266e5cd729444a8edaeb336ce6ba6",
+            "width": 4096,
+            "height": 4096,
+            "glyphs": 18,
+            "characters": 18,
+            "atlases": [
+                "Assets/MonoBehaviour/YujiBoku-Regular SDF Recovered Atlas.asset [4096x4096, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+            "mode": "Dynamic",
+            "source": "Assets/Font/LiberationSans.ttf",
+            "material": "Assets/Resources/fonts & materials/LiberationSans SDF Material.mat",
+            "sourceGuid": "f1baf11469ff4a84894a7dc145cb02b9",
+            "width": 512,
+            "height": 512,
+            "glyphs": 20,
+            "characters": 20,
+            "atlases": [
+                "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback Recovered Atlas.asset [512x512, Alpha8]"
+            ],
+            "fallbacks": [],
+            "issues": []
+        },
+        {
+            "path": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+            "mode": "Static",
+            "source": "",
+            "material": "Assets/Resources/fonts & materials/LiberationSans SDF Material_0.mat",
+            "sourceGuid": "e3265ab4bf004d28a9537516768c1c75",
+            "width": 1024,
+            "height": 1024,
+            "glyphs": 250,
+            "characters": 250,
+            "atlases": [
+                "Assets/Resources/fonts & materials/LiberationSans SDF Atlas.png [1024x1024, BC7]"
+            ],
+            "fallbacks": [
+                "Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+            ],
+            "issues": []
+        }
+    ],
+    "changes": [
+        "Repaired TMP build-cleared recovered atlas: Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+        "Rebuilt empty atlas from source at 512x512: Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/Gugi-Regular SDF.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/Gugi-Regular SDF Atlas.png",
+        "Writable full-size dynamic atlas: Assets/Texture2D/Gugi-Regular SDF Atlas 1.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/MaShanZheng-Regular SDF.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/MaShanZheng-Regular SDF Atlas.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/NotoSansJP-VariableFont_wght.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/NotoSansJP-VariableFont_wght Atlas.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/NotoSansKR-VariableFont_wght.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/NotoSansKR-VariableFont_wght Atlas.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/NotoSansSC-VariableFont_wght.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/NotoSansSC-VariableFont_wght Atlas.png",
+        "Writable full-size dynamic atlas: Assets/Texture2D/NotoSansSC-VariableFont_wght Atlas 1.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/WDXLLubrifontJPN-Regular-Dynamic.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/WDXLLubrifontJPN-Regular Atlas.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/WDXLLubrifontSC-Regular SDF.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/WDXLLubrifontSC-Regular SDF Atlas.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/YeonSung-Regular SDF.asset",
+        "Writable full-size dynamic atlas: Assets/Texture2D/YeonSung-Regular SDF Atlas.png",
+        "Source identity restored from Font reference: Assets/MonoBehaviour/YujiBoku-Regular SDF.asset",
+        "Source identity restored from Font reference: Assets/Resources/fonts & materials/LiberationSans SDF - Fallback.asset"
+    ]
+}

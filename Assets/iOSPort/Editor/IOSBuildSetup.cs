@@ -9,6 +9,12 @@ using IO = System.IO;
 
 public static class IOSBuildSetup
 {
+    [Serializable] private class BuildEvidence
+    {
+        public string unity, target, result, output, company, product, scriptingBackend;
+        public long bytes;
+        public double seconds;
+    }
     public const string BundleIdentifier = "com.qqg.probablystolen";
     public const string ProductName = "Probably Stolen";
     public const string MinIOSVersion = "12.0";
@@ -111,8 +117,18 @@ public static class IOSBuildSetup
             scenes = IOSProjectValidation.RequiredScenes, locationPathName = output,
             target = target, targetGroup = BuildPipeline.GetBuildTargetGroup(target), options = BuildOptions.None
         });
+        IO.Directory.CreateDirectory("Logs");
+        var evidence = new BuildEvidence { unity = Application.unityVersion, target = target.ToString(),
+            output = output, company = PlayerSettings.companyName, product = PlayerSettings.productName,
+            scriptingBackend = PlayerSettings.GetScriptingBackend(BuildPipeline.GetBuildTargetGroup(target)).ToString(),
+            result = report == null ? "No report" : report.summary.result.ToString(),
+            bytes = report == null ? 0 : (long)report.summary.totalSize,
+            seconds = report == null ? 0 : report.summary.totalTime.TotalSeconds };
+        File.WriteAllText("Logs/build-" + target + ".json", JsonUtility.ToJson(evidence, true));
         if (report == null || report.summary.result != BuildResult.Succeeded)
             throw new BuildFailedException("BuildPlayer failed; inspect the Unity log and build report");
+        // TMP's pre-build callbacks can mutate atlas assets. Check the resulting project too.
+        IOSFontRecovery.Validate();
         Debug.Log("[iOSPort] BuildPlayer succeeded: " + output + " (not device acceptance)");
     }
 

@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: NotoSansKR-VariableFont_wght
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   hashCode: -1695851737
   material: {fileID: 2100000, guid: 3157ff8a781e4dd47b57f7353db07549, type: 2}
   materialHashCode: -1263802457
   m_Version: 1.1.0
-  m_SourceFontFileGUID: 6725f26d9a0411a449cfd0cbaaf5fda2
+  m_SourceFontFileGUID: 7b019861db4778946b007c05035af9a4
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 7b019861db4778946b007c05035af9a4, type: 3}
   m_SourceFontFile: {fileID: 12800000, guid: 7b019861db4778946b007c05035af9a4, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
@@ -2649,7 +2650,7 @@ MonoBehaviour:
     m_Width: 3760
     m_Height: 3357
   m_fontInfo:
-    Name:
+    Name: 
     PointSize: 0
     Scale: 0
     CharacterCount: 0
@@ -2683,8 +2684,8 @@ MonoBehaviour:
   fallbackFontAssets: []
   m_FallbackFontAssetTable: []
   m_CreationSettings:
-    sourceFontFileName:
-    sourceFontFileGUID: 6725f26d9a0411a449cfd0cbaaf5fda2
+    sourceFontFileName: 
+    sourceFontFileGUID: 7b019861db4778946b007c05035af9a4
     pointSizeSamplingMode: 0
     pointSize: 90
     padding: 9
@@ -2693,8 +2694,8 @@ MonoBehaviour:
     atlasHeight: 4096
     characterSetSelectionMode: 6
     characterSequence: 20-23,25-5A,5F,61-7A,A0,2026,620F,65B0,6E38
-    referencedFontAssetGUID:
-    referencedTextAssetGUID:
+    referencedFontAssetGUID: 
+    referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
     renderMode: 4165

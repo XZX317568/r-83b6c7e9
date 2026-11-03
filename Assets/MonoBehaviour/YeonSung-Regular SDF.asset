@@ -11,12 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: YeonSung-Regular SDF
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   hashCode: 1124668980
   material: {fileID: 2100000, guid: 2bbaddf0fc7144742ab1f49eba391fe1, type: 2}
   materialHashCode: -1873441132
   m_Version: 1.1.0
-  m_SourceFontFileGUID: 7068d61b95b8c8e47aa92aa463b68f1f
+  m_SourceFontFileGUID: 90cdf0fd033d09b4088d1dcf7d8f3430
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 90cdf0fd033d09b4088d1dcf7d8f3430, type: 3}
   m_SourceFontFile: {fileID: 12800000, guid: 90cdf0fd033d09b4088d1dcf7d8f3430, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
@@ -52491,7 +52492,7 @@ MonoBehaviour:
     m_Width: 1
     m_Height: 2
   m_fontInfo:
-    Name:
+    Name: 
     PointSize: 0
     Scale: 0
     CharacterCount: 0
@@ -52525,8 +52526,8 @@ MonoBehaviour:
   fallbackFontAssets: []
   m_FallbackFontAssetTable: []
   m_CreationSettings:
-    sourceFontFileName:
-    sourceFontFileGUID: 7068d61b95b8c8e47aa92aa463b68f1f
+    sourceFontFileName: 
+    sourceFontFileGUID: 90cdf0fd033d09b4088d1dcf7d8f3430
     pointSizeSamplingMode: 0
     pointSize: 90
     padding: 9
@@ -52536,7 +52537,7 @@ MonoBehaviour:
     characterSetSelectionMode: 6
     characterSequence: AC00-D7AF,1100-11FF,3130-318F,A960-A97F,D7B0-D7FF
     referencedFontAssetGUID: ad36a1cd6f1322c4593eec1d1a814a8b
-    referencedTextAssetGUID:
+    referencedTextAssetGUID: 
     fontStyle: 0
     fontStyleModifier: 0
     renderMode: 4165

@@ -1,0 +1,378 @@
+{
+  "verified": 31,
+  "emptyAtlasesRebuilt": 2,
+  "results": [
+    {
+      "font": "Assets/MonoBehaviour/BMREA.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Caveat-Medium SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Gugi-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/LcdPhone-wgZ2 SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/LcdSolid-VPzB SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/MaShanZheng-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/Mx437_Tandy2K_2 SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Notebook.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSans-Bold SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSans-BoldItalic SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSans-Medium SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSans-MediumItalic SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSans-VariableFont_wdth_wght SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSansJP-VariableFont_wght.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSansKR-VariableFont_wght.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSansSC-VariableFont_wght.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSerif-Bold SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSerif-Medium SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/NotoSerif-VariableFont_wdth_wght SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/OfficeCodePro-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Oxanium-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Paskowy.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Pixelary SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/RubikMonoOne-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Sunset-Friday.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Tektur-Bold SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/Tektur-SemiBold SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    },
+    {
+      "font": "Assets/MonoBehaviour/WDXLLubrifontJPN-Regular-Dynamic.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/WDXLLubrifontSC-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/MonoBehaviour/YeonSung-Regular SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": false
+    },
+    {
+      "font": "Assets/Resources/fonts & materials/LiberationSans SDF.asset",
+      "preserved": [
+        "m_FaceInfo",
+        "m_GlyphTable",
+        "m_CharacterTable",
+        "m_AtlasTextures",
+        "m_UsedGlyphRects",
+        "m_FreeGlyphRects"
+      ],
+      "staticFileUnchanged": true
+    }
+  ]
+}

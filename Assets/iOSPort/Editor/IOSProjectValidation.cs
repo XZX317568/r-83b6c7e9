@@ -140,6 +140,8 @@ public static class IOSProjectValidation
                 errors.Add("Addressables settings have not been rebuilt");
             try { IOSLocalizationRecovery.Validate(); }
             catch (Exception error) { errors.Add("Localization: " + error.Message); }
+            try { IOSFontRecovery.Validate(); }
+            catch (Exception error) { errors.Add("Fonts: " + error.Message); }
         }
         report.errors = errors.Distinct().ToArray();
         IO.Directory.CreateDirectory("Logs");
