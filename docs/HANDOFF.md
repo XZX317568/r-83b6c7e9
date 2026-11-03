@@ -540,3 +540,10 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 新增仅手动的`workshop-content.yml`，使用Valve官方SteamCMD尝试匿名取得首选鉴定助手3828921912；不执行模组，无用户凭据，12分钟上限，artifact保留1天。先验证官方匿名下载是否可用再扩展其余条目；要求拥有游戏的登录时停止该路线而不绕过授权。actionlint和更新后的SSR解析/资料完整性测试3项通过，云端获取待运行。
 - 工坊内容获取r1（run41737896538）未通过：Valve SteamCMD正常更新并连入Steam Public，但在匿名账号资料阶段`Waiting for user info...ERROR! (Timed out)`，尚未发起鉴定助手内容下载；不能据此判定需要购买或订阅权限。原日志及终态在`docs/evidence/workshop-content-r1`。下一次仅改用SteamCMD的TCP传输以区分连接传输问题，仍为匿名官方通路，不改登录与内容ID，不循环重跑默认失败。
 - Xcode工程artifact已完整下载到`../work/ci-build-r3-export/xcode-project.tar.gz`，下载会话35928已exit0。主构建41732164008仍为macOS编译阶段；Unity成功的候选是40f6fe8，随后提交只改资料采集/文档，不混淆来源。
+
+## 2026-11-04 首次Xcode编译终态与定点恢复
+
+- 主run41732164008终态failure：Unity成功，macOS/Xcode16.2已编译并链接UnityFramework，最终仅CompileStoryboard失败：`LaunchScreen-iPad.storyboard: error: iOS 18.2 Platform Not Installed`，exit65。完整xcodebuild日志、build settings及xcresult在`docs/evidence/ci-build-r3/xcode`，run.json记录终态；没有IPA。不是C#编译错误，不更换Unity/Xcode或提高最低系统版本。
+- 新增`prepare-xcode.sh`：切换到指定Xcode16.2并执行官方runFirstLaunch，记录SDK/runtime，在全量C++编译之前用真实iPad启动Storyboard执行ibtool；仅遇到上述明确18.2缺失错误时，用官方`xcodebuild -downloadPlatform iOS -buildVersion 18.2`补匹配平台并再次检查，其他错误直接失败。所有诊断always上传，不用`|| true`吞错。
+- workflow增加仅手动`mode=xcode`与`export_run_id`，复用已成功Unity导出，不重复耗时导入。新增来源门禁：源run必须同仓库ios.yml、Unity job成功、artifact未过期；源提交必须是当前祖先且Assets/Packages/ProjectSettings无变更（含重命名前路径），比较列表不完整时拒绝。实际GitHub API已确认41732164008可复用，来源40f6fe864f8e839cb9dddbb80018dd4d4984185a/export4；来源校验单元测试与既有IPA检查5项通过，actionlint通过。成品报告区分sourceCommit与packagingCommit。
+- 工坊官方获取TCP尝试r2（run41739948440）匿名登录/用户资料已成功，真正下载3828921912返回`Failure`，未取得文件。证据`docs/evidence/workshop-content-r2`。这只能证明该官方匿名请求未成功，日志未给出具体授权原因；不擅自宣称已下载或绕过访问条件。下一获取条件为用户通过官方Steam登录取得订阅文件，或取得作者公开发行包/源码；已有《物品详情》源码的静态适配可以独立继续。

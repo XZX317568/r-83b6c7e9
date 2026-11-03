@@ -118,7 +118,8 @@ def package(products, output):
     zip_check(output, app.name)
     report = {"bundleId": BUNDLE, "minimumOS": "12.0", "architecture": "arm64", "deviceFamily": "iPad",
               "signature": "ad-hoc, no Apple developer signature", "deviceAcceptance": "not executed",
-              "sourceCommit": os.environ.get("GITHUB_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
+              "sourceCommit": os.environ.get("PORT_SOURCE_COMMIT") or os.environ.get("GITHUB_SHA"),
+              "packagingCommit": os.environ.get("GITHUB_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
               "app": app.name, "version": info["CFBundleShortVersionString"], "buildNumber": info["CFBundleVersion"],
               "machO": machos, "resources": resources, "bytes": output.stat().st_size}
     Path("build/ipa-validation.json").write_text(json.dumps(report, indent=2) + "\n")

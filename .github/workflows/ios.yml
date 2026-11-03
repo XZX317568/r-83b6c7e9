@@ -7,15 +7,20 @@ on:
       mode:
         description: Preflight checks image and secret presence without activating Unity
         type: choice
-        options: [preflight, build]
+        options: [preflight, build, xcode]
         default: preflight
       budget_confirmed:
         description: Confirm available included Actions allowance (no paid overage)
         type: boolean
         default: false
+      export_run_id:
+        description: For xcode mode only - successful Unity export run with unchanged Assets/Packages/ProjectSettings
+        type: string
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: ipad-unity-license
   cancel-in-progress: false
@@ -29,6 +34,8 @@ jobs:
     timeout-minutes: 8
     outputs:
       license_ready: ${{ steps.license.outputs.ready }}
+      source_sha: ${{ steps.reuse.outputs.source_sha }}
+      export_number: ${{ steps.reuse.outputs.export_number }}
     steps:
       - name: Require private repository and confirmed allowance
         env:
@@ -39,11 +46,13 @@ jobs:
           test "$PRIVATE" = true
           test "$BUDGET" = true
       - name: Check fixed image manifest
+        if: inputs.mode != 'xcode'
         run: |
           set -euo pipefail
           timeout 180 docker manifest inspect "$UNITY_IMAGE" > image-manifest.json
           echo 'Fixed Unity iOS image manifest is accessible.' >> "$GITHUB_STEP_SUMMARY"
       - name: Check secret presence without displaying values
+        if: inputs.mode != 'xcode'
         id: license
         env:
           LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -61,11 +70,25 @@ jobs:
             if [[ "$MODE" = build ]]; then exit 1; fi
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.mode != 'xcode'
         with:
           name: image-manifest-${{ github.run_number }}
           path: image-manifest.json
           if-no-files-found: error
           retention-days: 1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: inputs.mode == 'xcode'
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: tools/ci
+      - name: Prove export provenance and unchanged Unity inputs
+        id: reuse
+        if: inputs.mode == 'xcode'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPORT_RUN: ${{ inputs.export_run_id }}
+        run: python3 tools/ci/reuse_export.py "$EXPORT_RUN"
 
   unity:
     needs: preflight
@@ -144,19 +167,23 @@ jobs:
           retention-days: 3
 
   xcode:
-    needs: unity
+    needs: [preflight, unity]
+    if: always() && needs.preflight.result == 'success' && ((inputs.mode == 'build' && needs.unity.result == 'success') || inputs.mode == 'xcode')
     runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.2.app/Contents/Developer
+      PORT_SOURCE_COMMIT: ${{ needs.preflight.outputs.source_sha || github.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: xcode-project-${{ github.run_number }}
+          name: xcode-project-${{ needs.preflight.outputs.export_number || github.run_number }}
           path: incoming
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.mode == 'xcode' && inputs.export_run_id || github.run_id }}
       - name: Extract and verify exact toolchain
         run: |
           set -euo pipefail
@@ -166,6 +193,8 @@ jobs:
           mkdir -p "$XCODE_PROJECT_DIR"
           tar -xzf incoming/xcode-project.tar.gz -C "$XCODE_PROJECT_DIR"
           python3 tools/ci/ios_artifact.py export "$XCODE_PROJECT_DIR"
+      - name: Initialize fixed toolchain and preflight actual launch storyboard
+        run: bash tools/ci/prepare-xcode.sh
       - name: Compile device ARM64 Release without Apple developer signing
         run: bash tools/ci/build-xcode.sh
       - name: Validate, ad-hoc sign and package
@@ -192,5 +221,10 @@ jobs:
             build/build-settings.json
             build/ios-build.xcresult
             build/ipa-validation.json
+            build/xcode-first-launch.log
+            build/xcode-sdks.txt
+            build/simulator-runtimes-*.json
+            build/launchscreen-*.log
+            build/ios-platform-download.log
           if-no-files-found: warn
           retention-days: 3
