@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: FontLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 933.96686, y: 520.3471, z: 0.96596754}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 319eeb00d8dac15fa289e0a150cdb596, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  westernFont: {fileID: 11400000, guid: 2bdbd128f7f15ba4c869bd3cb5ce81cd, type: 2}
+  japaneseFont: {fileID: 11400000, guid: 554bdea2509a51d4b861582178ee231d, type: 2}
+  koreanFont: {fileID: 11400000, guid: 08b63efca6ecd09428e8706eb09e541b, type: 2}
+  simplifiedChineseFont: {fileID: 11400000, guid: 1ff6c999b8632c54dbc4d3ffe6c6f21b, type: 2}
+  simplifiedChineseHandwrittenFont: {fileID: 11400000, guid: ad941facdc63ace40ac390e9cc009c06, type: 2}
+  koreanHandwrittenFont: {fileID: 11400000, guid: e2748053409e8fe499927a518e673931, type: 2}
+  koreanScifiFont: {fileID: 11400000, guid: 39b3b9f7f62f1004aad5da90e9dcc43b, type: 2}
+  japaneseHandwrittenFont: {fileID: 11400000, guid: f8c8a8518cd847d4fb048cbc92fcc4c1, type: 2}
+  japaneseScifiFont: {fileID: 11400000, guid: 7a7e8d56e7bb24245abb9e5b9cac27a5, type: 2}
+  notoSans: {fileID: 11400000, guid: 2bdbd128f7f15ba4c869bd3cb5ce81cd, type: 2}
+  notoSans_Normal: {fileID: 11400000, guid: f42ce2470595da94486098aac52685b9, type: 2}
+  notoSerif: {fileID: 11400000, guid: a1e90ce28b5dd5b4aa7e030b53d87476, type: 2}
+  notoSerif_Medium: {fileID: 11400000, guid: 1d402c8e1b72bd4468e1f8e93be89691, type: 2}
+  rubik: {fileID: 11400000, guid: 07848be3b3ee3c444a99b9a764716b4e, type: 2}
+  caveat: {fileID: 11400000, guid: bdded44d4c7a62e468193c58a77619e9, type: 2}
+  lubrifont: {fileID: 11400000, guid: 58d1a212604d1124e9323f16071d29e6, type: 2}
+  tektur: {fileID: 11400000, guid: 9132ab4651ba1e64a8827dad79ac43b1, type: 2}
+  tektur_Bold: {fileID: 11400000, guid: f4205fd727c4f754a9b31eddf9b2830e, type: 2}
+  notoSans_Bold: {fileID: 11400000, guid: 75aea624b7b1ae547a70942058876213, type: 2}
+  notoSerif_Bold: {fileID: 11400000, guid: f4205fd727c4f754a9b31eddf9b2830e, type: 2}
+  polishDisplayFont: {fileID: 11400000, guid: 9f3e1d62ceb5fb74fa36415c9d2694eb, type: 2}

@@ -1,0 +1,6259 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Mechanic_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: b0b4c646a5f1794479cadae10d3f80d0, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1272490220109824
+    m_Localized: Ouvrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109825
+    m_Localized: Examiner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109826
+    m_Localized: Utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109827
+    m_Localized: Lire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109828
+    m_Localized: Consommer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109829
+    m_Localized: Activer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109830
+    m_Localized: Déballer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109831
+    m_Localized: Emballer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109832
+    m_Localized: Altérer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272490220109833
+    m_Localized: Décharger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526549
+    m_Localized: '{0} (petit calibre)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526550
+    m_Localized: '{0} (gros calibre)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526551
+    m_Localized: '{0} (énorme calibre)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198129475584
+    m_Localized: Fournit {0} kJ par nuit à son système RAS et à toutes les batteries adjacentes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641408
+    m_Localized: 'Animal affamé : pas d''électricité'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641409
+    m_Localized: Génère de l'électricité dès l'adolescence (jour {0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641410
+    m_Localized: Les anguilles génèrent {0} kJ par nuit (RAS + batteries adjacentes)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641411
+    m_Localized: 'Œufs : {0}/{1} g'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641412
+    m_Localized: 'Œufs : {0}/{1} g (max)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641413
+    m_Localized: 'Œufs : {0}/{1} g (en pause, santé requise : {2} %)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641414
+    m_Localized: Élevage seulement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641415
+    m_Localized: Gravide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79726198154641416
+    m_Localized: Convalescence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80397664676265984
+    m_Localized: 'Vitesse de croissance des poissons : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80397664701431808
+    m_Localized: Placez un sac de nourriture sur un autre pour former une pile, que vous pouvez diviser avec un double clic.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80397664701431809
+    m_Localized: 'Nourriture piscicole industrielle : {0} cal (pour poisson)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80397664701431810
+    m_Localized: 'Vitesse de croissance (alimentation) : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80397664701431811
+    m_Localized: Ce poisson ne reçoit aucun malus lié aux granulés de jus d'égout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80397664701431812
+    m_Localized: Ce poisson grandit {0} % plus vite s'il mange de la viande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452674281472
+    m_Localized: Complexité génétique {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447296
+    m_Localized: Prix de vente si comestible {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447297
+    m_Localized: Ingrédients actifs {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447298
+    m_Localized: 'Retire {0} % de polluants chaque nuit (pureté max : {1} %). N''affecte pas les minéraux.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447299
+    m_Localized: Chaque nuit, change {0} % de l'eau en déchets organiques, microbes et bactéries.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447300
+    m_Localized: Production ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447301
+    m_Localized: 'Chaque élément récolté contient : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447302
+    m_Localized: Ajoute {0} ml d'un composant ({1}) à chaque élément récolté.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447303
+    m_Localized: Ajoute {0} ml d'un composant ({1}) à chaque élément récolté. En conséquence, l'élément s'apparente à de la contrebande.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447304
+    m_Localized: 'Profil génétique (complexité : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447305
+    m_Localized: 'Profil génétique (complexité : {0}, +{1} de fragilité)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447306
+    m_Localized: Aucun trait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447307
+    m_Localized: '{0} (immuable)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447308
+    m_Localized: '{0} (inné)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447309
+    m_Localized: '{0} (aucun effet)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447310
+    m_Localized: '- {0} (inné, retiré)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447311
+    m_Localized: '{0} x{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447312
+    m_Localized: Disquette de données ADN vierge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447313
+    m_Localized: 'Utilisations restantes : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447314
+    m_Localized: 'Complexité : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447315
+    m_Localized: Cumulable jusqu'au rang {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447316
+    m_Localized: 'Incompatible avec : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447317
+    m_Localized: 'Aucun effet sur : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447318
+    m_Localized: /
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447319
+    m_Localized: Rien à appliquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447320
+    m_Localized: Le trait {0} est présent chez le végétal et ne peut pas être appliqué
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447321
+    m_Localized: Le trait {0} ne peut pas être appliqué à une cible ayant le trait {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447322
+    m_Localized: Le trait {0} a déjà atteint le rang maximum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447323
+    m_Localized: Le trait {0} empêche l'application du trait {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447324
+    m_Localized: 'Le trait {0} n''a aucun effet sur : {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447325
+    m_Localized: Le trait {0} ne peut pas influer sur cette cible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447326
+    m_Localized: Le trait {0} est présent chez le végétal et ne peut pas être extrait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447327
+    m_Localized: La cible n'a pas de trait {0} à extraire vers cette disquette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447328
+    m_Localized: La cible n'a pas de trait {0} à extraire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447329
+    m_Localized: Aucun trait n'est éligible à l'extraction quand les deux modules sélectifs sont installés simultanément
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447330
+    m_Localized: La cible n'a aucun trait positif à extraire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447331
+    m_Localized: La cible n'a aucun trait négatif à extraire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447332
+    m_Localized: La cible n'a aucun trait à extraire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447333
+    m_Localized: Impossible d'insérer l'article ({0}>{1}) - {2}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447334
+    m_Localized: Disquette de trait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447335
+    m_Localized: Cible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447336
+    m_Localized: Disquette vierge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447337
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447338
+    m_Localized: 'Éjection automatique : oui'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447339
+    m_Localized: 'Éjection automatique : non'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447340
+    m_Localized: Altérez la machine pour modifier ce paramètre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447341
+    m_Localized: 'Application : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447342
+    m_Localized: Extraction de trait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447343
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447344
+    m_Localized: 'Démarrage impossible : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447345
+    m_Localized: 'Opération suivante : appliquer {0} (consomme une utilisation en cas de réussite)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447346
+    m_Localized: 'Opération suivante : appliquer {0}, cumul de rang (consomme une utilisation en cas de réussite)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447347
+    m_Localized: 'Opération suivante : extraire un trait'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447348
+    m_Localized: 'Opération suivante : extraire {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447349
+    m_Localized: 'Opération suivante : extraire {0} à nouveau'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447350
+    m_Localized: La cible ne sera pas détruite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447351
+    m_Localized: La cible sera détruite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447352
+    m_Localized: 'Chance de réussite : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447353
+    m_Localized: Comestibilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447354
+    m_Localized: Tout ce que cette plante produit est propre à la consommation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447355
+    m_Localized: Richesse nutritive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447356
+    m_Localized: Pauvreté nutritive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447357
+    m_Localized: Pousse rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447358
+    m_Localized: Pousse lente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447359
+    m_Localized: Abondance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447360
+    m_Localized: Disette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447361
+    m_Localized: Délice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447362
+    m_Localized: Fadeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447363
+    m_Localized: Résistance à la sécheresse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447364
+    m_Localized: Soif intense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447365
+    m_Localized: Robustesse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447366
+    m_Localized: Fragilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447367
+    m_Localized: Fertilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447368
+    m_Localized: Infertilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447369
+    m_Localized: Génome simple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447370
+    m_Localized: Génome complexe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447371
+    m_Localized: Vivacité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447372
+    m_Localized: Survit à la récolte et produit de nouveaux fruits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447373
+    m_Localized: Purification
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447374
+    m_Localized: Pollution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447375
+    m_Localized: Densité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447376
+    m_Localized: Puissance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447377
+    m_Localized: Faiblesse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447378
+    m_Localized: Taux de croissance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447379
+    m_Localized: Quantité produite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447380
+    m_Localized: Consommation d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447381
+    m_Localized: Tolérance aux nutriments
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447382
+    m_Localized: Sensibilité aux polluants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447383
+    m_Localized: Santé de base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447384
+    m_Localized: Calories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447385
+    m_Localized: Graines produites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81430452699447386
+    m_Localized: Durabilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427712
+    m_Localized: 'Jeter toute la nourriture stockée ? Perte : {0} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427713
+    m_Localized: '{0} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427714
+    m_Localized: '{0} cal (viande)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427715
+    m_Localized: Graine modifiée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427716
+    m_Localized: Épingler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427717
+    m_Localized: Désépingler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427718
+    m_Localized: Annuler le tri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81443234237427719
+    m_Localized: Les éléments épinglés ne bougent pas lors du tri ou du déchargement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078630248448
+    m_Localized: Votre chance vous a épargné une blessure !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025664
+    m_Localized: 'Vous avez eu un coup de chance : l''agent n''a pas remarqué vos articles illégaux.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025665
+    m_Localized: Pas de chance... Vous n'avez rien trouvé en fouillant dans la pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025666
+    m_Localized: Votre chance a transformé ce symbole pour vous aider à gagner !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025667
+    m_Localized: Votre malchance a transformé ce symbole pour vous empêcher de gagner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025668
+    m_Localized: La chance était de votre côté pendant le tirage du loto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025669
+    m_Localized: Votre malchance a encore frappé pendant le tirage du loto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81449902970552320
+    m_Localized: 'Insertion impossible ({0}>{1}) : les modules sont verrouillés quand la machine est active'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81449902995718145
+    m_Localized: 'Les cambrioleurs ignorent votre boutique, car elle a ouvert récemment. (Nuits de sérénité restantes : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025670
+    m_Localized: 'Calories en stock : {0}/{1} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025671
+    m_Localized: 'Viande ({0}) : {1} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025672
+    m_Localized: 'Viande (mystère) : {0} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025673
+    m_Localized: 'Autres aliments : {0} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025674
+    m_Localized: Œuf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025675
+    m_Localized: Alevin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81734078647025676
+    m_Localized: ' -{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81449902995718144
+    m_Localized: Les usagers de votre distributeur se plaignent d'y avoir acheté {0} objet(s) mal étiqueté(s). La sécurité a été mise au courant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727931338752
+    m_Localized: 'Récupérateurs hydriques actifs : {0} ({1} % de rendement par récupérateur)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504576
+    m_Localized: Nouvel arrivage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504577
+    m_Localized: Le service d'entretien des strates supérieures vient de déposer de nouveaux sacs à la décharge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504578
+    m_Localized: 'Probabilité de déchets sans valeur : -{0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504579
+    m_Localized: 'Probabilité de blessure : +{0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504580
+    m_Localized: Aujourd'hui seulement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504581
+    m_Localized: '{0} jours restants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504582
+    m_Localized: Aide de Georgio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504583
+    m_Localized: Georgio viendra vous aider à fouiller la décharge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504584
+    m_Localized: Blessures impossibles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504585
+    m_Localized: +{0} tentatives de furetage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504586
+    m_Localized: Stock spécial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504587
+    m_Localized: Articles plus rares
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727956504588
+    m_Localized: 'Prix : +{0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698880
+    m_Localized: Rabais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698881
+    m_Localized: 'Prix : -{0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698882
+    m_Localized: Cambriolage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698883
+    m_Localized: Quelqu'un s'est introduit dans l'intendance et l'a dévalisée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698884
+    m_Localized: Stock limité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698885
+    m_Localized: Ravitaillement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82272727960698886
+    m_Localized: +{0} % du stock max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6348201574400
+    m_Localized: placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096479195136
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096500166656
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096500166657
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096500166658
+    m_Localized: 'Taux de prévention des vols : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360960
+    m_Localized: Le fait de transmettre des images plusieurs fois à la même faction n'apporte aucun bonus supplémentaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360961
+    m_Localized: 'Faction destinataire : <b>service de sécurité</b>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360962
+    m_Localized: 'Faction destinataire : <b>marché noir</b>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360963
+    m_Localized: 'Faction destinataire : <b>strates supérieures</b>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360964
+    m_Localized: 'Faction destinataire : <b>QG des révolutionnaires</b>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360965
+    m_Localized: Mod. (chimie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360966
+    m_Localized: Matériaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360967
+    m_Localized: Récipient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360968
+    m_Localized: Action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360969
+    m_Localized: Lancer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360970
+    m_Localized: 'Perte de contenu : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360971
+    m_Localized: Mod. (chimie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360972
+    m_Localized: Récipient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360973
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360974
+    m_Localized: Action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360975
+    m_Localized: Configurer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360976
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360977
+    m_Localized: Aucun produit cible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360978
+    m_Localized: 'Polluants introduits : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360979
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360980
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360981
+    m_Localized: Puce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360982
+    m_Localized: Matériau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360983
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360984
+    m_Localized: Déséquençage... ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360985
+    m_Localized: 'État : déséquençage...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360986
+    m_Localized: ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360987
+    m_Localized: 'État : machine prête'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360988
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360989
+    m_Localized: Module
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360990
+    m_Localized: Récipient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360991
+    m_Localized: Distillat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360992
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360993
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360994
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360995
+    m_Localized: Matériaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360996
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360997
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360998
+    m_Localized: Mod. (chimie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504360999
+    m_Localized: Récipient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361000
+    m_Localized: Température
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361001
+    m_Localized: Contrôle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361002
+    m_Localized: Temp. visée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361003
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361004
+    m_Localized: Basse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361005
+    m_Localized: Haute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361006
+    m_Localized: '-'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361007
+    m_Localized: +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361009
+    m_Localized: '?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361010
+    m_Localized: /
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361011
+    m_Localized: 'Temp. max : {0} °C, '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361012
+    m_Localized: 'Vit. de chauffe : lente'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361013
+    m_Localized: 'Vit. de chauffe : rapide'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361014
+    m_Localized: 'Vit. de chauffe : turbo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361015
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361016
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361017
+    m_Localized: État
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361018
+    m_Localized: Lancer l'impression
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361019
+    m_Localized: Collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361020
+    m_Localized: Cassette à lire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361021
+    m_Localized: Actions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361022
+    m_Localized: Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361023
+    m_Localized: '<'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361024
+    m_Localized: P
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361025
+    m_Localized: S
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361026
+    m_Localized: '>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361027
+    m_Localized: '-'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361028
+    m_Localized: +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361029
+    m_Localized: 50%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361030
+    m_Localized: '{0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361031
+    m_Localized: Batteries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361032
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361033
+    m_Localized: 'État : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361034
+    m_Localized: machine prête
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361035
+    m_Localized: en charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361036
+    m_Localized: ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361037
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361038
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361039
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361040
+    m_Localized: 'Attractivité (actif) : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361041
+    m_Localized: 'Attractivité (inactif) : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361042
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361043
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361044
+    m_Localized: Matériaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361045
+    m_Localized: Puce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361046
+    m_Localized: Résultat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361047
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361048
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361049
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361050
+    m_Localized: Eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361051
+    m_Localized: Graine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361052
+    m_Localized: Récolte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361053
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361054
+    m_Localized: eau et énergie insuffisantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361055
+    m_Localized: énergie insuffisante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361056
+    m_Localized: eau insuffisante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361057
+    m_Localized: démarrage...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361058
+    m_Localized: graine requise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361059
+    m_Localized: pousse en cours...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361060
+    m_Localized: 'État : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361062
+    m_Localized: 'État : système prêt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361063
+    m_Localized: 'Culture actuelle : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361064
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361065
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361066
+    m_Localized: Récipient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361067
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361068
+    m_Localized: 'Volume produit : {0} ml/jour ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361069
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361070
+    m_Localized: Modules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361071
+    m_Localized: Récipient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361072
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361073
+    m_Localized: 'Volume purifié (nuit dernière) : {0} ml'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361074
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361075
+    m_Localized: Inventaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361076
+    m_Localized: Gestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361077
+    m_Localized: Circuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361078
+    m_Localized: '{0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361079
+    m_Localized: Tout transférer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361080
+    m_Localized: Le distributeur revend des articles à un prix majoré, mais fixe. Les événements actifs n'ont pas d'incidence sur son contenu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361081
+    m_Localized: Certains types d'articles sont plus populaires que d'autres dans les distributeurs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361082
+    m_Localized: Vous pouvez améliorer cette machine grâce à des composants électroniques pour augmenter son attractivité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361083
+    m_Localized: Vous pouvez améliorer cette machine grâce à un lingot de métal pour augmenter sa capacité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361084
+    m_Localized: 'Attractivité actuelle : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361085
+    m_Localized: Alim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361086
+    m_Localized: Eau basique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361087
+    m_Localized: Eau raffinée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361088
+    m_Localized: Eau pure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361089
+    m_Localized: Gestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361090
+    m_Localized: Circuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193096504361091
+    m_Localized: Vous pouvez améliorer cette machine grâce à des composants électroniques pour augmenter son attractivité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054720
+    m_Localized: Nourriture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054721
+    m_Localized: Santé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054722
+    m_Localized: Matériaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054723
+    m_Localized: Vie quotidienne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054724
+    m_Localized: Produit addictif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054725
+    m_Localized: Armement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054726
+    m_Localized: Revente impossible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054727
+    m_Localized: Caisse de ravitaillement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054728
+    m_Localized: Outillage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054729
+    m_Localized: Équipement médical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054730
+    m_Localized: Tous les types
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054731
+    m_Localized: Tous les types (hors contrebande)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054732
+    m_Localized: Contrebande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054733
+    m_Localized: Interdiction I
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054734
+    m_Localized: Interdiction II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054735
+    m_Localized: Interdiction III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054736
+    m_Localized: Article improvisé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054737
+    m_Localized: Article rudimentaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054738
+    m_Localized: Article ordinaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054739
+    m_Localized: Article haut de gamme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054740
+    m_Localized: Article rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054741
+    m_Localized: Article de luxe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054742
+    m_Localized: Art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054743
+    m_Localized: Eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054744
+    m_Localized: Ration d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054746
+    m_Localized: Matériel agricole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054747
+    m_Localized: Matériel chimique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054748
+    m_Localized: Aliment frais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054749
+    m_Localized: Aliment transformé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054750
+    m_Localized: Friandise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054751
+    m_Localized: Boisson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054752
+    m_Localized: Document
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054753
+    m_Localized: Carte d'accès
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054754
+    m_Localized: Graine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054755
+    m_Localized: Ressource basique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054756
+    m_Localized: Ressource transformée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054757
+    m_Localized: Alimentation électrique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054758
+    m_Localized: Stupéfiant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054759
+    m_Localized: Poison
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054760
+    m_Localized: Rangement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054761
+    m_Localized: Purification d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054762
+    m_Localized: Oxygénation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054763
+    m_Localized: Alcool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054764
+    m_Localized: Corps à corps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054765
+    m_Localized: Arme à feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054766
+    m_Localized: Modification possible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054767
+    m_Localized: Munitions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054768
+    m_Localized: Explosifs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054769
+    m_Localized: Mod pour arme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054770
+    m_Localized: Module
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054771
+    m_Localized: Nœud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054772
+    m_Localized: Module d'hydroponie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054773
+    m_Localized: Module d'alerte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054774
+    m_Localized: Module d'impression
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054775
+    m_Localized: Module d'évaporateur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054776
+    m_Localized: Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054777
+    m_Localized: Organe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054778
+    m_Localized: Protection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054779
+    m_Localized: Filtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054780
+    m_Localized: Jeu de hasard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915584
+    m_Localized: '[Objet volé (danger : {0} %)]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915585
+    m_Localized: Faible niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915586
+    m_Localized: Niveau moyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915587
+    m_Localized: Niveau supérieur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915588
+    m_Localized: Niveau critique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915589
+    m_Localized: (Élément désactivé)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915590
+    m_Localized: '[Machine verrouillée - En cours d''utilisation] '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915591
+    m_Localized: '[Élément verrouillé]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915592
+    m_Localized: '[ÉLÉMENT CACHÉ] '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915593
+    m_Localized: '[ÉLÉMENT IMPORTANT] '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915594
+    m_Localized: '[REPO] '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915595
+    m_Localized: 'Valeur à l''unité : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915596
+    m_Localized: 'Valeur de lot : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915597
+    m_Localized: 'Val. estimée : {0}, val. de base : {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915598
+    m_Localized: 'Prix à l''achat : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915599
+    m_Localized: ' Double-cliquez pour utiliser'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915600
+    m_Localized: Service électricité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915601
+    m_Localized: Service d'entretien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915602
+    m_Localized: Service d'assurance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915603
+    m_Localized: Protection du cartel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915604
+    m_Localized: Alerte inspection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915605
+    m_Localized: Recommandation (acheteur)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915606
+    m_Localized: Recommandation (vendeur)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915607
+    m_Localized: Recommandation (contrebandier)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915608
+    m_Localized: '"Nettoyeurs" de Wild'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915609
+    m_Localized: Loyer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915610
+    m_Localized: Paiement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915611
+    m_Localized: '{0}, aujourd''hui'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915612
+    m_Localized: '{0}, demain'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915613
+    m_Localized: '{0}, dans {1} jours'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915614
+    m_Localized: '{1}, jour {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915615
+    m_Localized: Dimanche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915616
+    m_Localized: Lundi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915617
+    m_Localized: Mardi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915618
+    m_Localized: Mercredi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915619
+    m_Localized: Jeudi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915620
+    m_Localized: Vendredi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915621
+    m_Localized: Samedi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915622
+    m_Localized: Neutre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915623
+    m_Localized: Tête connue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915624
+    m_Localized: Commerce établi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500078915625
+    m_Localized: Bonne adresse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109888
+    m_Localized: Enseigne fiable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109889
+    m_Localized: Recommandable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109890
+    m_Localized: Digne de confiance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109891
+    m_Localized: Comptoir renommé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109892
+    m_Localized: Lieu incontournable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109893
+    m_Localized: Perle rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109894
+    m_Localized: Maison de prestige
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109895
+    m_Localized: Service inégal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109896
+    m_Localized: Plan B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109897
+    m_Localized: Dernier recours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109898
+    m_Localized: Échoppe louche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109899
+    m_Localized: Bazar suspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109900
+    m_Localized: Commerce douteux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109901
+    m_Localized: Tristement célèbre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109902
+    m_Localized: Mauvaise réputation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109903
+    m_Localized: Bouiboui à éviter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109904
+    m_Localized: Appel au boycott
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109905
+    m_Localized: Sur liste noire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109906
+    m_Localized: Attractivité de la boutique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109907
+    m_Localized: Crédits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273500083109908
+    m_Localized: Jour {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818283970560
+    m_Localized: aujourd'hui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359168
+    m_Localized: demain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359169
+    m_Localized: dans {0} jours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359170
+    m_Localized: L'usurier passera collecter votre paiement de {0} crédits {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359171
+    m_Localized: Le propriétaire passera collecter votre loyer de {0} crédits {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359172
+    m_Localized: Le propriétaire passera collecter votre loyer de {0} crédits (+{1} d'impayés de la semaine précédente) {2}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359173
+    m_Localized: La valeur actuelle de la propriété est de {0} crédits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359174
+    m_Localized: Puissance de feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359175
+    m_Localized: Style
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359176
+    m_Localized: Fiabilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359177
+    m_Localized: Stabilité du tir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359178
+    m_Localized: Ergonomie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359179
+    m_Localized: Précision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359180
+    m_Localized: Taille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359181
+    m_Localized: Silencieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359182
+    m_Localized: 'Plage optimale de nutriments : {0} à {1} % de minéraux'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359183
+    m_Localized: 'Conso de minéraux : {0} ml/étape de pousse'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359184
+    m_Localized: 'Sensibilité aux polluants : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359185
+    m_Localized: 'Conso d''eau : {0} ml/jour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359186
+    m_Localized: 'Bien-être : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359187
+    m_Localized: moyennement sensible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359188
+    m_Localized: très sensible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359189
+    m_Localized: sensible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359190
+    m_Localized: légèrement sensible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359191
+    m_Localized: très résistante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359192
+    m_Localized: résistante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359193
+    m_Localized: légèrement résistante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359194
+    m_Localized: immunisée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359195
+    m_Localized: inconnue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359196
+    m_Localized: '[Contact prêt]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359197
+    m_Localized: '[Encore {0} jour]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359198
+    m_Localized: '[Encore {0} jours]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359199
+    m_Localized: '?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359200
+    m_Localized: 'Volume requis : {0} ml'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359201
+    m_Localized: Ne doit pas inclure de liquide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359202
+    m_Localized: '{0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359203
+    m_Localized: '{0} (dispo dans {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359204
+    m_Localized: À partir de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359206
+    m_Localized: '{0} jour restant'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359207
+    m_Localized: '{0} jours restants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359208
+    m_Localized: '- {0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359209
+    m_Localized: "\n- {0} réputation ({1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359210
+    m_Localized: '{0} en stock'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292818292359211
+    m_Localized: 'Vous avez échangé tous vos tickets gagnants ! Gains : {0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141968977920
+    m_Localized: Analysable avec la loupe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560832
+    m_Localized: Double-clic pour ouvrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560833
+    m_Localized: 'Effet :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560834
+    m_Localized: Performance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560835
+    m_Localized: Efficacité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560836
+    m_Localized: Qualité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560837
+    m_Localized: ' [Coincé - Extracteur de modules requis]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560838
+    m_Localized: Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560839
+    m_Localized: Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560840
+    m_Localized: Les stats de base de ce module bénéficient d'un bonus de {0} %. Il coûte beaucoup plus cher.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560841
+    m_Localized: Inférieur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560842
+    m_Localized: Les stats de base de ce module sont réduites de {0} %. Il coûte beaucoup moins cher.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560843
+    m_Localized: Récepteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560844
+    m_Localized: Les stats de ce module bénéficient d'un bonus temporaire de {0} % pour chaque [Nœud] adjacent.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560845
+    m_Localized: Magnétisme (haut)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560846
+    m_Localized: Quand ce module est installé dans une machine, ses stats bénéficient d'un bonus temporaire de {0} % si au moins un de ses côtés touche la bordure SUPÉRIEURE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560847
+    m_Localized: Magnétisme (côté)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560848
+    m_Localized: Quand ce module est installé dans une machine, ses stats bénéficient d'un bonus temporaire de {0} % si au moins un de ses côtés touche la bordure GAUCHE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560849
+    m_Localized: Surcharge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560850
+    m_Localized: Les stats de base de ce module bénéficient d'un bonus de {0} %, mais chaque utilisation a {1} % de chances de l'abîmer au-delà du réparable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560851
+    m_Localized: Obsolescence programmée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560852
+    m_Localized: Les stats de base de ce module sont doublées, mais leur valeur positive diminue de {0} points à chaque utilisation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560853
+    m_Localized: Algorithme d'apprentissage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560854
+    m_Localized: Ce module n'a aucune stat positive de départ, mais obtient +{0} à une stat de base à chaque utilisation (jusqu'à un certain point).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560855
+    m_Localized: Contact négatif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560856
+    m_Localized: Les stats de base positives de ce module bénéficient d'un bonus de {0} %, mais il absorbe {1} % des stats négatives des modules adjacents.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560857
+    m_Localized: Nœud de soutien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560858
+    m_Localized: Ce module absorbe {0} % des stats de base de chaque [Module] adjacent sous forme de bonus temporaires.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560859
+    m_Localized: Ratio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560860
+    m_Localized: 'Effets des modules :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560861
+    m_Localized: 'Énergie requise : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560862
+    m_Localized: '{0}/jour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560863
+    m_Localized: ' (Base : {0}/jour)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560864
+    m_Localized: 'Vitesse de progression : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560865
+    m_Localized: 'Accumulateur interne :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560866
+    m_Localized: Charge en pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560867
+    m_Localized: Machine prête
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560868
+    m_Localized: Énergie insuffisante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560869
+    m_Localized: En charge...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560870
+    m_Localized: 'Progression :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337141981560871
+    m_Localized: Mode éco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808787431424
+    m_Localized: Vos blessures sont stabilisées et cicatrisent petit à petit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808800014336
+    m_Localized: Vos blessures sont guéries.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808800014337
+    m_Localized: Vos blessures sont en voie de guérison et vous avez retrouvé votre mobilité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808800014338
+    m_Localized: Vos blessures légères sont en voie de guérison.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808800014339
+    m_Localized: Faute de traitement, votre blessure s'est infectée. Vous avez perdu votre mobilité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808800014340
+    m_Localized: Faute de traitement, vos blessures graves se sont infectées.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808800014341
+    m_Localized: Faute de traitement, vos blessures légères se sont infectées.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208640
+    m_Localized: Vous avez subi une blessure légère en furetant !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208641
+    m_Localized: Vous avez subi une blessure grave en furetant !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208642
+    m_Localized: Vous avez surmonté votre addiction à la nicotine !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208643
+    m_Localized: Vous avez surmonté votre alcoolisme !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208644
+    m_Localized: Vous avez surmonté votre toxicomanie !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208645
+    m_Localized: Vous ressentez les effets du manque de nicotine. Vos négociations sont moins efficaces pendant le sevrage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208646
+    m_Localized: Vous ressentez les effets du manque d'alcool. Vos négociations sont moins efficaces pendant le sevrage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208647
+    m_Localized: Vous ressentez les effets du manque de stupéfiants. Vos négociations sont moins efficaces pendant le sevrage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208648
+    m_Localized: Les effets délétères du sevrage ont disparu... pour l'instant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208649
+    m_Localized: Vous avez la sensation que chaque atome de votre corps conspire contre vous. Votre état de santé se détériore à une vitesse inquiétante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208650
+    m_Localized: Vous avez du mal à respirer et vos muscles sont agités de spasmes. Votre état de santé se détériore de plus en plus rapidement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208651
+    m_Localized: Vous vous sentez faible et fébrile. Votre état de santé se détériore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208652
+    m_Localized: Vous ne vous sentez pas très bien. Une injection d'Immunivax sera bientôt nécessaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208653
+    m_Localized: Votre syndrome de la sentinelle effondrée a presque atteint le stade terminal. Ne sautez jamais d'injection si vous tenez à la vie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208654
+    m_Localized: Votre syndrome de la sentinelle effondrée a atteint un stade avancé. Évitez autant que possible de faire l'impasse sur vos injections.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208655
+    m_Localized: ' Vous vous sentez beaucoup mieux.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208656
+    m_Localized: ' Vous vous sentez mieux.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208657
+    m_Localized: ' Vous vous sentez un peu mieux.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208658
+    m_Localized: ' Vous ne voyez aucune différence.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208659
+    m_Localized: L'injection s'est très bien passée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208660
+    m_Localized: L'injection s'est plutôt bien passée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208661
+    m_Localized: L'injection avait quelque chose d'étrange.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208662
+    m_Localized: Vous avez vaincu une addiction ! ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208663
+    m_Localized: ' et '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208664
+    m_Localized: ', '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208665
+    m_Localized: Aucun crime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208666
+    m_Localized: Non applicable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208667
+    m_Localized: /
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208668
+    m_Localized: trafic d'armes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208669
+    m_Localized: trafic de stupéfiants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208670
+    m_Localized: trafic de carte d'accès
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208671
+    m_Localized: trafic de contrebande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208672
+    m_Localized: corruption d'employé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208673
+    m_Localized: fausses déclarations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208674
+    m_Localized: mise en danger de la clientèle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208675
+    m_Localized: recel d'objets volés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208676
+    m_Localized: exercice illégal sans licence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208677
+    m_Localized: autre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208678
+    m_Localized: Amende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208679
+    m_Localized: Incarcération
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208680
+    m_Localized: Mise à mort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208681
+    m_Localized: Agent fiable requis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208682
+    m_Localized: Inspection sup.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208683
+    m_Localized: Opération sous couv.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208684
+    m_Localized: Enquête
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208685
+    m_Localized: Organisation de la sentence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208686
+    m_Localized: Exécution de la sentence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208687
+    m_Localized: Cadet Jeff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208688
+    m_Localized: Agent Valentine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208689
+    m_Localized: Détective Huang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208690
+    m_Localized: Inspectrice Page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208691
+    m_Localized: Inspecteur en chef Carlson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208692
+    m_Localized: "\nTotal estimé ({0} <sprite name=\"c\" tint=1 >)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208693
+    m_Localized: L'enquête du service de sécurité sur votre boutique avance plus rapidement en raison de l'intensification de vos activités criminelles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208694
+    m_Localized: L'enquête du service de sécurité sur votre boutique avance beaucoup plus rapidement en raison de la forte intensification de vos activités criminelles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208695
+    m_Localized: '(<b>Article non possédé</b>) '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208696
+    m_Localized: Votre furetage a porté ses fruits !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208697
+    m_Localized: Vous pouvez améliorer cet outil grâce à des composants électroniques.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591808804208698
+    m_Localized: 'Chance de double trouvaille : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830324310016
+    m_Localized: L'échange clandestin propose de nouvelles offres hebdomadaires.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892928
+    m_Localized: Wild a recommandé votre boutique à un acheteur, qui passera demain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892929
+    m_Localized: Wild a recommandé votre boutique à un vendeur, qui passera demain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892930
+    m_Localized: Wild a recommandé votre boutique à un acheteur prêt à payer le prix fort pour de la contrebande. Il passera demain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892931
+    m_Localized: Votre contact du service de sécurité vous prévient que votre boutique fera l'objet d'une inspection dans 2 jours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892932
+    m_Localized: Votre contact du service de sécurité vous prévient que votre boutique fera l'objet d'une inspection dès demain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892933
+    m_Localized: Votre contact du service de sécurité vous prévient qu'une inspection de votre boutique est imminente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892934
+    m_Localized: Un contact vous informe qu'un individu recherché ({0}) est passé par votre boutique dans la journée d'hier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892935
+    m_Localized: Vous avez une certaine quantité de crédits de côté. Vous devriez investir dans des améliorations ou développer votre réseau.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892936
+    m_Localized: Votre trafic de contrebande a attiré l'attention du service de sécurité, qui pourrait organiser des opérations sous couverture afin de vous prendre la main dans le sac.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892937
+    m_Localized: Une enquête active du service de sécurité à votre sujet touche à sa fin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892938
+    m_Localized: Vous avez dormi plus longtemps pour vous remettre de vos activités nocturnes et avez loupé le premier client de la journée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892939
+    m_Localized: Dans la nuit, les "nettoyeurs" de Wild ont fait disparaître des preuves et réduit des témoins au silence. Les soupçons qui pesaient sur vous ont diminué.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892940
+    m_Localized: Personne n'a entretenu votre devanture. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892941
+    m_Localized: Votre devanture a été lavée et débarrassée de tout déchet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892942
+    m_Localized: Le service d'entretien a nettoyé les dégâts causés par le vandalisme. Votre clientèle devrait à nouveau se sentir en sécurité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892943
+    m_Localized: De toute façon, elle n'était pas sale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892944
+    m_Localized: La poignée de sacs poubelles qui traîne sur le trottoir risque de convaincre quelques clients de passer leur chemin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830336892945
+    m_Localized: Le trottoir est chargé d'ordures diverses et variées qui ne donnent vraiment pas envie de passer faire des emplettes chez vous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087232
+    m_Localized: C'est un véritable dépotoir ! Les rares clients que la saleté ne dégoûtera pas auront du mal à se frayer un chemin parmi les piles d'ordures...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087233
+    m_Localized: Suite à un impayé, votre alimentation électrique a été coupée. Vous vous éveillez à la lueur faiblarde et vacillante de votre lampe de secours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087234
+    m_Localized: Vous avez payé votre facture d'électricité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087235
+    m_Localized: Le cartel veille sur votre boutique. Personne n'oserait tenter de vous cambrioler.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087236
+    m_Localized: Vous n'avez pas souscrit de contrat d'assurance depuis maintenant {0} jours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087237
+    m_Localized: Vous avez souscrit un contrat d'assurance. Le prix de la sérénité !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087238
+    m_Localized: Quelqu'un s'est introduit dans votre boutique ! Heureusement, le système d'alarme s'est déclenché et le voleur est reparti bredouille.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087239
+    m_Localized: 'Votre boutique a été cambriolée dans la nuit. Malédiction ! Le système d''alarme ne s''est pas déclenché... (Article volé : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087240
+    m_Localized: 'Votre boutique a été cambriolée dans la nuit. (Article volé : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087241
+    m_Localized: Votre boutique a été cambriolée dans la nuit, mais les hommes de main de Joe Wild ont retrouvé le voleur et vous ont restitué l'article volé ({0}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087242
+    m_Localized: Votre boutique a été vandalisée par des citoyens des strates inférieures en colère.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087243
+    m_Localized: Votre boutique a été vandalisée par des partisans du service de sécurité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087244
+    m_Localized: Votre boutique a été vandalisée par des lascars à la solde des strates supérieures.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087245
+    m_Localized: Votre boutique a été vandalisée par des révolutionnaires.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087246
+    m_Localized: Votre boutique a été vandalisée par le cartel en guise d'avertissement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087247
+    m_Localized: Votre boutique a été vandalisée par des clients en colère.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087248
+    m_Localized: Votre boutique a été vandalisée ! La clientèle risque de se faire plus rare. Le service d'entretien coûtera également plus cher, compte tenu du travail à abattre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087249
+    m_Localized: Votre réputation joue en votre faveur. Une faction vous communique la date d'une opération à venir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087250
+    m_Localized: Votre contact, {0}, peut dorénavant s'occuper d'une nouvelle commande.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087251
+    m_Localized: Une coupure d'électricité frappe le quartier. Comme vous détournez de l'énergie solaire, votre boutique n'est pas affectée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087252
+    m_Localized: Une coupure d'électricité frappe le quartier. Vous vous éveillez à la lueur faiblarde et vacillante de votre lampe de secours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087253
+    m_Localized: Rapport d'incident
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087254
+    m_Localized: '{0} crédits ont été ajoutés à votre compte. Grâce à vous, le service de sécurité a capturé {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087255
+    m_Localized: '<i>Votre réputation auprès de la faction Sécurité a augmenté.</i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087256
+    m_Localized: '{0} crédits ont été ajoutés à votre compte. Grâce à vous, le service de sécurité a capturé un grand nom de la contrebande.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087257
+    m_Localized: '{0} crédits ont été ajoutés à votre compte. Grâce à vous, le service de sécurité a capturé une fripouille.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087258
+    m_Localized: '<i>Votre réputation auprès de la faction Sécurité a légèrement augmenté.</i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087259
+    m_Localized: "\n<i>Votre réputation auprès de la faction {0} s'est détériorée.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087260
+    m_Localized: ' Vous avez menti au service de sécurité dans un signalement. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087261
+    m_Localized: ' Une amende de {0} crédits a été déduite de votre compte. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087262
+    m_Localized: ' Attention : le prochain signalement fallacieux se soldera par une arrestation. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087263
+    m_Localized: ' Les signalements fallacieux répétés peuvent avoir de lourdes conséquences. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087264
+    m_Localized: '<i>Votre réputation auprès de la faction Sécurité s''est détériorée.</i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087265
+    m_Localized: Niveau de charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087266
+    m_Localized: ' Énergie : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087267
+    m_Localized: Recharge autonome ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916830341087268
+    m_Localized: '{1} - Influe sur le prix des articles de type {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840624394240
+    m_Localized: Loyer à payer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171456
+    m_Localized: Mensualité à payer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171457
+    m_Localized: Visite du cartel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171458
+    m_Localized: La guerre des gangs fait rage dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171459
+    m_Localized: Guerre des gangs dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171460
+    m_Localized: Deux gangs rivaux des strates inférieures se livrent désormais une guerre ouverte. Dans ce contexte tendu, les fusillades et autres incidents violents se multiplient et la demande de matériel médical ne cesse de croître.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171461
+    m_Localized: Une cargaison d'armes illégales échappe à la Sécurité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171462
+    m_Localized: Arrivage d'armes illégales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171463
+    m_Localized: Des trafiquants ont réussi à duper les patrouilleurs du service de sécurité pour faire entrer une quantité importante d'armes illégales dans les strates inférieures. Les armuriers locaux redoutent une chute des prix.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171464
+    m_Localized: Hausse de la demande d'armes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171465
+    m_Localized: Dans les strates inférieures, de mystérieux acheteurs semblent se préparer à toutes les éventualités. Les rapports suggèrent une légère hausse de la demande en armes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171466
+    m_Localized: Mobilisation des révolutionnaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171467
+    m_Localized: Ces derniers jours, les strates inférieures attirent une forte concentration de révolutionnaires. Il semblerait qu'une opération d'envergure se prépare. Les prix des armes, du matériel médical et des protections corporelles risquent de flamber.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171468
+    m_Localized: La Révolution sème la zizanie dans les strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171469
+    m_Localized: Effractions des révolutionnaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171470
+    m_Localized: Les révolutionnaires ont lancé une série d'effractions audacieuses dans les sphères bourgeoises, où ils pillent les foyers aussi bien que les commerces avant de revendre leur butin dans les strates inférieures. Les articles de la vie quotidienne devraient abonder dans les jours à venir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171471
+    m_Localized: Les révolutionnaires attaquent un avant-poste de la Sécurité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171472
+    m_Localized: Affrontements Révolution/Sécurité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171473
+    m_Localized: Un groupe de révolutionnaires a récemment pris d'assaut un avant-poste stratégique du service de sécurité. Les affrontements ont fait des victimes dans les deux camps et causé d'importants dégâts parmi la population civile des strates inférieures. La demande en matériel médical est en hausse ; l'influence de la Sécurité, elle, s'amenuise.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171474
+    m_Localized: Les patrouilles du service de sécurité s'intensifient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171475
+    m_Localized: Patrouilles et contrôles renforcés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171476
+    m_Localized: Le service de sécurité a pris des mesures temporaires pour déployer davantage de patrouilleurs et établir divers points de contrôle de part et d'autre des strates inférieures. Les activités de la Révolution et du marché noir devraient en prendre un coup.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171477
+    m_Localized: Répression généralisée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171478
+    m_Localized: Face à l'activité croissante du marché noir dans toute la station, la direction a annoncé de nouvelles mesures de répression. Ce plan de lutte contre la contrebande commence dès aujourd'hui et devrait se traduire par des inspections plus strictes dans tous les secteurs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171479
+    m_Localized: La tension monte entre la Sécurité et le marché noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171480
+    m_Localized: Descente du service de sécurité au marché noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171481
+    m_Localized: Le service de sécurité a organisé des descentes surprises dans les principaux bastions du marché noir. D'importantes réserves d'armes et de stupéfiants ont été saisies, au grand désarroi des trafiquants dont l'activité devrait à présent chuter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171482
+    m_Localized: La Sécurité met à sac l'une des "planques" des révolutionnaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171483
+    m_Localized: Assaut sur une planque de révolutionnaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171484
+    m_Localized: Ayant récemment identifié l'une des fameuses "planques" des populations insurgées, le service de sécurité a donné l'assaut dans la nuit. L'opération a mené à plusieurs arrestations et confiscations qui devraient affaiblir la Révolution.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171485
+    m_Localized: Proclamation de la loi martiale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171486
+    m_Localized: Loi martiale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171487
+    m_Localized: Suite aux derniers événements, la direction a proclamé la loi martiale dans l'ensemble des strates inférieures. L'instauration d'un couvre-feu est à prévoir, de même qu'une multiplication des points de contrôle et des dispositifs de surveillance. Dans ces conditions, les activités des révolutionnaires et du marché noir sont en berne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171488
+    m_Localized: Augmentation du budget sécurité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171489
+    m_Localized: La direction a récemment revu à la hausse le budget assigné au service de sécurité pour faciliter le lancement de diverses opérations.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171490
+    m_Localized: Une vague d'émeutes secoue la ville
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171491
+    m_Localized: Émeutes dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171492
+    m_Localized: Plusieurs émeutes violentes ont éclaté dans les strates inférieures en réaction aux dernières actualités. De boutiques cambriolées en avant-postes pris d'assaut, le chaos se répand comme une traînée de poudre. La demande en nourriture et en armes atteint des sommets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171493
+    m_Localized: Les travailleurs en grève
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171494
+    m_Localized: Grève ouvrière
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171495
+    m_Localized: Désabusés par le climat actuel, les ouvriers des strates inférieures ont entamé un mouvement de grève. L'approvisionnement en nourriture et en eau pourrait être compromis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171496
+    m_Localized: Des associations distribuent du matériel médical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171497
+    m_Localized: Aide humanitaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171498
+    m_Localized: Les associations humanitaires des strates supérieures ont envoyé du personnel et du matériel médical vers les strates inférieures. Une initiative qui laisse certains citoyens sceptiques, mais qui contribue à soulager ces quartiers à feu et à sang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171499
+    m_Localized: Initiative anti-famine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171500
+    m_Localized: Collecte de nourriture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171501
+    m_Localized: Dans un rare accès de bienveillance, la direction a distribué des rations et des produits alimentaires dans plusieurs quartiers des strates inférieures. Ce geste apaise les tensions, mais certains y voient un acte de propagande.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171502
+    m_Localized: Un convoi humanitaire fait son arrivée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171503
+    m_Localized: Arrivage de produits courants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171504
+    m_Localized: Des bénévoles des strates supérieures ont récemment fait don d'une grande quantité de produits de la vie quotidienne à leurs concitoyens défavorisés. Une certaine circonspection règne chez les stationautes des strates inférieures, qui s'interrogent sur les motivations des "généreux donateurs". Quoi qu'il en soit, cette initiative devrait rendre leur quotidien plus supportable et tempérer quelque peu leur colère.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171505
+    m_Localized: Tirage de la loterie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171506
+    m_Localized: Tirage de la loterie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840641171507
+    m_Localized: Et la combinaison gagnante est... {0} ! Félicitations aux heureux élus ! Vous remportez un prix dès lors qu'au moins trois nombres correspondent. Que la chance soit avec vous !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365760
+    m_Localized: Capture d'un révolutionnaire des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365761
+    m_Localized: Une frappe éclair a récemment permis la capture d'Arthur Lafleur, activiste bien connu du service de sécurité et figure de proue de plusieurs tentatives de révolution dans les strates inférieures.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365762
+    m_Localized: Cambriolage au service de sécurité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365763
+    m_Localized: Un cambrioleur pour le moins zélé s'est introduit dans le local des pièces à conviction, au nez et à la barbe du service de sécurité. Une caisse de contrebande, qui contenait des preuves essentielles en lien avec une enquête ouverte, aurait été dérobée. Le service de sécurité somme les citoyens des strates inférieures de rester vigilants et de signaler toute mise en vente de biens suspects.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365764
+    m_Localized: Accalmie dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365765
+    m_Localized: Ce matin, une tranquillité inhabituelle règne dans les strates inférieures. Aucun incident majeur n'est à signaler, les prix du marché sont stables et les citoyens se livrent sans accroc à leur train-train quotidien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365766
+    m_Localized: Travaux de maintenance électrique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365767
+    m_Localized: Les citoyens des strates supérieures devraient subir une coupure d'électricité temporaire dans le cadre de l'entretien du réseau.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365768
+    m_Localized: Des nutrifruits pour tous !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365769
+    m_Localized: Un collectif de techniciens des strates inférieures a développé un nouveau système hydroponique à un prix défiant toute concurrence. Ce bijou produit des récoltes de nutrifruit fréquentes, bien que relativement peu abondantes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365770
+    m_Localized: La presque-viande est-elle de la viande ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365771
+    m_Localized: 'Une équipe de recherche indépendante mobilise actuellement son attention sur un aliment phare des strates inférieures : la "presque-viande" en conserve. Le but de l''étude est de déterminer quelle quantité de viande ce produit contient réellement.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365772
+    m_Localized: Lancement d'une campagne pro recyclage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365773
+    m_Localized: Une campagne de sensibilisation à la question du recyclage se tient actuellement dans les strates intermédiaires. Elle vise à encourager une meilleure gestion des déchets. En pratique, son impact sera sans doute assez limité.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365774
+    m_Localized: Les artistes locaux à l'honneur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365775
+    m_Localized: Pour soutenir les artistes locaux, les stationautes des strates inférieures peuvent actuellement aller admirer (et pourquoi pas acheter) des œuvres à base de matériaux recyclés.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365776
+    m_Localized: Fin de la courte grève des techniciens de maintenance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365777
+    m_Localized: La grève des techniciens de maintenance est désormais terminée. Elle aura été suffisamment courte pour ne causer aucun délai ni dégât sur le réseau. Les opérations ont repris leur cours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365778
+    m_Localized: Un aperçu du futur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365779
+    m_Localized: Dans les strates supérieures, un salon fait actuellement la part belle aux nouvelles technologies. Start-ups et grandes sociétés y présentent leurs dernières innovations en espérant éveiller l'intérêt d'acheteurs fortunés.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365780
+    m_Localized: Nouvelle ligne de transport dans les strates intermédiaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365781
+    m_Localized: Une nouvelle ligne a été inaugurée dans les strates intermédiaires. Elle relie plusieurs quartiers résidentiels à la zone commerciale. Cette avancée devrait permettre aux citoyens de se déplacer plus facilement dans la station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365782
+    m_Localized: Une nouvelle fontaine d'apparat dévoilée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365783
+    m_Localized: 'Le comité d''embellissement des strates supérieures a récemment achevé son dernier projet en date : une très jolie fontaine. Le service de sécurité a immédiatement précisé que tout citoyen surpris à boire l''eau de la fontaine serait arrêté et verbalisé.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365784
+    m_Localized: Le jardin communautaire des strates inférieures s'agrandit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365785
+    m_Localized: Les résidents des strates inférieures ont récemment agrémenté leur jardin communautaire de quelques parcelles potagères. Ce changement mineur ne devrait pas avoir d'incidence sur les prix de la nourriture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365786
+    m_Localized: Un concours artistique dans les strates intermédiaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365787
+    m_Localized: La maison de quartier des strates intermédiaires organise un concours artistique. Les citoyens sont dès à présent invités à soumettre leurs créations préférées ; les plus belles œuvres seront exposées dans les espaces communs pendant une semaine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365788
+    m_Localized: Festival culturel dans les strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365789
+    m_Localized: Un groupe d'action culturelle des beaux quartiers organise un petit festival d'art traditionnel. Les citoyens des strates supérieures pourront assister à divers spectacles et concerts tout en dégustant de délicieux en-cas. L'événement demeure anecdotique et ne devrait pas avoir d'impact sur le marché.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365790
+    m_Localized: Exercice d'entraînement aux sorties extravéhiculaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365791
+    m_Localized: Les techniciens de la station viennent de terminer un exercice d'entraînement aux sorties extravéhiculaires. Tout s'est bien passé, exception faite d'un incident mineur qui a requis l'hospitalisation d'un homme des strates inférieures. Celui-ci est en état de choc après avoir pris l'un des techniciens pour un extraterrestre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365792
+    m_Localized: Excellente récolte pour une ferme de nutrifruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365793
+    m_Localized: Récolte de nutrifruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365794
+    m_Localized: L'une des fermes principales des strates intermédiaires voit ses efforts récompensés par une récolte particulièrement abondante. De pleines caisses de nutrifruits frais devraient bientôt faire leur arrivée sur les étals et provoquer une baisse temporaire du prix de la nourriture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365795
+    m_Localized: Une saison tragique pour les cultivateurs de nutrifruits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365796
+    m_Localized: Mauvaise récolte de nutrifruits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365797
+    m_Localized: L'une des fermes des strates inférieures se plaint d'une saison particulièrement désastreuse. Le manque de ressources et d'entretien a causé la dégradation des plants de nutrifruits. Une pénurie est à prévoir, de même qu'une hausse du prix de la nourriture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365798
+    m_Localized: Un stock de graines de nutrifruit dérobé dans la nuit !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365799
+    m_Localized: Pénurie de graines de nutrifruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365800
+    m_Localized: Toutes les graines de nutrifruit de la ferme hydroponique ont disparu pendant la nuit, sans doute dérobées par un voleur particulièrement intrépide. Le prix des graines, et par extension celui de la nourriture, devrait grimper en flèche dans toute la station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365801
+    m_Localized: Saisie d'une cargaison de matériel médical contrefait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365802
+    m_Localized: Pénurie de matériel médical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365803
+    m_Localized: Une grande quantité d'articles médicaux de contrefaçon dormait apparemment dans les réserves de divers hôpitaux et cliniques. Un remplacement s'impose. Une aubaine pour les vendeurs de matériel médical authentique, car la demande devrait s'envoler !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365804
+    m_Localized: Une panne à l'usine de traitement des eaux cause des inquiétudes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365805
+    m_Localized: Crise d'accès à l'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365806
+    m_Localized: La panne d'une pompe dans l'usine centrale de traitement des eaux perturbe fortement l'approvisionnement de la station. Le service de sécurité enjoint la population à garder son calme, mais les experts prédisent une hausse considérable des prix de l'eau et du matériel de purification dans les prochains jours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365807
+    m_Localized: Opération de maintenance à l'usine de traitement des eaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365808
+    m_Localized: Légère pénurie d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365809
+    m_Localized: Le service de sécurité a confirmé que les opérations de maintenance réglementaires commenceront bientôt dans l'usine de traitement des eaux. Le réseau ne devrait pas être perturbé outre mesure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365810
+    m_Localized: Le retour très attendu des mineurs de l'astéroïde de glace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365811
+    m_Localized: Surplus d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365812
+    m_Localized: L'un des courageux équipages partis braver l'astéroïde Beira 41-A pour en extraire de la glace est de retour parmi nous. Le marché sera bientôt inondé (c'est le cas de le dire) d'eau raffinée, qui devrait être plus abordable que jamais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365813
+    m_Localized: Une milice populaire fait sa loi dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365814
+    m_Localized: Lynchage dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365815
+    m_Localized: Excédés par les pratiques malhonnêtes à l'œuvre dans une boutique locale, les citoyens des strates inférieures ont décidé de rendre justice eux-mêmes. Le service de sécurité appelle au calme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365816
+    m_Localized: Un entrepôt clandestin découvert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365817
+    m_Localized: Surplus d'articles de la vie quotidienne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365818
+    m_Localized: Un groupe de fureteurs des strates inférieures a découvert un entrepôt caché rempli d'articles courants. Ces derniers devraient être mis en vente aujourd'hui, ce qui affectera temporairement leur prix à grande échelle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365819
+    m_Localized: Fin d'une expédition d'extraction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365820
+    m_Localized: Surplus de matériaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365821
+    m_Localized: Une équipe de mineurs est de retour après une expédition d'extraction sur un astéroïde riche en minerais. Le prix des matériaux devrait chuter pour quelque temps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365822
+    m_Localized: Projets de construction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365823
+    m_Localized: Divers chantiers urbains éclosent actuellement aux quatre coins des strates inférieures. Les matériaux de construction risquent de se raréfier, tout comme la main-d'œuvre qualifiée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365824
+    m_Localized: Pluie de météorites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365825
+    m_Localized: Durant la nuit, une pluie de météorites a endommagé la station et ouvert des brèches dans plusieurs secteurs. Faute de coque renforcée, les strates inférieures sont particulièrement touchées. Le prix des matériaux devrait flamber.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365826
+    m_Localized: Les strates inférieures plongées dans le noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365827
+    m_Localized: Coupure de courant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365828
+    m_Localized: Une panne de générateur a privé les strates inférieures d'électricité. Les réparations vont de bon train, mais des pénuries de batteries sont à prévoir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365829
+    m_Localized: Maintenance d'une centrale électrique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365830
+    m_Localized: Maintenance de la centrale électrique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365831
+    m_Localized: Une opération de maintenance est en cours dans l'une des centrales électriques principales des strates inférieures. De légères perturbations du réseau sont attendues pendant la durée des travaux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365832
+    m_Localized: Qui a éteint la lumière ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365833
+    m_Localized: Une panne majeure du réseau électrique a plongé l'intégralité de la station dans le noir. La demande en batteries et en générateurs de toutes sortes devrait exploser.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365834
+    m_Localized: C'est par où, la piscine ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365835
+    m_Localized: Pic de tourisme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365836
+    m_Localized: Un vaisseau de croisière fait actuellement étape dans les beaux quartiers. Une marée de touristes arpente la station en long et en large, et les plus curieux d'entre eux pourraient bien s'aventurer dans les strates inférieures. Le service de sécurité demande aux habitants de leur réserver un accueil aussi respectueux que possible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365837
+    m_Localized: Hausse de la dépendance à l'Oxymore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365838
+    m_Localized: À mesure que la consommation d'Oxymore s'envole, les cas de dépendance et de surdose se multiplient dans les cliniques de la station. Le matériel médical et les traitements d'appoint devraient connaître une demande exponentielle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365839
+    m_Localized: (Contrefaçon)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365840
+    m_Localized: (Inutilisable)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365841
+    m_Localized: (Article périmé)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365842
+    m_Localized: Article gratuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365843
+    m_Localized: Standard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365844
+    m_Localized: Article périmé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365845
+    m_Localized: Article non périmé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365846
+    m_Localized: Article abîmé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365847
+    m_Localized: (Article caché)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365848
+    m_Localized: Boîte ouverte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365849
+    m_Localized: Emballage d'origine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365850
+    m_Localized: Traces de rouille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365851
+    m_Localized: Pureté parfaite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365852
+    m_Localized: Pureté très supérieure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365853
+    m_Localized: Pureté supérieure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365854
+    m_Localized: Pureté acceptable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365855
+    m_Localized: Pureté faible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365856
+    m_Localized: Pureté très faible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365857
+    m_Localized: Eau pure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365858
+    m_Localized: Eau raffinée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365859
+    m_Localized: Eau basique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365860
+    m_Localized: Eau spectrale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365861
+    m_Localized: Eau-de-rouille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365862
+    m_Localized: Jus d'égout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365863
+    m_Localized: Produit très frais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365864
+    m_Localized: Produit frais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365865
+    m_Localized: Produit défraîchi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365866
+    m_Localized: Produit avarié
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365867
+    m_Localized: Contrefaçon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365868
+    m_Localized: Authentique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365869
+    m_Localized: Inutilisable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365870
+    m_Localized: Coincé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365871
+    m_Localized: État neuf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365872
+    m_Localized: Excellent état
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365873
+    m_Localized: Bon état
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365874
+    m_Localized: État acceptable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365875
+    m_Localized: Mauvais état
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365876
+    m_Localized: Réplique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365877
+    m_Localized: En état de marche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365878
+    m_Localized: Cristal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365879
+    m_Localized: Labo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365880
+    m_Localized: Quasi-labo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365881
+    m_Localized: Basique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365882
+    m_Localized: Produit coupé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365883
+    m_Localized: Daube
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365884
+    m_Localized: Poudre d'amidon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365889
+    m_Localized: Pureté des lingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365890
+    m_Localized: Pureté de l'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365891
+    m_Localized: Fraîcheur des produits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365892
+    m_Localized: Authenticité des cigarettes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365893
+    m_Localized: Authenticité des bons alimentaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365894
+    m_Localized: Authenticité de l'Immunivax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365895
+    m_Localized: État du module
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365896
+    m_Localized: Article gratuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365897
+    m_Localized: Pureté chimique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365898
+    m_Localized: Réduction client
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365899
+    m_Localized: Marge commerciale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365900
+    m_Localized: Bonus distributeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365901
+    m_Localized: '"Don"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365902
+    m_Localized: Bonus de parfum neuroactif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365903
+    m_Localized: Bonus de parfum aux phéromones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365904
+    m_Localized: Vol à l'étalage IV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365905
+    m_Localized: Vol à l'étalage III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365906
+    m_Localized: Vol à l'étalage II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365907
+    m_Localized: Vol à l'étalage I
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365908
+    m_Localized: Pénalités de négociation (addiction)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365909
+    m_Localized: Remise (analyse réussie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365911
+    m_Localized: Majoration (contrebande de faible niveau)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365912
+    m_Localized: Majoration (contrebande de niveau moyen)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365913
+    m_Localized: Majoration (contrebande de niveau supérieur)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365914
+    m_Localized: Majoration (contrebande de niveau critique)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365915
+    m_Localized: Majoration (interdiction de catégorie I)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365916
+    m_Localized: Majoration (interdiction de catégorie II)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365917
+    m_Localized: Majoration (interdiction de catégorie III)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365918
+    m_Localized: Remise fournisseur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365919
+    m_Localized: Pourboires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365920
+    m_Localized: Remise de liquidation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365921
+    m_Localized: Rabais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365922
+    m_Localized: Majoration fournisseur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365923
+    m_Localized: Remise spéciale nouveaux clients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365924
+    m_Localized: Bonus de variété
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365925
+    m_Localized: Taxe touristique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365926
+    m_Localized: Module coincé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528109809664
+    m_Localized: '[Étiquette]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586880
+    m_Localized: Ces cigarettes ne sont pas authentiques !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586881
+    m_Localized: Voyez par vous-même. Il y a un problème avec {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586882
+    m_Localized: la typographie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586883
+    m_Localized: les couleurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586884
+    m_Localized: le sceau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586885
+    m_Localized: le logo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586886
+    m_Localized: la boîte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586887
+    m_Localized: Ah oui, maintenant que vous le dites...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586888
+    m_Localized: Je vais baisser le prix.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586889
+    m_Localized: Pas du tout. Vous avez dû rêver.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586891
+    m_Localized: Oh, Georgio ne savait pas...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586892
+    m_Localized: Georgio va faire une petite ristourne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586893
+    m_Localized: Ces cigarettes sont lamentables. Rien ne va.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586894
+    m_Localized: OK, OK.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586895
+    m_Localized: C'est du 100 % authentique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586896
+    m_Localized: Vraiment ? Merci de me l'avoir dit !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586897
+    m_Localized: Hmm, non. J'ai vérifié moi-même.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586898
+    m_Localized: Édition {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586899
+    m_Localized: Bon alimentaire ({0} crédits)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586900
+    m_Localized: la valeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586901
+    m_Localized: la puce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586903
+    m_Localized: Sans rire ? Je l'ignorais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586904
+    m_Localized: Je vais baisser le prix.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586906
+    m_Localized: Immunivax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586907
+    m_Localized: l'indicateur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586908
+    m_Localized: l'étiquette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586909
+    m_Localized: le numéro de série
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081528126586910
+    m_Localized: l'injecteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090714495401984
+    m_Localized: Code usine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083968
+    m_Localized: '{0} CRÉDITS'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083969
+    m_Localized: 'Durabilité : {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083970
+    m_Localized: 'Progression requise : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083971
+    m_Localized: 'Quantité produite : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083972
+    m_Localized: 'Conso d''eau : {0} ml/jour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083973
+    m_Localized: 'État : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083974
+    m_Localized: '[ÉTIQUETTE]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083975
+    m_Localized: '[TEST RÉALISÉ]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083976
+    m_Localized: 'Volume total : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083977
+    m_Localized: 'Toxicité : danger de mort'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083978
+    m_Localized: 'Toxicité : toxique'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083979
+    m_Localized: 'Euphorie : faible'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083980
+    m_Localized: 'Euphorie : moyenne'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083981
+    m_Localized: 'Euphorie : vive'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083982
+    m_Localized: 'Euphorie : extrême'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083983
+    m_Localized: 'Anti-addictif : oui'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083984
+    m_Localized: 'Contraceptif : oui'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083985
+    m_Localized: Eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083986
+    m_Localized: Métaux lourds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083987
+    m_Localized: Déchets organiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083988
+    m_Localized: Microplastiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083989
+    m_Localized: Microbes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083990
+    m_Localized: Polluants chimiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083991
+    m_Localized: Polluants physiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083992
+    m_Localized: Minéraux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083993
+    m_Localized: Bouillie onirique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083994
+    m_Localized: Extrait onirique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083995
+    m_Localized: Matière végétale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083996
+    m_Localized: Alcool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083997
+    m_Localized: Caféine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083998
+    m_Localized: Protéines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160083999
+    m_Localized: Graisse/huile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084000
+    m_Localized: Amidon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084001
+    m_Localized: Sucre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084002
+    m_Localized: Bouillie de grains de café
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084003
+    m_Localized: Hormones contraceptives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084004
+    m_Localized: Cyanure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084005
+    m_Localized: Extrait cauchemardesque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084006
+    m_Localized: Bouillie cauchemardesque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928160084007
+    m_Localized: Chlore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278272
+    m_Localized: Synaprest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278273
+    m_Localized: Fantyl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278274
+    m_Localized: N-Methylol basique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278275
+    m_Localized: Agent réducteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278276
+    m_Localized: Acide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278277
+    m_Localized: Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278278
+    m_Localized: Agent stabilisant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278279
+    m_Localized: Débris insolubles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278280
+    m_Localized: Agent lipo-agglomérant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278281
+    m_Localized: '[Verrou actif]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101928164278282
+    m_Localized: Article scellé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254276825088
+    m_Localized: Expulsion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796608
+    m_Localized: Vous n'avez pas payé le loyer, et votre propriétaire a décidé de vous expulser. Tous vos contacts, votre clientèle et même votre mentor vous ont tourné le dos. La seule voie qui s'offre à vous est désormais celle du furetage. Retour à la case départ... Bien vite, quelqu'un d'autre loue la boutique et c'est vous qui vous retrouvez de l'autre côté du comptoir, à négocier tant bien que mal une poignée de crédits supplémentaires.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796609
+    m_Localized: Arrestation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796610
+    m_Localized: Suite à vos nombreux crimes contre la station, le service de sécurité a fini par vous jeter à fond de cale. Quelqu'un d'autre a repris la boutique pendant que vous purgiez votre peine ; à votre libération, la seule voie qui s'offre à vous est celle du furetage et de l'indigence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796611
+    m_Localized: Exécution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796612
+    m_Localized: Face à la gravité de vos crimes, le service de sécurité vous a passé les menottes pour vous mener à l'échafaud. Après votre exécution, la boutique a changé de mains et votre clientèle a eu tôt fait de vous oublier. La station a la mémoire courte...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796613
+    m_Localized: Rachat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796614
+    m_Localized: Dès l'instant où vous signez l'acte, vous sentez vos épaules se détendre, libérées du poids écrasant des loyers à payer et du propriétaire à satisfaire. La boutique est vôtre. Vous avez décroché cette victoire à la sueur de votre front, dans un monde qui ne voulait pas de vous. Pour la première fois, vous tenez le gouvernail de votre destin, avec votre ambition pour unique boussole.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796615
+    m_Localized: La signature des dernières pages brise les chaînes qui vous liaient à l'usurier. La boutique est désormais vôtre, à l'abri des saisies et de l'ombre menaçante de la pègre. Contre toute attente, vous avez tenu bon et atteint le sommet d'une montagne en apparence infranchissable. L'avenir vous sourit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796616
+    m_Localized: Saisie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796617
+    m_Localized: Du jour au lendemain, vous perdez la boutique et tout votre travail acharné est réduit à néant. Loin de s'émouvoir de votre sort, l'usurier resserre son étreinte glaciale, vampirisant jusqu'au dernier vestige de votre réussite. Vous finissez à la rue, sans un crédit en poche, à ruminer votre amertume en guise de repas. Que ce monde est cruel...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796618
+    m_Localized: Lynchage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796619
+    m_Localized: Vous avez dépassé les bornes. Un groupe de clients furibonds des bas-fonds est venu piller votre boutique avant de vous éjecter sans ménagement dans le vide spatial. La justice des strates inférieures est sans appel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796620
+    m_Localized: Coup monté
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796621
+    m_Localized: Des accusations fallacieuses ont convaincu le service de sécurité de vous mettre aux fers. Vous n'avez passé que quelques semaines à fond de cale, mais à votre retour, la boutique avait été saisie et revendue pour régler votre amende considérable. Sans recours ni ressources, il ne vous reste qu'à reprendre le cours de votre piètre existence parmi les fureteurs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796622
+    m_Localized: Assassinat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796623
+    m_Localized: Révoltée par vos manquements, l'élite des strates supérieures a embauché un tueur à gages pour s'occuper de votre cas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796624
+    m_Localized: Syndrome de la sentinelle effondrée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796625
+    m_Localized: Faute d'injections d'Immunivax, votre système immunitaire défaillant s'est retourné contre vous. Ce sont vos actions qui ont scellé votre sort... la maladie n'a fait que vous donner le coup de grâce.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796626
+    m_Localized: Explosion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796627
+    m_Localized: Peu de temps après l'ajout de votre nom à la liste noire des révolutionnaires, quelqu'un a posé une bombe dans votre boutique. Vous avez péri dans l'explosion. Votre devanture éventrée fait désormais office de mise en garde adressée à tous les ennemis de la Révolution.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796628
+    m_Localized: Départ à la "retraite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796629
+    m_Localized: Le cartel a estimé que vous ne lui étiez plus d'aucune utilité et vous a offert un départ à la "retraite" en bonne et due forme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796630
+    m_Localized: Défaut de licence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796631
+    m_Localized: Vous n'avez pas pu acquérir de licence commerciale et avez dû plier boutique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796632
+    m_Localized: Sélectionnez un sac à dos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796633
+    m_Localized: Sortir sans sac à dos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796634
+    m_Localized: 'Sac sélectionné : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796635
+    m_Localized: 'Cliquez à nouveau pour '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796636
+    m_Localized: confirmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796637
+    m_Localized: ' l''action. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796638
+    m_Localized: Action impossible - {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796639
+    m_Localized: Vous perdrez tout objet laissé par terre. Voulez-vous vraiment partir ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796640
+    m_Localized: Le Pr Jackson enverra un assistant récupérer tous les objets laissés par terre. Voulez-vous vraiment partir ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796641
+    m_Localized: Partir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796642
+    m_Localized: Annuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796643
+    m_Localized: 'Tentatives restantes : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796644
+    m_Localized: 'Tentatives restantes : votre blessure vous immobilise !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796645
+    m_Localized: 'Chance de blessure légère : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269254297796646
+    m_Localized: 'Chance de blessure grave : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055920013312
+    m_Localized: Votre conduite d'eau est actuellement reliée aux égouts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179136
+    m_Localized: Votre conduite d'eau est actuellement reliée au réseau d'évacuation industrielle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179137
+    m_Localized: Réparations critiques dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179138
+    m_Localized: La pluie de météorites a causé de lourds dégâts dans les strates inférieures. Nous avons fermé tous les accès aux zones sinistrées et armorcé des travaux de réparation, mais le manque de ressources nous ralentit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179139
+    m_Localized: Service mécanique des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179140
+    m_Localized: Réparation d'une piscine dans les strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179141
+    m_Localized: 'La piscine municipale des strates supérieures a été endommagée par la récente pluie de météorites. Qu''à cela ne tienne : il était grand temps de la rénover ! Nous recherchons activement une caisse de matériel pour accélérer le mouvement. Celles du service mécanique devraient faire l''affaire.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179142
+    m_Localized: Déléguée communautaire des strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179143
+    m_Localized: Matériel médical pour la clinique des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179144
+    m_Localized: Notre clinique fait face à une pénurie de matériel médical qui prive de nombreux patients de soins adaptés. Toute aide est la bienvenue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179145
+    m_Localized: Clinique des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179146
+    m_Localized: Matériel médical pour l'hôpital des strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179147
+    m_Localized: Des retards affectent les livraisons de matériel médical essentiel. Nos stocks sont encore suffisants, mais mieux vaut prévenir que guérir... Nous sommes prêts à payer un supplément à quiconque pourra nous approvisionner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179148
+    m_Localized: Hôpital des strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179149
+    m_Localized: Matériel médical pour le marché noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179150
+    m_Localized: Je profite de la pénurie pour racheter tout le matériel médical encore disponible et faire flamber les prix. Il y a un biffeton à se faire, alors contactez-moi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179151
+    m_Localized: Marchand véreux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179152
+    m_Localized: Matériaux pour un chantier des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179153
+    m_Localized: Notre équipe doit construire plusieurs logements dans les strates inférieures, mais on a un mal de chien à se procurer des matériaux. On va avoir besoin d'aide pour avancer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179154
+    m_Localized: Équipe de construction des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179155
+    m_Localized: Matériaux de construction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179156
+    m_Localized: La demande en matériaux de construction augmente à vue d'œil. C'est le moment où jamais d'entrer dans la danse pour contrôler les stocks... Envoyez-nous ces matériaux en priorité, et votre portefeuille vous remerciera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179157
+    m_Localized: Courtier véreux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179158
+    m_Localized: Nourriture pour la soupe populaire des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179159
+    m_Localized: Après les derniers événements, bon nombre de nos concitoyens sont dans le besoin. Nos moyens sont limités, mais nous ne manquerons pas d'exprimer publiquement notre gratitude si vous nous venez en aide.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179160
+    m_Localized: Coordinateur de la soupe populaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179161
+    m_Localized: Malle sécurisée disparue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179162
+    m_Localized: Une malle contenant des pièces à conviction de première importance a disparu. Si vous la trouvez, nous garantissons de ne poser aucune question déplaisante quant à sa provenance... et de vous verser une compensation généreuse, bien sûr.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179163
+    m_Localized: Responsable sécurité des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179164
+    m_Localized: Malle sécurisée volée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179165
+    m_Localized: Quelqu'un a récemment volé une malle sécurisée dans le local des pièces à conviction. Elle contient des preuves incriminantes à l'encontre de l'un de mes clients. Mon cabinet est prêt à payer un supplément pour la récupérer avant qu'elle ne retombe entre les sales pattes du service de sécurité, ou pire...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179166
+    m_Localized: Anonyme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179167
+    m_Localized: Cellule révolutionnaire Nox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179168
+    m_Localized: Escadron révolutionnaire Or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179169
+    m_Localized: Cellule révolutionnaire Aigle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179170
+    m_Localized: QG des révolutionnaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179171
+    m_Localized: Cellule révolutionnaire Alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179172
+    m_Localized: Cellule révolutionnaire Thêta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179173
+    m_Localized: Alexandra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179174
+    m_Localized: Jordan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179175
+    m_Localized: Taylor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179176
+    m_Localized: Louis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179177
+    m_Localized: Harun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179178
+    m_Localized: Kim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179179
+    m_Localized: Demande de boissons fraîches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179180
+    m_Localized: On a besoin de boissons fraîches en dernière minute pour la fête d'anniversaire de notre pote.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179181
+    m_Localized: Boisson fraîche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179182
+    m_Localized: Besoin de ferraille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179183
+    m_Localized: Nous cherchons de la ferraille pour agrémenter un nouveau jardin. L'ancien n'était plus fertile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179184
+    m_Localized: Cadeau pour une pendaison de crémaillère
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179185
+    m_Localized: La pendaison de crémaillère de notre ami approche et nous devons trouver un cadeau de bienvenue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179186
+    m_Localized: Cadeau de bienvenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179187
+    m_Localized: Besoin de viande en conserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179188
+    m_Localized: Nous rassemblons des vivres en vue d'un pique-nique dans notre jardin et avons besoin de produits durables. Des conserves de viande seraient idéales.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179189
+    m_Localized: L'un de nos clients a émis cette demande spéciale. Nous vous paierons grassement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179190
+    m_Localized: Représentant des strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179191
+    m_Localized: Notre asso collecte des articles pour aider les citoyens les plus démunis des strates inférieures. Toute contribution est bonne à prendre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179192
+    m_Localized: Coordinatrice associative des strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179193
+    m_Localized: Petit remontant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179194
+    m_Localized: Livrez-moi de quoi survivre à mes journées de travail interminables.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179195
+    m_Localized: Ouvrier des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179196
+    m_Localized: Papier toilette pour Georgio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179197
+    m_Localized: Georgio a besoin de papier toilette.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179198
+    m_Localized: Georgio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179199
+    m_Localized: Couperet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179200
+    m_Localized: J'ai besoin d'un nouveau couperet. La lame de l'ancien est émoussée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179201
+    m_Localized: Anonyme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179202
+    m_Localized: Bières pour le service d'entretien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179203
+    m_Localized: Mon équipe travaille dur. Elle a bien mérité une petite pause fraîcheur ! Merci de me faire parvenir des bières du Diable carmin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179204
+    m_Localized: Sawyer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179205
+    m_Localized: Barres Li-Eat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179206
+    m_Localized: Mes barres préférées sont en rupture de stock... Je donnerais cher pour en avoir quelques-unes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179207
+    m_Localized: Agent Lun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179208
+    m_Localized: Pied-de-biche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179209
+    m_Localized: Quelqu'un a décidé de faire notre boulot à notre place. Sans autorisation, bien sûr. On va lui donner une petite leçon, pour l'exemple.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179210
+    m_Localized: Boissons énergisantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179211
+    m_Localized: Je dois rester alerte pour mener à bien mes expériences. Il me faut des boissons énergisantes !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179212
+    m_Localized: Pr Jackson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179213
+    m_Localized: Billet du propriétaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179214
+    m_Localized: L'un de mes locataires n'arrête pas de se plaindre de sa porte cassée. Je vais passer voir si je peux bricoler une solution. Un peu de ferraille devrait faire l'affaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179215
+    m_Localized: Le propriétaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179216
+    m_Localized: Billet du propriétaire 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179217
+    m_Localized: L'un de mes fichus locataires me harcèle pour venir réparer son système de ventilation. Je vais devoir gonfler le prochain loyer pour compenser.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179218
+    m_Localized: Billet du propriétaire 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179219
+    m_Localized: On me signale une fenêtre cassée dans l'un de mes logements du rez-de-chaussée. Je vais boucher l'ouverture avec du tissu, ça suffira largement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179220
+    m_Localized: Soirée barbecue pour un départ à la retraite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179221
+    m_Localized: Notre collègue, l'agent Butch, part à la retraite. On se cotise pour lui organiser un petit barbecue d'adieu !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179222
+    m_Localized: Nourriture pour chien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179223
+    m_Localized: Je cherche de la viande fraîche. De la vraie. Surtout pas en conserve. Mon toutou d'amour mérite le meilleur.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179224
+    m_Localized: Bourgeoise des strates supérieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179225
+    m_Localized: Nourriture pour bébé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179226
+    m_Localized: C'est aberrant, je sais, mais le GalactiSun est le seul aliment des strates inférieures qui soit adapté aux nouveau-nés. Aidez-moi à m'en procurer, s'il vous plaît...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281055945179227
+    m_Localized: Mère des strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355192635392
+    m_Localized: Hmm... Cette eau est plus pure qu'il n'y paraît !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995520
+    m_Localized: Ouah ! Merci pour votre honnêteté.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995521
+    m_Localized: C'est de l'eau-de-rouille. On voit les particules à l'œil nu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995522
+    m_Localized: Et donc ? Hmpf. Je vais baisser le prix...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995523
+    m_Localized: La couleur marron ne fait aucun doute. C'est du jus d'égout.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995524
+    m_Localized: Très bien, je vous fais un rabais...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995525
+    m_Localized: C'est de l'eau spectrale. On se fait facilement avoir !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995526
+    m_Localized: Sans blague ? Dans ce cas, elle vaut moins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355221995527
+    m_Localized: C'est de l'eau basique, ça. Alors, on tente de m'arnaquer ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189824
+    m_Localized: Cette eau n'a pas le bon niveau de pureté.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189825
+    m_Localized: Je vais ajuster le prix.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189826
+    m_Localized: Je n'ai pas les moyens d'acheter de l'eau pure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189827
+    m_Localized: Je ne peux pas m'offrir d'eau raffinée...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189828
+    m_Localized: De l'eau basique ? Très peu pour moi !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189829
+    m_Localized: Je refuse de boire de l'eau spectrale...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189830
+    m_Localized: De l'eau-de-rouille ?! Et puis quoi encore ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189831
+    m_Localized: Vous pensez vraiment que je vais boire cette horreur ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189832
+    m_Localized: Plutôt mourir de soif.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189833
+    m_Localized: À mon avis, vous faites fausse route.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189834
+    m_Localized: Votre estimation est beaucoup trop élevée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189835
+    m_Localized: Votre estimation est beaucoup trop faible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189836
+    m_Localized: C'est du grand n'importe quoi...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189837
+    m_Localized: J'en ai assez vu. Salut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189838
+    m_Localized: Estimation {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189839
+    m_Localized: "Frais d'estimation reçus :\n{0} crédits ({1} %)\n{2} crédits (tarif de base)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189840
+    m_Localized: Reçu d'estimation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189841
+    m_Localized: parfaite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189842
+    m_Localized: excellente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189843
+    m_Localized: réussie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189844
+    m_Localized: médiocre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189845
+    m_Localized: catastrophique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189846
+    m_Localized: Ça me semble impeccable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189847
+    m_Localized: Merci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189848
+    m_Localized: Hmm, je vois.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189849
+    m_Localized: Je m'attendais à plus...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189850
+    m_Localized: Vous avez sans doute raison.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189851
+    m_Localized: C'est un peu moins que ce que je pensais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189852
+    m_Localized: Ça me convient.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189853
+    m_Localized: Ça me va très bien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189854
+    m_Localized: Je m'attendais à moins !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1652355226189855
+    m_Localized: C'est un peu plus que prévu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174125625344
+    m_Localized: Rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596864
+    m_Localized: Canon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596865
+    m_Localized: Chargeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596866
+    m_Localized: Sous-canon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596867
+    m_Localized: Crosse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596868
+    m_Localized: Option 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596869
+    m_Localized: Option 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2009174146596870
+    m_Localized: Option 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5748402831540224
+    m_Localized: 'Utilisations restantes :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848249237504
+    m_Localized: Sérum stéroïdien pour animaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014720
+    m_Localized: Sérum immunitaire pour animaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014721
+    m_Localized: Troisième âge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014722
+    m_Localized: Adulte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014723
+    m_Localized: Jeune adulte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014724
+    m_Localized: Juvénile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014725
+    m_Localized: Bébé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014726
+    m_Localized: '?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014727
+    m_Localized: Mâle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014728
+    m_Localized: Femelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014729
+    m_Localized: 'Âge : {0} jours ({1} g)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014730
+    m_Localized: 'Santé : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014731
+    m_Localized: 'Faim : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014732
+    m_Localized: 'Fertilité : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014733
+    m_Localized: '{0} % (base : {1} %)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014734
+    m_Localized: 'Taux de croissance '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014735
+    m_Localized: 'Petits par portée (estimation) :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014736
+    m_Localized: 'Système immunitaire '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014737
+    m_Localized: 'Santé max '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014738
+    m_Localized: 'Longévité '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014739
+    m_Localized: 'Taux d''appétit '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014740
+    m_Localized: 'Gestation : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848266014741
+    m_Localized: ({0}/{1} jours)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209024
+    m_Localized: Animal mort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209025
+    m_Localized: Animal affamé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209026
+    m_Localized: Animal gestant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209027
+    m_Localized: Fausse couche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209028
+    m_Localized: Animal stérilisé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209029
+    m_Localized: Animal malade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209030
+    m_Localized: Trace de griffure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209031
+    m_Localized: Animal adulte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209032
+    m_Localized: Bon système immunitaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209033
+    m_Localized: Animal immunodéprimé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10105848270209034
+    m_Localized: Surpopulation {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164525137920
+    m_Localized: Cage à animaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526528
+    m_Localized: Une petite cage destinée à accueillir des animaux. Elle n'a pas l'air spécialement douillette, mais ce n'est rien à côté de certains appartements des strates inférieures...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526529
+    m_Localized: Animaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526530
+    m_Localized: 'Durabilité : '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526531
+    m_Localized: '[À réparer avec de la ferraille]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526532
+    m_Localized: '[Utilisez un lingot de métal pour agrandir ({0} amélioration(s) restante(s))]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526533
+    m_Localized: '[Taille max atteinte]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526534
+    m_Localized: '[Réparations terminées]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526535
+    m_Localized: Arrêtez de vendre votre flotte de bas étage. Vous nous tuez à petit feu !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526536
+    m_Localized: On est pas dupes. Votre eau est imbuvable. Stop aux arnaques !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526537
+    m_Localized: Si vous continuez à vendre de l'eau contaminée, vous allez le payer très cher.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526538
+    m_Localized: Vous avez pas honte de refourguer de l'eau spectrale mal étiquetée ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526539
+    m_Localized: Arrêtez d'escroquer le monde avec votre eau spectrale. Sinon, on vous arrêtera par nos propres moyens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526540
+    m_Localized: Votre fausse eau tue nos familles. Bientôt, ce sera à votre tour de souffrir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526541
+    m_Localized: Vos munitions ont failli me coûter la vie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526542
+    m_Localized: Je passe quotidiennement devant votre boutique... Un jour, j'aurai le courage de vous parler.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526543
+    m_Localized: Vous ne me connaissez pas, mais je sais tout de vous. Ne changez rien, d'accord ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526544
+    m_Localized: Je vous ai laissé un petit cadeau, pour vous témoigner mon... admiration...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526545
+    m_Localized: 'Devinez-vous parfois ma silhouette qui vous observe dans l''ombre ? '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526546
+    m_Localized: Votre présence dissipe la grisaille des strates inférieures.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526547
+    m_Localized: Vous êtes la seule raison qui me pousse à fréquenter ces lieux. Faites bien attention à vous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526548
+    m_Localized: Mon petit rayon de soleil... N'oubliez pas de sourire, aujourd'hui.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526552
+    m_Localized: Inutilisable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526553
+    m_Localized: Une machine détruite au-delà du réparable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526554
+    m_Localized: Solution nutritive concentrée (75 %)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526555
+    m_Localized: Produit chimique - {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526556
+    m_Localized: Vieux système hydroponique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10118164533526557
+    m_Localized: Module bugué
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12846119084933120
+    m_Localized: 'Calories en stock :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12989412624089088
+    m_Localized: Maladie à prions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12989412628283392
+    m_Localized: Viande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12989412628283393
+    m_Localized: Autre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007805506109440
+    m_Localized: Augmentation forcée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007805522886656
+    m_Localized: La population d'Augs a atteint un seuil critique, si bien que ses représentants opèrent désormais au grand jour. Une nuit, plusieurs d'entre eux se sont introduits chez vous pour vous greffer de force un implant cérébral. Le service de sécurité n'a pas levé le petit doigt. En s'activant, l'implant s'est substitué à votre libre arbitre. Votre corps ne vous appartient plus...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16285853199155200
+    m_Localized: S'équiper du fusil à pompe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16285853220126720
+    m_Localized: Action impossible actuellement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17612012079857664
+    m_Localized: Vider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19382631989559296
+    m_Localized: aucune recette choisie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19382632010530816
+    m_Localized: liquide détecté
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19382632010530817
+    m_Localized: réactif insuffisant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19813141920399360
+    m_Localized: '{0} crédits ont été ajoutés à votre compte. Grâce à vous, un Aug a été éliminé.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22771451896315904
+    m_Localized: homicide volontaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26281714880659456
+    m_Localized: '{0} jetons'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32849069152714752
+    m_Localized: Grand cru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32849069186269184
+    m_Localized: Vin de réserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32849069186269185
+    m_Localized: Vin de table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32849069186269186
+    m_Localized: Cuvée artisanale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32849069186269187
+    m_Localized: Piquette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32849069186269188
+    m_Localized: Tord-boyaux imbuvable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32910981274058752
+    m_Localized: L'un de vos contacts vous informe qu'un Aug est passé par votre boutique dans la journée d'hier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34255712365101056
+    m_Localized: Remise (marchandage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34255712394461184
+    m_Localized: Majoration (marchandage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34255712394461185
+    m_Localized: Chantage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34255712394461186
+    m_Localized: Majoration (marchandage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34255712394461187
+    m_Localized: Remise (marchandage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34255712394461188
+    m_Localized: Menace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691844919296
+    m_Localized: Lancer la fermentation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691865890816
+    m_Localized: Fermentation en cours...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691865890817
+    m_Localized: Ingrédients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691865890818
+    m_Localized: Pas assez d'ingrédients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691865890819
+    m_Localized: Pas assez d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691865890820
+    m_Localized: 'Âge : {0} jour(s)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36801691865890821
+    m_Localized: Fermentation en cours... Encore {0} jour(s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40354925092061184
+    m_Localized: Acceptation systématique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40354925159170048
+    m_Localized: 'Taux d''acceptation : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40354925159170049
+    m_Localized: 'Taux de refus : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40354925159170050
+    m_Localized: 'Taux de départ : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40354925159170051
+    m_Localized: +{0} % de chances d'acceptation (négociateur)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43370373127651328
+    m_Localized: Si vous ajoutez des articles à votre vitrine après avoir levé le volet roulant, ils ne prendront effet qu'à partir du lendemain. Pensez à vous préparer avant l'ouverture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43713113908625408
+    m_Localized: Cette action divisera le lot en plusieurs éléments chimiques que vous ne pourrez pas revendre individuellement. Voulez-vous continuer ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43713113992511488
+    m_Localized: Utilisez l'option Altérer pour modifier l'apparence de cet article.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43732093977280512
+    m_Localized: Cette eau est déjà de qualité basique ou supérieure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43732094002446336
+    m_Localized: Le purificateur n'est pas assez chargé pour assainir cette quantité d'eau.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43763292053487616
+    m_Localized: Le service de sécurité vous informe qu'un Aug vous rendra probablement visite dans la journée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084774883328
+    m_Localized: Le poison que vous m'avez vendu était complètement inefficace ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437760
+    m_Localized: Le produit que vous m'avez vendu était trop léger pour finir le travail ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437761
+    m_Localized: Ma cible est encore en vie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437762
+    m_Localized: Et votre pseudo-poison l'a rendue euphorique !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437763
+    m_Localized: Le produit que vous m'avez fourgué a failli me tuer ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437764
+    m_Localized: Ça va pas, la tête ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437765
+    m_Localized: Vous avez vendu un produit à une personne qui m'était chère... et maintenant, elle est morte ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437766
+    m_Localized: Vous allez le payer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437767
+    m_Localized: Vous m'avez vendu un contraceptif foireux ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437768
+    m_Localized: Je suis tombée enceinte !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437769
+    m_Localized: Et maintenant, ma copine est enceinte !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437770
+    m_Localized: Le produit que je vous ai acheté est une vraie déception... (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437771
+    m_Localized: Mes addictions sont toujours là !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437772
+    m_Localized: En plus, votre truc défonce autant qu'une drogue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437773
+    m_Localized: Et dire que j'avais économisé pendant des mois pour me l'offrir !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437774
+    m_Localized: Vous m'avez vendu de la daube, avouez. (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437775
+    m_Localized: Je doute que votre machin contienne la moindre substance psychoactive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437776
+    m_Localized: J'ai ressenti aucun effet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437777
+    m_Localized: Vous m'avez vendu de la pisse de chat ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437778
+    m_Localized: Ça ne m'a rien fait du tout.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437779
+    m_Localized: Mon achat de l'autre fois me laisse sceptique. (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437780
+    m_Localized: L'effet était plutôt faible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437781
+    m_Localized: En plus, j'ai eu des sensations bizarres...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084808437782
+    m_Localized: J'aurais du mal à dire quoi, mais mon achat de l'autre fois avait quelque chose d'étrange... (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084816826368
+    m_Localized: Vous devriez avoir honte d'arnaquer vos clients ! (<b>{0}</b>)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084816826369
+    m_Localized: Le niveau de pureté n'avait rien à voir avec celui de l'étiquette.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084816826370
+    m_Localized: 'État : fonctionne'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084816826371
+    m_Localized: 'Progression requise :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084816826372
+    m_Localized: 'Prérequis :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45243084816826373
+    m_Localized: Eau non identifiée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45488749983612928
+    m_Localized: '[OK]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48154427832188928
+    m_Localized: 'Signal : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48154427878326272
+    m_Localized: Double-cliquez pour modifier les destinataires du signal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48380974841249792
+    m_Localized: Bon à jeter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48476019179175936
+    m_Localized: Cet article prend de la valeur au fil du temps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56007818054778880
+    m_Localized: 'Articles requis :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60693662015471616
+    m_Localized: Extrait de vin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61216479060475904
+    m_Localized: Peut être amélioré avec des composants électroniques communs pour ajouter un incinérateur.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61216479102418944
+    m_Localized: 'Incinérateur : activé'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61216479102418945
+    m_Localized: 'Incinérateur : désactivé'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61216479102418946
+    m_Localized: Brûle toutes les crottes ramassées durant le nettoyage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82891237053218816
+    m_Localized: 'Vous avez reçu des dividendes de : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82891237086773248
+    m_Localized: Fermé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82891237086773249
+    m_Localized: L'échoppe du Pr Jackson est fermée le lundi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82891237086773250
+    m_Localized: De bric et de broc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82891237086773251
+    m_Localized: De bric et de broc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82091749090836480
+    m_Localized: 'Attractivité ({0}) : {1}/{2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82091749090836481
+    m_Localized: Chaque amélioration de type {0} augmente la consommation d'énergie nocturne de {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82091749090836482
+    m_Localized: Chaque tranche de {1} améliorations de type {0} augmente la consommation d'énergie nocturne de {2}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252552609054745
+    m_Localized: Fournitures médicales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365885
+    m_Localized: Emballage ouvert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365886
+    m_Localized: Rouille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365887
+    m_Localized: Péremption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951840645365888
+    m_Localized: État de l'emballage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62159031347494912
+    m_Localized: 'Dernier scan '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62538283863556096
+    m_Localized: 'Animaux dépecés : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62548240793124864
+    m_Localized: Imprimer une bouteille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62548240797319168
+    m_Localized: Imprimer une grande bouteille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62548240797319169
+    m_Localized: 'Imprime une petite bouteille d''eau (énergie : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62548240797319170
+    m_Localized: 'Imprime une bouteille d''eau (énergie : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62548240797319171
+    m_Localized: 'Imprime une grande bouteille d''eau (énergie : {0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62548240797319172
+    m_Localized: 'Amélioration (composants communs) : {0}/{1} '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63965923241672704
+    m_Localized: S'équiper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63965923279421440
+    m_Localized: Emplacement {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63965923279421441
+    m_Localized: Verrouillé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63965923279421442
+    m_Localized: 'Emplacements déverrouillés : {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63965923279421443
+    m_Localized: À améliorer avec de la ferraille.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64392552988327936
+    m_Localized: 'Gains : {0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64392553026076672
+    m_Localized: Double-cliquez pour utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68709049709674496
+    m_Localized: Ranger en haut (du + grand au + petit)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68709049751617536
+    m_Localized: Ranger en haut (du + petit au + grand)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68709049751617537
+    m_Localized: Ranger en bas (du + grand au + petit)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68709049751617538
+    m_Localized: Ranger en bas (du + petit au + grand)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69719984083615744
+    m_Localized: Produit froid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69719984117170176
+    m_Localized: Produit surgelé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69719984117170177
+    m_Localized: Produit ultra-gelé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074797178880
+    m_Localized: Partie réfrigérée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733312
+    m_Localized: Partie congélateur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733313
+    m_Localized: '<b>Insérer</b> un article ({0}) > {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733316
+    m_Localized: Impossible d'insérer l'article ({0}) !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733318
+    m_Localized: '<b>Utiliser</b> un article ({0}) > {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733319
+    m_Localized: Utilisation impossible de l'article ({0}) !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733320
+    m_Localized: '<b>Démanteler</b> ({0})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733321
+    m_Localized: '<b>Restaurer</b> ({0}) - Chances de réussite : {1} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733322
+    m_Localized: 'Améliorations :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733323
+    m_Localized: 'Rangement ({0}) : {1}/{2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73414074830733324
+    m_Localized: 'Efficacité ({0}) : {1}/{2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73440099060989952
+    m_Localized: Si vous ne dégagez pas le comptoir, vous n'aurez pas suffisamment de place pour les articles que vous rapporterez. Voulez-vous vraiment sortir ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73448114220744704
+    m_Localized: '{0} (valeur : {1} %)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73721849913851904
+    m_Localized: Billet secret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73721849934823424
+    m_Localized: Infos secrètes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73721849934823425
+    m_Localized: '{0} dans {1:plural:{} jour|{} jours}, pendant {2:plural:{} jour|{} jours}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73721849934823426
+    m_Localized: '{0} à partir d''aujourd''hui, pendant {1:plural:{} jour|{} jours}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74512499588513792
+    m_Localized: '{0}/utilisation'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74512499630456832
+    m_Localized: Prêt à l'emploi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74512499630456833
+    m_Localized: AUG DÉTECTÉ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74512499630456834
+    m_Localized: Aucun aug détecté
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75691203698147328
+    m_Localized: Reconnaissance de dette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75691203727507456
+    m_Localized: Georgio vous doit {0:plural:{} crédit|{} crédits}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75691203727507457
+    m_Localized: Je vous rembourserai avec les intérêts, promis !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75691203727507458
+    m_Localized: '- Georgio'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75956810117070848
+    m_Localized: '{0} {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065948909568
+    m_Localized: Filtres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464000
+    m_Localized: Distributeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464001
+    m_Localized: Bassin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464002
+    m_Localized: Mixer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464003
+    m_Localized: Bassin manquant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464004
+    m_Localized: 'Eau : {0} ml ({1} ml requis)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464005
+    m_Localized: 'Biodéchets : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464006
+    m_Localized: 'Stock : {0} en vie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464007
+    m_Localized: 'Stock : {0} en vie, {1:plural:{} mort|{} morts}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464008
+    m_Localized: '{0:plural:{} œuf|{} œufs}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464009
+    m_Localized: '{0:plural:{} œuf|{} œufs} (éclosion dans {1:plural:{} jour|{} jours})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464010
+    m_Localized: '{0:plural:{} alevin|{} alevins} (juvénilité dans {1:plural:{} jour|{} jours})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464011
+    m_Localized: '{0} ml d''eau requis pour toute la couvée'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464012
+    m_Localized: '{0} ml d''eau requis'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464013
+    m_Localized: 'Chair restante : {0}/{1} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464014
+    m_Localized: Régime {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464015
+    m_Localized: omnivore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464016
+    m_Localized: herbivore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464017
+    m_Localized: carnivore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464018
+    m_Localized: Insensible à l'eau sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464019
+    m_Localized: Sensible à l'eau sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464020
+    m_Localized: Absorbe les polluants dans l'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464021
+    m_Localized: Prochain stade dans {0:plural:{} jour|{} jours}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464022
+    m_Localized: Fin de vie dans {0:plural:{} jour|{} jours}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464023
+    m_Localized: Fin de vie imminente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464024
+    m_Localized: 'Croquettes : {0} % du régime'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464025
+    m_Localized: 'Croquettes : {0} % du régime (chair immangeable)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464026
+    m_Localized: Suffocation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464027
+    m_Localized: Faim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464028
+    m_Localized: Pas d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464029
+    m_Localized: Pas assez d'eau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464030
+    m_Localized: Eau polluée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464031
+    m_Localized: Eau toxique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464032
+    m_Localized: Fécondés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464033
+    m_Localized: Non fécondés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464034
+    m_Localized: Chair immangeable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464035
+    m_Localized: 'Chair immangeable : l''article n''est plus un aliment'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464036
+    m_Localized: La chair devient immangeable lorsque le régime en granulés du poisson dépasse les {0} %.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464037
+    m_Localized: Placez un granulé sur un autre pour former une pile, que vous pouvez diviser avec un double-clic.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464038
+    m_Localized: 'Granulés de jus d''égout : {0} cal (pour poisson)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79300065982464039
+    m_Localized: 'Chair : {0} cal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83314682702381056
+    m_Localized: .22 SR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83314682731741184
+    m_Localized: 10 mm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83314682731741185
+    m_Localized: .45 AFP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83314682731741186
+    m_Localized: .12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83314682731741187
+    m_Localized: Calibre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83314682731741188
+    m_Localized: 'Taille du plateau de sortie ({0}) : {1}/{2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578398818304
+    m_Localized: 'Mixage auto : oui'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178432
+    m_Localized: 'Mixage auto : non'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178433
+    m_Localized: Vous avez pris suffisamment de repos. Vous vous sentez capable d'organiser une nouvelle sortie nocturne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178434
+    m_Localized: Pénalité de négociation (gaucherie)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178435
+    m_Localized: Déblayage de débris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178436
+    m_Localized: Déplacement impossible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178437
+    m_Localized: Au lieu de sortir, vous avez débarrassé une partie de vos débris ({0}/{1}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178438
+    m_Localized: L'équipe de déblayage a débarrassé une partie de la pile de débris ({0}/{1}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178439
+    m_Localized: La pile de débris a disparu pour de bon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178440
+    m_Localized: 'Intégrité : {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178441
+    m_Localized: 'Intégrité perdue chaque nuit : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178442
+    m_Localized: 'Améliorations : {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178443
+    m_Localized: Recharge les batteries et les machines adjacentes de {0} barre(s) par nuit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178444
+    m_Localized: Votre réacteur est trop abîmé pour alimenter la boutique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178445
+    m_Localized: Si vous ne réparez pas votre réacteur, il va exploser dans la nuit qui vient.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178446
+    m_Localized: Fusion du cœur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84419578428178447
+    m_Localized: Négligé depuis bien trop longtemps, votre réacteur improvisé a fini par rendre l'âme. L'explosion a détruit la boutique ainsi qu'une bonne partie du quartier. La sécurité a ouvert une enquête pour se pencher sur la possible implication du Pr Jackson.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791880241152
+    m_Localized: analyste junior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601280
+    m_Localized: analyste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601281
+    m_Localized: analyste senior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601282
+    m_Localized: analyste en chef
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601283
+    m_Localized: 'Frais d''estimation de base : {0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601284
+    m_Localized: 'Estimation {0} : +{1} % de l''estimation'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601285
+    m_Localized: 'Estimation {0} : refus'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601286
+    m_Localized: 'Chances de demande d''estimation : {0} % par jour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601287
+    m_Localized: 'Objets possibles :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601288
+    m_Localized: 'Progression : {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601289
+    m_Localized: Promotion prévue - Le comité vous rendra bientôt visite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85507791909601290
+    m_Localized: Activez pour sélectionner les objets que les clients peuvent vous porter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85514338266038272
+    m_Localized: Cette dose était trop coupée et n'a pas apaisé les symptômes du manque.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85514338266038273
+    m_Localized: Le manque s'est légèrement atténué, mais cette dose était trop faible. Vous ne serez pas tranquille longtemps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85514338266038274
+    m_Localized: Cette dose a fait le travail. Vous ne devriez plus subir les symptômes du manque pendant quelque temps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86858013764009984
+    m_Localized: Imprimer une petite bouteille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86869480580104192
+    m_Localized: Des clients ont découvert {0:plural:{} article mal étiqueté|{} articles mal étiquetés} parmi vos livraisons pour leurs demandes du marché.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86973051770290176
+    m_Localized: Convertisseur de courant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86973051799650304
+    m_Localized: 'État : activé'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86973051799650305
+    m_Localized: 'État : désactivé'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86973051799650306
+    m_Localized: 'Efficacité : 1 kJ coûte {0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86973051799650307
+    m_Localized: 'Branché sur : {0} ({1} kJ)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86973051799650308
+    m_Localized: 'Coût par nuit : {0:plural:{} crédit|{} crédits}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833481465856
+    m_Localized: Zéromore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825984
+    m_Localized: '- Mixez quelques amanites oniriques pour obtenir une bouillie onirique'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825985
+    m_Localized: "- Ajoutez de l'alcool, 5 fois le volume de bouillie onirique\n- Faites chauffer entre 40 et 50 °C pour obtenir un extrait onirique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825986
+    m_Localized: "- Filtrez avec du koton tissé, puis passez à l'évaporateur\n- (Obligatoire) Toute trace d'eau et d'alcool doit s'être évaporée"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825987
+    m_Localized: 4. Réaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825988
+    m_Localized: "- Ajoutez autant d'agent réducteur que d'extrait onirique\n- Ajoutez un quart de cette quantité d'agent lipo-agglomérant\n- Faites chauffer entre 45 et 55 °C pour obtenir du Zéromore"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825989
+    m_Localized: 'ATTENTION : L''EXTRAIT ONIRIQUE SE DÉGRADE AU-DELÀ DE 60 °C'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825990
+    m_Localized: 5. Emballage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825991
+    m_Localized: "- Filtrez à nouveau et faites évaporer l'agent lipo-agglomérant\n- Sélectionnez l'injecteur de Zéromore au poste de finition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825992
+    m_Localized: Votre boutique a été vandalisée. Quelqu'un a écrit « VIANDE » sur la devanture... avec du sang !?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825993
+    m_Localized: Vous feriez bien de vous trouver une arme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825994
+    m_Localized: Je suis patient. Dès que vous mettrez un pied hors de votre boutique, je serai là.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825995
+    m_Localized: Tôt ou tard, il faudra bien que vous sortiez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825996
+    m_Localized: Vous devez emporter une arme, sinon {0} vous tuera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825997
+    m_Localized: Vous sentez une présence inquiétante qui vous observe. Heureusement que vous avez pris une arme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825998
+    m_Localized: Chasse au Boucher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510825999
+    m_Localized: L'équipe de Sawyer a rendu une petite visite à {0} cette nuit. Il ne vendra plus jamais la viande fraîche de personne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87694833510826000
+    m_Localized: Lou vous avait dit de ne pas toucher à ses jouets. Elle a laissé un autre petit cadeau sur votre comptoir, et celui-là était bien réel. L'explosion a détruit la boutique, et vous avec.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87729210584252416
+    m_Localized: L'effet de la Chance liquide s'est dissipé.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413656555520
+    m_Localized: Il devrait y avoir assez de nourriture pour Serpico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498560
+    m_Localized: Vous avez laissé {0} cal de nourriture pour Serpico à la décharge ({1}/{2} cal).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498561
+    m_Localized: C'est Serpico. On m'a tiré dessus pendant que je m'enfuyais. Je suis à la décharge maintenant. Un fureteur au grand cœur m'a soigné et a accepté de vous apporter cette lettre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498562
+    m_Localized: Avant de partir, j'ai embarqué des preuves compromettantes. J'ai besoin d'un peu de temps pour tout trier, mais sans nourriture, je ne tiendrai pas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498563
+    m_Localized: J'ai un grand service à vous demander. Vous pourriez déposer {0} cal de nourriture à la décharge ? Laissez-la simplement par terre. Je viendrai la chercher quand il n'y aura personne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498564
+    m_Localized: Je ne pense pas tenir plus de {0:plural:{} jour|{} jours}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498565
+    m_Localized: Un agent de sécurité retrouvé mort à la décharge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498566
+    m_Localized: Le cadet Serpico, visé par une enquête pour corruption, a été retrouvé mort à la décharge. Le service de sécurité n'a donné aucun autre détail pour le moment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498567
+    m_Localized: La corruption de la Sécurité révélée au grand jour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498568
+    m_Localized: Des documents révélant la corruption au sein du service de sécurité de la station ont été diffusés partout. Plusieurs agents de bas rang font désormais l'objet de poursuites pénales. Aucun haut gradé n'a été inquiété.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498569
+    m_Localized: Les accusations de corruption atteignent la direction de la Sécurité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498570
+    m_Localized: Des preuves remises à un officier supérieur ont conduit à des poursuites pénales contre des agents de sécurité de tous les grades. Une nouvelle brigade anticorruption a été créée.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498571
+    m_Localized: 'Vous n''avez pas pu payer ce que vous deviez à Lou, alors elle a réglé ses comptes à sa façon : un petit cadeau sur votre comptoir, et celui-là était bien réel. L''explosion a détruit la boutique, et vous avec.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498572
+    m_Localized: Assassinat d'un amiral de haut rang en visite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88074413698498573
+    m_Localized: Un amiral de la République en visite et son escorte ont été abattus hier soir près des quais d'amarrage. Selon des témoins, la tireuse, une femme blonde portant un uniforme volé du service de sécurité, s'est avancée jusqu'au groupe de l'amiral avant d'ouvrir le feu. Les agents présents l'ont touchée à plusieurs reprises, mais elle s'est enfuie et reste introuvable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624640
+    m_Localized: 'Tickets grattés : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624641
+    m_Localized: 'Gain moyen : {0} crédits'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624642
+    m_Localized: Votre boutique a été vandalisée pendant la nuit. « PIERRE MARTIN » est tagué en lettres énormes sur la devanture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624643
+    m_Localized: 'Mode épinglage : cliquez sur un objet pour l''épingler ou le désépingler.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624644
+    m_Localized: 'Impossible d''épingler {0} : seuls vos propres objets dans un inventaire peuvent être épinglés.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624645
+    m_Localized: Cliquez pour épingler {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88101797344624646
+    m_Localized: Cliquez pour désépingler {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022676185088
+    m_Localized: Récupère 1 utilisation {0:plural:chaque jour|tous les {} jours}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350912
+    m_Localized: Prochaine utilisation dans {0} jours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350913
+    m_Localized: Prochaine utilisation demain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350914
+    m_Localized: D'occasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350915
+    m_Localized: Le marché noir vous a versé {0:plural:{} crédit|{} crédits} pour la clé d'Eleanor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350916
+    m_Localized: Le secret du nutrifruit de pastel a fuité !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350917
+    m_Localized: Un article de recherche vient d'être publié, montrant comment faire à nouveau produire des graines au nutrifruit standard. Partout sur la station, des biohackers cultivent déjà la nouvelle variété, et le prix des graines s'est effondré. Le même matin, l'ancienne directrice de la plus grande ferme hydroponique de la station, emprisonnée pour détournement de fonds, a été retrouvée morte dans sa cellule. pastel s'est refusé à tout commentaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022701350918
+    m_Localized: Onglet {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88314022705545216
+    m_Localized: 'Onglets de rangement : {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575454130176
+    m_Localized: Contrebandier Hypertech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490304
+    m_Localized: Aucun préréglage pour l'instant. Activez l'objet pour en créer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490305
+    m_Localized: '{0} : {1} ({2:plural:{} objet|{} objets})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490306
+    m_Localized: '{0} : {1} (1 objet)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490307
+    m_Localized: aucune touche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490308
+    m_Localized: 'Puissance : {0} kJ par cycle, illimitée'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490309
+    m_Localized: 'Amélioration : composants électroniques (Hypertech), +{0} kJ de puissance chacun (appliqués : {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490310
+    m_Localized: 'Branché sur : {0} ({1} kJ)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490311
+    m_Localized: Consommation de la machine dans les limites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490312
+    m_Localized: 'Consommation de la machine trop élevée : aucune alimentation'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490313
+    m_Localized: 'Charge : {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490314
+    m_Localized: 'Accélérations en réserve : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490315
+    m_Localized: 'Vitesse de charge : {0} par cycle (niveau {1}), consomme {0} kJ de sa batterie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575483490316
+    m_Localized: Utilisez un accélérateur supérieur dessus pour augmenter définitivement sa vitesse de charge et sa consommation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575487684608
+    m_Localized: 'Charge : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575487684609
+    m_Localized: 'Temps de recharge : encore {0} jours'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575487684610
+    m_Localized: 'Temps de recharge : encore 1 jour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575487684611
+    m_Localized: Prêt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88617575487684612
+    m_Localized: Utilisez des composants électroniques (Hypertech) dessus pour ajouter 1 charge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777344
+    m_Localized: Réglages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777345
+    m_Localized: Sortie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777346
+    m_Localized: Cage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777347
+    m_Localized: Bassin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777348
+    m_Localized: Dépecer maintenant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777349
+    m_Localized: Dépecer le contenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777350
+    m_Localized: Copier les réglages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777351
+    m_Localized: Coller les réglages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777352
+    m_Localized: Dépecer au dépôt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777353
+    m_Localized: Tuer et stocker seulement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777354
+    m_Localized: Récolte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777355
+    m_Localized: Garder les reproducteurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777356
+    m_Localized: Désactivé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777357
+    m_Localized: Carcasses seulement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150750777358
+    m_Localized: Poids
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360256
+    m_Localized: Âge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360257
+    m_Localized: 'Poids : {0} à {1} g'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360258
+    m_Localized: 'Poids : {0} g et plus'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360259
+    m_Localized: 'Âge : {0} à {1} jours'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360260
+    m_Localized: 'Âge : {0} jours et plus'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360261
+    m_Localized: Femelles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360262
+    m_Localized: Mâles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360263
+    m_Localized: Compter nommés et marqués
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360264
+    m_Localized: Chaque animal marqué ou nommé compte parmi les femelles et les mâles gardés.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360265
+    m_Localized: Épargner les gestantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360266
+    m_Localized: Éliminer les malades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360267
+    m_Localized: Éliminer les porteurs de prions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360268
+    m_Localized: Épargner les pondeuses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360269
+    m_Localized: Fileter les carcasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360270
+    m_Localized: Viande vers le distributeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360271
+    m_Localized: Récupérer les œufs non fécondés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360272
+    m_Localized: 'Dernier passage : {0} dépecés'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360273
+    m_Localized: 'Dernier passage : {0} dépecés, {1} œufs récupérés'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360274
+    m_Localized: Le plateau du boucher automatique est plein.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360275
+    m_Localized: Boucher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360276
+    m_Localized: Encre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360277
+    m_Localized: Rouge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360278
+    m_Localized: Violet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360279
+    m_Localized: Vert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360280
+    m_Localized: Bleu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360281
+    m_Localized: Orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360282
+    m_Localized: Gomme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88695150763360283
+    m_Localized: 'Encre : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052836904960
+    m_Localized: Non reliée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070784
+    m_Localized: Reliée à {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070785
+    m_Localized: Reliée à {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070786
+    m_Localized: magasin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070787
+    m_Localized: 'Ordre d''exécution : {0} ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070788
+    m_Localized: Avant les machines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070789
+    m_Localized: Après les machines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070790
+    m_Localized: Après tout le reste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070791
+    m_Localized: Déplace tout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070792
+    m_Localized: Déplace seulement les types d'objets listés ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070793
+    m_Localized: Déplace tout sauf les types d'objets listés ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070794
+    m_Localized: Garde {0} de chaque type d'objet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070795
+    m_Localized: 'Garder : rien, tout déplacer'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070796
+    m_Localized: Lancer aussi quand un objet est ajouté
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070797
+    m_Localized: Lancer aussi quand cette trémie est déplacée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070798
+    m_Localized: Transférer maintenant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070799
+    m_Localized: Dissocier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070800
+    m_Localized: Ajouter des objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070801
+    m_Localized: Filtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070802
+    m_Localized: Tout déplacer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070803
+    m_Localized: Seulement la liste blanche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070804
+    m_Localized: Tout sauf la liste noire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070805
+    m_Localized: Cliquez sur un objet pour l'ajouter à la liste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070806
+    m_Localized: 'La liste blanche est vide : rien ne bouge tant que vous n''ajoutez pas d''objets.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070807
+    m_Localized: 'La liste noire est vide : tout est déplacé.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070808
+    m_Localized: Cliquez pour retirer {0} de la liste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070809
+    m_Localized: Impossible d'ajouter {0} à la liste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070810
+    m_Localized: '{0} est déjà dans la liste.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88777052862070811
+    m_Localized: Cliquez pour ajouter {0} à la liste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89088954657980416
+    m_Localized: 'Nourrir jusqu''à : {0} % de faim'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664064
+    m_Localized: '{0} : {1} ul (-{2} ul/jour)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664065
+    m_Localized: Rapport d'inspection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664066
+    m_Localized: '1 article confisqué : {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664067
+    m_Localized: '{0} articles confisqués : {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664068
+    m_Localized: '{0} et {1} autres'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664069
+    m_Localized: '{0} ({1} crédits)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664070
+    m_Localized: ', '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89091263672664071
+    m_Localized: Augmente chaque jour sans client, à partir de {0} %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89359339031252992
+    m_Localized: 'Pureté maximale : {0} %'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
