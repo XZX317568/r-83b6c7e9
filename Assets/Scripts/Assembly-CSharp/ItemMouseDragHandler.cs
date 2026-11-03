@@ -82,10 +82,11 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 	public KeyCode resetKey => KeyBindHelper.Get("reset_orientation");
 
 	public bool IsDraggingItem => isDragging;
+	public bool CanAdjustTouchAmount => isDragging && maxRemove > 1 && !IsDragTargetDestroyed();
 
 	public void AdjustTouchAmount(int delta)
 	{
-		if (!isDragging || maxRemove <= 1 || IsDragTargetDestroyed()) return;
+		if (!CanAdjustTouchAmount) return;
 		// Quantity controls never take the single-item wheel rotation branch and
 		// do not synthesize Ctrl/Shift, which are also quick-transfer bindings.
 		currentRemove = Mathf.Clamp(currentRemove + delta, 1, maxRemove);

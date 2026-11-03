@@ -28,6 +28,8 @@ namespace ProbablyStolen.Port
         private int releaseTransferFrame = -1;
         private string locale;
         private bool dragging;
+        private bool typing;
+        private bool quantity;
         private Rect safe;
         private float scale;
         private bool dirty = true;
@@ -41,10 +43,14 @@ namespace ProbablyStolen.Port
             { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; releaseTransferFrame = -1; dirty = true; }
             if (transferKey != KeyCode.None && PortInput.GetMouseButtonUp(0)) releaseTransferFrame = Time.frameCount;
             bool held = ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.IsDraggingItem;
+            bool canAdjust = ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.CanAdjustTouchAmount;
+            bool editing = StoreUIManager.IsAnyTyping();
+            if (editing && transferKey != KeyCode.None)
+            { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; releaseTransferFrame = -1; dirty = true; }
             string language = LocHelper.GetCurrentLocaleCode();
             float logicalScale = TouchInputBridge.Instance.PixelsPerPoint;
-            if (held != dragging || language != locale || safe != Screen.safeArea || scale != logicalScale)
-            { dragging = held; locale = language; safe = Screen.safeArea; scale = logicalScale; dirty = true; }
+            if (held != dragging || canAdjust != quantity || editing != typing || language != locale || safe != Screen.safeArea || scale != logicalScale)
+            { dragging = held; quantity = canAdjust; typing = editing; locale = language; safe = Screen.safeArea; scale = logicalScale; dirty = true; }
             if (dirty) Layout();
         }
         private void Build()
@@ -60,10 +66,10 @@ namespace ProbablyStolen.Port
             AddAction("逆时针", "Rotate CCW", 1, KeyBindHelper.ROTATE_CCW);
             AddAction("翻转", "Flip", 1, KeyBindHelper.FLIP_ITEM);
             AddAction("复位", "Reset", 1, KeyBindHelper.RESET_ORIENTATION);
-            Add("数量 −", "Count −", 1, () => ItemMouseDragHandler.current?.AdjustTouchAmount(-multiplier));
-            Add("数量 +", "Count +", 1, () => ItemMouseDragHandler.current?.AdjustTouchAmount(multiplier));
-            Add("×10", "×10", 1, () => { multiplier = multiplier == 10 ? 1 : 10; dirty = true; });
-            Add("×100", "×100", 1, () => { multiplier = multiplier == 100 ? 1 : 100; dirty = true; });
+            Add("数量 −", "Count −", 3, () => ItemMouseDragHandler.current?.AdjustTouchAmount(-multiplier));
+            Add("数量 +", "Count +", 3, () => ItemMouseDragHandler.current?.AdjustTouchAmount(multiplier));
+            Add("×10", "×10", 3, () => { multiplier = multiplier == 10 ? 1 : 10; dirty = true; });
+            Add("×100", "×100", 3, () => { multiplier = multiplier == 100 ? 1 : 100; dirty = true; });
             AddTransfer("移入背包", "To inventory", KeyBindHelper.QUICK_MOVE_INVENTORY);
             AddTransfer("移入展示柜", "To showcase", KeyBindHelper.QUICK_MOVE_SHOWCASE);
             AddTransfer("移入仓库", "To storage", KeyBindHelper.QUICK_MOVE_STORAGE);
@@ -110,21 +116,25 @@ namespace ProbablyStolen.Port
             var control = go.AddComponent<PortTouchControl>(); control.Clicked = action;
             entries.Add(new Entry { Control = control, Text = element.text, Zh = zh, En = en, Group = group });
         }
+        private bool Visible(Entry entry) => entry.Group == 0 || (entry.Group == 1 && dragging) ||
+            (entry.Group == 2 && expanded) || (entry.Group == 3 && quantity);
         private void Layout()
         {
             dirty = false;
             bool zh = locale != null && locale.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
             float width = Mathf.Max(112, 112 * scale), height = 48 * scale, gap = 6 * scale;
             int columns = Mathf.Max(3, Mathf.FloorToInt((safe.width - gap * 2) / (width + gap)));
-            int total = entries.FindAll(e => e.Group == 0 || (e.Group == 1 && dragging) || (e.Group == 2 && expanded)).Count;
+            int total = entries.FindAll(Visible).Count;
             int index = 0;
             foreach (var entry in entries)
             {
-                bool visible = entry.Group == 0 || (entry.Group == 1 && dragging) || (entry.Group == 2 && expanded);
+                bool visible = Visible(entry);
                 entry.Control.gameObject.SetActive(visible);
                 if (!visible) continue;
                 entry.Text.font = FontLoader.Instance.GetFontByRole(FontLoader.FontRole.Noto_Sans, LocalizationSettings.SelectedLocale);
                 entry.Text.text = zh ? entry.Zh : entry.En;
+                if (typing && entry.En == "Back") entry.Text.text = zh ? "取消输入" : "Cancel edit";
+                if (typing && entry.En == "Continue") entry.Text.text = zh ? "完成输入" : "Done";
                 if ((entry.En == "×10" && multiplier == 10) || (entry.En == "×100" && multiplier == 100)) entry.Text.text = "[" + entry.Text.text + "]";
                 if (entry.En == "Actions" && transferKey != KeyCode.None) entry.Text.text = zh ? "轻点转移" : "Tap to move";
                 entry.Text.enableAutoSizing = false; entry.Text.fontSize = 18 * scale;
@@ -142,6 +152,7 @@ namespace ProbablyStolen.Port
         }
         private void Back()
         {
+            if (StoreUIManager.IsAnyTyping()) { FinishText(true); return; }
             if (expanded) { expanded = false; dirty = true; return; }
             if (transferKey != KeyCode.None) { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; dirty = true; return; }
             // Escape is the original reserved back contract; optional alternate binding remains unchanged.
@@ -151,9 +162,7 @@ namespace ProbablyStolen.Port
         {
             if (StoreUIManager.IsAnyTyping())
             {
-                var selected = EventSystem.current?.currentSelectedGameObject;
-                var input = selected == null ? null : selected.GetComponent<TMP_InputField>();
-                if (input != null) { input.DeactivateInputField(); EventSystem.current.SetSelectedGameObject(null); }
+                FinishText(false);
                 return;
             }
             if (StoreUIManager.Instance != null) PortInput.PulseAction(KeyBindHelper.ADVANCE_DIALOGUE);
@@ -162,6 +171,21 @@ namespace ProbablyStolen.Port
                 var frame = FindObjectOfType<NewGamePanelFrame>();
                 if (frame != null && frame.continueButton.IsInteractable()) frame.continueButton.onClick.Invoke();
             }
+        }
+        private static void FinishText(bool cancel)
+        {
+            var system = EventSystem.current;
+            var selected = system == null ? null : system.currentSelectedGameObject;
+            var input = selected == null ? null : selected.GetComponent<TMP_InputField>();
+            if (input == null || !input.isFocused) return;
+            // TMP reads keyboard Events, not PortInput. Mirror its public editing
+            // path so Escape sets wasCanceled/restores the original text, and Done
+            // sends one submit before onEndEdit. Never emit a gameplay hotkey here.
+            input.ProcessEvent(Event.KeyboardEvent(cancel ? "escape" : "return"));
+            if (!cancel) input.onSubmit.Invoke(input.text);
+            if (input != null) input.DeactivateInputField();
+            // End-edit callbacks can open another field; don't deselect that field.
+            if (system.currentSelectedGameObject == selected) system.SetSelectedGameObject(null);
         }
     }
 }

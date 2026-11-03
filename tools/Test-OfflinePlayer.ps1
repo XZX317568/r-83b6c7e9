@@ -7,7 +7,9 @@ param(
     [switch]$BargainLayout,
     [switch]$TouchInput,
     [switch]$TouchBusinessDay,
-    [switch]$TouchPanels
+    [switch]$TouchPanels,
+    [switch]$TouchText,
+    [switch]$TouchGrid
 )
 $ErrorActionPreference = 'Stop'
 $Project = (Resolve-Path -LiteralPath $Project).Path
@@ -61,6 +63,14 @@ if ($BargainLayout) {
 if ($TouchPanels) {
     if (!$ResumeLoad -or !$TouchBusinessDay) { throw 'TouchPanels requires TouchBusinessDay and ResumeLoad.' }
     $stages = @(@{ name='touch-panels'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-smoke-touch-panels','-port-touch-preview'); expected='touch-panels-verified' })
+}
+if ($TouchText) {
+    if (!$ResumeLoad -or !$TouchBusinessDay -or $TouchPanels) { throw 'TouchText requires TouchBusinessDay and ResumeLoad, without TouchPanels.' }
+    $stages = @(@{ name='touch-text'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-smoke-touch-text','-port-touch-preview'); expected='touch-text-verified' })
+}
+if ($TouchGrid) {
+    if (!$ResumeLoad -or !$TouchBusinessDay -or $TouchPanels -or $TouchText) { throw 'TouchGrid requires TouchBusinessDay and ResumeLoad, without TouchPanels/TouchText.' }
+    $stages = @(@{ name='touch-grid'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-smoke-touch-grid','-port-touch-preview'); expected='touch-grid-verified' })
 }
 foreach ($stage in $stages) {
     $dest = (New-Item -ItemType Directory -Path (Join-Path $evidence $stage.name)).FullName

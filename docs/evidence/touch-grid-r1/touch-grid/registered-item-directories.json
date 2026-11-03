@@ -1,0 +1,33 @@
+{
+  "directories": [
+    "MedsItemDirectory",
+    "ShipItemDirectory",
+    "MiscItemDirectory",
+    "GunsItemDirectory",
+    "FurnitureItemDirectory",
+    "ExplosiveItemDirectory",
+    "ContainerItemDirectory",
+    "MeleeWeaponItemDirectory",
+    "ConstructionItemDirectory",
+    "FoodItemDirectory",
+    "AmenitiesItemDirectory",
+    "HydroponicDirectory",
+    "ArmorItemDirectory",
+    "MaterialDirectory",
+    "ModuleDirectory",
+    "EquipmentDirectory",
+    "ShipSystemDirectory",
+    "StationMachinery",
+    "TechnicianBackpackDirectory",
+    "ToolDirectory",
+    "OrganDirectory",
+    "KeyItemDirectory",
+    "GunModDirectory",
+    "HusbandryDirectory",
+    "ModItemDirectory",
+    "WineDirectory",
+    "RuinedMachineDirectory"
+  ],
+  "itemIdentifierCount": 513,
+  "unusedDirectoryRegistered": false
+}

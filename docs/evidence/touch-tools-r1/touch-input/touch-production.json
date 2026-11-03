@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "production-UGUI-tap:Button",
+    "production-UGUI-tap:ContinueButton",
+    "production-UGUI-tap:ContinueButton",
+    "production-UGUI-tap:ContinueButton",
+    "toolbar-on-letterbox-full-viewport-camera",
+    "production-item-drag-and-keybind-rotation",
+    "production-held-flip-reset-counterclockwise",
+    "dual-cancel-restores-item-without-drop",
+    "production-long-press-no-left-click",
+    "production-drag-drop-changes-position-without-duplication",
+    "toolbar-quick-transfer-production-binding-and-release",
+    "reserved-finger-no-game-click-and-focus-cancel",
+    "modifier-release-on-reset",
+    "production-world-bell-short-hold-cancel-and-confirm",
+    "production-toolbar-customer-hold-cancel-confirm-release",
+    "toolbar-settings-two-finger-production-scroll-and-back"
+  ],
+  "source": "raw contacts injected before production bridge Update",
+  "hardwareTouchVerified": false,
+  "inputModule": "ProbablyStolen.Port.PortStandaloneInputModule"
+}

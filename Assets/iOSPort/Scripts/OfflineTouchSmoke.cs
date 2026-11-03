@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -70,6 +71,55 @@ namespace ProbablyStolen.Port
             Require(!PortInput.GetMouseButtonDown(0), "Toolbar press leaked to game");
             yield return Frame(C(point, TouchPhase.Ended, 80));
             yield return Frame();
+        }
+        internal static IEnumerator RenameText(RectTransform plate, int slot, string output)
+        {
+            OfflineSaveSmoke.RequireDomain();
+            var title = plate.GetComponentsInChildren<WildNetworkSlot>().Single(s => s.id == "rename");
+            string original = SaveUIManager.GetPreview(slot).GetDisplayName();
+            string changed = "触屏测试 Shop 123";
+            var report = new JArray();
+            foreach (var operation in new[] { "cancel", "commit", "restore" })
+            {
+                Vector2 point = Center(title.transform as RectTransform);
+                var hits = new List<RaycastResult>();
+                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+                Require(hits.Count > 0 && hits[0].gameObject == title.gameObject, "Save title is obscured");
+                yield return Frame(C(point, TouchPhase.Began));
+                yield return Frame(C(point, TouchPhase.Ended));
+                yield return Frame();
+                yield return Frame();
+                var input = plate.GetComponentInChildren<TMP_InputField>();
+                Require(input != null && input.isFocused && StoreUIManager.IsAnyTyping(), "Touch title did not focus production rename field");
+                int edits = 0, submits = 0;
+                UnityEngine.Events.UnityAction<string> edited = _ => edits++;
+                UnityEngine.Events.UnityAction<string> submitted = _ => submits++;
+                input.onEndEdit.AddListener(edited); input.onSubmit.AddListener(submitted);
+                // Character delivery uses TMP's keyboard-event path. This checks
+                // the real field, not iPad's native keyboard/IME, which needs a device.
+                input.ProcessEvent(new Event { type = EventType.KeyDown, keyCode = KeyCode.A, modifiers = EventModifiers.Control });
+                string value = operation == "restore" ? original : changed;
+                foreach (char c in value) input.ProcessEvent(new Event { type = EventType.KeyDown, character = c });
+                input.ForceLabelUpdate();
+                Require(input.text == value, "Production field rejected input characters");
+                yield return Toolbar("Actions");
+                yield return Toolbar("Settings");
+                Require(input.isFocused && !PortInput.GetKey(KeyBindHelper.Get(KeyBindHelper.OPEN_OPTIONS)), "Typing did not suppress settings hotkey");
+                yield return Toolbar("Actions");
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-text-" + operation + ".png"));
+                yield return Frame();
+                yield return Toolbar(operation == "cancel" ? "Back" : "Continue");
+                yield return Frame();
+                Require(!input.isFocused && !StoreUIManager.IsAnyTyping(), "Toolbar did not finish edit");
+                Require(edits == 1 && submits == (operation == "cancel" ? 0 : 1), "Editing callbacks were lost/duplicated");
+                Require(input.wasCanceled == (operation == "cancel"), "Cancel/commit semantics lost");
+                string expected = operation == "commit" ? changed : original;
+                Require(SaveUIManager.GetPreview(slot).GetDisplayName() == expected, "Production rename saved wrong value");
+                Require(!PortInput.GetKey(KeyCode.Escape) && !PortInput.GetKey(KeyBindHelper.Get(KeyBindHelper.ADVANCE_DIALOGUE)), "Edit completion leaked gameplay hotkey");
+                report.Add(new JObject { ["operation"] = operation, ["savedName"] = expected, ["endEdits"] = edits, ["submits"] = submits, ["cancelled"] = input.wasCanceled });
+                File.WriteAllText(Path.Combine(output, "touch-text.json"), report.ToString());
+                input.onEndEdit.RemoveListener(edited); input.onSubmit.RemoveListener(submitted);
+            }
         }
         private static IEnumerator HeldToolbar(string name, Vector2 held)
         {
@@ -293,8 +343,8 @@ namespace ProbablyStolen.Port
                     var ui = NegociationUIManager.Instance.uiObject.GetComponent<StoreUI>();
                     var panel = UnityEngine.Object.FindObjectOfType<NegotiationTabletFrame>().panel;
                     Require(ui.zoomable && ui.GetComponent<UIDragHandler>() != null, "Production tablet is missing its panel controls");
-                    // The body owns a ScrollRect. Pinch/pan the actual title strip
-                    // rather than incorrectly asking the list to zoom its window.
+                    // Use the actual title strip, where the first hit belongs
+                    // to this window rather than any nested body control.
                     Vector2 center = RectPoint(panel, .35f, .98f);
                     var hits = new List<RaycastResult>();
                     EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = center }, hits);
@@ -326,6 +376,60 @@ namespace ProbablyStolen.Port
             }
             finally { store.currentClientInstance = oldClient; TouchInputBridge.ResetState(); }
         }
+        internal static IEnumerator GridScroll(string output)
+        {
+            OfflineSaveSmoke.RequireDomain();
+            yield return Toolbar("Back"); // Close the loaded day-two report.
+            Screen.SetResolution(1440, 1080, false);
+            yield return new WaitForSecondsRealtime(2);
+            var directories = DirectoryMaster.GetDictionaryClassNameList<GameItem>();
+            File.WriteAllText(Path.Combine(output, "registered-item-directories.json"), new JObject {
+                ["directories"] = new JArray(directories),
+                ["itemIdentifierCount"] = DirectoryMaster.GetIdentifierList<GameItem>().Distinct().Count(),
+                ["unusedDirectoryRegistered"] = directories.Contains("UnusedDirectory")
+            }.ToString());
+            var overlay = OverlayHandler.current;
+            var items = Enumerable.Range(0, 100).Select(_ => DirectoryMaster.Item("junk")).ToList();
+            int chosen = 0, cancelled = 0;
+            // Populate the real chooser as an unsaved fixture; only the gestures
+            // use input. No inventory scroll/click handler is invoked by the test.
+            overlay.ShowChooseItem(items, "触屏滚动测试", chooseAction: _ => chosen++, noAction: () => cancelled++);
+            try
+            {
+                yield return new WaitForSecondsRealtime(.5f);
+                var grid = overlay.itemChooseInventory;
+                Require(grid.childItems.Count == items.Count && grid.GetMinVisibleHeight() > grid.GetVisibleHeight(), "Production chooser fixture cannot scroll");
+                string beforeItems = JsonUtility.ToJson(new SaveState { saveItems = SaveManager.EncodeNodes(grid) });
+                var point = Center(grid.rectTransform);
+                var hits = new List<RaycastResult>();
+                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+                var node = hits.Count == 0 ? null : hits[0].gameObject.GetComponentInParent<TreeNodeRender>();
+                Require(node != null && node.FindParentElement<GameGridScrollableInventory>() == grid, "Chooser grid center is obscured");
+                float before = grid.GetScroll();
+                yield return Dual(point, new Vector2(0, 120), 0);
+                float after = grid.GetScroll();
+                Require(after > before && chosen == 0 && !ItemMouseDragHandler.current.IsDraggingItem,
+                    "Two-finger grid scroll failed or selected/dragged an item");
+                Require(beforeItems == JsonUtility.ToJson(new SaveState { saveItems = SaveManager.EncodeNodes(grid) }), "Scrolling changed chooser items");
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-grid-scrolled.png"));
+                yield return new WaitForSecondsRealtime(.3f);
+                yield return Dual(point, new Vector2(0, -120), 0);
+                Require(Mathf.Abs(grid.GetScroll() - before) < .001f && chosen == 0, "Reverse grid scroll did not restore position");
+                yield return Toolbar("Back");
+                Require(cancelled == 1 && !overlay.itemChooseWindow.IsVisible(), "Back did not cancel real chooser once");
+                File.WriteAllText(Path.Combine(output, "touch-grid.json"), new JObject {
+                    ["target"] = "OverlayHandler production GameGridScrollableInventory", ["fixtureItems"] = items.Count,
+                    ["before"] = before, ["after"] = after, ["restored"] = grid.GetScroll(),
+                    ["chosen"] = chosen, ["cancelled"] = cancelled, ["unchangedItemData"] = true
+                }.ToString());
+            }
+            finally
+            {
+                overlay.HideChooseItem();
+                foreach (var item in items) item.Destroy();
+                TouchInputBridge.ResetState();
+            }
+        }
         internal static IEnumerator Game(string output)
         {
             OfflineSaveSmoke.RequireDomain();
@@ -352,6 +456,9 @@ namespace ProbablyStolen.Port
             Require(ItemMouseDragHandler.current.IsDraggingItem, "Production ItemMouseDragHandler did not start");
             int orientation = item.tempShape.orientation;
             yield return Frame(C(source + new Vector2(65, 0), TouchPhase.Stationary));
+            Require(!ItemMouseDragHandler.current.CanAdjustTouchAmount &&
+                !PortTouchControl.Controls.Any(c => c.name.StartsWith("Touch Count") && c.gameObject.activeInHierarchy),
+                "Non-stackable item exposes unusable quantity buttons");
             var rotate = PortTouchControl.Controls.Single(c => c.name == "Touch Rotate CW");
             Vector2 rotatePoint = Center(rotate.transform as RectTransform);
             yield return Frame(C(source + new Vector2(65, 0), TouchPhase.Stationary), C(rotatePoint, TouchPhase.Began, 73));

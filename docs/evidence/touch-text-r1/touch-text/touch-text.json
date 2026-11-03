@@ -1,0 +1,23 @@
+[
+  {
+    "operation": "cancel",
+    "savedName": "学徒",
+    "endEdits": 1,
+    "submits": 0,
+    "cancelled": true
+  },
+  {
+    "operation": "commit",
+    "savedName": "触屏测试 Shop 123",
+    "endEdits": 1,
+    "submits": 1,
+    "cancelled": false
+  },
+  {
+    "operation": "restore",
+    "savedName": "学徒",
+    "endEdits": 1,
+    "submits": 1,
+    "cancelled": false
+  }
+]

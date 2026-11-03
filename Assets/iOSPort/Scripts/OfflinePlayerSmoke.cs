@@ -200,6 +200,8 @@ namespace ProbablyStolen.Port
             }
             if (plate == null) throw new Exception("Expected slot not bound after scrolling production load view");
             var root = (RectTransform)plate.GetType().GetField("root").GetValue(plate);
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-text"))
+                yield return OfflineTouchSmoke.RenameText(root, slot, output);
             if (history && !root.GetComponentsInChildren<Button>().Any(b => b.name == "Load"))
             {
                 root.GetComponentsInChildren<WildNetworkSlot>().Single(s => s.id == "plate").onClick("plate");
@@ -222,6 +224,13 @@ namespace ProbablyStolen.Port
             ScreenCapture.CaptureScreenshot(Path.Combine(output, history ? "loaded-history.png" : "loaded-latest.png"));
             yield return new WaitForSecondsRealtime(2);
             stage = touchDay ? "touch-day-restart-verified" : businessDay ? "business-day-restart-verified" : history ? "history-restart-verified" : "latest-restart-verified";
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-text")) stage = "touch-text-verified";
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-grid"))
+            {
+                stage = "touch-grid";
+                yield return OfflineTouchSmoke.GridScroll(output);
+                stage = "touch-grid-verified";
+            }
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-panels"))
             {
                 stage = "touch-panels";

@@ -1,0 +1,10 @@
+{
+  "target": "OverlayHandler production GameGridScrollableInventory",
+  "fixtureItems": 100,
+  "before": 0.0,
+  "after": 0.4,
+  "restored": 0.0,
+  "chosen": 0,
+  "cancelled": 1,
+  "unchangedItemData": true
+}

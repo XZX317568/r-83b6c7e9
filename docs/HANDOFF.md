@@ -2,7 +2,7 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。正在补齐 P2 实际场景资源和 P3 离线/存档验证。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。当前推进 P4：Windows真实Player的触点营业日、保存冷重启、平板手势、列表/库存滚动和文本编辑已取得证据；iOS编译与真机尚未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
 新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
@@ -22,9 +22,9 @@
 | --- | --- | --- |
 | P0 可恢复基线 | 基线及本机许可已确认；云端条件未齐 | 镜像可取得，仓库/额度确认 |
 | P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
-| P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径恢复、15张掉落表97条原数据恢复、真实菜单/新游戏场景进入已确认；阶段未整体通过 | 营业日关键界面与效果，Metal随P5/P6验证 |
-| P3 平台与存档 | 离线运行门禁、独立Player启动、新存档/历史存档冷重启回归已确认 | AOT保留、iOS平台编译，以及真机存档复验 |
-| P4 触控 | 未执行 | 生产入口手势测试及触屏核心流程 |
+| P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
+| P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
+| P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本取消/完成、真实列表/库存及平板双指已确认（Windows注入触点） | 对话选择分支、剩余动作入口/触控提示、高dpi、iPad键盘及硬件触屏 |
 | P5 CI / IPA | 未执行 | Actions 成功运行链接、IPA 检查 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
@@ -43,7 +43,7 @@
 Windows 恢复/自测 → Ubuntu 22.04 + GameCI v4 导出 Xcode → macOS 15 Intel + Xcode 16.2 编译打包。
 云端正式构建仅手动触发。凭据只进 GitHub Secrets，不写进工程，不关闭 2FA。
 只迁移核心包替代的程序集；DLL GUID/fileID 与资源脚本引用一起迁移。
-触屏采用 `iOSPort.PortInput` 显式别名，不新增全局 Input 类型。
+触屏采用 `ProbablyStolen.Port.PortInput` 显式别名，不新增全局 Input 类型。
 
 ## 命令与证据
 
@@ -447,3 +447,23 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - touch-panels-r2：正文中心没有满足窗口目标的合并断言，原失败日志未细分遮挡与ScrollRect原因，不能认定为列表拦截。测试改在确实命中StoreUI且不属于ScrollRect的标题栏执行窗口手势，保留正文控件自己的语义。失败证据保留。
 - touch-panels-r3：fresh Player PID23628退出0、0运行时错误。1440×1080和1728×1080均通过真实世界平板打开、标题栏双指缩放（localScale 0.499375761→0.3745318，原缩放档位1→3→1）、平移（约-60,-20像素）和原关闭按钮。已检查两比例最终截图，平板、资金、中文和工具条可见。证据docs/evidence/touch-panels-r3/touch-panels/touch-panels.json及同目录PNG；windows-touch-day-build-r4.json为对应构建，构建退出0。测试卖家fixture没有加入售卖物品，空列表与禁用购买按钮是预期，不代表再次交易验收。
 
+## 2026-11-04 P4 文本输入的取消/完成（touch-text-r1）
+
+- 营业日/平板测试检查点：`9c2b0bb`。Unity Hub登录与许可证仍有效。
+- 发现并修复工具条返回的实际缺口：TMP从键盘Event处理Escape，不读取PortInput；原返回只发虚拟Escape，不能可靠设置wasCanceled，可能让重命名提交或保持焦点。现在输入时先走TMP公开ProcessEvent、提交/结束编辑流程，不发送游戏热键；取消恢复原文并保持wasCanceled，完成恰好一次onSubmit/onEndEdit。结束回调若选择新输入框，不再把新焦点清空。
+- 输入期间工具条显示“取消输入/完成输入”（英文Cancel edit/Done）；清除已挂起的快捷转移修饰键，其他动作沿用热键抑制规则。
+- `touch-text-r1/result.json`：PID22324 exit0、0运行时错误。触点打开真实LoadGameUI标题重命名，键盘字符事件输入“触屏测试 Shop 123”，分别取消、提交、恢复原名“学徒”。onEndEdit均1次，取消onSubmit=0且wasCanceled=true，提交/恢复onSubmit=1且wasCanceled=false；期间工具条设置热键被抑制。随后通过触点加载同一营业日档，11库存及关键进度仍0差异。
+- 已检查touch-text-commit.png：中英文与数字、光标、取消/完成按钮显示正常。字符使用TMP事件注入；没有验证iPad原生键盘、中文IME组合或键盘遮挡。
+- 构建：`windows-touch-text-build-r1.json`，808156996字节、25.863秒、Unity退出0；原成功包保存在build/windows-smoke-touch-text-r1。完整Unity日志仅位于`../work/unity-touch-text-build-r1.log`，不提交。
+- `touch-grid-r1/result.json`：PID17828 exit0、0运行时错误，先通过触点加载并核对已有营业日档。使用OverlayHandler原选择物品窗口与100个未保存junk物品fixture（生产ShowChooseItem装入，未改容量/规则），双指上移使GetScroll 0→0.4，反向恢复0，原库存编码不变、误选择0次、没有物品拖动；工具条返回触发一次真实取消。已检查1440×1080截图，网格、滚动条、标题、按钮完整。不是正常背包被改成可滚动，也不是另建的测试控件。
+- `touch-grid-r1/touch-grid/registered-item-directories.json`：运行时27个GameItem目录、513个唯一ID，没有注册UnusedDirectory。源码maxSlotAmountItemFunc赋值只在未注册的UnusedDirectory；原GameItem.MaxNumAdd在物品和库存均无容量回调时默认1。当前注册原版内容没有可直接用来证明分堆的fixture；不启用UnusedDirectory、不伪造junk堆叠。后续离线内容若提供实际堆叠能力，应再验证数量及倍率的正向路径。
+- 库存滚动构建：`windows-touch-grid-build-r1.json`，808160580字节、24.831秒；原成功包已保存在build/windows-smoke-touch-grid-r1。完整Unity日志`../work/unity-touch-grid-build-r1.log`不提交。
+- 数量/×10/×100按钮现在仅在原ItemMouseDragHandler.maxRemove>1时显示，普通单件物品不出现无效按钮；原数量调整能力保留。`touch-tools-r1/result.json`：PID27052 exit0、0运行时错误，新的单件物品数量按钮隐藏断言通过，原物品拖动/旋转/翻转/复位/取消/正常落物、快捷转移、门铃按住确认与取消、真实设置滚动仍通过。已看touch-held-toolbar.png，4:3工具条只显示实际可用动作，没有遮住核心物品区。
+- 当前可执行包：build/windows-smoke/ProbablyStolenSmoke.exe（touch-tools-r1），808161092字节、26.101秒，Unity退出0。证据windows-touch-tools-build-r1.json、unity-project-validation-touch-tools-r1.json和touch-tools-r1目录。文本与网格报告对应前两个归档包；最新包只追加数量按钮可见性分支和测试断言，没有修改已验证的文本/滚动路径。完整Unity日志`../work/unity-touch-tools-build-r1.log`不提交。
+
+### 交接后的下一步
+
+- 本轮构建/Player进程已结束，没有待收取会话。原游戏与存档域不变。
+- P4余项：真实对话选择分支、剩余操作面板功能、触控提示文案、高dpi与更宽比例，iPad原生软键盘/IME与硬件触屏。下一条本地调查：读取`Assets/Scripts/Assembly-CSharp/StoreUIManager.cs`中ToggleControlHintOverlay及其场景controlHintOverlay引用，沿原提示/本地化入口做仅触控模式文案适配，不修改原语言表key/条目。
+- 核心营业日已有有效touch-day-r1，无生产路径变化不需要重复跑完整一日。文字/网格独立复现分别为`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -TouchText -EvidenceDirectory '<新绝对目录>'`和同命令替换为`-TouchGrid`；旧结果不覆盖。
+- 热门/好评工坊离线内容、汉化与逐项开关尚未完成；P5双job workflow/IPA、IL2CPP/Metal与P6真机尚未执行。云端仍缺私有仓库/推送授权、额度与固定iOS镜像取得证据，真机仍缺设备/系统/安装工具。不触发旧workflow、不再次要求Unity Hub登录。
