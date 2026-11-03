@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "table",
+    "id": "POI_dumpingGround",
+    "entries": 3,
+    "sample": "fresh_scrap_pile"
+  },
+  {
+    "kind": "table",
+    "id": "junkTable",
+    "entries": 6,
+    "sample": "junk"
+  },
+  {
+    "kind": "table",
+    "id": "accessCardTable",
+    "entries": 5,
+    "sample": "ser_keycard"
+  },
+  {
+    "kind": "table",
+    "id": "allModuleTable",
+    "entries": 10,
+    "sample": "system_module_quality"
+  },
+  {
+    "kind": "table",
+    "id": "makeshiftWeaponTable",
+    "entries": 4,
+    "sample": "pipe_weapon"
+  },
+  {
+    "kind": "table",
+    "id": "materialTable",
+    "entries": 8,
+    "sample": "kotton_fabric"
+  },
+  {
+    "kind": "table",
+    "id": "householdTable",
+    "entries": 8,
+    "sample": "toilet_paper"
+  },
+  {
+    "kind": "table",
+    "id": "packedFoodTable",
+    "entries": 13,
+    "sample": "soda_red"
+  },
+  {
+    "kind": "table",
+    "id": "t1moduleTable",
+    "entries": 3,
+    "sample": "random_performance_module"
+  },
+  {
+    "kind": "table",
+    "id": "t2moduleTable",
+    "entries": 3,
+    "sample": "system_module_eco"
+  },
+  {
+    "kind": "table",
+    "id": "toolTable",
+    "entries": 6,
+    "sample": "welder"
+  },
+  {
+    "kind": "table",
+    "id": "medicalTable",
+    "entries": 8,
+    "sample": "smelling_salt"
+  },
+  {
+    "kind": "table",
+    "id": "dumpingGroundMedical",
+    "entries": 3,
+    "sample": "bandage_item"
+  },
+  {
+    "kind": "group",
+    "id": "dumpingGroundTG",
+    "entries": 9,
+    "sample": "junk"
+  },
+  {
+    "kind": "group",
+    "id": "dumpingGroundFreshTG",
+    "entries": 6,
+    "sample": "printer_plastic"
+  }
+]

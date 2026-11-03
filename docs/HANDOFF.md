@@ -423,3 +423,27 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 下一步仍为P4生产触点营业日、真实库存/面板双指、文本输入及更高dpi/宽iPad布局，之后离线工坊和P5/P6。下一条可执行调查是`OfflineBusinessDaySmoke.cs`的真实营业日流程：将现有回调驱动改成可选触点驱动，先接门铃/卷帘门、对话与交易，不改原回调模式已通过的合同。所有新失败保留证据，不能把r8基础输入通过标为P4完成。
 
 补充已确认：`touch-desktop-regression-r8/result.json`普通模式冷进程PID15884退出0；原day2档11库存及资金/日期/剧情/设置0差异，touchMode=false、touchBridgeRunning=false。当前没有运行中的构建或测试Player。
+
+## 2026-11-04 P4 原始触点完整营业日与自动保存冷重启（touch-day-r1）
+
+### 已确认
+
+- 扩展原OfflineBusinessDaySmoke为可选触点模式，保留原回调入口。触点模式的卷帘门/门铃/睡袋/交易平板走实际EventSystem射线；对话继续走工具条KeyBindHelper；移动物品只查询可用slot以决定目标，再通过TouchInputBridge→ItemMouseDragHandler真实拖放，不调用TryAccept/UncheckedAccept等写库存方法，也不主动RefreshCounterItem掩盖输入链缺口。
+- `docs/evidence/touch-day-r1/result.json`：第一进程PID25672与冷重启PID9732均exit0、0运行时错误。实际正常教程日完成：导师、卖家、两次买家，完整队列结束后关店/睡袋/营业结算。买入5物品95资金，卖出29和32；550→455→484→516，夜间电费5，第二天资金511。
+- 结束营业由真实UGUI按钮接收触点后自动保存；测试仅捕获期望值，没有补调用SaveGame。冷进程通过触点打开加载界面及点击slot12的真实加载按钮，11库存完整节点、日期、资金、剧情、设置0差异。
+- 已检查实际购买平板、营业结束、加载后夜间报告截图：中文文字与金额可见，4:3交易/结算按钮完整可点。重启时加载了原显示设置（截图1920×1080），不能将其说成重启也固定4:3。
+- 测试初始化关闭欢迎层、切换语言和关闭初始操作提示仍调用原回调；核心营业日的用户操作均是原始触点注入，不是硬件iPad输入。第一天没有出现可选对话分支，因此只证明此日的对话推进，不扩大为全部选择分支验收。
+- `windows-touch-day-build-r1.json`：808147268字节，27.176秒；原成功包保留在build/windows-smoke-touch-day-r1。本轮后续仅修改测试，生产输入实现仍为b37d233。
+
+### 可执行入口
+
+- 完整新游戏/营业日/冷重启：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -EvidenceDirectory '<新绝对目录>'`。
+- 复用有效营业日档：加`-ResumeLoad`。它使用独立touch-day-expected.json，不覆盖原business-day-expected.json。加载按槽位识别生产UI行，不依赖最近存档排序。
+- 平板手势测试：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -TouchPanels -EvidenceDirectory '<新绝对目录>'`。先核对原存档，再在不保存的卖家fixture中验证1440×1080和1728×1080的原平板缩放档位与双指平移。
+
+### 面板测试失败与最终结果
+
+- touch-panels-r1：测试以为StoreUIManager.CloseAllUI会关闭夜间报告；该方法实际只关Notebook/News/Negotiation，报告仍挡住世界平板。修为真实工具条Back关闭报告，不改游戏窗口规则。
+- touch-panels-r2：正文中心没有满足窗口目标的合并断言，原失败日志未细分遮挡与ScrollRect原因，不能认定为列表拦截。测试改在确实命中StoreUI且不属于ScrollRect的标题栏执行窗口手势，保留正文控件自己的语义。失败证据保留。
+- touch-panels-r3：fresh Player PID23628退出0、0运行时错误。1440×1080和1728×1080均通过真实世界平板打开、标题栏双指缩放（localScale 0.499375761→0.3745318，原缩放档位1→3→1）、平移（约-60,-20像素）和原关闭按钮。已检查两比例最终截图，平板、资金、中文和工具条可见。证据docs/evidence/touch-panels-r3/touch-panels/touch-panels.json及同目录PNG；windows-touch-day-build-r4.json为对应构建，构建退出0。测试卖家fixture没有加入售卖物品，空列表与禁用购买按钮是预期，不代表再次交易验收。
+

@@ -1,0 +1,9 @@
+{
+  "stage": "touch-panels",
+  "pid": 23628,
+  "exitCode": 0,
+  "completed": true,
+  "passed": true,
+  "runtimeStage": "touch-panels-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-panels-r3\\touch-panels"
+}

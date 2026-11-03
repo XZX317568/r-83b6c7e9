@@ -5,7 +5,9 @@ param(
     [switch]$ResumeLoad,
     [switch]$BusinessDay,
     [switch]$BargainLayout,
-    [switch]$TouchInput
+    [switch]$TouchInput,
+    [switch]$TouchBusinessDay,
+    [switch]$TouchPanels
 )
 $ErrorActionPreference = 'Stop'
 $Project = (Resolve-Path -LiteralPath $Project).Path
@@ -35,18 +37,30 @@ if ($BusinessDay) {
         @{ name='day-restart'; args=@('-port-smoke-load','-port-smoke-day'); expected='business-day-restart-verified' }
     )
 }
+if ($TouchBusinessDay) {
+    if ($TouchInput -or $BusinessDay -or $BargainLayout) { throw 'TouchBusinessDay is a separate production input run.' }
+    $TimeoutSeconds = [Math]::Max($TimeoutSeconds, 480)
+    $stages = @(
+        @{ name='touch-day'; args=@('-port-smoke-new-game','-port-smoke-touch-day','-port-touch-preview'); expected='touch-day-saved' },
+        @{ name='touch-day-restart'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-touch-preview'); expected='touch-day-restart-verified' }
+    )
+}
 if ($ResumeLoad) {
-    $expectedFiles = if ($BusinessDay) { @('business-day-expected.json') } else { @('save-latest-expected.json','save-history-expected.json') }
+    $expectedFiles = if ($TouchBusinessDay) { @('touch-day-expected.json') } elseif ($BusinessDay) { @('business-day-expected.json') } else { @('save-latest-expected.json','save-history-expected.json') }
     foreach ($name in $expectedFiles) {
         $path = Join-Path $runtime $name
         if (!(Test-Path -LiteralPath $path)) { throw "Missing previous fixture: $path" }
         Copy-Item -LiteralPath $path -Destination $evidence
     }
-    $stages = @($stages | Where-Object { $_.name -notin @('new-save','business-day') })
+    $stages = @($stages | Where-Object { $_.name -notin @('new-save','business-day','touch-day') })
 }
 if ($BargainLayout) {
     if (!$ResumeLoad -or !$BusinessDay) { throw 'BargainLayout requires BusinessDay and ResumeLoad to verify the existing isolated fixture first.' }
     $stages = @(@{ name='bargain-layout'; args=@('-port-smoke-load','-port-smoke-day','-port-smoke-bargain'); expected='bargain-layout-verified' })
+}
+if ($TouchPanels) {
+    if (!$ResumeLoad -or !$TouchBusinessDay) { throw 'TouchPanels requires TouchBusinessDay and ResumeLoad.' }
+    $stages = @(@{ name='touch-panels'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-smoke-touch-panels','-port-touch-preview'); expected='touch-panels-verified' })
 }
 foreach ($stage in $stages) {
     $dest = (New-Item -ItemType Directory -Path (Join-Path $evidence $stage.name)).FullName

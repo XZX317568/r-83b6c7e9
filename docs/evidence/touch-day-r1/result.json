@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "touch-day",
+    "pid": 25672,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "touch-day-saved",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-day-r1\\touch-day"
+  },
+  {
+    "stage": "touch-day-restart",
+    "pid": 9732,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "touch-day-restart-verified",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-day-r1\\touch-day-restart"
+  }
+]

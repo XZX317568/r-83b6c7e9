@@ -84,7 +84,13 @@ namespace ProbablyStolen.Port
 
         private IEnumerator NewGameFlow()
         {
-            bool touch = Environment.GetCommandLineArgs().Contains("-port-smoke-touch");
+            bool touchDay = Environment.GetCommandLineArgs().Contains("-port-smoke-touch-day");
+            bool touch = touchDay || Environment.GetCommandLineArgs().Contains("-port-smoke-touch");
+            if (touchDay)
+            {
+                Screen.SetResolution(1440, 1080, false);
+                yield return new WaitForSecondsRealtime(2);
+            }
             var menu = MainMenuUIController.Instance;
             if (menu == null) throw new Exception("Menu controller did not initialize");
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
@@ -137,17 +143,17 @@ namespace ProbablyStolen.Port
             if (StoreUIManager.Instance.controlHintOverlay.activeSelf) StoreUIManager.Instance.ToggleControlHintOverlay();
             yield return new WaitForSecondsRealtime(2);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "game-without-overlay.png"));
-            if (touch)
+            if (touch && !touchDay)
             {
                 stage = "touch-production";
                 yield return OfflineTouchSmoke.Game(output);
                 stage = "touch-production-verified";
             }
-            if (Environment.GetCommandLineArgs().Contains("-port-smoke-day"))
+            if (touchDay || Environment.GetCommandLineArgs().Contains("-port-smoke-day"))
             {
                 stage = "business-day";
-                yield return OfflineBusinessDaySmoke.Run(output);
-                stage = "business-day-saved";
+                yield return OfflineBusinessDaySmoke.Run(output, touchDay);
+                stage = touchDay ? "touch-day-saved" : "business-day-saved";
             }
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-save"))
             {
@@ -166,8 +172,9 @@ namespace ProbablyStolen.Port
 
         private IEnumerator LoadFlow(bool history)
         {
+            bool touchDay = Environment.GetCommandLineArgs().Contains("-port-smoke-touch-day");
             bool businessDay = Environment.GetCommandLineArgs().Contains("-port-smoke-day");
-            string name = businessDay ? "business-day-expected" : history ? "save-history-expected" : "save-latest-expected";
+            string name = touchDay ? "touch-day-expected" : businessDay ? "business-day-expected" : history ? "save-history-expected" : "save-latest-expected";
             var expected = JObject.Parse(File.ReadAllText(Path.Combine(output, name + ".json")));
             int slot = (int)expected["slot"];
             var menu = MainMenuUIController.Instance;
@@ -176,7 +183,8 @@ namespace ProbablyStolen.Port
             if (!slots.Contains(slot))
                 throw new Exception("Expected smoke slot is missing; refusing to load a different save");
             stage = "load-ui";
-            menu.OnLoadGameClick();
+            if (touchDay) yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("OnLoadGameClick"));
+            else menu.OnLoadGameClick();
             yield return new WaitForSecondsRealtime(2);
             var frame = FindObjectOfType<LoadGameFrame>();
             // The list is virtualized. Scroll the real view and read its bound slot
@@ -203,7 +211,8 @@ namespace ProbablyStolen.Port
             var button = buttons.Where(b => b.name == (history ? "Load" : "LoadLatest") && b.IsActive() && b.IsInteractable())
                 .OrderByDescending(b => b.transform.position.y).FirstOrDefault();
             if (button == null) throw new Exception("No interactable production load button");
-            button.onClick.Invoke();
+            if (touchDay) yield return OfflineTouchSmoke.Tap(button);
+            else button.onClick.Invoke();
             float deadline = Time.realtimeSinceStartup + 45;
             while (SceneManager.GetActiveScene().name != "InventoryScene" && Time.realtimeSinceStartup < deadline) yield return null;
             if (SceneManager.GetActiveScene().name != "InventoryScene") throw new Exception("Load UI did not enter game");
@@ -212,7 +221,13 @@ namespace ProbablyStolen.Port
             ValidateLoot();
             ScreenCapture.CaptureScreenshot(Path.Combine(output, history ? "loaded-history.png" : "loaded-latest.png"));
             yield return new WaitForSecondsRealtime(2);
-            stage = businessDay ? "business-day-restart-verified" : history ? "history-restart-verified" : "latest-restart-verified";
+            stage = touchDay ? "touch-day-restart-verified" : businessDay ? "business-day-restart-verified" : history ? "history-restart-verified" : "latest-restart-verified";
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-panels"))
+            {
+                stage = "touch-panels";
+                yield return OfflineTouchSmoke.Panels(output);
+                stage = "touch-panels-verified";
+            }
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-bargain"))
             {
                 stage = "bargain-layout";

@@ -29,16 +29,19 @@ namespace ProbablyStolen.Port
         }
         private static PortContact C(Vector2 point, TouchPhase phase, int id = 71) => new PortContact(id, point, phase);
         internal static Vector2 Center(RectTransform rect)
+            => RectPoint(rect, .5f, .5f);
+        private static Vector2 RectPoint(RectTransform rect, float x, float y)
         {
             var canvas = rect.GetComponentInParent<Canvas>().rootCanvas;
             return RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
-                rect.TransformPoint(rect.rect.center));
+                rect.TransformPoint(new Vector2(Mathf.Lerp(rect.rect.xMin, rect.rect.xMax, x), Mathf.Lerp(rect.rect.yMin, rect.rect.yMax, y))));
         }
-        internal static Button ButtonForMethod(string method)
+        internal static Button ButtonForMethod(string method, UnityEngine.Object target = null)
         {
             foreach (var button in UnityEngine.Object.FindObjectsOfType<Button>())
                 for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
-                    if (button.onClick.GetPersistentMethodName(i) == method) return button;
+                    if (button.onClick.GetPersistentMethodName(i) == method &&
+                        (target == null || button.onClick.GetPersistentTarget(i) == target)) return button;
             throw new Exception("No active production button for " + method);
         }
         internal static IEnumerator Tap(Button button)
@@ -59,7 +62,7 @@ namespace ProbablyStolen.Port
             checks.Add("production-UGUI-tap:" + name);
             yield return Frame();
         }
-        private static IEnumerator Toolbar(string name)
+        internal static IEnumerator Toolbar(string name)
         {
             var control = PortTouchControl.Controls.Single(c => c.name == "Touch " + name);
             var point = Center(control.transform as RectTransform);
@@ -80,16 +83,67 @@ namespace ProbablyStolen.Port
         private static Vector2 WorldControlPoint(Component target)
         {
             var renderer = target.GetComponentInChildren<Renderer>();
-            Require(renderer != null, "World control has no renderer: " + target.name);
+            var collider = target.GetComponent<Collider2D>();
+            Require(renderer != null || collider != null, "World control has no bounds: " + target.name);
+            var center = collider != null ? collider.bounds.center : renderer.bounds.center;
             var hits = new List<RaycastResult>();
+            var obstructions = new List<string>();
             foreach (var camera in Camera.allCameras)
             {
-                Vector2 point = camera.WorldToScreenPoint(renderer.bounds.center);
+                Vector2 point = camera.WorldToScreenPoint(center);
                 hits.Clear();
                 EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
                 if (hits.Count > 0 && hits[0].gameObject.GetComponentInParent(target.GetType()) == target) return point;
+                obstructions.Add(camera.name + "@" + point + ":" + (hits.Count > 0 ? hits[0].gameObject.name : "no hit"));
             }
-            throw new Exception("No unobstructed production raycast for " + target.name);
+            throw new Exception("No unobstructed production raycast for " + target.name + "; " + string.Join("; ", obstructions));
+        }
+        internal static IEnumerator WorldControl(Component target)
+        {
+            var point = WorldControlPoint(target);
+            yield return Frame(C(point, TouchPhase.Began));
+            var hold = target as IHoldClickable;
+            if (hold != null && hold.ShouldRequireHold())
+            {
+                float deadline = Time.unscaledTime + hold.HoldDuration + .1f;
+                while (Time.unscaledTime < deadline) yield return Frame(C(point, TouchPhase.Stationary));
+            }
+            yield return Frame(C(point, TouchPhase.Ended));
+            yield return Frame();
+            yield return Frame();
+        }
+        internal static IEnumerator DragItem(GameItem item, GameGridInventory target)
+        {
+            var element = item as GameItemElement;
+            Require(element != null, "Item has no production renderer");
+            var slot = target.TryFindOneValidInventorySlot(item);
+            Require(slot != null && slot.IsValid() && slot.targetItem == null && slot.itemGridShape != null,
+                "No vacant grid position for " + item.identifier);
+            var shape = slot.itemGridShape;
+            var canvas = target.rectTransform.GetComponentInParent<Canvas>().rootCanvas;
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            var world = target.rectTransform.TransformPoint(new Vector2(
+                (shape.minX + shape.globalWidth * .5f) * UISettings.current.gridSize,
+                -(shape.minY + shape.globalHeight * .5f) * UISettings.current.gridSize));
+            Vector2 destination = RectTransformUtility.WorldToScreenPoint(camera, world);
+            Vector2 source = Center(element.rotator.rectTransform);
+            Require(RenderHandler.RaycastElement<GameItemElement>(source) == element, "Source item obscured: " + item.identifier + " at " + source);
+            yield return Frame(C(source, TouchPhase.Began));
+            yield return Frame(C(source + new Vector2(25, 0), TouchPhase.Moved));
+            yield return Frame(C(source + new Vector2(30, 0), TouchPhase.Moved));
+            Require(ItemMouseDragHandler.current.IsDraggingItem, "Drag did not start: " + item.identifier);
+            Vector2 cursor = source + new Vector2(30, 0);
+            // Read the actual ghost's rendered center to preserve the grab offset.
+            for (int i = 0; i < 3; i++)
+            {
+                cursor += destination - Center(element.fakeRotator.rectTransform);
+                yield return Frame(C(cursor, TouchPhase.Moved));
+            }
+            yield return Frame(C(cursor, TouchPhase.Stationary));
+            yield return Frame(C(cursor, TouchPhase.Ended));
+            yield return Frame();
+            Require(item.parentInventory == target && !ItemMouseDragHandler.current.IsDraggingItem,
+                "Touch drop did not reach target: " + item.identifier + " cursor=" + cursor + " destination=" + destination);
         }
         private static bool PrivateFlag(object target, string name) => (bool)target.GetType().GetField(name,
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(target);
@@ -199,6 +253,78 @@ namespace ProbablyStolen.Port
             yield return Toolbar("Back");
             Require(!options.IsOpen, "Back binding did not close production options");
             checks.Add("toolbar-settings-two-finger-production-scroll-and-back");
+        }
+        private static IEnumerator Dual(Vector2 center, Vector2 pan, float pinch)
+        {
+            Vector2 left = center - new Vector2(60, 0), right = center + new Vector2(60, 0);
+            yield return Frame(C(left, TouchPhase.Began), C(right, TouchPhase.Began, 72));
+            for (int i = 1; i <= 4; i++)
+            {
+                float fraction = i / 4f;
+                yield return Frame(C(left + (pan - new Vector2(pinch / 2, 0)) * fraction, TouchPhase.Moved),
+                    C(right + (pan + new Vector2(pinch / 2, 0)) * fraction, TouchPhase.Moved, 72));
+                Require(!PortInput.GetMouseButton(0) && !PortInput.GetMouseButton(1), "Panel gesture generated mouse hold");
+            }
+            yield return Frame(C(left + pan - new Vector2(pinch / 2, 0), TouchPhase.Ended),
+                C(right + pan + new Vector2(pinch / 2, 0), TouchPhase.Ended, 72));
+            yield return Frame();
+        }
+        internal static IEnumerator Panels(string output)
+        {
+            OfflineSaveSmoke.RequireDomain();
+            var store = PlayerStore.Instance;
+            var oldClient = store.currentClientInstance;
+            // Unsaved UI fixture after the loaded save has been compared.
+            // The day-two report is a paper panel, not one of CloseAllUI's three
+            // named windows. Close it through the same Back action as the player.
+            yield return Toolbar("Back");
+            store.currentClientInstance = StoreClientInstance.CreateClientInstance(StoreClientListStory.CreateFoodSellerStory());
+            var report = new JArray();
+            try
+            {
+                foreach (var size in new[] { new Vector2Int(1440, 1080), new Vector2Int(1728, 1080) })
+                {
+                    Screen.SetResolution(size.x, size.y, false);
+                    yield return new WaitForSecondsRealtime(2);
+                    ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-panel-before-" + size.x + ".png"));
+                    yield return new WaitForSecondsRealtime(.2f);
+                    if (!NegociationUIManager.Instance.IsOpen) yield return WorldControl(UnityEngine.Object.FindObjectOfType<StoreTablet>());
+                    yield return new WaitForSecondsRealtime(.5f);
+                    var ui = NegociationUIManager.Instance.uiObject.GetComponent<StoreUI>();
+                    var panel = UnityEngine.Object.FindObjectOfType<NegotiationTabletFrame>().panel;
+                    Require(ui.zoomable && ui.GetComponent<UIDragHandler>() != null, "Production tablet is missing its panel controls");
+                    // The body owns a ScrollRect. Pinch/pan the actual title strip
+                    // rather than incorrectly asking the list to zoom its window.
+                    Vector2 center = RectPoint(panel, .35f, .98f);
+                    var hits = new List<RaycastResult>();
+                    EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = center }, hits);
+                    Require(hits.Count > 0 && hits[0].gameObject.GetComponentInParent<StoreUI>() == ui &&
+                        hits[0].gameObject.GetComponentInParent<ScrollRect>() == null, "Tablet title routes to another control: " +
+                        (hits.Count > 0 ? hits[0].gameObject.name : "no hit"));
+                    float initialScale = ui.transform.localScale.x;
+                    yield return Dual(center, Vector2.zero, -80);
+                    float smallScale = ui.transform.localScale.x;
+                    Require(smallScale < initialScale && store.storeUIZoomLevels[ui.identifier] == 3,
+                        "Pinch did not use original 0.75 zoom/save step");
+                    center = RectPoint(panel, .35f, .98f);
+                    yield return Dual(center, Vector2.zero, 80);
+                    Require(Mathf.Abs(ui.transform.localScale.x - initialScale) < .001f && store.storeUIZoomLevels[ui.identifier] == 1,
+                        "Spread did not restore original zoom step");
+                    Vector2 before = Center(panel);
+                    yield return Dual(RectPoint(panel, .35f, .98f), new Vector2(-60, -20), 0);
+                    Vector2 after = Center(panel);
+                    Require(after.x < before.x - 20 && after.y < before.y - 5, "Two-finger pan did not move production tablet");
+                    report.Add(new JObject { ["width"] = size.x, ["height"] = size.y,
+                        ["initialScale"] = initialScale, ["pinchedScale"] = smallScale,
+                        ["panX"] = after.x - before.x, ["panY"] = after.y - before.y,
+                        ["savedZoomLevel"] = store.storeUIZoomLevels[ui.identifier] });
+                    File.WriteAllText(Path.Combine(output, "touch-panels.json"), report.ToString());
+                    ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-panel-" + size.x + ".png"));
+                    yield return new WaitForSecondsRealtime(.5f);
+                    yield return Tap(UnityEngine.Object.FindObjectOfType<NegotiationTabletFrame>().closeButton);
+                }
+            }
+            finally { store.currentClientInstance = oldClient; TouchInputBridge.ResetState(); }
         }
         internal static IEnumerator Game(string output)
         {
