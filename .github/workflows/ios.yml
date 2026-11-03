@@ -1,4 +1,5 @@
 name: iPad private build
+run-name: iPad ${{ inputs.mode }} · ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
