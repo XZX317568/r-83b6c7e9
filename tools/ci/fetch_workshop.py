@@ -11,9 +11,22 @@ APP_ID = 4348910
 USER_AGENT = "ProbablyStolenPersonalPort/1.0 (public workshop inventory)"
 
 
-def ordered_ids(html):
-    # Steam repeats links for each preview/title. Keep the official page order.
-    return list(dict.fromkeys(re.findall(r"(?:sharedfiles/)?filedetails/\?id=([0-9]+)", html)))
+def browse_items(html, sort):
+    # Read the exact browse query, not links from recommendations or navigation.
+    match = re.search(r'<script[^>]*id="valve-ssr-data"[^>]*>(.*?)</script>', html, re.S)
+    if not match:
+        raise RuntimeError("Missing official Workshop SSR data; inspect saved HTML")
+    page = json.loads(match.group(1))
+    queries = json.loads(page["renderContext"]["queryData"])["queries"]
+    matches = [query["state"]["data"] for query in queries
+               if len(query.get("queryKey", [])) >= 2
+               and query["queryKey"][0] == "workshop_browse"
+               and query["queryKey"][1].get("appid") == APP_ID
+               and query["queryKey"][1].get("browse_sort") == sort
+               and query["queryKey"][1].get("page") == 1]
+    if len(matches) != 1 or matches[0].get("eresult") != 1 or not matches[0].get("results"):
+        raise RuntimeError("Missing or ambiguous official browse results")
+    return matches[0]["results"]
 
 
 def request(url, data=None):
@@ -49,10 +62,12 @@ def collect(output):
             url = "https://steamcommunity.com/workshop/browse/?" + query
             html = request(url)
             (output / (label + ".html")).write_text(html, encoding="utf-8")
-            ids = ordered_ids(html)
-            if not ids:
-                raise RuntimeError("No item IDs found in official " + label + " page; inspect saved HTML")
-            report["lists"].append({"label": label, "url": url, "publishedFileIds": ids})
+            items = browse_items(html, sort)
+            ids = [str(item["publishedfileid"]) for item in items]
+            report["lists"].append({"label": label, "url": url, "publishedFileIds": ids,
+                "ratings": [{"id": str(item["publishedfileid"]), "rank": i + 1,
+                             "stars": item.get("star_rating"), "totalVotes": item.get("total_votes")}
+                            for i, item in enumerate(items)]})
         ids = list(dict.fromkeys(id_ for listing in report["lists"] for id_ in listing["publishedFileIds"]))
         body = {"itemcount": len(ids), **{"publishedfileids[%d]" % i: id_ for i, id_ in enumerate(ids)}}
         payload = json.loads(request("https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/",

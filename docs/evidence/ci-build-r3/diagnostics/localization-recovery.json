@@ -1,0 +1,1239 @@
+{
+    "collections": 14,
+    "locales": 11,
+    "tables": 154,
+    "inventory": [
+        {
+            "collection": "ClientName",
+            "locale": "de",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "9e62bb1f7a12b5244b9b20664aed2d18",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "en",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "17fd40c34c8c4b7419e5a04ed7cbe492",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "es",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "2ad78619cb3d5c14c865fcec1e39829b",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "fr",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "5d7eff2ebb9ceb744ad27e8a3828b1ce",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "it",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "4ffb8e970bbe9384b99ae542f13e9cd0",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "ja",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "f035a0b60e3e4e549a699cdb5108c36c",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "ko",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "079ecaa54c5cd2a438b2c9b2c4afed13",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "pl",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "111a9d272b184674ea979925025a86b3",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "ptBR",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "8f702eb3d12281b459433d3502097104",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "ru",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "02cb5afbd22c2474e8636fe099d80f3f",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "ClientName",
+            "locale": "zh",
+            "sharedGuid": "d4e8a77185edad245b52ef9f623c4fb6",
+            "assetGuid": "caf71a9319f96114081ca1d161c1e7cc",
+            "entries": 191,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "de",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "5e41a1065067e034b825723166021494",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "en",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "9bebd27550c554749925afb080d4666b",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "es",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "e4ae7087413071c45a4a2f1435151964",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "fr",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "81709da4f6df59d4987c53c5568a0ebb",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "it",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "feefad7954ba67e409694ffefebbfa96",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "ja",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "ae61047201c532a40acbe0988703269d",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "ko",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "715152a7f151e564fae1d97c412ddcfe",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "pl",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "2eb0aa0ca487de04bbb401bc1c751824",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "ptBR",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "3f99593e51700074684a356e5789c5dc",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "ru",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "3ffe2ce2df4157a45861d8da40efbcc6",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Dialogue",
+            "locale": "zh",
+            "sharedGuid": "07725c4f101d3ad4fb95b402af695f02",
+            "assetGuid": "5b0a1f244a27969418b30fdbf0191f60",
+            "entries": 2448,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "de",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "af141df04805f404fa9263018c272e4b",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "en",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "3f897cb6669a23e46ad33555248aff44",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "es",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "f034c6b44dafe9241a810772e49b63ab",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "fr",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "ff27b0f727ceafd46ad8e85cd771c8b7",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "it",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "4ad6fb76b0e53fe4f99dfb5b3b4ec7a5",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "ja",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "65fd701c740cb8b47a7acad3559f4ccf",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "ko",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "3fd8acc57f7887f4fa03223cde6b4291",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "pl",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "827cbd14940437841a365202b0df1dd7",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "ptBR",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "b0f8b137142f42c4d8783230a165f6f2",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "ru",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "f519d1b97d036624ab40ab1837f7d953",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Hint",
+            "locale": "zh",
+            "sharedGuid": "214c9de5fc65f374b9b1554f71b1db55",
+            "assetGuid": "00826a7502b2f044bb66097158d40b52",
+            "entries": 34,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "de",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "4fab63af811b1be48b699cb576f632e7",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "en",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "e39ecf849b2de524fbab9d29a0aec792",
+            "entries": 12,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "es",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "cb2957342f27373478a472682f0925c4",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "fr",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "b7d861b2e77f0c343aca844bbc669bfa",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "it",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "30dae012e1aa028428407ad69a61b22d",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "ja",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "3b39bb8a7dc6a8843bdc3b7e6d8250b2",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "ko",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "7d6a278e6b10ccf4eaa0e0cf9ec124bb",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "pl",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "1e0a876315bb4864485ec403135ba050",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "ptBR",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "704dbe17884716844be1f20f50f18a4f",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "ru",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "d7bc5a265fe417044866bd377fc7d7af",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Interactable",
+            "locale": "zh",
+            "sharedGuid": "93fc43ec783557b4086801c3fab1fafc",
+            "assetGuid": "ad1e0072b0f3e6542ada55fc7e0c8762",
+            "entries": 11,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "de",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "4934a46c24ae9f34094dd8acbc089688",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "en",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "910645aac8805514592b4af6b5a32f98",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "es",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "e4be8b8967e42be459d57f46e40689c9",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "fr",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "6dcc8c02b478a3948b7a660a0d5ffee1",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "it",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "ee0932167822d7644a0bb37b4c8f9e5c",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "ja",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "0123b5e532d903d4b8786fc498caf86f",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "ko",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "502d89e2c83388d4493b84b54a295282",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "pl",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "f7bdff7423858a549a77b111b3e1159f",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "ptBR",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "fe8de4e3707bfac4e8b4d493683a1029",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "ru",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "50620edef64d67342bf185ab358c05a1",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Item",
+            "locale": "zh",
+            "sharedGuid": "216477c064e2e5749b32947f7b40a919",
+            "assetGuid": "9d68394310cb689419aabae52e365f65",
+            "entries": 974,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "de",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "d437f9e2fb2362c4092efe33ac425fee",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "en",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "594d6d8a237c94a4ab97f14f9f2525ad",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "es",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "a399d989c0f00fe49b95b33f28d41520",
+            "entries": 158,
+            "smartEntries": 1
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "fr",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "26fca45fe6b651244bad734e073c742c",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "it",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "66671403a3405d748bb8cfab21e528f0",
+            "entries": 2,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "ja",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "0c041aba051389f4da2f74271c91bcdb",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "ko",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "29d71f833726cce489bf6dd027c5073c",
+            "entries": 2,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "pl",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "a82ecf3d03aa2ad4f8cbe315d09aebd1",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "ptBR",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "8fe87a4e8d2631f4ab67d104a592c710",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "ru",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "3b330672575f4344eab174980f3c151f",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "MainMenu",
+            "locale": "zh",
+            "sharedGuid": "24240f2be6c8b6d47bff53b69918bf4b",
+            "assetGuid": "4c19572657fe17c4d853415e6c3e7aea",
+            "entries": 158,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "de",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "2dbdec2db92005042b75d3f0367d2001",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "en",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "887370dae1dad7843be9b70e396f64d2",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "es",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "6eb3fe4c2f219494b9dc952d016c7d20",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "fr",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "4576162ab75ddfe4497b62ca5a6a1678",
+            "entries": 1559,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "it",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "5ee600c60b7e6a0418af1bffb2254a90",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "ja",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "cb08440b9b51c854eb3f6251166a8a17",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "ko",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "76560b05fdabeb94981887eb2cadbe92",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "pl",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "516b0569155aeed448d9d6194957308c",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "ptBR",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "8916d173b16e0134d82fdc2efe7698ec",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "ru",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "56a0789819af6a74daeab5c382363387",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Mechanic",
+            "locale": "zh",
+            "sharedGuid": "332905d6768305f478dc6952f9f0ac7c",
+            "assetGuid": "785cb06f67a1d344987563a597fe8355",
+            "entries": 1562,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "de",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "99eb340cdb4cf6f4a89fe2f02b53dd48",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "en",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "0bece505faa92c14a9bce1a130a19705",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "es",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "4d4151245feed3e45a7e0a58d2d278ef",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "fr",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "b2a2650f8f04a8f4faa4907f054d45cc",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "it",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "0f32536042fc63d41ad591b08e3eb8ca",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "ja",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "1b7812c9633b8d04f9d80bc351d30f36",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "ko",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "519bdb9052d89114cb5bfd524652b732",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "pl",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "a743930e16875e748a1969f46643234b",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "ptBR",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "931d886cbd7616a46a2af2b783a655f6",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "ru",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "e1dfcfdb4da059e43a46eba29b277ea7",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NetworkUpgrade",
+            "locale": "zh",
+            "sharedGuid": "91c54b3ad804e624eaf631a413f9be0b",
+            "assetGuid": "b9370bffb6175e543a25a37e555edd86",
+            "entries": 115,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "de",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "7069f8342a805f146959ba97a4d670fd",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "en",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "0d2c83bbc7db26e448758f2e25e4a970",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "es",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "4e46e128fefc9fe43aab63b6006f6d22",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "fr",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "9f7cdc6b76d0e7d4482e687abb4a8047",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "it",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "ce0602a257d5ea04cb1f2785677b6846",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "ja",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "40548a6b550c59844a5b54cd467885ff",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "ko",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "40c3685373e14204982ed69cd807e4aa",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "pl",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "ce4332ec58757fd4aa2945030ee1ed9a",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "ptBR",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "155ef458435c5ef4e8aa6b0d62ec9e00",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "ru",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "b280f3aceff06c740bb006fb83774a9a",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "NewGame",
+            "locale": "zh",
+            "sharedGuid": "b0b38759848d236458ed2d4dd4d829bc",
+            "assetGuid": "09dbabc2fcb851548a2c79a2307ece79",
+            "entries": 77,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "de",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "2633573496b28cb478f50690d59651ea",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "en",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "0b2fcd5adb624e348bf1c467ee41a8cc",
+            "entries": 104,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "es",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "a0ae40ce36ca04d4fa2fd67402b5d752",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "fr",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "6bc63b3ccb3ff1c4e9269ce237ee92c7",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "it",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "b530fb2d014361649a175f374eca5434",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "ja",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "36e1478f71a5b2d479e09a81527c5901",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "ko",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "793f9929e0519b545a7712cd15f558a8",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "pl",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "cd3ce0f68a1cd4d448f8b9fe656247e2",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "ptBR",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "acceccde8bd29504797e131087c9d6c9",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "ru",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "9b049113f2ed9114c9be1bbafbf84233",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PerkTable",
+            "locale": "zh",
+            "sharedGuid": "90931c9e8308ea948981fef95a5fa7eb",
+            "assetGuid": "396cbd92f3ce3774bb3649178836da2a",
+            "entries": 103,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "de",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "8e37b414b47b72f46be3a6357838ebf7",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "en",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "f2ce38054a870ea46b2f9df39b521e12",
+            "entries": 82,
+            "smartEntries": 1
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "es",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "75f88c81252033a4bb4830c08f8f81e2",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "fr",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "9651c046d6e45f542abc55aa587e60c0",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "it",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "3823ec47acc1e3a46b43c96ce12b78a4",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "ja",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "49415ef07174ffe46a33dd9c19b31163",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "ko",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "56503c535dc2ac44dace641fcc9556af",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "pl",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "9bb9cd114693259498cb6b2fa7c0f8ae",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "ptBR",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "09b7574b161df114e8985faaa7979c6a",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "ru",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "8ac005bdfa2045446a11f9758813158a",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "PhoneDialogue",
+            "locale": "zh",
+            "sharedGuid": "66a9bddb98cef014eb6a833108c418a3",
+            "assetGuid": "d714f36ebb86d5642b61ce1848010d21",
+            "entries": 82,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "de",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "91aa7738cc9d73d419d99a59f1beb8ab",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "en",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "6fad4d676a7795c44a31821259ac2fb3",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "es",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "5844a377913183240bdf25cbc2e5beca",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "fr",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "c055c06698ae8bd46803deb89a4aed40",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "it",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "00c61551c3a40374fb18b7a8bdb00d21",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "ja",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "3d5095f34cfaed34c85eea05d6abd785",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "ko",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "c44fc4e5fbaf73f448834039263dd52a",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "pl",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "41de2b21176b9c74bae3bd8070f07536",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "ptBR",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "dc4ec621f4c9fb644988d4207bddcf03",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "ru",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "434e2c45340ba8c4e9dad9b0716f4a58",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "RepPerkTable",
+            "locale": "zh",
+            "sharedGuid": "1f325f4dfd14e6145bd45206cda287d0",
+            "assetGuid": "ad3b0a33b82a02d4491c4b849f98484d",
+            "entries": 141,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "de",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "04543772617dfb54eab696795577fc50",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "en",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "7943033a2f478554086df7471e50b196",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "es",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "c65598f9870f85446a5c07455ce1e846",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "fr",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "bf2c3f874598fdd4bab6d671a46cc68e",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "it",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "cd581f9c6d873f944b9c65f65fd36bd4",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "ja",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "3f5138d2ba523c441b0b7817cf5f8ca8",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "ko",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "9a5ee926deb6b3b4a8deb3ec6ed39faf",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "pl",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "377129a8df303bd4b984de4a1b24a869",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "ptBR",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "69f02c2e226d2bc438626936d00b9f28",
+            "entries": 0,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "ru",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "7164459546047194fb144efb2026b3b8",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "Tutorial",
+            "locale": "zh",
+            "sharedGuid": "86c36667b2e65ec4bbff38821dbacde4",
+            "assetGuid": "662ffc4d3582f8d4ea556eaa356b7cb7",
+            "entries": 26,
+            "smartEntries": 0
+        },
+        {
+            "collection": "UI",
+            "locale": "de",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "7a3fcc7507debce4d903340bc6251320",
+            "entries": 774,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "en",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "143ba2e3936b77d45b562d26c1171f77",
+            "entries": 774,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "es",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "fcf8bf4686316f7488665bca6f985143",
+            "entries": 774,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "fr",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "76b232374210ef04aa1bcc723c8630a9",
+            "entries": 774,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "it",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "3ed77f7eacd47d44095c62c88cc02ecc",
+            "entries": 1,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "ja",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "1218a85d6f63d3f46ba67a6acef23609",
+            "entries": 774,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "ko",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "94bbdd497b17a004586be8be64e21c76",
+            "entries": 1,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "pl",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "7a27a4d158c9a5a4fa361daa9b4ab37b",
+            "entries": 774,
+            "smartEntries": 0
+        },
+        {
+            "collection": "UI",
+            "locale": "ptBR",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "eb543d941293fa742b00c6abc0a7d007",
+            "entries": 1,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "ru",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "9c2875f6c54ae284998e0074e4c8ea22",
+            "entries": 774,
+            "smartEntries": 1
+        },
+        {
+            "collection": "UI",
+            "locale": "zh",
+            "sharedGuid": "c3f8e2fa01044e94e82ca0e98dc40850",
+            "assetGuid": "97018fd0a27beb24f9211feccc8a7008",
+            "entries": 774,
+            "smartEntries": 1
+        }
+    ]
+}

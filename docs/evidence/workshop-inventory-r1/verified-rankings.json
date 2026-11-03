@@ -1,0 +1,550 @@
+{
+  "source": "Saved official valve-ssr-data workshop_browse query, exact app/sort/page, matched to r1 inventory IDs",
+  "retrievedAt": "2026-11-03T23:00:49.951873+00:00",
+  "rankings": {
+    "popular-90-days": [
+      {
+        "publishedfileid": "3829206666",
+        "title": "智能仓库排列｜同类成排，比原版更整齐更快 | Smart Inventory Arrange",
+        "star_rating": 5,
+        "total_votes": 439,
+        "subscriptions": 133499,
+        "lifetime_subscriptions": 136391,
+        "rank": 1
+      },
+      {
+        "publishedfileid": "3829053332",
+        "title": "声望增加显示(Reputation Pop)",
+        "star_rating": 5,
+        "total_votes": 282,
+        "subscriptions": 99133,
+        "lifetime_subscriptions": 100486,
+        "rank": 2
+      },
+      {
+        "publishedfileid": "3831162516",
+        "title": "Announce the Transaction",
+        "star_rating": 5,
+        "total_votes": 441,
+        "subscriptions": 35518,
+        "lifetime_subscriptions": 37042,
+        "rank": 3
+      },
+      {
+        "publishedfileid": "3828938065",
+        "title": "客户需求高亮 Client Demand Highlight",
+        "star_rating": 5,
+        "total_votes": 431,
+        "subscriptions": 142401,
+        "lifetime_subscriptions": 145874,
+        "rank": 4
+      },
+      {
+        "publishedfileid": "3829957165",
+        "title": "Pen's QoL Tweaks",
+        "star_rating": 5,
+        "total_votes": 322,
+        "subscriptions": 17296,
+        "lifetime_subscriptions": 17838,
+        "rank": 5
+      },
+      {
+        "publishedfileid": "3829409725",
+        "title": "Pen's Pipette",
+        "star_rating": 5,
+        "total_votes": 407,
+        "subscriptions": 23765,
+        "lifetime_subscriptions": 25134,
+        "rank": 6
+      },
+      {
+        "publishedfileid": "3829360413",
+        "title": "Purchase Stay Counter",
+        "star_rating": 5,
+        "total_votes": 274,
+        "subscriptions": 47912,
+        "lifetime_subscriptions": 49407,
+        "rank": 7
+      },
+      {
+        "publishedfileid": "3828913695",
+        "title": "公司增强 CorpPresence（请先设置 / Check Settings First）",
+        "star_rating": 5,
+        "total_votes": 293,
+        "subscriptions": 36887,
+        "lifetime_subscriptions": 38876,
+        "rank": 8
+      },
+      {
+        "publishedfileid": "3829267478",
+        "title": "议价面板移动到左侧 / Bargain Panel On The Left",
+        "star_rating": 5,
+        "total_votes": 270,
+        "subscriptions": 61310,
+        "lifetime_subscriptions": 63338,
+        "rank": 9
+      },
+      {
+        "publishedfileid": "3828925546",
+        "title": "Pen’s Self-Learning Machine",
+        "star_rating": 5,
+        "total_votes": 648,
+        "subscriptions": 40353,
+        "lifetime_subscriptions": 43286,
+        "rank": 10
+      },
+      {
+        "publishedfileid": "3829019153",
+        "title": "事件显示在卷帘门 Shutter Events",
+        "star_rating": 5,
+        "total_votes": 336,
+        "subscriptions": 112058,
+        "lifetime_subscriptions": 114702,
+        "rank": 11
+      },
+      {
+        "publishedfileid": "3828868413",
+        "title": "Item Details / 物品详情",
+        "star_rating": 5,
+        "total_votes": 625,
+        "subscriptions": 125172,
+        "lifetime_subscriptions": 133378,
+        "rank": 12
+      },
+      {
+        "publishedfileid": "3829730904",
+        "title": "酿酒拓展 | Brewing Expansion",
+        "star_rating": 5,
+        "total_votes": 390,
+        "subscriptions": 35132,
+        "lifetime_subscriptions": 36917,
+        "rank": 13
+      },
+      {
+        "publishedfileid": "3829418556",
+        "title": "WaterTower 水塔（集中供水·可购买机器）",
+        "star_rating": 4,
+        "total_votes": 112,
+        "subscriptions": 20415,
+        "lifetime_subscriptions": 23536,
+        "rank": 14
+      },
+      {
+        "publishedfileid": "3828921912",
+        "title": "鉴定助手（Appraisal Assistant）",
+        "star_rating": 5,
+        "total_votes": 773,
+        "subscriptions": 144266,
+        "lifetime_subscriptions": 153482,
+        "rank": 15
+      },
+      {
+        "publishedfileid": "3828878417",
+        "title": "更好的水商操作体验 | Better Water Trading",
+        "star_rating": 4,
+        "total_votes": 129,
+        "subscriptions": 36215,
+        "lifetime_subscriptions": 38990,
+        "rank": 16
+      },
+      {
+        "publishedfileid": "3829946713",
+        "title": "灾变日 Disaster Day",
+        "star_rating": 4,
+        "total_votes": 82,
+        "subscriptions": 4700,
+        "lifetime_subscriptions": 4814,
+        "rank": 17
+      },
+      {
+        "publishedfileid": "3829304074",
+        "title": "AutoStorage - 自动整理",
+        "star_rating": 4,
+        "total_votes": 74,
+        "subscriptions": 12446,
+        "lifetime_subscriptions": 14147,
+        "rank": 18
+      },
+      {
+        "publishedfileid": "3829353625",
+        "title": "鉴定单自动丢弃 Appraisal Slip to Trash",
+        "star_rating": 4,
+        "total_votes": 128,
+        "subscriptions": 34963,
+        "lifetime_subscriptions": 37059,
+        "rank": 19
+      },
+      {
+        "publishedfileid": "3828909239",
+        "title": "深空串门：可能是联机的 | Probably Multiplayer",
+        "star_rating": 5,
+        "total_votes": 425,
+        "subscriptions": 30724,
+        "lifetime_subscriptions": 32925,
+        "rank": 20
+      },
+      {
+        "publishedfileid": "3829413447",
+        "title": "PC expansion",
+        "star_rating": 4,
+        "total_votes": 117,
+        "subscriptions": 7097,
+        "lifetime_subscriptions": 8984,
+        "rank": 21
+      },
+      {
+        "publishedfileid": "3828893950",
+        "title": "DangpuPlus｜智能选货·一键鉴定·估价·需求高亮·自动换电池·养殖面板 全能合集 All-in-One QoL",
+        "star_rating": 4,
+        "total_votes": 103,
+        "subscriptions": 8844,
+        "lifetime_subscriptions": 10549,
+        "rank": 22
+      },
+      {
+        "publishedfileid": "3828910575",
+        "title": "熟练度系统 / Proficiency System",
+        "star_rating": 4,
+        "total_votes": 154,
+        "subscriptions": 14669,
+        "lifetime_subscriptions": 16223,
+        "rank": 23
+      },
+      {
+        "publishedfileid": "3830874694",
+        "title": "更合理的广告牌 / Proper Signboards",
+        "star_rating": 4,
+        "total_votes": 93,
+        "subscriptions": 12856,
+        "lifetime_subscriptions": 13418,
+        "rank": 24
+      },
+      {
+        "publishedfileid": "3829223778",
+        "title": "幸运特性增强 / Lucky Perk Plus",
+        "star_rating": 4,
+        "total_votes": 93,
+        "subscriptions": 23461,
+        "lifetime_subscriptions": 24143,
+        "rank": 25
+      },
+      {
+        "publishedfileid": "3832840208",
+        "title": "香烟拓展 | Tobacco Expansion",
+        "star_rating": 4,
+        "total_votes": 58,
+        "subscriptions": 3709,
+        "lifetime_subscriptions": 3849,
+        "rank": 26
+      },
+      {
+        "publishedfileid": "3830960657",
+        "title": "Desk Companions · A Little Company at the Counter",
+        "star_rating": 4,
+        "total_votes": 55,
+        "subscriptions": 3035,
+        "lifetime_subscriptions": 3578,
+        "rank": 27
+      },
+      {
+        "publishedfileid": "3829058693",
+        "title": "刮刮乐彩票一键刮开 QuickScratch",
+        "star_rating": 4,
+        "total_votes": 62,
+        "subscriptions": 11644,
+        "lifetime_subscriptions": 13049,
+        "rank": 28
+      },
+      {
+        "publishedfileid": "3828870935",
+        "title": "自由初始特性 / Free Starting Perks",
+        "star_rating": 4,
+        "total_votes": 173,
+        "subscriptions": 46499,
+        "lifetime_subscriptions": 50522,
+        "rank": 29
+      },
+      {
+        "publishedfileid": "3830523891",
+        "title": "小窝后厨经营 / XIAOWO-KitchenBusiness",
+        "star_rating": 4,
+        "total_votes": 58,
+        "subscriptions": 6080,
+        "lifetime_subscriptions": 6928,
+        "rank": 30
+      }
+    ],
+    "toprated-all-time": [
+      {
+        "publishedfileid": "3828921912",
+        "title": "鉴定助手（Appraisal Assistant）",
+        "star_rating": 5,
+        "total_votes": 773,
+        "subscriptions": 144266,
+        "lifetime_subscriptions": 153482,
+        "rank": 1
+      },
+      {
+        "publishedfileid": "3828925546",
+        "title": "Pen’s Self-Learning Machine",
+        "star_rating": 5,
+        "total_votes": 648,
+        "subscriptions": 40353,
+        "lifetime_subscriptions": 43286,
+        "rank": 2
+      },
+      {
+        "publishedfileid": "3828868413",
+        "title": "Item Details / 物品详情",
+        "star_rating": 5,
+        "total_votes": 625,
+        "subscriptions": 125172,
+        "lifetime_subscriptions": 133378,
+        "rank": 3
+      },
+      {
+        "publishedfileid": "3829206666",
+        "title": "智能仓库排列｜同类成排，比原版更整齐更快 | Smart Inventory Arrange",
+        "star_rating": 5,
+        "total_votes": 439,
+        "subscriptions": 133499,
+        "lifetime_subscriptions": 136391,
+        "rank": 4
+      },
+      {
+        "publishedfileid": "3828938065",
+        "title": "客户需求高亮 Client Demand Highlight",
+        "star_rating": 5,
+        "total_votes": 431,
+        "subscriptions": 142401,
+        "lifetime_subscriptions": 145874,
+        "rank": 5
+      },
+      {
+        "publishedfileid": "3831162516",
+        "title": "Announce the Transaction",
+        "star_rating": 5,
+        "total_votes": 441,
+        "subscriptions": 35518,
+        "lifetime_subscriptions": 37042,
+        "rank": 6
+      },
+      {
+        "publishedfileid": "3829409725",
+        "title": "Pen's Pipette",
+        "star_rating": 5,
+        "total_votes": 407,
+        "subscriptions": 23765,
+        "lifetime_subscriptions": 25134,
+        "rank": 7
+      },
+      {
+        "publishedfileid": "3829730904",
+        "title": "酿酒拓展 | Brewing Expansion",
+        "star_rating": 5,
+        "total_votes": 390,
+        "subscriptions": 35132,
+        "lifetime_subscriptions": 36917,
+        "rank": 8
+      },
+      {
+        "publishedfileid": "3828909239",
+        "title": "深空串门：可能是联机的 | Probably Multiplayer",
+        "star_rating": 5,
+        "total_votes": 425,
+        "subscriptions": 30724,
+        "lifetime_subscriptions": 32925,
+        "rank": 9
+      },
+      {
+        "publishedfileid": "3829019153",
+        "title": "事件显示在卷帘门 Shutter Events",
+        "star_rating": 5,
+        "total_votes": 336,
+        "subscriptions": 112058,
+        "lifetime_subscriptions": 114702,
+        "rank": 10
+      },
+      {
+        "publishedfileid": "3829957165",
+        "title": "Pen's QoL Tweaks",
+        "star_rating": 5,
+        "total_votes": 322,
+        "subscriptions": 17296,
+        "lifetime_subscriptions": 17838,
+        "rank": 11
+      },
+      {
+        "publishedfileid": "3829360413",
+        "title": "Purchase Stay Counter",
+        "star_rating": 5,
+        "total_votes": 274,
+        "subscriptions": 47912,
+        "lifetime_subscriptions": 49407,
+        "rank": 12
+      },
+      {
+        "publishedfileid": "3829053332",
+        "title": "声望增加显示(Reputation Pop)",
+        "star_rating": 5,
+        "total_votes": 282,
+        "subscriptions": 99133,
+        "lifetime_subscriptions": 100486,
+        "rank": 13
+      },
+      {
+        "publishedfileid": "3828913695",
+        "title": "公司增强 CorpPresence（请先设置 / Check Settings First）",
+        "star_rating": 5,
+        "total_votes": 293,
+        "subscriptions": 36887,
+        "lifetime_subscriptions": 38876,
+        "rank": 14
+      },
+      {
+        "publishedfileid": "3829267478",
+        "title": "议价面板移动到左侧 / Bargain Panel On The Left",
+        "star_rating": 5,
+        "total_votes": 270,
+        "subscriptions": 61310,
+        "lifetime_subscriptions": 63338,
+        "rank": 15
+      },
+      {
+        "publishedfileid": "3828949943",
+        "title": "小窝特性扩展 / XIAOWO-TradePerks",
+        "star_rating": 5,
+        "total_votes": 315,
+        "subscriptions": 37565,
+        "lifetime_subscriptions": 39650,
+        "rank": 16
+      },
+      {
+        "publishedfileid": "3829248318",
+        "title": "[海餐翻譯] 正體中文在地化精校模組！",
+        "star_rating": 4,
+        "total_votes": 272,
+        "subscriptions": 6734,
+        "lifetime_subscriptions": 7235,
+        "rank": 17
+      },
+      {
+        "publishedfileid": "3829696854",
+        "title": "少女当铺 / Maiden’s Pawnshop",
+        "star_rating": 4,
+        "total_votes": 172,
+        "subscriptions": 16635,
+        "lifetime_subscriptions": 18118,
+        "rank": 18
+      },
+      {
+        "publishedfileid": "3828870935",
+        "title": "自由初始特性 / Free Starting Perks",
+        "star_rating": 4,
+        "total_votes": 173,
+        "subscriptions": 46499,
+        "lifetime_subscriptions": 50522,
+        "rank": 19
+      },
+      {
+        "publishedfileid": "3829060860",
+        "title": "Bai She's All Original Characters Feminized / 白蛇的全角色娘化",
+        "star_rating": 4,
+        "total_votes": 218,
+        "subscriptions": 18092,
+        "lifetime_subscriptions": 22314,
+        "rank": 20
+      },
+      {
+        "publishedfileid": "3828909380",
+        "title": "Traditional Chinese Translation",
+        "star_rating": 4,
+        "total_votes": 113,
+        "subscriptions": 7411,
+        "lifetime_subscriptions": 8115,
+        "rank": 21
+      },
+      {
+        "publishedfileid": "3828878417",
+        "title": "更好的水商操作体验 | Better Water Trading",
+        "star_rating": 4,
+        "total_votes": 129,
+        "subscriptions": 36215,
+        "lifetime_subscriptions": 38990,
+        "rank": 22
+      },
+      {
+        "publishedfileid": "3828910575",
+        "title": "熟练度系统 / Proficiency System",
+        "star_rating": 4,
+        "total_votes": 154,
+        "subscriptions": 14669,
+        "lifetime_subscriptions": 16223,
+        "rank": 23
+      },
+      {
+        "publishedfileid": "3831837821",
+        "title": "淫色深空：可能是触手",
+        "star_rating": 4,
+        "total_votes": 152,
+        "subscriptions": 5417,
+        "lifetime_subscriptions": 6170,
+        "rank": 24
+      },
+      {
+        "publishedfileid": "3829353625",
+        "title": "鉴定单自动丢弃 Appraisal Slip to Trash",
+        "star_rating": 4,
+        "total_votes": 128,
+        "subscriptions": 34963,
+        "lifetime_subscriptions": 37059,
+        "rank": 25
+      },
+      {
+        "publishedfileid": "3829418556",
+        "title": "WaterTower 水塔（集中供水·可购买机器）",
+        "star_rating": 4,
+        "total_votes": 112,
+        "subscriptions": 20415,
+        "lifetime_subscriptions": 23536,
+        "rank": 26
+      },
+      {
+        "publishedfileid": "3829413447",
+        "title": "PC expansion",
+        "star_rating": 4,
+        "total_votes": 117,
+        "subscriptions": 7097,
+        "lifetime_subscriptions": 8984,
+        "rank": 27
+      },
+      {
+        "publishedfileid": "3828893950",
+        "title": "DangpuPlus｜智能选货·一键鉴定·估价·需求高亮·自动换电池·养殖面板 全能合集 All-in-One QoL",
+        "star_rating": 4,
+        "total_votes": 103,
+        "subscriptions": 8844,
+        "lifetime_subscriptions": 10549,
+        "rank": 28
+      },
+      {
+        "publishedfileid": "3830874694",
+        "title": "更合理的广告牌 / Proper Signboards",
+        "star_rating": 4,
+        "total_votes": 93,
+        "subscriptions": 12856,
+        "lifetime_subscriptions": 13418,
+        "rank": 29
+      },
+      {
+        "publishedfileid": "3829223778",
+        "title": "幸运特性增强 / Lucky Perk Plus",
+        "star_rating": 4,
+        "total_votes": 93,
+        "subscriptions": 23461,
+        "lifetime_subscriptions": 24143,
+        "rank": 30
+      }
+    ]
+  }
+}

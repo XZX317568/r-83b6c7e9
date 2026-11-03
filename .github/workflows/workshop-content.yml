@@ -1,0 +1,39 @@
+name: Obtain public Workshop candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  obtain:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - name: Install runtime for Valve's official SteamCMD
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lib32gcc-s1
+      - name: Obtain official client and try anonymous public download
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          mkdir -p steamcmd evidence
+          curl --fail --location --connect-timeout 15 --max-time 120 \
+            https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \
+            -o steamcmd/installer.tar.gz
+          tar -xzf steamcmd/installer.tar.gz -C steamcmd
+          # No user credentials; no mod DLLs or scripts are executed.
+          # First establish whether the most-subscribed selected item permits
+          # official anonymous acquisition before attempting the rest.
+          cd steamcmd
+          ./steamcmd.sh +login anonymous +workshop_download_item 4348910 3828921912 validate +quit 2>&1 | tee ../evidence/steamcmd.log
+          test -d steamapps/workshop/content/4348910/3828921912
+          find steamapps/workshop/content/4348910/3828921912 -type f -printf '%P\t%s bytes\n' > ../evidence/files.txt
+          test -s ../evidence/files.txt
+          tar -czf ../evidence/appraisal-assistant-3828921912.tar.gz -C steamapps/workshop/content/4348910 3828921912
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: workshop-content-${{ github.run_number }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 1

@@ -1,0 +1,14 @@
+{
+    "unity": "2021.3.45f2",
+    "target": "iOS",
+    "result": "Succeeded",
+    "output": "build/ios/UnityProject",
+    "company": "Questing Goose Studio",
+    "product": "Probably Stolen",
+    "scriptingBackend": "IL2CPP",
+    "bundleVersion": "0.46.0",
+    "buildNumber": "4",
+    "bytes": 1088679155,
+    "seconds": 741.0508265,
+    "offline": true
+}

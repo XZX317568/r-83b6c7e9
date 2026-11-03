@@ -1,0 +1,263 @@
+{
+  "appId": 4348910,
+  "retrievedAt": "2026-11-03T23:00:49.951873+00:00",
+  "source": "Official Steam Workshop browse order and public file details",
+  "contentDownloaded": false,
+  "lists": [
+    {
+      "label": "popular-90-days",
+      "url": "https://steamcommunity.com/workshop/browse/?appid=4348910&browsesort=trend&actualsort=trend&section=readytouseitems&days=90&p=1&numperpage=30&l=english",
+      "publishedFileIds": [
+        "3829206666",
+        "3829053332",
+        "3831162516",
+        "3828938065",
+        "3829957165",
+        "3829409725",
+        "3829360413",
+        "3828913695",
+        "3829267478",
+        "3828925546",
+        "3829019153",
+        "3828868413",
+        "3829730904",
+        "3829418556",
+        "3828921912",
+        "3828878417",
+        "3829946713",
+        "3829304074",
+        "3829353625",
+        "3828909239",
+        "3829413447",
+        "3828893950",
+        "3828910575",
+        "3830874694",
+        "3829223778",
+        "3832840208",
+        "3830960657",
+        "3829058693",
+        "3828870935",
+        "3830523891"
+      ]
+    },
+    {
+      "label": "toprated-all-time",
+      "url": "https://steamcommunity.com/workshop/browse/?appid=4348910&browsesort=toprated&actualsort=toprated&section=readytouseitems&days=-1&p=1&numperpage=30&l=english",
+      "publishedFileIds": [
+        "3828921912",
+        "3828925546",
+        "3828868413",
+        "3829206666",
+        "3828938065",
+        "3831162516",
+        "3829409725",
+        "3829730904",
+        "3828909239",
+        "3829019153",
+        "3829957165",
+        "3829360413",
+        "3829053332",
+        "3828913695",
+        "3829267478",
+        "3828949943",
+        "3829248318",
+        "3829696854",
+        "3828870935",
+        "3829060860",
+        "3828909380",
+        "3828878417",
+        "3828910575",
+        "3831837821",
+        "3829353625",
+        "3829418556",
+        "3829413447",
+        "3828893950",
+        "3830874694",
+        "3829223778"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "3829206666",
+      "title": "智能仓库排列｜同类成排，比原版更整齐更快 | Smart Inventory Arrange",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829206666"
+    },
+    {
+      "id": "3829053332",
+      "title": "声望增加显示(Reputation Pop)",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829053332"
+    },
+    {
+      "id": "3831162516",
+      "title": "Announce the Transaction",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3831162516"
+    },
+    {
+      "id": "3828938065",
+      "title": "客户需求高亮 Client Demand Highlight",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828938065"
+    },
+    {
+      "id": "3829957165",
+      "title": "Pen's QoL Tweaks",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829957165"
+    },
+    {
+      "id": "3829409725",
+      "title": "Pen's Pipette",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829409725"
+    },
+    {
+      "id": "3829360413",
+      "title": "Purchase Stay Counter",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829360413"
+    },
+    {
+      "id": "3828913695",
+      "title": "公司增强 CorpPresence（请先设置 / Check Settings First）",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828913695"
+    },
+    {
+      "id": "3829267478",
+      "title": "议价面板移动到左侧 / Bargain Panel On The Left",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829267478"
+    },
+    {
+      "id": "3828925546",
+      "title": "Pen’s Self-Learning Machine",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828925546"
+    },
+    {
+      "id": "3829019153",
+      "title": "事件显示在卷帘门 Shutter Events",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829019153"
+    },
+    {
+      "id": "3828868413",
+      "title": "Item Details / 物品详情",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828868413"
+    },
+    {
+      "id": "3829730904",
+      "title": "酿酒拓展 | Brewing Expansion",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829730904"
+    },
+    {
+      "id": "3829418556",
+      "title": "WaterTower 水塔（集中供水·可购买机器）",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829418556"
+    },
+    {
+      "id": "3828921912",
+      "title": "鉴定助手（Appraisal Assistant）",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828921912"
+    },
+    {
+      "id": "3828878417",
+      "title": "更好的水商操作体验 | Better Water Trading",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828878417"
+    },
+    {
+      "id": "3829946713",
+      "title": "灾变日 Disaster Day",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829946713"
+    },
+    {
+      "id": "3829304074",
+      "title": "AutoStorage - 自动整理",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829304074"
+    },
+    {
+      "id": "3829353625",
+      "title": "鉴定单自动丢弃 Appraisal Slip to Trash",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829353625"
+    },
+    {
+      "id": "3828909239",
+      "title": "深空串门：可能是联机的 | Probably Multiplayer",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828909239"
+    },
+    {
+      "id": "3829413447",
+      "title": "PC expansion",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829413447"
+    },
+    {
+      "id": "3828893950",
+      "title": "DangpuPlus｜智能选货·一键鉴定·估价·需求高亮·自动换电池·养殖面板 全能合集 All-in-One QoL",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828893950"
+    },
+    {
+      "id": "3828910575",
+      "title": "熟练度系统 / Proficiency System",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828910575"
+    },
+    {
+      "id": "3830874694",
+      "title": "更合理的广告牌 / Proper Signboards",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3830874694"
+    },
+    {
+      "id": "3829223778",
+      "title": "幸运特性增强 / Lucky Perk Plus",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829223778"
+    },
+    {
+      "id": "3832840208",
+      "title": "香烟拓展 | Tobacco Expansion",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3832840208"
+    },
+    {
+      "id": "3830960657",
+      "title": "Desk Companions · A Little Company at the Counter",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3830960657"
+    },
+    {
+      "id": "3829058693",
+      "title": "刮刮乐彩票一键刮开 QuickScratch",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829058693"
+    },
+    {
+      "id": "3828870935",
+      "title": "自由初始特性 / Free Starting Perks",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828870935"
+    },
+    {
+      "id": "3830523891",
+      "title": "小窝后厨经营 / XIAOWO-KitchenBusiness",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3830523891"
+    },
+    {
+      "id": "3828949943",
+      "title": "小窝特性扩展 / XIAOWO-TradePerks",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828949943"
+    },
+    {
+      "id": "3829248318",
+      "title": "[海餐翻譯] 正體中文在地化精校模組！",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829248318"
+    },
+    {
+      "id": "3829696854",
+      "title": "少女当铺 / Maiden’s Pawnshop",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829696854"
+    },
+    {
+      "id": "3829060860",
+      "title": "Bai She's All Original Characters Feminized / 白蛇的全角色娘化",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3829060860"
+    },
+    {
+      "id": "3828909380",
+      "title": "Traditional Chinese Translation",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828909380"
+    },
+    {
+      "id": "3831837821",
+      "title": "淫色深空：可能是触手",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3831837821"
+    }
+  ],
+  "result": "collected; content and iOS compatibility not assessed"
+}

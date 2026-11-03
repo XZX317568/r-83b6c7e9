@@ -1,0 +1,13 @@
+{
+  "passed": [
+    "tap-separated-down-up",
+    "long-press-no-left-click",
+    "logical-drag-origin-and-end-order",
+    "fast-swipe-down-move-up",
+    "rapid-second-tap-retained",
+    "dual-cancels-and-blocks-remaining-finger",
+    "focus-and-touch-cancel-clear-held-state",
+    "explicit-left-hold-confirm-cancel-and-rapid-start"
+  ],
+  "productionPlayerVerified": false
+}

@@ -1,15 +1,22 @@
+import json
 import unittest
 import fetch_workshop as workshop
 
 
 class WorkshopInventoryTests(unittest.TestCase):
-    def test_repeated_preview_links_preserve_browse_order(self):
-        self.assertEqual(workshop.ordered_ids('<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=123">'
-            '<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=123&x=1">'
-            '<a href="filedetails/?id=7">'), ["123", "7"])
+    def test_only_the_exact_browse_query_defines_rank(self):
+        items = [{"publishedfileid": "123", "star_rating": 5, "total_votes": 7}]
+        query = {"queryKey": ["workshop_browse", {"appid": workshop.APP_ID, "browse_sort": "toprated", "page": 1}],
+                 "state": {"data": {"eresult": 1, "results": items}}}
+        page = {"renderContext": {"queryData": json.dumps({"queries": [query]})}}
+        html = '<a href="filedetails/?id=999">recommendation</a><script id="valve-ssr-data">' + json.dumps(page) + '</script>'
+        self.assertEqual(workshop.browse_items(html, "toprated"), items)
+        with self.assertRaises(RuntimeError):
+            workshop.browse_items(html, "trend")
 
     def test_login_or_empty_page_does_not_invent_candidates(self):
-        self.assertEqual(workshop.ordered_ids('<a href="/login/home">Sign in</a>'), [])
+        with self.assertRaises(RuntimeError):
+            workshop.browse_items('<a href="/login/home">Sign in</a>', "trend")
 
     def test_details_must_cover_same_game_and_complete_inventory(self):
         valid = {"publishedfileid": "123", "consumer_app_id": workshop.APP_ID, "result": 1}
