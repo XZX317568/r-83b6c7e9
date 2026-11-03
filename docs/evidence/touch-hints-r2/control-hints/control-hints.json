@@ -1,0 +1,114 @@
+[
+  {
+    "locale": "zh",
+    "key": "tuto_right_click",
+    "touch": true,
+    "original": "右键点击物品以显示交互菜单",
+    "displayed": "长按物品，打开操作菜单"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_double_click",
+    "touch": true,
+    "original": "也可以双击物品进行交互",
+    "displayed": "也可连点两次与物品互动"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_transfer",
+    "touch": true,
+    "original": "使用 CTRL + 点击 快速转移物品",
+    "displayed": "在“操作”中选择转移目标，再轻点物品"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_buy",
+    "touch": true,
+    "original": "Ctrl+点击，或拖拽你想要购买的物品，将其移至谈判柜台",
+    "displayed": "把要买入的物品拖到交易台"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_sell",
+    "touch": true,
+    "original": "Ctrl+点击，或拖拽你想要出售的物品，将其移至谈判柜台",
+    "displayed": "把要卖出的物品拖到交易台"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_advance_dialog",
+    "touch": true,
+    "original": "准备好后，按空格键推进对话",
+    "displayed": "轻点顶部“继续”推进对话"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_drag_select",
+    "touch": true,
+    "original": "按住鼠标左键拖动，即可框选多个物品。",
+    "displayed": "从库存空白处拖动，框选多个物品"
+  },
+  {
+    "locale": "zh",
+    "key": "tuto_sort_menu",
+    "touch": true,
+    "original": "右键点击物品栏中的空槽位，即可打开排序菜单。",
+    "displayed": "长按库存空格，打开排序菜单"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_right_click",
+    "touch": true,
+    "original": "Right Click on an item to display the Interact Menu",
+    "displayed": "Hold an item to open its action menu"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_double_click",
+    "touch": true,
+    "original": "You can also double click to Interact with an item",
+    "displayed": "You can also double-tap to interact with an item"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_transfer",
+    "touch": true,
+    "original": "Quick Transfer an item using CTRL + Click",
+    "displayed": "Choose a quick-transfer target in Actions, then tap the item"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_buy",
+    "touch": true,
+    "original": "Ctrl-Click or Drag the item you wish to BUY to move it to the Negotiation Counter",
+    "displayed": "Drag the item you want to BUY onto the counter"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_sell",
+    "touch": true,
+    "original": "Ctrl-Click or Drag the item you wish to SELL to move it to the Negotiation Counter",
+    "displayed": "Drag the item you want to SELL onto the counter"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_advance_dialog",
+    "touch": true,
+    "original": "Press Space to advance dialogue when ready",
+    "displayed": "Tap Continue at the top to advance dialogue"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_drag_select",
+    "touch": true,
+    "original": "Hold the left mouse button and drag to select multiple items.",
+    "displayed": "Drag from an empty inventory area to select multiple items"
+  },
+  {
+    "locale": "en",
+    "key": "tuto_sort_menu",
+    "touch": true,
+    "original": "Right-click an empty inventory slot to open the sorting menu.",
+    "displayed": "Hold an empty inventory slot to open the sorting menu"
+  }
+]

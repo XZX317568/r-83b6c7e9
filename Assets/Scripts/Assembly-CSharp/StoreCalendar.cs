@@ -23,7 +23,10 @@ public class StoreCalendar : TooltipInterface, IClickable
 	{
 	}
 
-	private void Update()
+	// Locale selection can change in a coroutine after Update. Refresh before
+	// canvas rendering so ChangeFontOnly never renders yesterday's language
+	// with the newly selected font for one frame.
+	private void LateUpdate()
 	{
 		if (!(dayTMP == null))
 		{

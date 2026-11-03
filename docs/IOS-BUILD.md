@@ -247,3 +247,12 @@ Editor 不因自身平台自动劫持鼠标。双指与工具按钮的多触点�
 
 此项通过触点打开真实存档重命名，向TMP输入框投递中英文键盘字符事件，再由工具条取消/完成，最后恢复测试存档原名并加载核对进度。它不会验证iPad原生软键盘或中文输入法组合；这两项留在真机验收。
 原库存控件双指滚动回归：将上面的`-TouchText`改为`-TouchGrid`。它在核对存档后，打开游戏原物品选择窗口并使用未保存的100个独立物品fixture，检查正反滚动、无误点击/拖动、物品编码不变及返回取消。该测试不改变背包规则，也不保存fixture。
+
+触屏提示回归：
+
+```powershell
+& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -ControlHints -EvidenceDirectory '<新的绝对证据目录>'
+& ./tools/Test-OfflinePlayer.ps1 -BusinessDay -ResumeLoad -ControlHints -EvidenceDirectory '<另一个新的绝对证据目录>'
+```
+
+触屏模式的原操作提示层显示六行手势指南，教程不再要求Ctrl/鼠标/空格键；工具条返回可关闭它。普通模式仍使用原键鼠提示，语言表和剧情数据不变。测试覆盖真实教程组件、中英文切换、同帧日历文字/字体以及1440×1080和1728×1080提示布局；它不替代双击、框选或硬件触屏操作验收。

@@ -33,7 +33,7 @@ public class TMPLocalizer : MonoBehaviour
 			tooltipContainer = GetComponent<TooltipContainer>();
 			localizeStringEvent.OnUpdateString.AddListener((string localizedText) =>
 			{
-				tooltipContainer.content = localizedText + postfix;
+				tooltipContainer.content = ProbablyStolen.Port.PortTouchCopy.Localized(localizeStringEvent.StringReference, localizedText) + postfix;
 			});
 			return;
 		}
@@ -51,7 +51,7 @@ public class TMPLocalizer : MonoBehaviour
 			{
 				// Localization can complete asynchronously. Change the font with the
 				// translated text, not while the previous language is still visible.
-				textMeshPro.text = localizedText + postfix;
+				textMeshPro.text = ProbablyStolen.Port.PortTouchCopy.Localized(localizeStringEvent.StringReference, localizedText) + postfix;
 				ApplyFont(LocalizationSettings.SelectedLocale);
 			});
 		}

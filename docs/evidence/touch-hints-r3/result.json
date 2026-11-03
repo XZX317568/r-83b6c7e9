@@ -1,0 +1,9 @@
+{
+  "stage": "control-hints",
+  "pid": 27012,
+  "exitCode": 0,
+  "completed": true,
+  "passed": true,
+  "runtimeStage": "control-hints-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-hints-r3\\control-hints"
+}

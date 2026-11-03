@@ -35,7 +35,7 @@ public class LocHelper
 		}
 		if (text != null)
 		{
-			return text;
+			return ProbablyStolen.Port.PortTouchCopy.Text(table, key, text);
 		}
 		string text2 = LocalizationSettings.StringDatabase.GetTable(table)?.GetEntry(key)?.Value;
 		Debug.LogError("<color=orange>[LocHelper] LOCALIZATION FORMAT FAILED: " + table + " / " + key + " " + $"(locale {GetCurrentLocaleCode()}, {((arguments != null) ? arguments.Length : 0)} argument(s)).</color> " + "Showing the raw entry text instead. Check the entry's plural/choose syntax against docs/localization-plurals.md.");

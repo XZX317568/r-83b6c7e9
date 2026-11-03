@@ -1,0 +1,25 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "control-hints",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 5,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "Exception: Reentering the Update method is not allowed.  This can happen when calling WaitForCompletion on an operation while inside of a callback.\nUnityEngine.ResourceManagement.ResourceManager.Update (System.Single unscaledDeltaTime) (at <76305ca0d1394e48a4626b73e4618e89>:0)\nUnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1[TObject].WaitForCompletion () (at <76305ca0d1394e48a4626b73e4618e89>:0)\nUnityEngine.Localization.Settings.LocalizedDatabase`2[TTable,TEntry].GetTable (UnityEngine.Localization.Tables.TableReference tableReference, UnityEngine.Localization.Locale locale) (at <e572c273f50b46b8897dab8e28670eb3>:0)\nProbablyStolen.Port.PortTouchCopy.Localized (UnityEngine.Localization.LocalizedString reference, System.String original) (at <8945f9a8fa2e455a9958b24592ca1e7c>:0)\nTMPLocalizer.<Awake>b__8_1 (System.String localizedText) (at <8945f9a8fa2e455a9958b24592ca1e7c>:0)\nUnityEngine.Events.InvokableCall`1[T1].Invoke (T1 args0) (at <37d484f4070f4518bfa99fa57b7a2871>:0)\nUnityEngine.Events.UnityEvent`1[T0].Invoke (T0 arg0) (at <37d484f4070f4518bfa99fa57b7a2871>:0)\nUnityEngine.Localization.Components.LocalizeStringEvent.UpdateString (System.String value) (at <e572c273f50b46b8897dab8e28670eb3>:0)\nUnityEngine.Localization.LocalizedString.InvokeChangeHandler (System.String value) (at <e572c273f50b46b8897dab8e28670eb3>:0)\nUnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)\nDelegateList`1:Invoke(AsyncOperationHandle`1)\nUnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)\nDelegateList`1:Invoke(AsyncOperationHandle`1)\nUnityEngine.Localization.Settings.LocalizedDatabase`2:GetTable(TableReference, Locale)\nProbablyStolen.Port.PortTouchCopy:Localized(LocalizedString, String)\nTMPLocalizer:<Awake>b__8_1(String)\nUnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)\nDelegateList`1:Invoke(AsyncOperationHandle`1)\nUnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)\nDelegateList`1:Invoke(AsyncOperationHandle`1)\nUnityEngine.Localization.Operations.LoadTableOperation`2:TableLoaded(AsyncOperationHandle`1)\nDelegateList`1:Invoke(AsyncOperationHandle`1)\nUnityEngine.AsyncOperation:InvokeCompletionEvent()\n",
+        "System.Exception: Touch smoke: Touch guide overflows at 1440/zh\r\n  at ProbablyStolen.Port.OfflineTouchSmoke.Require (System.Boolean value, System.String message) [0x0000e] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 \r\n  at ProbablyStolen.Port.OfflineTouchSmoke+<Hints>d__22.MoveNext () [0x005ca] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}

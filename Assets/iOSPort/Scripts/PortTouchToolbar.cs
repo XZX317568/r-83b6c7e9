@@ -30,6 +30,7 @@ namespace ProbablyStolen.Port
         private bool dragging;
         private bool typing;
         private bool quantity;
+        private StoreUIManager hintOwner;
         private Rect safe;
         private float scale;
         private bool dirty = true;
@@ -38,6 +39,11 @@ namespace ProbablyStolen.Port
         {
             if (!PortInput.TouchMode || CustomUIManager.Instance == null || FontLoader.Instance == null) return;
             if (canvas == null) Build();
+            if (StoreUIManager.Instance != null && hintOwner != StoreUIManager.Instance)
+            {
+                hintOwner = StoreUIManager.Instance;
+                hintOwner.controlHintOverlay.AddComponent<PortTouchHints>();
+            }
             // A quick-transfer binding stays held through the tapped item's Up frame.
             if (transferKey != KeyCode.None && (PortInput.Cancelled || (releaseTransferFrame >= 0 && Time.frameCount > releaseTransferFrame)))
             { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; releaseTransferFrame = -1; dirty = true; }
@@ -155,6 +161,8 @@ namespace ProbablyStolen.Port
             if (StoreUIManager.IsAnyTyping()) { FinishText(true); return; }
             if (expanded) { expanded = false; dirty = true; return; }
             if (transferKey != KeyCode.None) { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; dirty = true; return; }
+            if (StoreUIManager.Instance != null && StoreUIManager.Instance.controlHintOverlay.activeSelf)
+            { StoreUIManager.Instance.ToggleControlHintOverlay(); return; }
             // Escape is the original reserved back contract; optional alternate binding remains unchanged.
             PortInput.PulseKey(KeyCode.Escape);
         }

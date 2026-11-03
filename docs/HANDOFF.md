@@ -24,7 +24,7 @@
 | P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
-| P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本取消/完成、真实列表/库存及平板双指已确认（Windows注入触点） | 对话选择分支、剩余动作入口/触控提示、高dpi、iPad键盘及硬件触屏 |
+| P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本取消/完成、真实列表/库存及平板双指已确认（Windows注入触点） | 对话选择分支、剩余动作入口、高dpi、iPad键盘及硬件触屏 |
 | P5 CI / IPA | 未执行 | Actions 成功运行链接、IPA 检查 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
@@ -467,3 +467,13 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - P4余项：真实对话选择分支、剩余操作面板功能、触控提示文案、高dpi与更宽比例，iPad原生软键盘/IME与硬件触屏。下一条本地调查：读取`Assets/Scripts/Assembly-CSharp/StoreUIManager.cs`中ToggleControlHintOverlay及其场景controlHintOverlay引用，沿原提示/本地化入口做仅触控模式文案适配，不修改原语言表key/条目。
 - 核心营业日已有有效touch-day-r1，无生产路径变化不需要重复跑完整一日。文字/网格独立复现分别为`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -TouchText -EvidenceDirectory '<新绝对目录>'`和同命令替换为`-TouchGrid`；旧结果不覆盖。
 - 热门/好评工坊离线内容、汉化与逐项开关尚未完成；P5双job workflow/IPA、IL2CPP/Metal与P6真机尚未执行。云端仍缺私有仓库/推送授权、额度与固定iOS镜像取得证据，真机仍缺设备/系统/安装工具。不触发旧workflow、不再次要求Unity Hub登录。
+
+## 2026-11-04 P4 触屏提示与语言切换回归（hints-r3）
+
+- 新增PortTouchHints：复用原操作提示背景/字体/布局，触控模式显示6行触屏指南；8个原教程提示通过TMPLocalizer/LocHelper显示轻点、长按、拖动和工具条操作。原表、key、条目ID与剧情状态不变，普通桌面继续显示原快捷键提示。工具条返回可关闭原提示层。
+- r1未通过：Localization完成回调内同步GetTable造成WaitForCompletion重入；改用已核对SharedTableData GUID与条目ID，不在回调加载表。中文指南曾溢出，精简为6行并保持28字号。r2触控通过，但桌面语言切换触发rentTMP缺字；StoreCalendar在Update刷新文字，而协程切语言后ChangeFontOnly先切换字体，旧中文会以英文字体渲染一帧。改为LateUpdate刷新日历，增加同帧实际日历文字/字体断言。
+- r3已确认：Unity构建exit0（808170988字节、26.316秒）；普通Player PID21384与触屏Player PID27012均exit0/errorCount0，无缺字告警。两种模式各核验8条真实教程的中英文显示；原LocalizedString取值仍为原文。中英文×1440/1728共8张真实提示截图已检查，修正指南标题压背景上边线，文字无溢出、关闭入口可用。报告：desktop-hints-r3、touch-hints-r3；构建和校验：windows-touch-hints-build-r3.json、unity-project-validation-touch-hints-r3.json。
+- 该测试先加载并核对现有营业日档，之后只测未保存的显示/路由；不能据此宣布双击、多选框选、iPad硬件触屏已通过。r1/r2失败证据保留，完整Unity日志仅保存在../work/unity-touch-hints-build-r1/r2/r3.log，不提交。
+- 复现命令：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -ControlHints -EvidenceDirectory '<新绝对路径>'`；普通模式改用`-BusinessDay`。
+- 工坊实际AppID为4348910（ModWorkshop/SteamManager）。官方热门浏览URL：`https://steamcommunity.com/workshop/browse/?appid=4348910&browsesort=trend&section=readytouseitems&days=90&actualsort=trend&p=1`。现有Playwright访问22.7秒后ERR_CONNECTION_TIMED_OUT；agent-browser CLI不在PATH。未取得排名证据、未选定/下载模组，不创建空开关冒充完成。此网络问题只阻塞选品。
+- 下一步：P4真实对话分支（含禁用项）、剩余动作与高dpi；云端仍待私有仓库推送授权/额度，目标iPad信息仍待提供。本机登录无需再次处理。

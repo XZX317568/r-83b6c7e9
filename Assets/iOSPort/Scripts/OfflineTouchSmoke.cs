@@ -8,6 +8,8 @@ using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization.Components;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace ProbablyStolen.Port
@@ -428,6 +430,83 @@ namespace ProbablyStolen.Port
                 overlay.HideChooseItem();
                 foreach (var item in items) item.Destroy();
                 TouchInputBridge.ResetState();
+            }
+        }
+        internal static IEnumerator Hints(string output, bool touch)
+        {
+            OfflineSaveSmoke.RequireDomain();
+            if (touch) yield return Toolbar("Back");
+            else StoreUIManager.Instance.ResolveEscape();
+            var manager = StoreUIManager.Instance;
+            var tutorial = TutorialUIManager.Instance;
+            tutorial.CloseAllTutorial();
+            var roots = new[] { tutorial.tutorial3, tutorial.tutorialDoubleClick, tutorial.tutorialQuickTransfer,
+                tutorial.tutorialBuyDrag, tutorial.tutorialSellDrag, tutorial.tutorialAdvanceDialog,
+                tutorial.tutorialMultiSelect, tutorial.tutorialSortMenu };
+            var expected = new HashSet<string> { "tuto_right_click", "tuto_double_click", "tuto_transfer", "tuto_buy",
+                "tuto_sell", "tuto_advance_dialog", "tuto_drag_select", "tuto_sort_menu" };
+            var report = new JArray();
+            foreach (var language in new[] { "zh", "en" })
+            {
+                LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(language);
+                yield return new WaitForEndOfFrame();
+                var calendar = UnityEngine.Object.FindObjectOfType<StoreCalendar>();
+                Require(calendar != null, "Production calendar is missing");
+                string day = LocHelper.GetLocalizedMechanic("mech_calendar_day", StoreStation.Instance.dayCounter, calendar.GetDayOfWeek());
+                Require(calendar.dayTMP.text.StartsWith(day, StringComparison.Ordinal), "Calendar retained previous-language text at render time");
+                Require(calendar.dayTMP.font == FontLoader.Instance.GetFontByRole(FontLoader.FontRole.Tektur, LocalizationSettings.SelectedLocale), "Calendar font does not match locale");
+                yield return new WaitForSecondsRealtime(1);
+                var seen = new HashSet<string>();
+                foreach (var root in roots)
+                {
+                    root.SetActive(true);
+                    yield return new WaitForSecondsRealtime(.3f);
+                    foreach (var localizer in root.GetComponentsInChildren<LocalizeStringEvent>())
+                    {
+                        var table = LocalizationSettings.StringDatabase.GetTable(localizer.StringReference.TableReference);
+                        var entry = table.GetEntryFromReference(localizer.StringReference.TableEntryReference);
+                        if (table.TableCollectionName != "Tutorial" || !expected.Contains(entry.Key)) continue;
+                        var text = localizer.GetComponent<TextMeshProUGUI>();
+                        Require(text != null, "Tutorial has no actual TMP label");
+                        string original = localizer.StringReference.GetLocalizedString();
+                        string displayed = text.text;
+                        Require(displayed == (touch ? PortTouchCopy.Text("Tutorial", entry.Key, original) : original), "Tutorial localizer bypassed mode-specific text: " + entry.Key);
+                        if (touch) Require(!System.Text.RegularExpressions.Regex.IsMatch(displayed, "(?i)ctrl|space|mouse|right.click|右键|鼠标|空格键"), "Tutorial still asks for keyboard/mouse: " + entry.Key);
+                        seen.Add(entry.Key);
+                        report.Add(new JObject { ["locale"] = language, ["key"] = entry.Key, ["touch"] = touch, ["original"] = original, ["displayed"] = displayed });
+                    }
+                    root.SetActive(false);
+                }
+                Require(seen.SetEquals(expected), "Not all eight production tutorial labels were exercised: " + string.Join(",", seen));
+                foreach (var width in new[] { 1440, 1728 })
+                {
+                    Screen.SetResolution(width, 1080, false);
+                    yield return new WaitForSecondsRealtime(1);
+                    if (touch)
+                    {
+                        yield return Toolbar("Actions");
+                        yield return Toolbar("Controls");
+                        yield return Toolbar("Actions");
+                    }
+                    else manager.ToggleControlHintOverlay();
+                    yield return new WaitForSecondsRealtime(.3f);
+                    Require(manager.controlHintOverlay.activeInHierarchy, "Controls did not open real overlay");
+                    var guide = manager.controlHintOverlay.transform.Find("Shortcut/Touch guide");
+                    ScreenCapture.CaptureScreenshot(Path.Combine(output, "hints-" + language + "-" + width + ".png"));
+                    yield return new WaitForSecondsRealtime(.3f);
+                    Require((guide != null) == touch, "Desktop guide was replaced or touch guide is missing");
+                    if (touch)
+                    {
+                        var text = guide.GetComponent<TextMeshProUGUI>(); text.ForceMeshUpdate();
+                        Require(!text.isTextOverflowing, "Touch guide overflows at " + width + "/" + language +
+                            " preferred=" + text.preferredHeight + " rect=" + text.rectTransform.rect + " lines=" + text.textInfo.lineCount);
+                        Require(manager.controlHintOverlay.transform.Find("Shortcut/TransferInv").gameObject.activeSelf == false, "Old shortcut icons remain visible");
+                    }
+                    if (touch) yield return Toolbar("Back");
+                    else manager.ToggleControlHintOverlay();
+                    Require(!manager.controlHintOverlay.activeSelf, "Back did not close original overlay");
+                }
+                File.WriteAllText(Path.Combine(output, "control-hints.json"), report.ToString());
             }
         }
         internal static IEnumerator Game(string output)

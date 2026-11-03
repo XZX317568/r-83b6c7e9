@@ -1,0 +1,706 @@
+Mono path[0] = 'D:/Documents/深空当铺/ios-port/build/windows-smoke/ProbablyStolenSmoke_Data/Managed'
+Mono config path = 'D:/Documents/深空当铺/ios-port/build/windows-smoke/MonoBleedingEdge/etc'
+[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
+Initialize engine version: 2021.3.45f2 (88f88f591b2e)
+[Subsystems] Discovering subsystems at path D:/Documents/深空当铺/ios-port/build/windows-smoke/ProbablyStolenSmoke_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 5060 (ID=0x2d05)
+    Vendor:   NVIDIA
+    VRAM:     7895 MB
+    Driver:   32.0.16.1714
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.107 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.693600 ms
+[iOSPort] Offline build: Steam, dynamic DLL mods, analytics and external links disabled. Save domain: ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke
+[DevTools] Developer tools disabled: no dev.txt next to the executable (D:\Documents\深空当铺\ios-port\build\windows-smoke\dev.txt).
+Exception: Reentering the Update method is not allowed.  This can happen when calling WaitForCompletion on an operation while inside of a callback.
+  at UnityEngine.ResourceManagement.ResourceManager.Update (System.Single unscaledDeltaTime) [0x00008] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1[TObject].WaitForCompletion () [0x0003c] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.Localization.Settings.LocalizedDatabase`2[TTable,TEntry].GetTable (UnityEngine.Localization.Tables.TableReference tableReference, UnityEngine.Localization.Locale locale) [0x00009] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at ProbablyStolen.Port.PortTouchCopy.Localized (UnityEngine.Localization.LocalizedString reference, System.String original) [0x00014] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at TMPLocalizer.<Awake>b__8_1 (System.String localizedText) [0x00011] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at UnityEngine.Events.InvokableCall`1[T1].Invoke (T1 args0) [0x00010] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Events.UnityEvent`1[T0].Invoke (T0 arg0) [0x00025] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Localization.Components.LocalizeStringEvent.UpdateString (System.String value) [0x00006] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at UnityEngine.Localization.LocalizedString.InvokeChangeHandler (System.String value) [0x00026] in <e572c273f50b46b8897dab8e28670eb3>:0 
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:UnityEngine.ResourceManagement.AsyncOperations.IAsyncOperation.InvokeCompletionEvent()
+UnityEngine.ResourceManagement.ResourceManager:ExecuteDeferredCallbacks()
+UnityEngine.ResourceManagement.ResourceManager:Update(Single)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1:WaitForCompletion()
+UnityEngine.Localization.Settings.LocalizedDatabase`2:GetTable(TableReference, Locale)
+ProbablyStolen.Port.PortTouchCopy:Localized(LocalizedString, String)
+TMPLocalizer:<Awake>b__8_1(String)
+UnityEngine.Events.InvokableCall`1:Invoke(String)
+UnityEngine.Events.UnityEvent`1:Invoke(String)
+UnityEngine.Localization.Components.LocalizeStringEvent:UpdateString(String)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String)
+UnityEngine.Localization.Operations.LoadTableOperation`2:TableLoaded(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.ProviderOperation`1:ProviderCompleted(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.ProvideHandle:Complete(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:CompleteOperation()
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:ActionComplete(AsyncOperation)
+UnityEngine.AsyncOperation:InvokeCompletionEvent()
+
+Exception: Reentering the Update method is not allowed.  This can happen when calling WaitForCompletion on an operation while inside of a callback.
+  at UnityEngine.ResourceManagement.ResourceManager.Update (System.Single unscaledDeltaTime) [0x00008] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1[TObject].WaitForCompletion () [0x0003c] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.Localization.Settings.LocalizedDatabase`2[TTable,TEntry].GetTable (UnityEngine.Localization.Tables.TableReference tableReference, UnityEngine.Localization.Locale locale) [0x00009] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at ProbablyStolen.Port.PortTouchCopy.Localized (UnityEngine.Localization.LocalizedString reference, System.String original) [0x00014] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at TMPLocalizer.<Awake>b__8_1 (System.String localizedText) [0x00011] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at UnityEngine.Events.InvokableCall`1[T1].Invoke (T1 args0) [0x00010] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Events.UnityEvent`1[T0].Invoke (T0 arg0) [0x00025] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Localization.Components.LocalizeStringEvent.UpdateString (System.String value) [0x00006] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at UnityEngine.Localization.LocalizedString.InvokeChangeHandler (System.String value) [0x00026] in <e572c273f50b46b8897dab8e28670eb3>:0 
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:UnityEngine.ResourceManagement.AsyncOperations.IAsyncOperation.InvokeCompletionEvent()
+UnityEngine.ResourceManagement.ResourceManager:ExecuteDeferredCallbacks()
+UnityEngine.ResourceManagement.ResourceManager:Update(Single)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1:WaitForCompletion()
+UnityEngine.Localization.Settings.LocalizedDatabase`2:GetTable(TableReference, Locale)
+ProbablyStolen.Port.PortTouchCopy:Localized(LocalizedString, String)
+TMPLocalizer:<Awake>b__8_1(String)
+UnityEngine.Events.InvokableCall`1:Invoke(String)
+UnityEngine.Events.UnityEvent`1:Invoke(String)
+UnityEngine.Localization.Components.LocalizeStringEvent:UpdateString(String)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String)
+UnityEngine.Localization.Operations.LoadTableOperation`2:TableLoaded(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.ProviderOperation`1:ProviderCompleted(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.ProvideHandle:Complete(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:CompleteOperation()
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:ActionComplete(AsyncOperation)
+UnityEngine.AsyncOperation:InvokeCompletionEvent()
+
+Exception: Reentering the Update method is not allowed.  This can happen when calling WaitForCompletion on an operation while inside of a callback.
+  at UnityEngine.ResourceManagement.ResourceManager.Update (System.Single unscaledDeltaTime) [0x00008] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1[TObject].WaitForCompletion () [0x0003c] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.Localization.Settings.LocalizedDatabase`2[TTable,TEntry].GetTable (UnityEngine.Localization.Tables.TableReference tableReference, UnityEngine.Localization.Locale locale) [0x00009] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at ProbablyStolen.Port.PortTouchCopy.Localized (UnityEngine.Localization.LocalizedString reference, System.String original) [0x00014] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at TMPLocalizer.<Awake>b__8_1 (System.String localizedText) [0x00011] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at UnityEngine.Events.InvokableCall`1[T1].Invoke (T1 args0) [0x00010] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Events.UnityEvent`1[T0].Invoke (T0 arg0) [0x00025] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Localization.Components.LocalizeStringEvent.UpdateString (System.String value) [0x00006] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at UnityEngine.Localization.LocalizedString.InvokeChangeHandler (System.String value) [0x00026] in <e572c273f50b46b8897dab8e28670eb3>:0 
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:UnityEngine.ResourceManagement.AsyncOperations.IAsyncOperation.InvokeCompletionEvent()
+UnityEngine.ResourceManagement.ResourceManager:ExecuteDeferredCallbacks()
+UnityEngine.ResourceManagement.ResourceManager:Update(Single)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1:WaitForCompletion()
+UnityEngine.Localization.Settings.LocalizedDatabase`2:GetTable(TableReference, Locale)
+ProbablyStolen.Port.PortTouchCopy:Localized(LocalizedString, String)
+TMPLocalizer:<Awake>b__8_1(String)
+UnityEngine.Events.InvokableCall`1:Invoke(String)
+UnityEngine.Events.UnityEvent`1:Invoke(String)
+UnityEngine.Localization.Components.LocalizeStringEvent:UpdateString(String)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String)
+UnityEngine.Localization.Operations.LoadTableOperation`2:TableLoaded(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.ProviderOperation`1:ProviderCompleted(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.ProvideHandle:Complete(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:CompleteOperation()
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:ActionComplete(AsyncOperation)
+UnityEngine.AsyncOperation:InvokeCompletionEvent()
+
+Exception: Reentering the Update method is not allowed.  This can happen when calling WaitForCompletion on an operation while inside of a callback.
+  at UnityEngine.ResourceManagement.ResourceManager.Update (System.Single unscaledDeltaTime) [0x00008] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1[TObject].WaitForCompletion () [0x0003c] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.Localization.Settings.LocalizedDatabase`2[TTable,TEntry].GetTable (UnityEngine.Localization.Tables.TableReference tableReference, UnityEngine.Localization.Locale locale) [0x00009] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at ProbablyStolen.Port.PortTouchCopy.Localized (UnityEngine.Localization.LocalizedString reference, System.String original) [0x00014] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at TMPLocalizer.<Awake>b__8_1 (System.String localizedText) [0x00011] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at UnityEngine.Events.InvokableCall`1[T1].Invoke (T1 args0) [0x00010] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Events.UnityEvent`1[T0].Invoke (T0 arg0) [0x00025] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Localization.Components.LocalizeStringEvent.UpdateString (System.String value) [0x00006] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at UnityEngine.Localization.LocalizedString.InvokeChangeHandler (System.String value) [0x00026] in <e572c273f50b46b8897dab8e28670eb3>:0 
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:UnityEngine.ResourceManagement.AsyncOperations.IAsyncOperation.InvokeCompletionEvent()
+UnityEngine.ResourceManagement.ResourceManager:ExecuteDeferredCallbacks()
+UnityEngine.ResourceManagement.ResourceManager:Update(Single)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1:WaitForCompletion()
+UnityEngine.Localization.Settings.LocalizedDatabase`2:GetTable(TableReference, Locale)
+ProbablyStolen.Port.PortTouchCopy:Localized(LocalizedString, String)
+TMPLocalizer:<Awake>b__8_1(String)
+UnityEngine.Events.InvokableCall`1:Invoke(String)
+UnityEngine.Events.UnityEvent`1:Invoke(String)
+UnityEngine.Localization.Components.LocalizeStringEvent:UpdateString(String)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String)
+UnityEngine.Localization.Operations.LoadTableOperation`2:TableLoaded(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.ProviderOperation`1:ProviderCompleted(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.ProvideHandle:Complete(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:CompleteOperation()
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:ActionComplete(AsyncOperation)
+UnityEngine.AsyncOperation:InvokeCompletionEvent()
+
+Exception: Reentering the Update method is not allowed.  This can happen when calling WaitForCompletion on an operation while inside of a callback.
+  at UnityEngine.ResourceManagement.ResourceManager.Update (System.Single unscaledDeltaTime) [0x00008] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1[TObject].WaitForCompletion () [0x0003c] in <76305ca0d1394e48a4626b73e4618e89>:0 
+  at UnityEngine.Localization.Settings.LocalizedDatabase`2[TTable,TEntry].GetTable (UnityEngine.Localization.Tables.TableReference tableReference, UnityEngine.Localization.Locale locale) [0x00009] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at ProbablyStolen.Port.PortTouchCopy.Localized (UnityEngine.Localization.LocalizedString reference, System.String original) [0x00014] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at TMPLocalizer.<Awake>b__8_1 (System.String localizedText) [0x00011] in <8945f9a8fa2e455a9958b24592ca1e7c>:0 
+  at UnityEngine.Events.InvokableCall`1[T1].Invoke (T1 args0) [0x00010] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Events.UnityEvent`1[T0].Invoke (T0 arg0) [0x00025] in <37d484f4070f4518bfa99fa57b7a2871>:0 
+  at UnityEngine.Localization.Components.LocalizeStringEvent.UpdateString (System.String value) [0x00006] in <e572c273f50b46b8897dab8e28670eb3>:0 
+  at UnityEngine.Localization.LocalizedString.InvokeChangeHandler (System.String value) [0x00026] in <e572c273f50b46b8897dab8e28670eb3>:0 
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:UnityEngine.ResourceManagement.AsyncOperations.IAsyncOperation.InvokeCompletionEvent()
+UnityEngine.ResourceManagement.ResourceManager:ExecuteDeferredCallbacks()
+UnityEngine.ResourceManagement.ResourceManager:Update(Single)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1:WaitForCompletion()
+UnityEngine.Localization.Settings.LocalizedDatabase`2:GetTable(TableReference, Locale)
+ProbablyStolen.Port.PortTouchCopy:Localized(LocalizedString, String)
+TMPLocalizer:<Awake>b__8_1(String)
+UnityEngine.Events.InvokableCall`1:Invoke(String)
+UnityEngine.Events.UnityEvent`1:Invoke(String)
+UnityEngine.Localization.Components.LocalizeStringEvent:UpdateString(String)
+UnityEngine.Localization.LocalizedString:InvokeChangeHandler(String)
+UnityEngine.Localization.LocalizedString:RefreshString()
+UnityEngine.Localization.LocalizedString:AutomaticLoadingCompleted(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:CompleteAndRelease(TableEntryResult, Boolean, String)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:ExtractEntryFromTable(AsyncOperationHandle`1)
+UnityEngine.Localization.Operations.GetTableEntryOperation`2:Execute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeExecute()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:<.ctor>b__38_0(AsyncOperationHandle)
+UnityEngine.ResourceManagement.AsyncOperations.<>c__DisplayClass60_0:<add_CompletedTypeless>b__0(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, String)
+UnityEngine.Localization.Operations.LoadTableOperation`2:TableLoaded(AsyncOperationHandle`1)
+DelegateList`1:Invoke(AsyncOperationHandle`1)
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:InvokeCompletionEvent()
+UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationBase`1:Complete(StringTable, Boolean, Exception, Boolean)
+UnityEngine.ResourceManagement.AsyncOperations.ProviderOperation`1:ProviderCompleted(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.ProvideHandle:Complete(Object, Boolean, Exception)
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:CompleteOperation()
+UnityEngine.ResourceManagement.ResourceProviders.InternalOp:ActionComplete(AsyncOperation)
+UnityEngine.AsyncOperation:InvokeCompletionEvent()
+
+[AchievementTracker] SteamManager.Initialized = False
+Unloading 6 Unused Serialized files (Serialized files now loaded: 3)
+UnloadTime: 3.334100 ms
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Duplicate key detected: retired_farmer. Entry skipped.
+Duplicate key detected: retired_farmer. Entry skipped.
+Unloading 68 unused Assets to reduce memory usage. Loaded Objects now: 24989.
+Total: 6.737000 ms (FindLiveObjects: 0.661300 ms CreateObjectMapping: 0.243800 ms MarkObjects: 5.677900 ms  DeleteObjects: 0.153300 ms)
+
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [0-1.0 KB]: 6184 frames, [1.0 KB-2.0 KB]: 204 frames, [4.0 KB-8.0 KB]: 3 frames, [8.0 KB-16.0 KB]: 3 frames, [16.0 KB-32.0 KB]: 8 frames, [32.0 KB-64.0 KB]: 3 frames, [64.0 KB-128.0 KB]: 2 frames, [128.0 KB-256.0 KB]: 1 frames, [2.0 MB-4.0 MB]: 1 frames, [4.0 MB-8.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.5 MB
+      Peak Allocated Bytes 4.5 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 302 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 0.5 MB
+      Peak Allocated Bytes 428.1 KB
+      Overflow Count 92
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 51.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 2.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 51.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 44.0 KB
+      Peak Allocated Bytes 41.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 8
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 3
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 4
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_UnityGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 7.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 44.0 KB
+      Peak Allocated Bytes 41.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 36.0 KB
+      Peak Allocated Bytes 34.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 51.4 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 25.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 13093
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 8 Subsections = 8192 buckets. Failed count: 16891
+        32B: 15 Subsections = 7680 buckets. Failed count: 96557
+        48B: 28 Subsections = 9557 buckets. Failed count: 8307
+        64B: 123 Subsections = 31488 buckets. Failed count: 1979
+        80B: 30 Subsections = 6144 buckets. Failed count: 3810
+        96B: 18 Subsections = 3072 buckets. Failed count: 13481
+        112B: 20 Subsections = 2925 buckets. Failed count: 38819
+        128B: 14 Subsections = 1792 buckets. Failed count: 13998
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 2563 frames, [16.0 MB-32.0 MB]: 3847 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 3
+      Peak Allocated memory 31.1 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 2567 frames, [128.0 MB-256.0 MB]: 3843 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 184.1 MB
+      Peak Large allocation bytes 134.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 2
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 4
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 2
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 8 Subsections = 8192 buckets. Failed count: 16891
+        32B: 15 Subsections = 7680 buckets. Failed count: 96557
+        48B: 28 Subsections = 9557 buckets. Failed count: 8307
+        64B: 123 Subsections = 31488 buckets. Failed count: 1979
+        80B: 30 Subsections = 6144 buckets. Failed count: 3810
+        96B: 18 Subsections = 3072 buckets. Failed count: 13481
+        112B: 20 Subsections = 2925 buckets. Failed count: 38819
+        128B: 14 Subsections = 1792 buckets. Failed count: 13998
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [64.0 KB-128.0 KB]: 2099 frames, [128.0 KB-256.0 KB]: 30 frames, [256.0 KB-0.5 MB]: 438 frames, [4.0 MB-8.0 MB]: 3842 frames, [8.0 MB-16.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 8.1 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [128.0 MB-256.0 MB]: 6410 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 233.8 MB
+      Peak Large allocation bytes 176.0 MB
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 31
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 8 Subsections = 8192 buckets. Failed count: 16891
+        32B: 15 Subsections = 7680 buckets. Failed count: 96557
+        48B: 28 Subsections = 9557 buckets. Failed count: 8307
+        64B: 123 Subsections = 31488 buckets. Failed count: 1979
+        80B: 30 Subsections = 6144 buckets. Failed count: 3810
+        96B: 18 Subsections = 3072 buckets. Failed count: 13481
+        112B: 20 Subsections = 2925 buckets. Failed count: 38819
+        128B: 14 Subsections = 1792 buckets. Failed count: 13998
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [2.0 MB-4.0 MB]: 2567 frames, [4.0 MB-8.0 MB]: 3843 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 2
+      Peak Allocated memory 4.7 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 6410 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 10
+      Peak Allocated memory 106.3 MB
+      Peak Large allocation bytes 80.3 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 8 Subsections = 8192 buckets. Failed count: 16891
+        32B: 15 Subsections = 7680 buckets. Failed count: 96557
+        48B: 28 Subsections = 9557 buckets. Failed count: 8307
+        64B: 123 Subsections = 31488 buckets. Failed count: 1979
+        80B: 30 Subsections = 6144 buckets. Failed count: 3810
+        96B: 18 Subsections = 3072 buckets. Failed count: 13481
+        112B: 20 Subsections = 2925 buckets. Failed count: 38819
+        128B: 14 Subsections = 1792 buckets. Failed count: 13998
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [8.0 KB-16.0 KB]: 2567 frames, [16.0 KB-32.0 KB]: 3843 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 20.2 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [32.0 KB-64.0 KB]: 6410 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 56.6 KB
+      Peak Large allocation bytes 0 B

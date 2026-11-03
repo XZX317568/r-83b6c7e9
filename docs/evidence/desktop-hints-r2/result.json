@@ -1,0 +1,9 @@
+{
+  "stage": "control-hints",
+  "pid": 20132,
+  "exitCode": 0,
+  "completed": true,
+  "passed": false,
+  "runtimeStage": "control-hints-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\desktop-hints-r2\\control-hints"
+}
