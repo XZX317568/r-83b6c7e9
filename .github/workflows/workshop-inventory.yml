@@ -1,0 +1,26 @@
+name: Read official Workshop inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: tools/ci
+      - name: Collect public lists and metadata without downloading content
+        run: |
+          python3 tools/ci/test_fetch_workshop.py
+          python3 tools/ci/fetch_workshop.py workshop-inventory
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: workshop-inventory-${{ github.run_number }}
+          path: workshop-inventory
+          if-no-files-found: warn
+          retention-days: 1

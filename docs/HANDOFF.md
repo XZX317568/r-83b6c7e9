@@ -528,3 +528,9 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 固定Unity执行`-batchmode -quit -nographics -buildTarget Win64 -executeMethod IOSBuildSetup.TestIOSPackageVersion`已exit0，生产作用域的成功/异常恢复检查通过；证据`docs/evidence/ios-package-version-smoke-r1.json`。这是Editor API检查，不代替新的iOS导出。下一候选应包含已推送的P4检查点3a63e7b及此版本修复；只针对已修原因发起下一次build。
 - 补充：固定GameCI容器环境白名单不传GITHUB_RUN_NUMBER，因此workflow通过受支持的customParameters显式传入`-portBuildNumber ${{ github.run_number }}`；生产入口优先解析该参数并拒绝缺值/非法值，其次读取环境变量，本地默认1。原记录仅依赖环境变量的描述已被此实现取代。
 - r2真实Unity检查使用`-executeMethod IOSBuildSetup.TestIOSPackageVersion -portBuildNumber 37`，exit0，实际版本0.46.0/build37，成功和异常均恢复原设置；证据`docs/evidence/ios-package-version-smoke-r2.json`。actionlint通过。远端master当前3a63e7b，fe7d99f上次push因Connection reset未到达；本次连同CLI修复一并推送，成功后才启动第三次正式构建。
+
+## 2026-11-04 第三次正式候选构建
+
+- `40f6fe8`连同`fe7d99f`已推送到私有origin/master，包含最新P4对话修复及iOS数字包版本/显式构建号修复。正式run：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41732164008>，source SHA `40f6fe864f8e839cb9dddbb80018dd4d4984185a`。预检成功，Unity job执行中；未重复旧候选。下一条命令：`gh run view 41732164008 --repo XZX317568/probably-stolen-ios --json status,conclusion,jobs`。本地CLI watcher会话82239，输出`../work/ci-build-r3-watch.txt`。
+- 独立工坊选品仍受官方站点连接阻断：本轮请求官方toprated页（appid4348910）15秒连接超时，未得到排名或文件。未选择/下载/翻译内容，也未添加无内容的开关。该项不阻塞当前基础移植出包，最终目标仍保留工坊离线内容及逐项开关。
+- 进一步定位：本机steamcommunity.com解析到31.13.95.48，替代本地解析也返回非Steam地址；官方GetPublishedFileDetails API对缺参探测有正常HTTP响应。未修改系统DNS/hosts/代理。为取得真实选品依据，新增独立只读`workshop-inventory.yml`，在既有GitHub Actions Ubuntu采集官方90日热门及全时期好评第一页、原HTML与公开条目详情；无Secret、无Unity、无模组下载/执行，5分钟上限，artifact保留1天。本地解析/完整性测试3项与actionlint通过，云端采集结果待验；不把采集脚本当作离线模组交付。

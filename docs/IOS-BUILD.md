@@ -148,7 +148,7 @@ UI自动运行调用真实控件listeners，**不代表鼠标物理点击或触�
 
 固定配置：iPad、ARM64、IL2CPP、Metal、最低 iOS 12.0、左右横屏自动旋转、
 Bundle ID `com.qqg.probablystolen`、低裁剪。
-仅iOS安装包使用数字版本`0.46.0`，构建号取`GITHUB_RUN_NUMBER`（本地手动导出为1）；导出成功/失败后均恢复工程原版本`0.46D`。原版数据及Windows版本不随之更改。
+仅iOS安装包使用数字版本`0.46.0`，CI通过`-portBuildNumber <github.run_number>`显式传入构建号（固定GameCI容器不传同名环境变量；本地手动导出默认1）；导出成功/失败后均恢复工程原版本`0.46D`。原版数据及Windows版本不随之更改。
 
 在安装了匹配版本 iOS Build Support 的环境中，**启动时就指定 iOS**：
 
