@@ -142,6 +142,10 @@ public static class IOSProjectValidation
             catch (Exception error) { errors.Add("Localization: " + error.Message); }
             try { IOSFontRecovery.Validate(); }
             catch (Exception error) { errors.Add("Fonts: " + error.Message); }
+            try { IOSSpriteResources.Validate(); }
+            catch (Exception error) { errors.Add("Resource sprites: " + error.Message); }
+            try { IOSLootValidation.Validate(); }
+            catch (Exception error) { errors.Add("Loot tables: " + error.Message); }
         }
         report.errors = errors.Distinct().ToArray();
         IO.Directory.CreateDirectory("Logs");

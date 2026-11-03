@@ -1,0 +1,23 @@
+{
+  "Dlls": [
+    "Assets/Plugins/Unity.2D.Animation.Runtime.dll",
+    "Assets/Plugins/Unity.2D.IK.Runtime.dll",
+    "Assets/Plugins/Unity.2D.Common.Runtime.dll",
+    "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll"
+  ],
+  "Project": "D:\\Documents\\深空当铺\\ios-port",
+  "Report": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\2d-script-migration.json",
+  "Packages": [
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.2d.animation-7.0.11\\package",
+      "Name": "com.unity.2d.animation",
+      "Version": "7.0.11"
+    },
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.2d.common-6.0.6\\package",
+      "Name": "com.unity.2d.common",
+      "Version": "6.0.6"
+    }
+  ],
+  "Backup": "D:\\Documents\\深空当铺\\work\\migration-backup-2d"
+}

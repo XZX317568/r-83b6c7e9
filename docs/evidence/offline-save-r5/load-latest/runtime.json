@@ -1,0 +1,23 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "load-ui",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Save restart mismatch: .settings.musicVolume, .settings.dialogSpeed\r\n  at ProbablyStolen.Port.OfflineSaveSmoke.Verify (System.String output, System.String name) [0x00100] in <3179a048d03b4acf80b7f4e13e0d1799>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<LoadFlow>d__11.MoveNext () [0x00260] in <3179a048d03b4acf80b7f4e13e0d1799>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000c1] in <3179a048d03b4acf80b7f4e13e0d1799>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped.",
+        "[TabletUI] Measuring '声望倍率' under an inactive parent (Footer): the width will be wrong. Activate the host before building into it."
+    ]
+}

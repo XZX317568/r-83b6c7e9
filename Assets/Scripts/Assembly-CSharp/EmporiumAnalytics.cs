@@ -16,7 +16,7 @@ public class EmporiumAnalytics
 
 	public static async Task InitAnalytics()
 	{
-		if (OVERWRITE_DISABLE_ANALYTICS || isAnalyticsInitialized || EmporiumOption.Instance == null || !EmporiumOption.Instance.consentAnalytics)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || OVERWRITE_DISABLE_ANALYTICS || isAnalyticsInitialized || EmporiumOption.Instance == null || !EmporiumOption.Instance.consentAnalytics)
 		{
 			return;
 		}
@@ -35,7 +35,7 @@ public class EmporiumAnalytics
 
 	public static void StopAnalytics()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -60,7 +60,7 @@ public class EmporiumAnalytics
 
 	public static void TrackNewGame()
 	{
-		if (isAnalyticsInitialized)
+		if (ProbablyStolen.Port.PortPlatform.Analytics && isAnalyticsInitialized)
 		{
 			try
 			{
@@ -85,7 +85,7 @@ public class EmporiumAnalytics
 
 	public static void TrackWildUpgradePurchased(string upgradeId)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -112,7 +112,7 @@ public class EmporiumAnalytics
 
 	public static void TrackWildUIOpened()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -138,7 +138,7 @@ public class EmporiumAnalytics
 
 	public static void TrackLeaveToMainMenu()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -172,7 +172,7 @@ public class EmporiumAnalytics
 
 	public static void TrackGameExit()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -206,7 +206,7 @@ public class EmporiumAnalytics
 
 	public static void TrackLoadGame()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -237,7 +237,7 @@ public class EmporiumAnalytics
 
 	public static void TrackBusinessPermitBought()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -263,7 +263,7 @@ public class EmporiumAnalytics
 
 	public static void TrackInspectorArrived(int personality, bool fromShowcase)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -295,7 +295,7 @@ public class EmporiumAnalytics
 
 	public static void TrackInspectionBribe(int bribeAmount)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -320,7 +320,7 @@ public class EmporiumAnalytics
 
 	public static void TrackOnInspected(string outcomeType, int lostCount, int lostValue, bool usedGrace)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -355,7 +355,7 @@ public class EmporiumAnalytics
 
 	public static void TrackAppraisalGuildInteraction(string action)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -381,7 +381,7 @@ public class EmporiumAnalytics
 
 	public static void TrackAppraisalSent(GameItem gameItem, int sentValue, int actualValue)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -409,7 +409,7 @@ public class EmporiumAnalytics
 
 	public static void TrackConfront(string itemId, string confrontType, string outcome)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -437,7 +437,7 @@ public class EmporiumAnalytics
 
 	public static void TrackItemOfInterestAcquisition(GameItem gameItem)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -464,7 +464,7 @@ public class EmporiumAnalytics
 
 	public static void TrackWantedNotReported()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -488,7 +488,7 @@ public class EmporiumAnalytics
 
 	public static void TrackCustomerReported(StoreClient storeClient)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -530,7 +530,7 @@ public class EmporiumAnalytics
 
 	public static void TrackOnSleep()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -568,7 +568,7 @@ public class EmporiumAnalytics
 
 	public static void TrackGameOver(string reason)
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}
@@ -595,7 +595,7 @@ public class EmporiumAnalytics
 
 	public static void TrackStartingPerks()
 	{
-		if (!isAnalyticsInitialized)
+		if (!ProbablyStolen.Port.PortPlatform.Analytics || !isAnalyticsInitialized)
 		{
 			return;
 		}

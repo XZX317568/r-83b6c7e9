@@ -378,6 +378,7 @@ public static class GameOptionRegistry
 		{
 			Opt.autoCallNext = v;
 		}));
+		if (ProbablyStolen.Port.PortPlatform.Analytics)
 		orAddSection.entries.Add(Toggle("data_consent", MainMenu("option_data_consent"), () => Opt.consentAnalytics, (bool v) =>
 		{
 			Opt.consentAnalytics = v;

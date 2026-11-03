@@ -136,6 +136,12 @@ public class ModLoader : MonoBehaviour
 		}
 		Instance = this;
 		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+		// Keep the component and saved mod order; never scan DLLs or fetch a trust list offline.
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods)
+		{
+			LoadModOrder();
+			return;
+		}
 		gameAssemblyNames = CollectGameAssemblyNames();
 		AppDomain.CurrentDomain.AssemblyResolve -= ResolveModDependency;
 		AppDomain.CurrentDomain.AssemblyResolve += ResolveModDependency;
@@ -166,6 +172,7 @@ public class ModLoader : MonoBehaviour
 
 	private void Update()
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return;
 		if (!(Instance != this))
 		{
 			ModSteamGuard.Drain();
@@ -515,6 +522,7 @@ public class ModLoader : MonoBehaviour
 
 	private static Assembly ResolveModDependency(object sender, ResolveEventArgs args)
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return null;
 		string text;
 		try
 		{
@@ -1128,6 +1136,8 @@ public class ModLoader : MonoBehaviour
 
 	private void LoadModDll(string dllPath, string modFolder, ModManifest manifest, ModSource source = ModSource.Local, ulong workshopId = 0uL)
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods)
+			throw new PlatformNotSupportedException("External DLL mods are unavailable in offline builds.");
 		string fileName = Path.GetFileName(dllPath);
 		UnityEngine.Debug.Log("[ModLoader] Loading: " + fileName);
 		AssemblyName assemblyName = AssemblyName.GetAssemblyName(dllPath);
@@ -1392,6 +1402,7 @@ public class ModLoader : MonoBehaviour
 
 	private void OnApplicationQuit()
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return;
 		foreach (LoadedMod mod in Mods)
 		{
 			if (mod.HarmonyInstance != null)

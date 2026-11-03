@@ -49,6 +49,7 @@ public static class PaperEditorFiles
 
 	public static void OpenFolder(PaperEditor editor)
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
 		string text = ((editor.IsEditing && editor.Entry.IsFileBacked) ? Path.GetDirectoryName(editor.Entry.path) : ModLoader.ModsPath);
 		if (!string.IsNullOrEmpty(text))
 		{
@@ -56,16 +57,17 @@ public static class PaperEditorFiles
 			{
 				System.IO.Directory.CreateDirectory(text);
 			}
-			Application.OpenURL("file:///" + Path.GetFullPath(text).Replace('\\', '/'));
+			ProbablyStolen.Port.PortPlatform.OpenUrl("file:///" + Path.GetFullPath(text).Replace('\\', '/'));
 		}
 	}
 
 	public static void OpenFile(PaperEditor editor)
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
 		if (editor.IsEditing && editor.Entry.IsFileBacked)
 		{
 			editor.Save();
-			Application.OpenURL("file:///" + Path.GetFullPath(editor.Entry.path).Replace('\\', '/'));
+			ProbablyStolen.Port.PortPlatform.OpenUrl("file:///" + Path.GetFullPath(editor.Entry.path).Replace('\\', '/'));
 		}
 	}
 

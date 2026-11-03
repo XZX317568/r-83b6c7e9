@@ -49,7 +49,10 @@ public class TMPLocalizer : MonoBehaviour
 			localizeStringEvent = GetComponent<LocalizeStringEvent>();
 			localizeStringEvent.OnUpdateString.AddListener((string localizedText) =>
 			{
+				// Localization can complete asynchronously. Change the font with the
+				// translated text, not while the previous language is still visible.
 				textMeshPro.text = localizedText + postfix;
+				ApplyFont(LocalizationSettings.SelectedLocale);
 			});
 		}
 	}
@@ -68,9 +71,15 @@ public class TMPLocalizer : MonoBehaviour
 
 	protected virtual void OnLocaleChanged(Locale newLocale)
 	{
+		if (ChangeFontOnly) ApplyFont(newLocale);
+	}
+
+	private void ApplyFont(Locale newLocale)
+	{
 		if (FontLoader.Instance == null)
 		{
-			Debug.LogError("TMPLocalizer requires a TextMeshProUGUI component on the same GameObject.");
+			Debug.LogError("TMPLocalizer requires an initialized FontLoader.");
+			return;
 		}
 		textMeshPro.font = FontLoader.Instance.GetFontByRole(fontRole, newLocale);
 	}

@@ -3,7 +3,7 @@
 ## 当前能做什么
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
-**已完成真实 Unity 导入、C# 编译、完整资源门禁、桌面本地化内容构建，以及自定义效果/描边/字体的 GPU 检查；尚未通过完整游戏画面、Windows 可玩、iOS 导出或 IPA 验收。** 最新状态见 `docs/HANDOFF.md`。
+**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的菜单→新游戏场景。完整营业日、触屏、iOS 导出和 IPA 尚未通过。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -44,7 +44,7 @@ PowerShell 启动 GUI 编辑器时要使用上面的等待方式，不能把启�
 旧插件使用的 ILPP 入口在该版会抛 `NotImplementedException`。详见交接记录的失败与修复证据。
 
 `IOSBuildSetup.ValidateProject` 是包含资源检查的构建门禁，2026-11-04 在 Windows 目标实际执行为 0 错误。
-它检查包、场景顺序、脚本引用与 Missing Script、重复 GUID、占位 Shader、旧 Windows Addressables、字体图集/材质/尺寸/动态格式等。
+它检查包、场景顺序、脚本引用与 Missing Script、重复 GUID、占位 Shader、旧 Windows Addressables、字体图集/材质/尺寸/动态格式、1301个原Resources Sprite路径映射，以及15张掉落表97条原始记录的完整字段和引用。
 这仍不替代字体/手势/存档/真机验收。
 
 ## 资源渲染检查
@@ -74,8 +74,9 @@ $process.ExitCode
 
 ## Windows 自测入口
 
-2026-11-04 已用固定 Unity 实际生成 Windows x64 / Mono 自测包，构建报告为 Succeeded。
-这是编译/打包检查，**尚未启动或通过可玩验收**；先完成 Steam、Analytics、动态 Mod 等离线平台隔离，再运行完整场景。
+2026-11-04 已用固定 Unity 实际生成并运行 Windows x64 / Mono 自测包。
+此入口单次定义 `PORT_OFFLINE_DESKTOP`，与 iOS 使用同一离线平台策略：禁用 Steam、Analytics、外部 DLL Mod/Harmony、HotReload及桌面外链，不改变普通桌面/Editor的行为。
+真实菜单、中英文切换、新游戏配置按钮及InventoryScene初始化已运行。**这不等于完整营业日或触屏可玩。**
 
 ```powershell
 $log = 'D:\Documents\深空当铺\work\unity-windows-smoke-next.log'
@@ -92,6 +93,26 @@ $process.ExitCode
 已有输出目录非空时入口会停止；先归档上次构建，不自动递归删除。
 报告写入 `Logs/build-StandaloneWindows64.json`；已核对成品 `ProbablyStolenSmoke_Data/app.info` 的独立存档域。
 构建后再次验证字体资产，防止 TMP 预构建清理造成图集/字形表不一致；恢复图集已关闭这一自动清理选项。
+
+### 独立进程存档回归
+
+```powershell
+& "$project/tools/Test-OfflinePlayer.ps1" `
+  -EvidenceDirectory "$project/docs/evidence/offline-save-$(Get-Date -Format yyyyMMdd-HHmmss)"
+```
+
+脚本串行启动三个真实Player进程：新游戏并保存两次、冷启动读最新、冷启动读历史。
+通过现有新游戏/LoadGameUI按钮绑定及真实SaveGame/LoadGame运行，比较11库存完整节点（包含数量、位置、旋转与翻转）、资金、日期、剧情和设置；只在独立存档域创建测试槽，不删除原存档。
+测试fixture放置3件原规则允许的独立垃圾物品，不能伪造原版不允许的堆叠。日志、截图、差异与进程退出码写入新证据目录；任一步失败停止。
+`-ResumeLoad`仅适用于前次新建/保存已通过且该独立域fixture仍在的情况；它复用前次expected记录，只重跑两个冷启动读取，不生成新槽。
+UI自动运行调用真实控件listeners，**不代表鼠标物理点击或触控通过**。正常启动不带测试参数时不会自动操作或写测试fixture。
+
+### 资源恢复入口不是日常构建步骤
+
+- `IOSSpriteResources.Rebuild`：从已核实的`docs/evidence/resource-sprite-map.json`生成Unity原生引用资产。正常构建只Validate，无需原Windows文件。
+- `IOSLootValidation.Validate`：核对Unity实际读取的所有掉落字段和引用，对照`docs/evidence/loot-recovery.json`。不以空表、等概率或禁用警告代替恢复。
+- 原始提取工具`Build-ResourceSpriteMap.py`和`Recover-LootTables.py`只在重新提取证据时使用。后者使用原DLL元数据解析泛型字段，遇到现有不同数据拒绝覆盖。不要每次构建重放迁移。
+- SpriteDict残留6个空条目、2个重复键已核实来自原Windows场景，保留原数据。实际业务命中这些头像的行为仍需随核心循环检查。
 
 ## iOS 导出入口
 

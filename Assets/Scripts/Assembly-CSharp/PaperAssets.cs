@@ -158,12 +158,14 @@ public static class PaperAssets
 			return itemAtlasSprites;
 		}
 		itemAtlasSprites = new List<(string, Sprite, string)>();
-		Sprite[] array = Resources.LoadAll<Sprite>("Items");
+		Sprite[] array = ProbablyStolen.Port.RestoredSpriteResources.LoadAll("Items");
 		foreach (Sprite sprite in array)
 		{
 			if (!(sprite == null) && !(sprite.texture == null))
 			{
-				string name = sprite.texture.name;
+				string originalPath = ProbablyStolen.Port.RestoredSpriteResources.OriginalAtlasPath(sprite);
+				string name = originalPath != null && originalPath.StartsWith("items/", System.StringComparison.OrdinalIgnoreCase)
+					? originalPath.Substring("items/".Length) : sprite.texture.name;
 				itemAtlasSprites.Add((name + "/" + sprite.name, sprite, "Items " + name));
 			}
 		}

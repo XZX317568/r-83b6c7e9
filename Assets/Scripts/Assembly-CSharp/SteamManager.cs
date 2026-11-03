@@ -28,7 +28,7 @@ public class SteamManager : MonoBehaviour
 		}
 	}
 
-	public static bool Initialized => Instance.m_bInitialized;
+	public static bool Initialized => ProbablyStolen.Port.PortPlatform.Steam && Instance.m_bInitialized;
 
 	[MonoPInvokeCallback(typeof(SteamAPIWarningMessageHook_t))]
 	protected static void SteamAPIDebugTextHook(int nSeverity, StringBuilder pchDebugText)
@@ -56,6 +56,7 @@ public class SteamManager : MonoBehaviour
 			throw new Exception("Tried to Initialize the SteamAPI twice in one session!");
 		}
 		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+		if (!ProbablyStolen.Port.PortPlatform.Steam) return;
 		if (!Packsize.Test())
 		{
 			Debug.LogError("[Steamworks.NET] Packsize Test returned false, the wrong version of Steamworks.NET is being run in this platform.", this);

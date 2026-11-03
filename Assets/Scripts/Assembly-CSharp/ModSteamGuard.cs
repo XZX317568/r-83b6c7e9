@@ -36,6 +36,7 @@ public static class ModSteamGuard
 
 	public static void Install()
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return;
 		if (harmony != null)
 		{
 			return;

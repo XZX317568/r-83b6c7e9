@@ -14,6 +14,7 @@ public static class IOSBuildSetup
         public string unity, target, result, output, company, product, scriptingBackend;
         public long bytes;
         public double seconds;
+        public bool offline;
     }
     public const string BundleIdentifier = "com.qqg.probablystolen";
     public const string ProductName = "Probably Stolen";
@@ -113,13 +114,17 @@ public static class IOSBuildSetup
         if (IO.Directory.Exists(outputDirectory) && IO.Directory.GetFileSystemEntries(outputDirectory).Length != 0)
             throw new BuildFailedException("Output is not empty; archive previous build before retrying: " + outputDirectory);
         IO.Directory.CreateDirectory(outputDirectory);
-        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+        BuildReport report;
+        using (new IOSOfflinePlugins())
+        report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
             scenes = IOSProjectValidation.RequiredScenes, locationPathName = output,
-            target = target, targetGroup = BuildPipeline.GetBuildTargetGroup(target), options = BuildOptions.None
+            target = target, targetGroup = BuildPipeline.GetBuildTargetGroup(target), options = BuildOptions.None,
+            // Per-build define, never persisted to ordinary desktop/Editor settings.
+            extraScriptingDefines = target == BuildTarget.StandaloneWindows64 ? new[] { "PORT_OFFLINE_DESKTOP" } : new string[0]
         });
         IO.Directory.CreateDirectory("Logs");
         var evidence = new BuildEvidence { unity = Application.unityVersion, target = target.ToString(),
-            output = output, company = PlayerSettings.companyName, product = PlayerSettings.productName,
+            output = output, company = PlayerSettings.companyName, product = PlayerSettings.productName, offline = true,
             scriptingBackend = PlayerSettings.GetScriptingBackend(BuildPipeline.GetBuildTargetGroup(target)).ToString(),
             result = report == null ? "No report" : report.summary.result.ToString(),
             bytes = report == null ? 0 : (long)report.summary.totalSize,
@@ -127,6 +132,7 @@ public static class IOSBuildSetup
         File.WriteAllText("Logs/build-" + target + ".json", JsonUtility.ToJson(evidence, true));
         if (report == null || report.summary.result != BuildResult.Succeeded)
             throw new BuildFailedException("BuildPlayer failed; inspect the Unity log and build report");
+        if (target == BuildTarget.StandaloneWindows64) IOSOfflinePlugins.ValidateWindowsOutput(output);
         // TMP's pre-build callbacks can mutate atlas assets. Check the resulting project too.
         IOSFontRecovery.Validate();
         Debug.Log("[iOSPort] BuildPlayer succeeded: " + output + " (not device acceptance)");

@@ -12,3 +12,120 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9f870b49c0669531ea4ed4a6ce81ade, type: 3}
   m_Name: dumpingGroundFreshTG
   m_EditorClassIdentifier:
+  tableGroup:
+    m_PLID: "43db952d-4838-4e5b-8708-59f314c360ab"
+    m_ProbabilityItems:
+    - m_Value: {"fileID": 11400000, "guid": "85bb19ea4fcb6a64685dc8b4d3be9bf5", "type": 2}
+      m_BaseProbability: 0.14999999105930328
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 76
+    - m_Value: {"fileID": 11400000, "guid": "e6b0307a79763364580c0bbe5ca39b32", "type": 2}
+      m_BaseProbability: 0.14999999105930328
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 76
+    - m_Value: {"fileID": 11400000, "guid": "ceb5b2dbf1259484a942cd5e3948fc58", "type": 2}
+      m_BaseProbability: 0.15000000596046448
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 76
+    - m_Value: {"fileID": 11400000, "guid": "0833c43380bd82b4d80b82ad3bb5a5c2", "type": 2}
+      m_BaseProbability: 0.40000006556510925
+      m_Enabled: 1
+      m_Locked: 1
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 201
+    - m_Value: {"fileID": 11400000, "guid": "f40d2093fec78124aaa36f0df8733f83", "type": 2}
+      m_BaseProbability: 0.10000000149011612
+      m_Enabled: 1
+      m_Locked: 1
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 50
+    - m_Value: {"fileID": 11400000, "guid": "0a167609b6a930545b735535f3b3e320", "type": 2}
+      m_BaseProbability: 0.05000000074505806
+      m_Enabled: 1
+      m_Locked: 1
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 25
+    m_PreventRepeat: 0
+    m_ShuffleIterations: 1
+    m_PickCountMin: 1
+    m_PickCountMax: 1
+    m_LinkPickCounts: 1
+    m_MaintainPickCountIfDisabled: 0
+    m_PickCountCurve:
+      m_Curve:
+      - time: 0.0
+        value: 0.0
+        inSlope: 0.0
+        outSlope: 1.0
+        weightedMode: 0
+        inWeight: 0.0
+        outWeight: 0.0
+      - time: 1.0
+        value: 1.0
+        inSlope: 1.0
+        outSlope: 0.0
+        weightedMode: 0
+        inWeight: 0.0
+        outWeight: 0.0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_Seed: 0
+    m_KeepSeed: 0
+    m_PickHistory:
+      m_History: []
+      m_Capacity: 1000
+    m_LastPickCount: 0
+    m_SelectionMethodID: "LSMRegular"
+    m_ListName: ""
+    m_DepletableList: 0
+    m_WeightsPriority: 0
+    m_BaseWeight: 100

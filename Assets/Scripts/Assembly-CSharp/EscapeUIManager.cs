@@ -99,7 +99,7 @@ public class EscapeUIManager : MonoBehaviour
 	private IEnumerator MainMenuWithAnalytics()
 	{
 		EmporiumAnalytics.TrackLeaveToMainMenu();
-		if (EmporiumOption.Instance.consentAnalytics)
+		if (ProbablyStolen.Port.PortPlatform.Analytics && EmporiumOption.Instance.consentAnalytics)
 		{
 			yield return new WaitForSecondsRealtime(1f);
 		}
@@ -125,7 +125,7 @@ public class EscapeUIManager : MonoBehaviour
 	private IEnumerator QuitWithAnalytics()
 	{
 		EmporiumAnalytics.TrackGameExit();
-		if (EmporiumOption.Instance.consentAnalytics)
+		if (ProbablyStolen.Port.PortPlatform.Analytics && EmporiumOption.Instance.consentAnalytics)
 		{
 			yield return new WaitForSecondsRealtime(1f);
 		}
@@ -135,19 +135,19 @@ public class EscapeUIManager : MonoBehaviour
 	public void OnDiscordClicked()
 	{
 		OnAnyClick();
-		Application.OpenURL("https://discord.gg/probablystolen");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("https://discord.gg/probablystolen");
 	}
 
 	public void OnWishListClicked()
 	{
 		OnAnyClick();
-		Application.OpenURL("steam://store/4348910");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("steam://store/4348910");
 	}
 
 	public void OnFeedbackClicked()
 	{
 		OnAnyClick();
-		Application.OpenURL("https://docs.google.com/forms/d/e/1FAIpQLScVUotJhNfnyAlV31wH3j2zln4mc-c5zhjnHEACKdOstk1dOw/viewform");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("https://docs.google.com/forms/d/e/1FAIpQLScVUotJhNfnyAlV31wH3j2zln4mc-c5zhjnHEACKdOstk1dOw/viewform");
 	}
 
 	public void OnPlaytestExitClicked()

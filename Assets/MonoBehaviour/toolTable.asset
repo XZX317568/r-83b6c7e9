@@ -12,3 +12,120 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56989f2d2e88fd689725790a2b1718a9, type: 3}
   m_Name: toolTable
   m_EditorClassIdentifier:
+  table:
+    m_PLID: "f3aa6f70-d119-42c7-aa40-7a27e4165238"
+    m_ProbabilityItems:
+    - m_Value: "screwdriver"
+      m_BaseProbability: 0.1666666567325592
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 100
+    - m_Value: "wire_cutter"
+      m_BaseProbability: 0.1666666567325592
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 100
+    - m_Value: "module_extractor"
+      m_BaseProbability: 0.1666666716337204
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 100
+    - m_Value: "welder"
+      m_BaseProbability: 0.1666666716337204
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 100
+    - m_Value: "turbo_booster"
+      m_BaseProbability: 0.1666666716337204
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 100
+    - m_Value: "crowbar"
+      m_BaseProbability: 0.1666666567325592
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 100
+    m_PreventRepeat: 0
+    m_ShuffleIterations: 1
+    m_PickCountMin: 1
+    m_PickCountMax: 1
+    m_LinkPickCounts: 1
+    m_MaintainPickCountIfDisabled: 0
+    m_PickCountCurve:
+      m_Curve:
+      - time: 0.0
+        value: 0.0
+        inSlope: 0.0
+        outSlope: 1.0
+        weightedMode: 0
+        inWeight: 0.0
+        outWeight: 0.0
+      - time: 1.0
+        value: 1.0
+        inSlope: 1.0
+        outSlope: 0.0
+        weightedMode: 0
+        inWeight: 0.0
+        outWeight: 0.0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_Seed: 0
+    m_KeepSeed: 0
+    m_PickHistory:
+      m_History: []
+      m_Capacity: 1000
+    m_LastPickCount: 0
+    m_SelectionMethodID: "LSMRegular"
+    m_ListName: ""
+    m_DepletableList: 0
+    m_WeightsPriority: 0
+    m_BaseWeight: 100

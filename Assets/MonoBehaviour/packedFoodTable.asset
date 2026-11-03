@@ -12,3 +12,211 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56989f2d2e88fd689725790a2b1718a9, type: 3}
   m_Name: packedFoodTable
   m_EditorClassIdentifier:
+  table:
+    m_PLID: "7463a4a4-c3dc-4360-bf5a-c4a09b0995e3"
+    m_ProbabilityItems:
+    - m_Value: "galaxy_blend"
+      m_BaseProbability: 0.08181817829608917
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "energy_drink"
+      m_BaseProbability: 0.08181817829608917
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "soda_red"
+      m_BaseProbability: 0.08181818574666977
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "cat_bar"
+      m_BaseProbability: 0.08181818574666977
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "li_eat_snackbar"
+      m_BaseProbability: 0.08181818574666977
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "red_beer"
+      m_BaseProbability: 0.08181817829608917
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "processed_milk"
+      m_BaseProbability: 0.08181818574666977
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "processed_juice"
+      m_BaseProbability: 0.08181817829608917
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "processed_meat"
+      m_BaseProbability: 0.08181818574666977
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "zerochew"
+      m_BaseProbability: 0.08181817829608917
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "cup_noodle"
+      m_BaseProbability: 0.08181818574666977
+      m_Enabled: 1
+      m_Locked: 0
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 106
+    - m_Value: "nudka"
+      m_BaseProbability: 0.05000000074505806
+      m_Enabled: 1
+      m_Locked: 1
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 65
+    - m_Value: "beis_icecream"
+      m_BaseProbability: 0.05000000819563866
+      m_Enabled: 1
+      m_Locked: 1
+      m_InfluenceSpread:
+        x: 0.0
+        y: 1.0
+      m_InfluenceProvider: {"fileID": 0}
+      m_InvertInfluence: 0
+      m_DepletableItem: 1
+      m_Units: 1
+      m_MaxUnits: 1
+      m_Weight: 65
+    m_PreventRepeat: 0
+    m_ShuffleIterations: 1
+    m_PickCountMin: 1
+    m_PickCountMax: 1
+    m_LinkPickCounts: 1
+    m_MaintainPickCountIfDisabled: 0
+    m_PickCountCurve:
+      m_Curve:
+      - time: 0.0
+        value: 0.0
+        inSlope: 0.0
+        outSlope: 1.0
+        weightedMode: 0
+        inWeight: 0.0
+        outWeight: 0.0
+      - time: 1.0
+        value: 1.0
+        inSlope: 1.0
+        outSlope: 0.0
+        weightedMode: 0
+        inWeight: 0.0
+        outWeight: 0.0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_Seed: 0
+    m_KeepSeed: 0
+    m_PickHistory:
+      m_History: []
+      m_Capacity: 1000
+    m_LastPickCount: 0
+    m_SelectionMethodID: "LSMRegular"
+    m_ListName: ""
+    m_DepletableList: 0
+    m_WeightsPriority: 0
+    m_BaseWeight: 100

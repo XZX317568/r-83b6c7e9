@@ -1,0 +1,17 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "EmporiumMenu",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "hotReloadAssemblies": [
+        "SingularityGroup.HotReload.Runtime",
+        "SingularityGroup.HotReload.Runtime.Public"
+    ],
+    "errors": []
+}

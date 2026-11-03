@@ -1,0 +1,42 @@
+{
+  "Applied": false,
+  "SourcePackageCount": 2,
+  "ChangedFiles": 0,
+  "ReferenceCount": 0,
+  "Errors": [],
+  "Mappings": [],
+  "QuarantinedFiles": [
+    {
+      "Source": "Assets/Plugins/Unity.2D.Animation.Runtime.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.2D.Animation.Runtime.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.2D.Animation.Runtime.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.2D.Animation.Runtime.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.2D.IK.Runtime.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.2D.IK.Runtime.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.2D.IK.Runtime.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.2D.IK.Runtime.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.2D.Common.Runtime.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.2D.Common.Runtime.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.2D.Common.Runtime.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.2D.Common.Runtime.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.InternalAPIEngineBridge.001.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.InternalAPIEngineBridge.001.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-2d\\Unity.InternalAPIEngineBridge.001.dll.meta"
+    }
+  ]
+}

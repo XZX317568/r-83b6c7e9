@@ -175,7 +175,7 @@ public class MainMenuUIController : MonoBehaviour
 		{
 			logoImage.sprite = logolessSprite;
 		}
-		moddingButton.SetActive(value: true);
+		moddingButton.SetActive(ProbablyStolen.Port.PortPlatform.DynamicMods);
 		if (creatorButton != null && string.IsNullOrEmpty(null))
 		{
 			creatorButton.SetActive(value: false);
@@ -267,7 +267,7 @@ public class MainMenuUIController : MonoBehaviour
 
 	public void OnDemoLink()
 	{
-		Application.OpenURL("steam://store/4349200");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("steam://store/4349200");
 	}
 
 	public void OnContinueClick()
@@ -693,24 +693,24 @@ public class MainMenuUIController : MonoBehaviour
 
 	public void DiscordLink()
 	{
-		Application.OpenURL("https://discord.gg/probablystolen");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("https://discord.gg/probablystolen");
 	}
 
 	public void OnWishlistLink()
 	{
-		Application.OpenURL("steam://store/4348910");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("steam://store/4348910");
 	}
 
 	public void OnSurveyLink()
 	{
-		Application.OpenURL("https://docs.google.com/forms/d/e/1FAIpQLScVUotJhNfnyAlV31wH3j2zln4mc-c5zhjnHEACKdOstk1dOw/viewform");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("https://docs.google.com/forms/d/e/1FAIpQLScVUotJhNfnyAlV31wH3j2zln4mc-c5zhjnHEACKdOstk1dOw/viewform");
 	}
 
 	public void OnCreatorLink()
 	{
 		if (!string.IsNullOrEmpty(null))
 		{
-			Application.OpenURL(null);
+			ProbablyStolen.Port.PortPlatform.OpenUrl(null);
 		}
 	}
 
@@ -728,6 +728,7 @@ public class MainMenuUIController : MonoBehaviour
 
 	public void OpenWelcomePanel()
 	{
+		welcomePanelDataConsentToggle.gameObject.SetActive(ProbablyStolen.Port.PortPlatform.Analytics);
 		welcomePanelDataConsentToggle.isOn = EmporiumOption.Instance.consentAnalytics;
 		welcomePanel.SetActive(value: true);
 		OnAnyButtonClick();
@@ -823,12 +824,12 @@ public class MainMenuUIController : MonoBehaviour
 
 	public void OnPrivacyPolicyClick()
 	{
-		Application.OpenURL("https://www.tinybuild.com/privacy-policy");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("https://www.tinybuild.com/privacy-policy");
 	}
 
 	public void OnJoinDemoClick()
 	{
 		OnAnyButtonClick();
-		Application.OpenURL("steam://store/4349200");
+		ProbablyStolen.Port.PortPlatform.OpenUrl("steam://store/4349200");
 	}
 }

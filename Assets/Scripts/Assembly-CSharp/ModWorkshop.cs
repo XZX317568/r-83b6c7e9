@@ -343,6 +343,7 @@ public static class ModWorkshop
 
 	private static void OpenUrl(string url)
 	{
+		if (!ProbablyStolen.Port.PortPlatform.ExternalLinks) return;
 		if (SteamManager.Initialized && SteamUtils.IsOverlayEnabled())
 		{
 			SteamFriends.ActivateGameOverlayToWebPage(url);

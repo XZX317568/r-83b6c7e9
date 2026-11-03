@@ -1,0 +1,221 @@
+#if PORT_OFFLINE_DESKTOP
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Newtonsoft.Json.Linq;
+
+namespace ProbablyStolen.Port
+{
+    // Opt-in observer in the actual Windows smoke player, not a replacement scene.
+    internal sealed class OfflinePlayerSmoke : MonoBehaviour
+    {
+        [Serializable] private class Evidence
+        {
+            public string unity, scene, company, product, savePath, stage;
+            public bool offline, steamInitialized, analyticsInitialized;
+            public int loadedMods, guardedMethods, errorCount;
+            public string[] hotReloadAssemblies, errors, warnings;
+        }
+
+        private readonly List<string> errors = new List<string>();
+        private readonly List<string> warnings = new List<string>();
+        private int errorCount;
+        private string output;
+        private string stage = "startup";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Install()
+        {
+            if (!Environment.GetCommandLineArgs().Contains("-port-smoke-report")) return;
+            var probe = new GameObject("OfflinePlayerSmoke").AddComponent<OfflinePlayerSmoke>();
+            DontDestroyOnLoad(probe.gameObject);
+        }
+
+        private void Awake()
+        {
+            output = Path.Combine(Application.persistentDataPath, "PortSmoke");
+            System.IO.Directory.CreateDirectory(output);
+            Application.logMessageReceived += OnLog;
+        }
+
+        private void OnLog(string message, string stack, LogType type)
+        {
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+            {
+                errorCount++;
+                string detail = message + "\n" + stack;
+                if (errors.Count < 100 && !errors.Contains(detail)) errors.Add(detail);
+            }
+            if (type == LogType.Warning && warnings.Count < 100 && !warnings.Contains(message)) warnings.Add(message);
+        }
+
+        private IEnumerator Start()
+        {
+            yield return new WaitForSecondsRealtime(15);
+            WriteEvidence();
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "menu.png"));
+            var args = Environment.GetCommandLineArgs();
+            if (args.Contains("-port-smoke-new-game") || args.Contains("-port-smoke-load") || args.Contains("-port-smoke-load-history"))
+            {
+                var flow = args.Contains("-port-smoke-new-game") ? NewGameFlow() : LoadFlow(args.Contains("-port-smoke-load-history"));
+                while (true)
+                {
+                    bool next;
+                    try { next = flow.MoveNext(); }
+                    catch (Exception e) { errors.Add(e.ToString()); WriteEvidence(); Application.Quit(1); yield break; }
+                    if (!next) break;
+                    yield return flow.Current;
+                }
+                WriteEvidence();
+                Application.Quit(errors.Count == 0 ? 0 : 1);
+            }
+        }
+
+        private IEnumerator NewGameFlow()
+        {
+            var menu = MainMenuUIController.Instance;
+            if (menu == null) throw new Exception("Menu controller did not initialize");
+            if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
+            menu.OnLocaleChanged(0);
+            yield return new WaitForSecondsRealtime(3);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "menu-en.png"));
+            yield return new WaitForSecondsRealtime(1);
+            menu.OnLocaleChanged(1);
+            yield return new WaitForSecondsRealtime(3);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "menu-zh.png"));
+            yield return new WaitForSecondsRealtime(1);
+            stage = "specialization";
+            menu.OnNewGameClick();
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "specialization.png"));
+            yield return new WaitForSecondsRealtime(1);
+            ClickFrame<NewGameSpecializationFrame>();
+            yield return new WaitForSecondsRealtime(1);
+            if (menu.confirmPanelUIManager.panel.activeSelf) menu.confirmPanelUIManager.OnYesClick();
+            stage = "perks";
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "perks.png"));
+            yield return new WaitForSecondsRealtime(1);
+            ClickFrame<NewGamePerksFrame>();
+            stage = "difficulty";
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "difficulty.png"));
+            yield return new WaitForSecondsRealtime(1);
+            ClickFrame<NewGameDifficultyFrame>();
+            stage = "loading-game";
+            float deadline = Time.realtimeSinceStartup + 45;
+            while (SceneManager.GetActiveScene().name != "InventoryScene" && Time.realtimeSinceStartup < deadline) yield return null;
+            if (SceneManager.GetActiveScene().name != "InventoryScene") throw new Exception("New game failed to load InventoryScene");
+            yield return new WaitForSecondsRealtime(20);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "new-game.png"));
+            yield return new WaitForSecondsRealtime(2);
+            if (errors.Count != 0 || PlayerStore.Instance == null || PlayerStore.Instance.saveSlotId < 0 ||
+                EmporiumEntry.Instance.invElement == null || RenderHandler.current.outside == null)
+                throw new Exception("Game scene did not complete initialization; inspect runtime errors and screenshot.");
+            stage = "new-game-initialized";
+            ValidateLoot();
+            if (StoreUIManager.Instance.controlHintOverlay.activeSelf) StoreUIManager.Instance.ToggleControlHintOverlay();
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "game-without-overlay.png"));
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-save"))
+            {
+                OfflineSaveSmoke.PrepareFixture();
+                yield return new WaitForSecondsRealtime(2);
+                OfflineSaveSmoke.SaveExpected(output, "save-history-expected");
+                yield return new WaitForSecondsRealtime(2);
+                PlayerStore.Instance.playerCash += 29;
+                OfflineSaveSmoke.SaveExpected(output, "save-latest-expected");
+                if (SaveFiles.LoadHistory(PlayerStore.Instance.saveSlotId).Count == 0)
+                    throw new Exception("Production save history was not created");
+                stage = "saved-awaiting-fresh-process";
+            }
+            yield return new WaitForSecondsRealtime(2);
+        }
+
+        private IEnumerator LoadFlow(bool history)
+        {
+            string name = history ? "save-history-expected" : "save-latest-expected";
+            var expected = JObject.Parse(File.ReadAllText(Path.Combine(output, name + ".json")));
+            int slot = (int)expected["slot"];
+            var menu = MainMenuUIController.Instance;
+            if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
+            var slots = SaveUIManager.GetOrderedSlotIds();
+            if (slots.Count == 0 || slots[0] != slot)
+                throw new Exception("Expected smoke slot is not the most recent; refusing to load a different save");
+            stage = "load-ui";
+            menu.OnLoadGameClick();
+            yield return new WaitForSecondsRealtime(2);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, history ? "load-history-ui.png" : "load-latest-ui.png"));
+            yield return new WaitForSecondsRealtime(1);
+            var frame = FindObjectOfType<LoadGameFrame>();
+            var buttons = frame.content.GetComponentsInChildren<Button>();
+            var button = buttons.Where(b => b.name == (history ? "Load" : "LoadLatest") && b.IsActive() && b.IsInteractable())
+                .OrderByDescending(b => b.transform.position.y).FirstOrDefault();
+            if (button == null) throw new Exception("No interactable production load button");
+            button.onClick.Invoke();
+            float deadline = Time.realtimeSinceStartup + 45;
+            while (SceneManager.GetActiveScene().name != "InventoryScene" && Time.realtimeSinceStartup < deadline) yield return null;
+            if (SceneManager.GetActiveScene().name != "InventoryScene") throw new Exception("Load UI did not enter game");
+            yield return new WaitForSecondsRealtime(20);
+            OfflineSaveSmoke.Verify(output, name);
+            ValidateLoot();
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, history ? "loaded-history.png" : "loaded-latest.png"));
+            yield return new WaitForSecondsRealtime(2);
+            stage = history ? "history-restart-verified" : "latest-restart-verified";
+        }
+
+        private void ValidateLoot()
+        {
+            var rows = new JArray();
+            foreach (var id in LootRegistry.TableIds)
+            {
+                var entries = LootRegistry.GetTableEntries(id);
+                var roll = LootRegistry.Roll(id);
+                if (entries.Count == 0 || !entries.Any(e => e.id == roll)) throw new Exception("Empty production loot table: " + id);
+                rows.Add(new JObject { ["kind"] = "table", ["id"] = id, ["entries"] = entries.Count, ["sample"] = roll });
+            }
+            foreach (var id in LootRegistry.GroupIds)
+            {
+                var entries = LootRegistry.GetGroupEntries(id);
+                var roll = LootRegistry.RollGroup(id);
+                if (entries.Count == 0 || string.IsNullOrEmpty(roll)) throw new Exception("Empty production loot group: " + id);
+                rows.Add(new JObject { ["kind"] = "group", ["id"] = id, ["entries"] = entries.Count, ["sample"] = roll });
+            }
+            if (rows.Count != 15) throw new Exception("Production loot inventory differs from original 15 lists");
+            File.WriteAllText(Path.Combine(output, "loot-runtime.json"), rows.ToString());
+        }
+
+        private static void ClickFrame<T>() where T : NewGamePanelFrame
+        {
+            var frame = FindObjectOfType<T>();
+            if (frame == null || !frame.continueButton.IsActive() || !frame.continueButton.IsInteractable())
+                throw new Exception("Expected an interactable continue button on " + typeof(T).Name);
+            // Exercise the listeners attached by production UI, not a duplicate game setup.
+            frame.continueButton.onClick.Invoke();
+        }
+
+        private void WriteEvidence()
+        {
+            var evidence = new Evidence {
+                unity = Application.unityVersion, scene = SceneManager.GetActiveScene().name, stage = stage,
+                company = Application.companyName, product = Application.productName,
+                savePath = Application.persistentDataPath, offline = PortPlatform.Offline,
+                steamInitialized = SteamManager.Initialized, analyticsInitialized = EmporiumAnalytics.isAnalyticsInitialized,
+                loadedMods = ModLoader.Mods.Count, guardedMethods = ModSteamGuard.GuardedCount,
+                hotReloadAssemblies = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetName().Name)
+                    .Where(n => n.StartsWith("SingularityGroup.HotReload", StringComparison.Ordinal)).ToArray(),
+                errors = errors.ToArray(), warnings = warnings.ToArray(), errorCount = errorCount
+            };
+            File.WriteAllText(Path.Combine(output, "runtime.json"), JsonUtility.ToJson(evidence, true));
+        }
+
+        private void OnApplicationQuit() { WriteEvidence(); }
+        private void OnDestroy() { Application.logMessageReceived -= OnLog; }
+    }
+}
+#endif

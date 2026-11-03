@@ -2,7 +2,7 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过，正在推进 P2。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。正在补齐 P2 实际场景资源和 P3 离线/存档验证。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
 新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
@@ -22,8 +22,8 @@
 | --- | --- | --- |
 | P0 可恢复基线 | 基线及本机许可已确认；云端条件未齐 | 镜像可取得，仓库/额度确认 |
 | P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
-| P2 资源恢复 | 本地化 packed-bundle、23个剩余Shader恢复、字体和效果GPU检查、完整资源门禁已确认；阶段未通过 | 实际菜单/游戏场景视觉验收，Metal随P5/P6验证 |
-| P3 平台与存档 | 未执行 | 平台隔离和保存/重启回归 |
+| P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径恢复、15张掉落表97条原数据恢复、真实菜单/新游戏场景进入已确认；阶段未整体通过 | 营业日关键界面与效果，Metal随P5/P6验证 |
+| P3 平台与存档 | 离线运行门禁、独立Player启动、新存档/历史存档冷重启回归已确认 | AOT保留、iOS平台编译，以及真机存档复验 |
 | P4 触控 | 未执行 | 生产入口手势测试及触屏核心流程 |
 | P5 CI / IPA | 未执行 | Actions 成功运行链接、IPA 检查 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
@@ -250,3 +250,75 @@ P2资源隔离测试已通过，**完整场景视觉仍未执行**。为安全�
 入口源码：`Assets/Scripts/Assembly-CSharp/SteamManager.cs`、`MainMenuUIController.cs`，以及实际Steam/Analytics/Mod调用消费者；必须先追完整调用链，不能只跳过SteamManager后留其他直接调用崩溃。
 保留三个GPU测试入口与有效证据。无需再重跑无关本地化全量测试。修复改变资源内容时才重建对应Addressables。
 P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未通过；用户设备、私有仓库授权/额度仍是对应后期环节的外部条件。
+
+## 2026-11-04 P2/P3 实际 Player 恢复检查点
+
+### 已确认：离线运行策略
+
+- 新增 `ProbablyStolen.Port.PortPlatform`，只有 `UNITY_IOS` 或单次构建 `PORT_OFFLINE_DESKTOP` 启用离线策略；正常桌面和 Editor 保持既有行为。
+- SteamManager 的 Initialized/Awake、ModLoader 扫描与 AssemblyResolve/Harmony、ModSteamGuard、Workshop、Analytics 和桌面文件/外链入口均接入能力判断。旧 DLL Mod 菜单与统计同意项离线隐藏，外链按钮禁用。没有删除被场景引用的组件。
+- Analytics 原来已有 `OVERWRITE_DISABLE_ANALYTICS=true`；本次是明确平台隔离，不声称旧版本必定上传。
+- **离线工坊内容和逐项开关尚未实现**；旧动态 Mod 入口隐藏不代表完成此目标。
+- 实际 r1 Player 暴露旧 `Unity.2D.Animation.Runtime` 的 Burst DirectCall 初始化异常。程序集元数据审计（162程序集）及序列化引用确认没有业务消费者；按次构建排除该DLL及两个HotReload DLL。实际使用的 PixelPerfect 保留。
+- `IOSOfflinePlugins` 构建前检查新消费者，出现真实引用即阻断；使用公开 `SetIncludeInBuildDelegate`，finally恢复；iOS还设置 `!UNITY_IOS` Import约束。`extraScriptingDefines` 本身不能排除已导入DLL，不能回退到仅靠define约束的方案。
+- r2、r3实际Player没有Burst启动异常，Steam/Analytics未初始化、Mod/Harmony数量0、HotReload程序集为空。这是运行时门禁；iOS IL2CPP、编译期依赖裁剪及AOT保留仍未验证。
+
+### 已确认：真实场景暴露并修复的资源缺口
+
+- r2进入InventoryScene失败：原 `Resources.LoadAll<Sprite>` 图集子资产路径被AssetRipper扁平化，`background`重名、`unknown`物品/窗口图丢失，继发窗口空引用。
+- `tools/Build-ResourceSpriteMap.py`只读原`globalgamemanagers`的ResourceManager，按原资源路径、Sprite名称与稳定render-key局部ID精确匹配。**1301 Sprite / 60路径，0不明映射**，核对pivot/border/PPU；图集重排不能按旧rect推测新坐标。
+- `RestoredSpriteResources`与`Assets/Resources/iOSPort/ResourceSprites.asset`恢复路径加载语义；RenderHandler/PaperAssets使用生产门面。原`background_fill`路径自身重复条目保持有序，不盲删。
+- r3独立Player从中英文菜单，经实际新游戏按钮listeners，进入InventoryScene，0运行时错误；已查看`new-game.png`，场景、中文操作提示和初始物品显示正常。不是物理点击/触屏证明。
+- r3发现15个掉落表全空。原导出`.asset`确实只有脚本头；只读原Windows序列化数据与DLL元数据，恢复**15资产 / 97条**，包含所有概率、enabled/locked、种子、曲线、历史设置及TableGroup原引用，不随机填表。
+- `tools/Recover-LootTables.py` 使用 UnityPy1.23.0 + TypeTreeGeneratorAPI0.0.10。生成器用于业务泛型字段，Unity标准base typetree用于正确对齐MonoBehaviour头，严格校验对象字节全部消耗。只写当前工程缺失字段，存在不同业务数据即拒绝覆盖。
+- `IOSLootValidation.Validate`核对Unity实际导入后的全部字段、曲线和真实对象引用，已在r4构建门禁通过。Unity内部curve infinity=2对应公开API ClampForever=8，不可按枚举数字硬比。
+- SpriteDict的6个空条目和2个`retired_farmer`重复警告已追到原`level1`本身的数据；原始明细记录在`loot-recovery.json`。不凭警告删除场景条目或臆造替代头像。
+- 中英文切换时`DiscordNote`短暂用西文字体排版旧中文字符串；TMPLocalizer改为本地化字符串返回时同步更新字体，ChangeFontOnly仍响应Locale事件。r4真实运行正在验证。
+
+### 命令、证据和当前现场
+
+- 新恢复工具及测试只针对移植工程，原游戏/原导出不写。
+- UnityPy依赖位于`D:/Documents/深空当铺/work/tools/unitypy`，Python为`C:/Users/28198/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`；执行工具前设置`PYTHONPATH`，不要调用WindowsApps的python别名。
+- 证据：`docs/evidence/resource-sprite-map.json`、`loot-recovery.json`、`offline-player-assembly-audit-r1.json`、`offline-player-r1`、`offline-player-r2`、`offline-player-r3/PortSmoke`。
+- `2d-migration-config.json`与`2d-script-migration.json`只是0引用/0修改的dry-run，**没有迁移一整套2D包**。
+- r4构建`work/unity-windows-smoke-offline-r4.log`实际退出0；报告为808080554字节、25.59秒。完整Unity日志含本机许可标识，不提交。
+- 当前包：`build/windows-smoke/ProbablyStolenSmoke.exe`。旧r1/r2/r3分别在`build/windows-smoke-offline-r1/r2/r3`，不作为验收候选。
+- 实际Player运行输出：`C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke/PortSmoke`。调用生产UI listeners而非另造场景；PNG由Player ScreenCapture生成。
+- Windows电脑UI工具两次因native pipe不存在而不可用；不能把自动UI回调运行当人工点击、触屏或完整游玩验收。
+- r4新增`-port-smoke-save`：独立域内创建明确非默认存档fixture，通过真实SaveGame保存两次形成历史；后续以新进程`-port-smoke-load`和`-port-smoke-load-history`调用当前LoadGameUI实际按钮，比较11个库存完整节点、资金/日期/剧情/设置。**截至本段写入，重启比较尚未执行。**
+
+下一条：收取r4新游戏/保存的runtime.json与原始Player日志，再串行启动latest/history加载。失败先定位真实差异，不删除对比字段让测试变绿。P4触控、离线工坊、P5云端/IPA、P6设备仍未执行。
+
+## 2026-11-04 P3 Windows 新存档与历史存档冷重启通过
+
+### 已确认
+
+- `tools/Test-OfflinePlayer.ps1`已实际运行：r5新游戏→真实SaveGame两次；r6两个新进程分别经当前LoadGameUI的`LoadLatest`与历史`Load`按钮listener读取同一slot2。
+- **最新存档与历史存档均为0差异、0运行时错误**。比较11个实际库存全部SaveItemNode（含数量、布局、旋转、翻转、子物品关系和TagState）、完整StoreClientData、资金、日期、租金/贷款计时、难度/场景/运行ID、中文店名和设置。
+- fixture在原规则允许的位置放置3件独立垃圾物品，均旋转90度且翻转；最新资金596、历史资金567，日期均第1天。两个读取结果确实不同，证明没有把历史按钮误接最新存档。
+- 已查看r6 `loaded-latest.png`：596资金、3件旋转/翻转物品和中文日期正确，原场景无粉色材质或缺字。此前r4菜单中英切换的DiscordNote缺字警告已消除。
+- 真实生产LootRegistry初始化了15表/组，全部非空并可抽取；逐表计数和样本在`loot-runtime.json`。不是用新辅助表替代生产注册。
+- 当前候选仍为`build/windows-smoke/ProbablyStolenSmoke.exe`（r6，808080042字节，构建26.33秒）。构建退出0，原company/product已恢复。r5→r6仅改测试比较器，不改生产存档代码或数据，因此复用r5有效的新建/保存证据，未重复生成新槽。
+- 测试限定独立存档域，没有打开或导入原Windows存档。自动测试正常退出进程后重启，不是同进程内存重新读取；强杀/锁屏/后台恢复留给后续对应验收。
+
+### 真实失败与修正（不算生产存档缺陷）
+
+- r4测试fixture错误地要求原版不可堆叠的`junk`一次接收3单位，真实slot检查拒绝，因此测试主动失败。改为3个独立物品走正常TryInventorySlot/TryAcceptOnce，没有放宽业务规则。
+- r5首次加载对比只报musicVolume/dialogSpeed；实际保存前后JSON均为0.37/0.73，ES3文件也正确。JValue构造值为Single，读取expected JSON为Double，DeepEquals误判。r6让实际值通过同一JSON round-trip边界后精确比较，不加宽容差、不排除字段。
+- 原SpriteDict6空项/2重复仍作为已追源的原版数据警告保留。`BargainUIManager.CreateWindow`在inactive Footer下测量“声望倍率”的警告仍未修；会影响信息图标位置，下一步随实际议价窗口验证处理，不能吞warning当P2全过。
+
+### 证据与可重复入口
+
+- `docs/evidence/offline-save-r5/new-save/`：有效新建、保存fixture；r5/load-latest保留比较器误报证据。
+- `docs/evidence/offline-save-r6/result.json`：两个独立进程PID/退出码/结果；子目录各有Player日志、runtime.json、实际截图和`*-comparison.json`（differences为空）。
+- `docs/evidence/windows-offline-build-r6.json`、`unity-project-validation-offline-r6.json`、`loot-validation.json`。
+- 完整重放：`& ./tools/Test-OfflinePlayer.ps1 -EvidenceDirectory '<新的绝对路径>'`。若仅读取已有有效fixture：加`-ResumeLoad`。不得覆盖现有证据目录。
+- Addressables每次构建生成的link.xml/meta已加入精确忽略规则，不把它当人工维护的AOT保留配置。真正针对存档反射类型的AOT/link配置**尚未实施**。
+- 重新查询Docker Hub固定镜像标签仍在25秒超时；没有下载镜像或触发CI。该外部条件继续保持“未核实”。本机仅有Windows Build Support，iOS平台编译需后续固定GameCI导出环境。
+
+### 下一步（同一负责人继续，不必重新登录或重跑已通过检查）
+
+1. 补齐P2核心营业日实际界面/交易/物品操作，定位并修复BargainUIManager首次inactive测量，保留当前美术布局。
+2. P3针对真实ES3反射路径建立AOT/link保留。入口：`Assets/Plugins/Assembly-CSharp-firstpass/ES3Internal/ES3TypeMgr.cs`、`ES3Reflection.cs`、`ES3Types/ES3ReflectedType.cs`，以及PlayerStore/StoreStation/SavePreviewData/SaveHistoryEntry/SaveItemNode的实际字段图。不要保留整个程序集来掩盖缺少分析，也不要把Mono通过当IL2CPP通过。
+3. P4先做显式PortInput统一快照及生产输入消费者/UGUI接入，保持普通鼠标模式；不使用全局Input遮蔽。再按原KeyBindHelper动作做安全区工具条和触控回归。
+4. 离线工坊选品/授权条件/静态适配/汉化/开关、P5双job/真实IPA、P6目标iPad均未完成，仍属于最终目标。

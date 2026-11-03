@@ -1,0 +1,2070 @@
+{
+  "slot": 2,
+  "runId": "e04b5cc9-52b7-4a13-97ff-22830fb55451",
+  "storeName": "存档回归 / Save smoke",
+  "cash": 596,
+  "day": 1,
+  "rentDue": 6,
+  "loanDue": 12,
+  "difficulty": "normal",
+  "scenario": "apprentice",
+  "story": {
+    "scalperFirstVisitDay": 2,
+    "lunAddictionLevel": 3,
+    "officerLunArrested": false,
+    "isJuanMet": false,
+    "liNextVisitDay": -1,
+    "liNextVisit": 0,
+    "isJuanReportPleaDone": false,
+    "isButcherReportWarningDone": false,
+    "butcherMetDay": -1,
+    "butcherArrestedDay": -1,
+    "isButcherVandalismDone": false,
+    "butcherVandalismMorningDay": -1,
+    "isButcherCleaverLeft": false,
+    "butcherCleaverDay": -1,
+    "isSawyerButcherOfferDone": false,
+    "isButcherHuntOver": false,
+    "louEligibleDay": -1,
+    "louFirstVisitDay": -1,
+    "louMetDay": -1,
+    "louArrestedDay": -1,
+    "louMorningDay": -1,
+    "louBoughtItemIds": [],
+    "louBombVisitDay": -1,
+    "louBoxDropDay": -1,
+    "louBoxCollectDay": -1,
+    "isLouBoxNotPlaced": false,
+    "isLouBombPlaced": false,
+    "isLouBombVisitPending": false,
+    "louDisguiseDay": -1,
+    "louDemandGiven": 0,
+    "louDemandDay": -1,
+    "jamesBaileyMetDay": -1,
+    "johnSmithMetDay": -1,
+    "johnSmithReportedDay": -1,
+    "isJohnSmithReturnQueued": false,
+    "johnSmithReturnReportedDay": -1,
+    "isJohnSmithVandalismDone": false,
+    "isJohnSmithVandalVisitPending": false,
+    "lotteryMetTime": 0,
+    "haveVendorPermit": false,
+    "vendorPermitIntroSeen": false,
+    "eleanorFund": 500,
+    "eleanorHelpedTimes": 0,
+    "eleanorArrested": false,
+    "eleanorUncleReported": false,
+    "eleanorWarnedDay": -1,
+    "eleanorSavings": 0,
+    "eleanorPlanDay": -1,
+    "eleanorScavLastDay": -1,
+    "eleanorSavingsDoneDay": -1,
+    "eleanorDriveVisitDay": -1,
+    "eleanorThreatVisitDay": -1,
+    "eleanorDriveChoice": 0,
+    "eleanorChoiceDay": -1,
+    "eleanorConclusionDay": -1,
+    "nutrifruitSeedsFreed": false,
+    "jacksonInvestment": 0,
+    "isModuleIntroduced": false,
+    "isJacksonIntroduced": false,
+    "businessPermitOfficialState": 0,
+    "businessPermitBribeAmount": 0,
+    "nuclearWasteDumped": 0,
+    "georgioNuclearWasteVisited": false,
+    "nuclearWasteLeftOnCounter": 0,
+    "caseEnjoyerVisited": false,
+    "caseEnjoyerReturnDay": -1,
+    "caseEnjoyerReturned": false,
+    "serpicoReported": false,
+    "serpicoLetterDelivered": false,
+    "serpicoFoodKcal": 0,
+    "serpicoDocumentChoice": 0,
+    "serpicoTestStartDay": -1
+  },
+  "inventories": {
+    "main": {
+      "saveItems": [
+        {
+          "identifier": "storage_bay",
+          "unitCount": 1,
+          "uuid": 0,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 3
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 3
+          },
+          "itemType": "GameItemElement",
+          "name": "储藏区",
+          "shortDescription": "用于存放物品的标准区域。",
+          "flavorText": "",
+          "uniqueId": 12,
+          "unitBaseValue": 0,
+          "unitValue": 300,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_ship",
+          "spritePath": "storage_bay",
+          "itemTypes": [
+            "STORAGE"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "IMPORTANT_TAG",
+            "CONTAINER_TAG",
+            "SYSTEM_TAG",
+            "SYSTEM_TAG_UTILITY",
+            "STORAGE",
+            "TOGGLE_APPEARANCE_TAG",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IMPORTANT_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IMPORTANT_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CONTAINER_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CONTAINER_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "SYSTEM_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_SYSTEM_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "SYSTEM_TAG_UTILITY",
+              "<identifierName>k__BackingField": "TYPE-STRING_SYSTEM_TAG_UTILITY"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "STORAGE",
+              "<identifierName>k__BackingField": "TYPE-STRING_STORAGE"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "TOGGLE_APPEARANCE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_TOGGLE_APPEARANCE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "processed_meat",
+          "unitCount": 1,
+          "uuid": 1,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 3,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "“泥炭”合成肉",
+          "shortDescription": "",
+          "flavorText": "一罐达夫雷公司生产的咸味合成肉。它便宜、容易买到而且管饱。只要你不在乎它是用什么肉做的。",
+          "uniqueId": 13,
+          "unitBaseValue": 0,
+          "unitValue": 25,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_food",
+          "spritePath": "processed_meat",
+          "itemTypes": [
+            "FOOD",
+            "PROCESSED_FOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "FOOD",
+            "manufacturer",
+            "PROCESSED_FOOD",
+            "CANNED_FOOD_TAG",
+            "MEAT_FOOD_TAG",
+            "CALORIE_VALUE_TAG",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "FOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_FOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "davre",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "PROCESSED_FOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_PROCESSED_FOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CANNED_FOOD_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CANNED_FOOD_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "MEAT_FOOD_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_MEAT_FOOD_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 800,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CALORIE_VALUE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CALORIE_VALUE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "processed_meat",
+          "unitCount": 1,
+          "uuid": 2,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 5,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "“泥炭”合成肉",
+          "shortDescription": "",
+          "flavorText": "一罐达夫雷公司生产的咸味合成肉。它便宜、容易买到而且管饱。只要你不在乎它是用什么肉做的。",
+          "uniqueId": 14,
+          "unitBaseValue": 0,
+          "unitValue": 25,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_food",
+          "spritePath": "processed_meat",
+          "itemTypes": [
+            "FOOD",
+            "PROCESSED_FOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "FOOD",
+            "manufacturer",
+            "PROCESSED_FOOD",
+            "CANNED_FOOD_TAG",
+            "MEAT_FOOD_TAG",
+            "CALORIE_VALUE_TAG",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "FOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_FOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "davre",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "PROCESSED_FOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_PROCESSED_FOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CANNED_FOOD_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CANNED_FOOD_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "MEAT_FOOD_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_MEAT_FOOD_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 800,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CALORIE_VALUE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CALORIE_VALUE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "processed_juice",
+          "unitCount": 1,
+          "uuid": 3,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 3
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 7,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 3
+          },
+          "itemType": "GameItemElement",
+          "name": "代糖果汁",
+          "shortDescription": "",
+          "flavorText": "一盒加工果汁。所有的天然糖分都已被提取出来，换成了精制糖。含有0.1%的真果汁！",
+          "uniqueId": 15,
+          "unitBaseValue": 0,
+          "unitValue": 14,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_food",
+          "spritePath": "items_food_juice",
+          "itemTypes": [
+            "PROCESSED_FOOD",
+            "BREVAGE",
+            "FOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "PROCESSED_FOOD",
+            "BREVAGE",
+            "FOOD",
+            "CALORIE_VALUE_TAG",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "PROCESSED_FOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_PROCESSED_FOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "BREVAGE",
+              "<identifierName>k__BackingField": "TYPE-STRING_BREVAGE"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "FOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_FOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 450,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CALORIE_VALUE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CALORIE_VALUE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "toothpaste",
+          "unitCount": 1,
+          "uuid": 4,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 1
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 9,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 1
+          },
+          "itemType": "GameItemElement",
+          "name": "一支牙膏",
+          "shortDescription": "",
+          "flavorText": "能带来清新口气的薄荷凝胶。",
+          "uniqueId": 16,
+          "unitBaseValue": 0,
+          "unitValue": 15,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "toothpaste",
+          "itemTypes": [
+            "HOUSEHOLD_GOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "HOUSEHOLD_GOOD",
+            "manufacturer",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "HOUSEHOLD_GOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_HOUSEHOLD_GOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "pastel",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "toothpaste",
+          "unitCount": 1,
+          "uuid": 5,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 1
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 12,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 1
+          },
+          "itemType": "GameItemElement",
+          "name": "一支牙膏",
+          "shortDescription": "",
+          "flavorText": "能带来清新口气的薄荷凝胶。",
+          "uniqueId": 17,
+          "unitBaseValue": 0,
+          "unitValue": 15,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "toothpaste",
+          "itemTypes": [
+            "HOUSEHOLD_GOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "HOUSEHOLD_GOOD",
+            "manufacturer",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "HOUSEHOLD_GOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_HOUSEHOLD_GOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "pastel",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "toilet_paper",
+          "unitCount": 1,
+          "uuid": 6,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 15,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "一卷厕纸",
+          "shortDescription": "",
+          "flavorText": "价格亲民的厕纸，结实耐用。在下层区，双层纸也已然是一种奢侈。",
+          "uniqueId": 18,
+          "unitBaseValue": 0,
+          "unitValue": 25,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "toilet_paper",
+          "itemTypes": [
+            "HOUSEHOLD_GOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "HOUSEHOLD_GOOD",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "HOUSEHOLD_GOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_HOUSEHOLD_GOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "toilet_paper",
+          "unitCount": 1,
+          "uuid": 7,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 17,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "一卷厕纸",
+          "shortDescription": "",
+          "flavorText": "价格亲民的厕纸，结实耐用。在下层区，双层纸也已然是一种奢侈。",
+          "uniqueId": 19,
+          "unitBaseValue": 0,
+          "unitValue": 25,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "toilet_paper",
+          "itemTypes": [
+            "HOUSEHOLD_GOOD"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "HOUSEHOLD_GOOD",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "HOUSEHOLD_GOOD",
+              "<identifierName>k__BackingField": "TYPE-STRING_HOUSEHOLD_GOOD"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "junk",
+          "unitCount": 1,
+          "uuid": 8,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 9,
+            "<minY>k__BackingField": 1,
+            "<flipped>k__BackingField": true,
+            "<orientation>k__BackingField": 1,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "垃圾",
+          "shortDescription": "",
+          "flavorText": "损坏的废料和毫无用处的垃圾。几乎无法回收，完全一文不值。",
+          "uniqueId": 25,
+          "unitBaseValue": 0,
+          "unitValue": 3,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_material",
+          "spritePath": "scrap_metal_2",
+          "itemTypes": [
+            "MATERIAL",
+            "BASIC_MATERIAL",
+            "JUNK"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "MATERIAL",
+            "BASIC_MATERIAL",
+            "JUNK",
+            "SCRAP_METAL",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "MATERIAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_MATERIAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "BASIC_MATERIAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_BASIC_MATERIAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "JUNK",
+              "<identifierName>k__BackingField": "TYPE-STRING_JUNK"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "SCRAP_METAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_SCRAP_METAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "junk",
+          "unitCount": 1,
+          "uuid": 9,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 11,
+            "<minY>k__BackingField": 1,
+            "<flipped>k__BackingField": true,
+            "<orientation>k__BackingField": 1,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "垃圾",
+          "shortDescription": "",
+          "flavorText": "损坏的废料和毫无用处的垃圾。几乎无法回收，完全一文不值。",
+          "uniqueId": 26,
+          "unitBaseValue": 0,
+          "unitValue": 3,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_material",
+          "spritePath": "scrap_metal_2",
+          "itemTypes": [
+            "MATERIAL",
+            "BASIC_MATERIAL",
+            "JUNK"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "MATERIAL",
+            "BASIC_MATERIAL",
+            "JUNK",
+            "SCRAP_METAL",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "MATERIAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_MATERIAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "BASIC_MATERIAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_BASIC_MATERIAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "JUNK",
+              "<identifierName>k__BackingField": "TYPE-STRING_JUNK"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "SCRAP_METAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_SCRAP_METAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "junk",
+          "unitCount": 1,
+          "uuid": 10,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 13,
+            "<minY>k__BackingField": 1,
+            "<flipped>k__BackingField": true,
+            "<orientation>k__BackingField": 1,
+            "<width>k__BackingField": 3,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "垃圾",
+          "shortDescription": "",
+          "flavorText": "损坏的废料和毫无用处的垃圾。几乎无法回收，完全一文不值。",
+          "uniqueId": 27,
+          "unitBaseValue": 0,
+          "unitValue": 3,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_material",
+          "spritePath": "scrap_metal_2",
+          "itemTypes": [
+            "MATERIAL",
+            "BASIC_MATERIAL",
+            "JUNK"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "MATERIAL",
+            "BASIC_MATERIAL",
+            "JUNK",
+            "SCRAP_METAL",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "MATERIAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_MATERIAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "BASIC_MATERIAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_BASIC_MATERIAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "JUNK",
+              "<identifierName>k__BackingField": "TYPE-STRING_JUNK"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "SCRAP_METAL",
+              "<identifierName>k__BackingField": "TYPE-STRING_SCRAP_METAL"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        }
+      ]
+    },
+    "back": {
+      "saveItems": []
+    },
+    "hidden": {
+      "saveItems": []
+    },
+    "showcase": {
+      "saveItems": []
+    },
+    "sold": {
+      "saveItems": []
+    },
+    "hireling": {
+      "saveItems": []
+    },
+    "vendingMachine": {
+      "saveItems": []
+    },
+    "vendingFountain": {
+      "saveItems": []
+    },
+    "cassettePlayer": {
+      "saveItems": [
+        {
+          "identifier": "cassette_player",
+          "unitCount": 1,
+          "uuid": 0,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 5,
+            "<height>k__BackingField": 5
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 5,
+            "<height>k__BackingField": 5
+          },
+          "itemType": "GameItemElement",
+          "name": "磁带播放器",
+          "shortDescription": "",
+          "flavorText": "",
+          "uniqueId": -103,
+          "unitBaseValue": 0,
+          "unitValue": 0,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_furniture",
+          "spritePath": "cassette_player",
+          "itemTypes": [],
+          "childItems": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "childItemInventoryNode": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "_keys": [
+            "IMPORTANT_TAG",
+            "CONTAINER_TOOLTIP_TAG",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IMPORTANT_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IMPORTANT_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CONTAINER_TOOLTIP_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CONTAINER_TOOLTIP_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "cassette3d",
+          "unitCount": 1,
+          "uuid": 1,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "音乐磁带 - 高风险 （损坏）",
+          "shortDescription": "",
+          "flavorText": "",
+          "uniqueId": 8,
+          "unitBaseValue": 0,
+          "unitValue": 35,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "cassette6",
+          "itemTypes": [
+            "ART"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "CASSETTE_TAG",
+            "CASSETTE_CONTENT",
+            "manufacturer",
+            "ART",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "track3d",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_CONTENT",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_CONTENT"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "alison",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "ART",
+              "<identifierName>k__BackingField": "TYPE-STRING_ART"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "cassette4d",
+          "unitCount": 1,
+          "uuid": 2,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 2,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "音乐磁带 - 星尘 （损坏）",
+          "shortDescription": "",
+          "flavorText": "",
+          "uniqueId": 9,
+          "unitBaseValue": 0,
+          "unitValue": 35,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "cassette9",
+          "itemTypes": [
+            "ART"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "CASSETTE_TAG",
+            "CASSETTE_CONTENT",
+            "manufacturer",
+            "ART",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "track4d",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_CONTENT",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_CONTENT"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "alison",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "ART",
+              "<identifierName>k__BackingField": "TYPE-STRING_ART"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "cassette5d",
+          "unitCount": 1,
+          "uuid": 3,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 4,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "音乐磁带 - 余晖 （损坏）",
+          "shortDescription": "",
+          "flavorText": "",
+          "uniqueId": 10,
+          "unitBaseValue": 0,
+          "unitValue": 35,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "cassette10",
+          "itemTypes": [
+            "ART"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "CASSETTE_TAG",
+            "CASSETTE_CONTENT",
+            "manufacturer",
+            "ART",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "track5d",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_CONTENT",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_CONTENT"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "alison",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "ART",
+              "<identifierName>k__BackingField": "TYPE-STRING_ART"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        },
+        {
+          "identifier": "cassette6d",
+          "unitCount": 1,
+          "uuid": 4,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 2,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "音乐磁带 - 太空飞行 （损坏）",
+          "shortDescription": "",
+          "flavorText": "",
+          "uniqueId": 11,
+          "unitBaseValue": 0,
+          "unitValue": 35,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_amenities",
+          "spritePath": "cassette3",
+          "itemTypes": [
+            "ART"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "CASSETTE_TAG",
+            "CASSETTE_CONTENT",
+            "manufacturer",
+            "ART",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "track6d",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "CASSETTE_CONTENT",
+              "<identifierName>k__BackingField": "TYPE-STRING_CASSETTE_CONTENT"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "alison",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "manufacturer",
+              "<identifierName>k__BackingField": "TYPE-STRING_manufacturer"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "ART",
+              "<identifierName>k__BackingField": "TYPE-STRING_ART"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        }
+      ]
+    },
+    "trash": {
+      "saveItems": []
+    },
+    "documents": {
+      "saveItems": [
+        {
+          "identifier": "mentor_contract",
+          "unitCount": 1,
+          "uuid": 0,
+          "itemShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemModifiedShape": {
+            "data": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "outside": 0,
+            "<minX>k__BackingField": 0,
+            "<minY>k__BackingField": 0,
+            "<flipped>k__BackingField": false,
+            "<orientation>k__BackingField": 0,
+            "<width>k__BackingField": 2,
+            "<height>k__BackingField": 2
+          },
+          "itemType": "GameItemElement",
+          "name": "租赁协议",
+          "shortDescription": "你的租约。由你和你的房东共同签署。",
+          "flavorText": "",
+          "uniqueId": 7,
+          "unitBaseValue": 0,
+          "unitValue": 0,
+          "lateUnitValue": 0,
+          "backupUnitValue": 0,
+          "spriteAtlasPath": "Items/items_misc",
+          "spritePath": "deed",
+          "itemTypes": [
+            "DOCUMENT"
+          ],
+          "childItems": [],
+          "childItemInventoryNode": [],
+          "_keys": [
+            "DOCUMENT",
+            "IMPORTANT_TAG",
+            "IS_OWNED_TAG"
+          ],
+          "_values": [
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "DOCUMENT",
+              "<identifierName>k__BackingField": "TYPE-STRING_DOCUMENT"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IMPORTANT_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IMPORTANT_TAG"
+            },
+            {
+              "valueEnabled": true,
+              "internalValueString": "",
+              "valueInt": 0,
+              "valueFloat": 0.0,
+              "valueLong": 0,
+              "valueDouble": 0.0,
+              "valueBool": false,
+              "<identifier>k__BackingField": "IS_OWNED_TAG",
+              "<identifierName>k__BackingField": "TYPE-STRING_IS_OWNED_TAG"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "settings": {
+    "musicVolume": 0.37,
+    "dialogSpeed": 0.73,
+    "singleClickChoice": false,
+    "locale": "zh"
+  }
+}

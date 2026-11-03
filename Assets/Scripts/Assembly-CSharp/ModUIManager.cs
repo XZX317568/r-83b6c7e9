@@ -121,6 +121,7 @@ public class ModUIManager : MonoBehaviour
 
 	public void OpenPanel()
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return;
 		EnsureBuilt();
 		RefreshNotes();
 		filter = "";
@@ -1270,6 +1271,7 @@ public class ModUIManager : MonoBehaviour
 
 	public void OpenModFolder()
 	{
+		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
 		string fullPath = Path.GetFullPath(ModLoader.ModsPath);
 		try
 		{

@@ -328,11 +328,12 @@ public static class CustomUIDebugPanel
 		Add("Modding", "Close Paper Books", PaperBookRegistry.CloseAll);
 		Add("Modding", "Open Mods Folder", () =>
 		{
+			if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
 			if (!System.IO.Directory.Exists(ModLoader.ModsPath))
 			{
 				System.IO.Directory.CreateDirectory(ModLoader.ModsPath);
 			}
-			Application.OpenURL("file:///" + Path.GetFullPath(ModLoader.ModsPath).Replace('\\', '/'));
+			ProbablyStolen.Port.PortPlatform.OpenUrl("file:///" + Path.GetFullPath(ModLoader.ModsPath).Replace('\\', '/'));
 		});
 		Add("Modding", "Sprite Viewer", CustomUIDebugWindows.OpenSpriteDictViewer);
 		Add("Modding", "Paper Sprite Picker", () =>

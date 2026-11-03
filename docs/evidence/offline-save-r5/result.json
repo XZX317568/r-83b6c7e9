@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "new-save",
+    "pid": 8844,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "saved-awaiting-fresh-process",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\offline-save-r5\\new-save"
+  },
+  {
+    "stage": "load-latest",
+    "pid": 1916,
+    "exitCode": 1,
+    "completed": true,
+    "passed": false,
+    "runtimeStage": "load-ui",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\offline-save-r5\\load-latest"
+  }
+]

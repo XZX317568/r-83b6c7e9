@@ -1,0 +1,2776 @@
+{
+  "source": "Original Windows serialized assets + original DLL metadata",
+  "applied": true,
+  "assets": [
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2311,
+      "type": "LootTable",
+      "name": "POI_dumpingGround",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/POI_dumpingGround.asset",
+      "guid": "76bbb0cb53b99b74891757b2cb72c8f1",
+      "data": {
+        "m_PLID": "4934d92a-8352-4416-b5bb-1cabb8907f7b",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "junk_pile",
+            "m_BaseProbability": 0.4000000059604645,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 120
+          },
+          {
+            "m_Value": "fresh_scrap_pile",
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 45
+          },
+          {
+            "m_Value": "scrap_pile",
+            "m_BaseProbability": 0.45000001788139343,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 135
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2312,
+      "type": "TableGroup",
+      "name": "dumpingGroundFreshTG",
+      "field": "tableGroup",
+      "assetPath": "Assets/MonoBehaviour/dumpingGroundFreshTG.asset",
+      "guid": "b967bcbe78c68004e87342ae6b5affc9",
+      "data": {
+        "m_PLID": "43db952d-4838-4e5b-8708-59f314c360ab",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "85bb19ea4fcb6a64685dc8b4d3be9bf5",
+              "type": 2
+            },
+            "m_BaseProbability": 0.14999999105930328,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 76
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "e6b0307a79763364580c0bbe5ca39b32",
+              "type": 2
+            },
+            "m_BaseProbability": 0.14999999105930328,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 76
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "ceb5b2dbf1259484a942cd5e3948fc58",
+              "type": 2
+            },
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 76
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "0833c43380bd82b4d80b82ad3bb5a5c2",
+              "type": 2
+            },
+            "m_BaseProbability": 0.40000006556510925,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 201
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "f40d2093fec78124aaa36f0df8733f83",
+              "type": 2
+            },
+            "m_BaseProbability": 0.10000000149011612,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 50
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "0a167609b6a930545b735535f3b3e320",
+              "type": 2
+            },
+            "m_BaseProbability": 0.05000000074505806,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 25
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2313,
+      "type": "TableGroup",
+      "name": "dumpingGroundTG",
+      "field": "tableGroup",
+      "assetPath": "Assets/MonoBehaviour/dumpingGroundTG.asset",
+      "guid": "45823a3c5360bc944888ea145c1c8f08",
+      "data": {
+        "m_PLID": "dc3a2dee-6b7f-424c-969a-51b9e83c2883",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "5e75691b36ab52c4da2a75adc7d482f5",
+              "type": 2
+            },
+            "m_BaseProbability": 0.6499999761581421,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 523
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "0833c43380bd82b4d80b82ad3bb5a5c2",
+              "type": 2
+            },
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 122
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "0a167609b6a930545b735535f3b3e320",
+              "type": 2
+            },
+            "m_BaseProbability": 0.009999999776482582,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 8
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "12b15a5b42d33454abeadd1b27d83328",
+              "type": 2
+            },
+            "m_BaseProbability": 0.004999999888241291,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 4
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "f40d2093fec78124aaa36f0df8733f83",
+              "type": 2
+            },
+            "m_BaseProbability": 0.019999999552965164,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 16
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "85bb19ea4fcb6a64685dc8b4d3be9bf5",
+              "type": 2
+            },
+            "m_BaseProbability": 0.047499995678663254,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 38
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "e6b0307a79763364580c0bbe5ca39b32",
+              "type": 2
+            },
+            "m_BaseProbability": 0.019999999552965164,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 16
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "ceb5b2dbf1259484a942cd5e3948fc58",
+              "type": 2
+            },
+            "m_BaseProbability": 0.047499995678663254,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 38
+          },
+          {
+            "m_Value": {
+              "fileID": 11400000,
+              "guid": "6825b0cc1f1fa1e46a5196172e96bb72",
+              "type": 2
+            },
+            "m_BaseProbability": 0.05000000074505806,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 40
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2314,
+      "type": "LootTable",
+      "name": "accessCardTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/accessCardTable.asset",
+      "guid": "9d9aecf270e0f5b4fa2770734f906259",
+      "data": {
+        "m_PLID": "b7bfd107-822a-4f44-8372-99af031961b0",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "sup_keycard",
+            "m_BaseProbability": 0.0,
+            "m_Enabled": 0,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 0
+          },
+          {
+            "m_Value": "ser_keycard",
+            "m_BaseProbability": 0.30000004172325134,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 208
+          },
+          {
+            "m_Value": "sci_keycard",
+            "m_BaseProbability": 0.0,
+            "m_Enabled": 0,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 0
+          },
+          {
+            "m_Value": "med_keycard",
+            "m_BaseProbability": 0.20000000298023224,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 139
+          },
+          {
+            "m_Value": "eng_keycard",
+            "m_BaseProbability": 0.20000000298023224,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 139
+          },
+          {
+            "m_Value": "sec_keycard",
+            "m_BaseProbability": 0.20000000298023224,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 139
+          },
+          {
+            "m_Value": "cmd_keycard",
+            "m_BaseProbability": 0.10000000149011612,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 70
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2315,
+      "type": "LootTable",
+      "name": "allModuleTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/allModuleTable.asset",
+      "guid": "7fac24c3abb51624d9e6a4e8780d9317",
+      "data": {
+        "m_PLID": "31a39093-0cf2-4837-b059-de0a27bd6ae5",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "system_module_corrupt",
+            "m_BaseProbability": 0.11749890446662903,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 117
+          },
+          {
+            "m_Value": "system_module_ruined",
+            "m_BaseProbability": 0.11749890446662903,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 117
+          },
+          {
+            "m_Value": "system_module_performance",
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 150
+          },
+          {
+            "m_Value": "system_module_efficiancy",
+            "m_BaseProbability": 0.15000002086162567,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 150
+          },
+          {
+            "m_Value": "system_module_quality",
+            "m_BaseProbability": 0.1499999761581421,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 150
+          },
+          {
+            "m_Value": "system_module_overclock",
+            "m_BaseProbability": 0.10000001639127731,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "system_module_fineness",
+            "m_BaseProbability": 0.10000000149011612,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "system_module_eco",
+            "m_BaseProbability": 0.10000000149011612,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "system_capped_neural_core",
+            "m_BaseProbability": 0.010000000707805157,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 10
+          },
+          {
+            "m_Value": "system_uncapped_neural_core",
+            "m_BaseProbability": 0.005002171266824007,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 5
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2316,
+      "type": "LootTable",
+      "name": "dumpingGroundMedical",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/dumpingGroundMedical.asset",
+      "guid": "6825b0cc1f1fa1e46a5196172e96bb72",
+      "data": {
+        "m_PLID": "c40b8271-6170-493b-93c8-620a77c4c737",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "bandage_item",
+            "m_BaseProbability": 0.3333333134651184,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "hemostatic_bandage_item",
+            "m_BaseProbability": 0.3333333134651184,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "topical_bandage_item",
+            "m_BaseProbability": 0.3333333432674408,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2317,
+      "type": "LootTable",
+      "name": "householdTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/householdTable.asset",
+      "guid": "85bb19ea4fcb6a64685dc8b4d3be9bf5",
+      "data": {
+        "m_PLID": "19667315-1c38-4b9f-b560-0e1a950785d5",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "caffeine_pill",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "toothpaste",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "water_filter",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "shampoo",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "paper_towel",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "toilet_paper",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "full_water_test_strip_box",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "full_water_purification_tablet_box",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2318,
+      "type": "LootTable",
+      "name": "junkTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/junkTable.asset",
+      "guid": "5e75691b36ab52c4da2a75adc7d482f5",
+      "data": {
+        "m_PLID": "4085544c-623f-4abc-8efe-c209fb4810b2",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "junk",
+            "m_BaseProbability": 0.8500000238418579,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 317
+          },
+          {
+            "m_Value": "glass_shard",
+            "m_BaseProbability": 0.030000003054738045,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 11
+          },
+          {
+            "m_Value": "system_module_ruined",
+            "m_BaseProbability": 0.029999999329447746,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 11
+          },
+          {
+            "m_Value": "pipe_weapon",
+            "m_BaseProbability": 0.029999999329447746,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 11
+          },
+          {
+            "m_Value": "empty_beer_bottle",
+            "m_BaseProbability": 0.029999999329447746,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 11
+          },
+          {
+            "m_Value": "scratcher",
+            "m_BaseProbability": 0.029999999329447746,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 11
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 1904585086,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2319,
+      "type": "LootTable",
+      "name": "makeshiftWeaponTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/makeshiftWeaponTable.asset",
+      "guid": "e6b0307a79763364580c0bbe5ca39b32",
+      "data": {
+        "m_PLID": "160cbb4c-824c-4821-8db6-f9bfa343377a",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "glass_shard_shiv",
+            "m_BaseProbability": 0.2499999850988388,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "box_cutter",
+            "m_BaseProbability": 0.2499999850988388,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "kitchen_knife",
+            "m_BaseProbability": 0.25,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "pipe_weapon",
+            "m_BaseProbability": 0.25,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2320,
+      "type": "LootTable",
+      "name": "materialTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/materialTable.asset",
+      "guid": "0833c43380bd82b4d80b82ad3bb5a5c2",
+      "data": {
+        "m_PLID": "81efa1e0-c83e-4023-be56-f2ef70fae5c8",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "scrap_metal",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "nuts_metal",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "flux_agent",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "printer_plastic",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "wire",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "gun_part",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "common_electronic",
+            "m_BaseProbability": 0.125,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "kotton_fabric",
+            "m_BaseProbability": 0.1249999925494194,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2321,
+      "type": "LootTable",
+      "name": "medicalTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/medicalTable.asset",
+      "guid": "faf2399d2cc70a44198de0a1efd43079",
+      "data": {
+        "m_PLID": "5d2ac1de-7a24-401b-8e58-3f4795d6af09",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "pink_injector",
+            "m_BaseProbability": 0.10000000149011612,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 70
+          },
+          {
+            "m_Value": "smelling_salt",
+            "m_BaseProbability": 0.1499999761581421,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 105
+          },
+          {
+            "m_Value": "bandage_item",
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 105
+          },
+          {
+            "m_Value": "hemostatic_bandage_item",
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 105
+          },
+          {
+            "m_Value": "topical_bandage_item",
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 105
+          },
+          {
+            "m_Value": "salve",
+            "m_BaseProbability": 0.10000000149011612,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 70
+          },
+          {
+            "m_Value": "rubbing_alcohol",
+            "m_BaseProbability": 0.15000000596046448,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 105
+          },
+          {
+            "m_Value": "surgery_tool",
+            "m_BaseProbability": 0.05000000074505806,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 35
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2322,
+      "type": "LootTable",
+      "name": "packedFoodTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/packedFoodTable.asset",
+      "guid": "ceb5b2dbf1259484a942cd5e3948fc58",
+      "data": {
+        "m_PLID": "7463a4a4-c3dc-4360-bf5a-c4a09b0995e3",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "galaxy_blend",
+            "m_BaseProbability": 0.08181817829608917,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "energy_drink",
+            "m_BaseProbability": 0.08181817829608917,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "soda_red",
+            "m_BaseProbability": 0.08181818574666977,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "cat_bar",
+            "m_BaseProbability": 0.08181818574666977,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "li_eat_snackbar",
+            "m_BaseProbability": 0.08181818574666977,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "red_beer",
+            "m_BaseProbability": 0.08181817829608917,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "processed_milk",
+            "m_BaseProbability": 0.08181818574666977,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "processed_juice",
+            "m_BaseProbability": 0.08181817829608917,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "processed_meat",
+            "m_BaseProbability": 0.08181818574666977,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "zerochew",
+            "m_BaseProbability": 0.08181817829608917,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "cup_noodle",
+            "m_BaseProbability": 0.08181818574666977,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 106
+          },
+          {
+            "m_Value": "nudka",
+            "m_BaseProbability": 0.05000000074505806,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 65
+          },
+          {
+            "m_Value": "beis_icecream",
+            "m_BaseProbability": 0.05000000819563866,
+            "m_Enabled": 1,
+            "m_Locked": 1,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 65
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2323,
+      "type": "LootTable",
+      "name": "t1moduleTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/t1moduleTable.asset",
+      "guid": "0a167609b6a930545b735535f3b3e320",
+      "data": {
+        "m_PLID": "600db1e0-54b9-4e41-a839-6f3749cd1ebd",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "random_performance_module",
+            "m_BaseProbability": 0.3333333134651184,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "random_efficiency_module",
+            "m_BaseProbability": 0.3333333134651184,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "random_quality_module",
+            "m_BaseProbability": 0.3333333432674408,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2324,
+      "type": "LootTable",
+      "name": "t2moduleTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/t2moduleTable.asset",
+      "guid": "12b15a5b42d33454abeadd1b27d83328",
+      "data": {
+        "m_PLID": "6ec59dff-437d-43b8-bc5a-fe3312e16f99",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "system_module_performance",
+            "m_BaseProbability": 0.3333333134651184,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "system_module_eco",
+            "m_BaseProbability": 0.3333333134651184,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "system_module_fineness",
+            "m_BaseProbability": 0.3333333432674408,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    },
+    {
+      "source": "sharedassets1.assets",
+      "pathId": 2325,
+      "type": "LootTable",
+      "name": "toolTable",
+      "field": "table",
+      "assetPath": "Assets/MonoBehaviour/toolTable.asset",
+      "guid": "f40d2093fec78124aaa36f0df8733f83",
+      "data": {
+        "m_PLID": "f3aa6f70-d119-42c7-aa40-7a27e4165238",
+        "m_ProbabilityItems": [
+          {
+            "m_Value": "screwdriver",
+            "m_BaseProbability": 0.1666666567325592,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "wire_cutter",
+            "m_BaseProbability": 0.1666666567325592,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "module_extractor",
+            "m_BaseProbability": 0.1666666716337204,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "welder",
+            "m_BaseProbability": 0.1666666716337204,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "turbo_booster",
+            "m_BaseProbability": 0.1666666716337204,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          },
+          {
+            "m_Value": "crowbar",
+            "m_BaseProbability": 0.1666666567325592,
+            "m_Enabled": 1,
+            "m_Locked": 0,
+            "m_InfluenceSpread": {
+              "x": 0.0,
+              "y": 1.0
+            },
+            "m_InfluenceProvider": {
+              "fileID": 0
+            },
+            "m_InvertInfluence": 0,
+            "m_DepletableItem": 1,
+            "m_Units": 1,
+            "m_MaxUnits": 1,
+            "m_Weight": 100
+          }
+        ],
+        "m_PreventRepeat": 0,
+        "m_ShuffleIterations": 1,
+        "m_PickCountMin": 1,
+        "m_PickCountMax": 1,
+        "m_LinkPickCounts": 1,
+        "m_MaintainPickCountIfDisabled": 0,
+        "m_PickCountCurve": {
+          "m_Curve": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "inSlope": 0.0,
+              "outSlope": 1.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            },
+            {
+              "time": 1.0,
+              "value": 1.0,
+              "inSlope": 1.0,
+              "outSlope": 0.0,
+              "weightedMode": 0,
+              "inWeight": 0.0,
+              "outWeight": 0.0
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "m_Seed": 0,
+        "m_KeepSeed": 0,
+        "m_PickHistory": {
+          "m_History": [],
+          "m_Capacity": 1000
+        },
+        "m_LastPickCount": 0,
+        "m_SelectionMethodID": "LSMRegular",
+        "m_ListName": "",
+        "m_DepletableList": 0,
+        "m_WeightsPriority": 0,
+        "m_BaseWeight": 100
+      }
+    }
+  ],
+  "originalSpriteWarnings": [
+    {
+      "source": "level1",
+      "pathId": 13788,
+      "type": "DialogBubbleList",
+      "invalid": [],
+      "duplicates": []
+    },
+    {
+      "source": "level1",
+      "pathId": 14980,
+      "type": "SpriteDict",
+      "invalid": [
+        {
+          "field": "spriteEntries",
+          "index": 3,
+          "entry": {
+            "key": "default",
+            "sprite": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        },
+        {
+          "field": "spriteEntries",
+          "index": 20,
+          "entry": {
+            "key": "trailer_scav2",
+            "sprite": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        },
+        {
+          "field": "spriteEntries",
+          "index": 21,
+          "entry": {
+            "key": "trailer_scav3",
+            "sprite": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        },
+        {
+          "field": "spriteEntries",
+          "index": 22,
+          "entry": {
+            "key": "trailer_scav4",
+            "sprite": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        },
+        {
+          "field": "spriteEntries",
+          "index": 23,
+          "entry": {
+            "key": "trailer_scav5",
+            "sprite": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        },
+        {
+          "field": "spriteEntries",
+          "index": 32,
+          "entry": {
+            "key": "scavElder",
+            "sprite": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            }
+          }
+        }
+      ],
+      "duplicates": [
+        {
+          "field": "specialEntries",
+          "index": 4,
+          "entry": {
+            "key": "retired_farmer",
+            "sprite": {
+              "m_FileID": 2,
+              "m_PathID": 1099
+            }
+          }
+        },
+        {
+          "field": "specialEntries",
+          "index": 5,
+          "entry": {
+            "key": "retired_farmer",
+            "sprite": {
+              "m_FileID": 2,
+              "m_PathID": 1099
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "assetCount": 15,
+  "itemCount": 97,
+  "errors": []
+}

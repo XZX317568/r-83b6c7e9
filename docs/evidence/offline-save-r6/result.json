@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "load-latest",
+    "pid": 10704,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "latest-restart-verified",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\offline-save-r6\\load-latest"
+  },
+  {
+    "stage": "load-history",
+    "pid": 13540,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "history-restart-verified",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\offline-save-r6\\load-history"
+  }
+]

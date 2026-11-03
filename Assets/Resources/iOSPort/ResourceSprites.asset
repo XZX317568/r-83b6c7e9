@@ -1,0 +1,2617 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e696bc55e6ff0ad42b32cf173cc6c640, type: 3}
+  m_Name: ResourceSprites
+  m_EditorClassIdentifier: 
+  entries:
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 10b22b4dcc3162e438d5d8ce582bd222, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 06b8e09b14b6c6447abc2d9567aeb0f8, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 3d8398fb805655a4496b1208262646e9, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 0f7b5b614f3c22e468021dd217cc2e72, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 4b77ffba901fa5547aa167bfdaee0f81, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: d061c33f492d3a2439dcc5239f0424ea, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 3e1a2840615de9f4fa7e31e00f7da72a, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: b4c7192b53d31f741a0fab65cc0e8b41, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 1f26da59f7622e24bba164f1550503d0, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 31a7986d9713d2b48b2e1719b3304133, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 370007012ebf7d84cba55731cc283a64, type: 2}
+  - resourcePath: items/beer_case
+    sprite: {fileID: 21300000, guid: 1685e404757d928478db9460fd27e5e8, type: 2}
+  - resourcePath: items/dossier
+    sprite: {fileID: 21300000, guid: 5ce67ffbc10b37446918398fcaf6e470, type: 2}
+  - resourcePath: items/dossier
+    sprite: {fileID: 21300000, guid: a48cde0fbf77a2f46af381d9fef40b38, type: 2}
+  - resourcePath: items/dossier
+    sprite: {fileID: 21300000, guid: d578baabc68fe8741b56c809cedc7017, type: 2}
+  - resourcePath: items/dossier
+    sprite: {fileID: 21300000, guid: 8669fcde7a7044046a63277853d8089b, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 277f721f72c689240bf2d98c411f090b, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: bd076ad9dc2db604a8e70dc505845810, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 596552acaf21e91439a138b42066450b, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: ed98c52f8a147674aaa8cd4487ec24ea, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: dd4be377e69492c45b33f4efcc20bd22, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: c090f50245c59944bacd642286bc0baa, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 919f654f09f15cd40abddad019710fda, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 95e148909fcf49b42abd796ec8643080, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 30351d4184ce5024eb9331572d9ffd47, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 630f77086f86d0c4991cdeccead77d80, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 3a425a57397f0b943b084b405c52d908, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: bc2df47b5438bda44b8a200e76fe4799, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 08f479e3eda7e7844b4b24fe7c91168f, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: bc6e4207e601be549b77a43bd9f9c0dc, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: c8a02a51b80e1b149934ddcc13496997, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: b157b1e2055687d4a958aa6ae5205f94, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 232b7d5fe08d2194fb3c6eaeeb44b720, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 6b306dcae2a04d1498ea05a9fcbffc99, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 650c2f2bc7159f24cbd1bb980bd90e5c, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: aead0755334c31347b5405e8c014979b, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 7d83a8a6de7396c4c8abf07676a2d121, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 5a5402afcd906394ba8c15055c59d28e, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: d6ce02241e3053841930c3e2492ebdba, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 2dd8e32940720dd4eb8027703148fe1b, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 32eb285a493429b44b1feaa27f85fb89, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 8040131c362244443b0f31330dbb9da2, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 0ef14fe817ebce5469d1672700800d34, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 3602560218a80e74a86f73be4082a242, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: dc173a3bb98e73640b2c630960243581, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 2628a790b4f9c6b429bcbe18ac56359c, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 93ff47114557c7a4bb9dc1b862112006, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: f05efffd459230a4ba45608cbf095557, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: e6ea7b1b3b1a7a840875d146bcf56d98, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 94e4769a4880e414c8a7352b3b21ec42, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 307342b9248fda041974bb95d2161956, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 05eda5a85a57ff84e88d55115f5e3375, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 4b557706d715d794292269ac32654631, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 362ccf0e9a81582409f84c70434a3dd9, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 25a5d5b61936fe5459f547dadc82e77d, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 7ad87372cc3aebc4c8248e6a12fb126d, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 3bcf71c3a93d26d43b0e93f02a1605e8, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 885bef82ac19add40bf180be7a64ecd4, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 478306a5cc6efdc43b1f01fad9f14919, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 0aa3f9bcb426330428b044269e53b084, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: e5e62d26f851e2241ad68eb9380936d9, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 40a7a5162d778aa43bb312f46688299e, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: ca26a95a027778142ace479cd4b265f9, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: d2d1c545fbd51da43b0fe56d11c196cc, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: e7fb380d764fe9c49a874929a4a4ae5c, type: 2}
+  - resourcePath: items/itematlas
+    sprite: {fileID: 21300000, guid: 061bad252954d4145919408759725d20, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 93790b023bc75734c9fd3ff0472278fd, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 2a9c77a7962b4a04faaa42229cd489a1, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 17f940efbf5384e41b8997278b5187c2, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 8dfbf9966d57e9341b0577fbea2073ec, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: db94653192974ac4eacdf1c346e8b656, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 46b125664d19a1d4dbc1ff96611b5956, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: f1dc84232b3b72f41b0485a1526b9ec5, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 99d160dc2bb0fdf4a83523d4bdcf5439, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 5abcd8aa2c38c0b4aaa76a7d1e11b466, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: b95858637ffe3d643b1058ca6ef9a132, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: ed225036625bcff4f86e9e8722cb318f, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: e706371531b2a904eaa0c4cb1bb7feb4, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 15595306d0420ce49830bd8b885c3247, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 60ec5a9a70c92194dbf2ab223898b4fb, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 9c87dabb7696300479998346fff48312, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: bc3eea1a63dfac34fbc668bae6385784, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: b5596b60b5a494a4cb5a8cf517118de1, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 43e62ea0abe6033438c7edb9154448f7, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 5f4be931bef9781418e58270bb46e7f7, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: e6cf7f900b21f6c4796c1717a52cbcfc, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 2154c5e23be5c4948ab4f474076212c2, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: ef494af984faac448ac1bdf7e26ca61c, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: a68640bc4699fa1439d61ae96d93ddb2, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: f7c9322e8f3009248b567851275e569c, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: e792d625e83dbe7458bca741d48c534f, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 0b84d57418716e245bc07f4b5e0e665a, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: ff10a43d9c25eb34f9ed5f7d10df8cba, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 6f1f9481abf0f5d47a15ced1732e146a, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: b13ded7e87300864987124abeb71a5b0, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 93d92505f328ae74e9bc1c654cdff51d, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 0507a08c73ad85649b646d71f1e64035, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 4f2c8d24aa6ebe349b1f898ff6342a95, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 6fcd6223cf5c4144fa66c5abd7044d74, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 8b6d13662ad810b469907bfb5246574c, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: a4d0bd11be013a34f9fc4b3297797064, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 25e33c27bc06ffc4caed85603026322f, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: dcddc97cf85830a4db60fcaf39bfe3a8, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 504e39e9d2ab8d34f93bd30a211ac1dc, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: c2561c725a5aed6488b0566ffe70bd3f, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 1016f0145fa0d1b4088a0e8cf559efca, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: a114fef2841e91441bac3ec17f6312a7, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: b5e507211aaafb7479bb2465064cbf2d, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 5dac5c2586c6a5e4abbeac18955f0c7c, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: bba6faee4cf3ff347b04ecf7de266cb3, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 6853614bd23f0544695b6977ce2c972e, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 8c6957a18c58a0344a20f29a23acc99c, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 1df14d31925d2ec42b6642c7e4840195, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: c94c7a61637cb6a459644fde84e46071, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 19b64d144fac11e41b75c848712af497, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: a673a2b579ab6144193ddcc240ffe937, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 26fd08689d11f5c49bfb5525a9b5d4f7, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: ffa682e596b641b469b1e762a1ba4f01, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: 7abe35984b074c54cb49331260948a32, type: 2}
+  - resourcePath: items/items_amenities
+    sprite: {fileID: 21300000, guid: fe7d653b9824f2f4db404ecf5f10dd3c, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: f172349dd1dbbd74dac703b04e3a9b22, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 4c27b41f82b1c034a90743c28d742563, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: fc4db2ac2f3b215469395590e1fe2b5a, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 234cb0ec90ec2af40996ac797f2be1fb, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: ccf8aeb1c5f410a499c026f5096ae1a5, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: eb50fbfc63a714c48b8bcad3dae91307, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 1f594c5dfe76eb24a805cfc3d48540f3, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 7afb62edfad979842885b760a8f54373, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 87855ab2a6421af468e5b761ff428aef, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 84b9e3d6ea32d644e90a6c104d8cb360, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: fe7100103832513459d8050022302fc9, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: b5e5c2dae3f608948b2b458c72b49277, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: abb12b1663476e34c9fd7bb5cad667b9, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: c7b55e5145975bc4f8f3fbeff00e1a42, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: b4f8d16fbb53b4c49882b19bd7666b52, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 3522e29b104455a488904129d48cb628, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 4588c174668b25f429ed628551c67473, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 1b5a2d05e05afc241aa1fd2f6aa0779c, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 896f00f4b1d135a45a28f2dc26cd6f52, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 05a96cbca2cbf244c844b2a3a84a9f03, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: ba5ea3bd9a4ce8e47a292b99d4a6c124, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 59ae780c409bd584cb3391204f8d4c25, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 0c8824e9433e750488e2552445b1de73, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 2a6a5ea802c061c49bf4400f5a2dd8e6, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 068c6b88fc00f394cb839bada0e4cf2c, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 20ae10c9488b9c84f93419c929e644df, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: c87618049ddd75044ba33673156b17fa, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 02d229b76ab675844940e92294018474, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 029c75caa7a099d459627e2adf10194b, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: a1f77297bccb8864692106503a1ddfe0, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 5563ccb25dfc4c542aad6ec897a8db4a, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 61f7244c5b781d846a7cdae2573fc20f, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: b30e112796d88fe43bc82af8f878cd4b, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: b26bfebc6344ba143a55470d4258f2eb, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 61f1f4b53866ca64fb92f21e8e97680c, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: da70ac1014e29874ca10feb088b02302, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: c3dfb30606da60040bceca6aaedcdb13, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 223881949bc002a4fa84cb967a4ec7d4, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 63e5a730afe97e74d85f39d39e257d65, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 673c1d90335ec8f4d8f9b5027f23e55c, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: ca60d5c0101cb32449f6bf88c4487759, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: ff4e42ecdcec5dc4bb796040cbe0fc4a, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: d7cd6c5941f11864d94f3ed00f683af7, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: bcd277c7c3ad51f45ba117850a4f16bf, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: d0e1d7dd99df5fd4cb8216e3f7e7f19b, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: d4a745daf8127bb488dd8c992db4599a, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: dcd39154f4cab7e4eb33f1b4dbc400cc, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: b9e5083a3812cf24c83ea7a782821984, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 1d12277c872cf0d4ea79dca0b85c48df, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 0fe5a885977b6f64baab11b2bd4b8e06, type: 2}
+  - resourcePath: items/items_aquaculture
+    sprite: {fileID: 21300000, guid: 58c252835e689934da6537972a011a25, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: 6dbc98a37abcc3a469c92ff62015e303, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: ca41fb01d4f6a9d4cb9f51a0588f569a, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: 84f2d3b13abd72c438dde18c7720335b, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: a128861c075fb67419a3813d062a3d99, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: 0b9f4a55f6038f1469a907df96dd1b38, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: 7edc447315ac22843b6adff1b08ad315, type: 2}
+  - resourcePath: items/items_armor
+    sprite: {fileID: 21300000, guid: 42faed85071e5e44e99669ebe2319a35, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: e0550f660a048f940b4c63bd29bc1680, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: 3a1e0570a7e02ac45925368892ac9f64, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: 47222b9cca4a4ec4ab9f6382bb318f35, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: d6d972eb255902344bb89172388352ec, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: 14861f1b54ae62049aced8b1c1a0c804, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: e10fb3b8833bd3846b712cd560d69247, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: ae6d2192034acbe4fa082d57cd26229c, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: 760cfe0f8fecba44495b2c15f3dfbfd4, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: 803e7e3dfed72bc40b142ec42acb4bdf, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: 81c33b1864ca1424a9e42dc05cf517cf, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: a89820f6a1c66764393a0be3e0c6c278, type: 2}
+  - resourcePath: items/items_backpack2
+    sprite: {fileID: 21300000, guid: a488614866397504ab5ce51ace3faf1f, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: a17d23afae668d64b8c156dd5f043fb1, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 6a4733dc4dd03d147a05b66ccb023d59, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: cea02ffa03319cb4d86d9f0a96ae64c0, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 7e8181788e458444691388aa68c57ca8, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 9a008898f271d0d4aa129c026d9dc6ba, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 76122ddea9d038749bbbd76d622e0f53, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 3143e0b0dc36e5b42824ac4c6acbc0db, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: de1c42b7d0377d741a0d0547bdf91fd7, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: e3db03a4680da3247a2bba207898b614, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 0bda2d04acef6794f9f85fb1a53928f2, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 25dde0237affb6847b34137375db88c8, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 9756cfac15379a6438c0ab2b88061414, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 29bdd7b34832b624bb62f2515466538d, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 56350c78cb47d964a9c255aa5bff5cfb, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: ce8846b3b61c4c243b051273aa328a64, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 81bd107f929f0e34f968f089d527928c, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: c426469b01b6d674992e5bbd4720294a, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 1d332005279bb814f9712be367bd01e0, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 7d4d6505de931e94e86213ab3e1d510c, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: d2ee0355f6493e24e9a0b705ff5b0f53, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 7e36c7a8584eade4e8624378eeeb61fc, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 732c7a8580a031c438472f113fca5654, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 5a1f47c62fdd0a245bff721602f54817, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 4862afa80c4df2c4f8bba99b98d69538, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: d2a93ae63b47055439548e135c19accd, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: f6aa36b7a27cf5240812eb9c24e22833, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: e7cf13b9da124e74e8f561ed114f0bbf, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 5e5f070086fffd844a4cb0373d98bf49, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 1a2da77f708d1ce49a6ec054441081d9, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 3a22f3e59b2b0c04d899b865a012dfa9, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 11a83678c4f60af4fac0e4502c0053ab, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: d950de25225481c48a9b4cc2a01bbf0c, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 153db91131adbec468488c4ebedd9fab, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 9027d862b8ee7e9439a289c4e957d49c, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: b27cf73ff5a54a848933c6dc4c079996, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 45282636fa17f724e93c0b502266432b, type: 2}
+  - resourcePath: items/items_construction
+    sprite: {fileID: 21300000, guid: 8178c2ba1a684d247a8112c7b9b58bc7, type: 2}
+  - resourcePath: items/items_construction
+    sprite: {fileID: 21300000, guid: 54865278af105164aa384ec407a273fc, type: 2}
+  - resourcePath: items/items_construction
+    sprite: {fileID: 21300000, guid: a57309249da9f8a408cbe88bd450b5a7, type: 2}
+  - resourcePath: items/items_construction
+    sprite: {fileID: 21300000, guid: 650ba0b011ed2fa42a1edba273c96126, type: 2}
+  - resourcePath: items/items_construction
+    sprite: {fileID: 21300000, guid: 0cda5af5b65b36c45b1e33a95ea485f5, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 3d2776d47ae547c4387c3df1673dd84e, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 5840b4112f280514097046dd28325e33, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 6571188e5f8015c43a219628b8e404ec, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 2cb91442a8c79ca439604b972253106f, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: d8c4600f69ea42a4094fd143173b897c, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 2b3f8f4f38ce4594a8082bce2fba7894, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 48f2c7c20c2e05d469878139a629cb49, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 1a4f3043c709f66459235d4efafba90f, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 33afd746fee9dff4690aa334972139a6, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 27b5081241f8055448cfa0d6e6ad0023, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 95d8a483b3d0fde428448f6a7e6616de, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: e64266a76da03394cbc3ff5cbb315689, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 171d8c334cbbf0749ae5eb575a3f787a, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: f1258609df9a9ab4e9cdb61c48102cc2, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 04af19490b10d9745871de868bc1d25c, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 4257ad0484247aa4488f82756e717bf2, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 65ea5abce973a944080e58b655b08072, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: d414c3e23406ee34697f63c7da289d7e, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 264a173792009af43a2c85a3430bef65, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: 7bebd4eb9d37b4148b796bfa024eee2f, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: e83be020857dc6b43b236f3812a9db66, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: bd3d439af29a67742a24a7c118ed2401, type: 2}
+  - resourcePath: items/items_container
+    sprite: {fileID: 21300000, guid: fc9da2767805bf946a2777420a0a7d02, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: c2a6529279284f942ae4fd75b4c9130d, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 549d8a527216f6240a4db89cfec54a35, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 5f93b90ef1984e14ca01e6d622ca17ef, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 4e11697cdbd76dc40af6ec344a4e7ce8, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 14b4fff39983a554ebf287eee6a67433, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 12203a3fb1e07b04b9a42b97342eed4f, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 620c3ac403c26614e94c42b8122a64d3, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: da0cbcfd8459dfc498169b085adbf38d, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 8a0df4ca4ead7184c91495d87821cf87, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 558708a29ce0bb84d8866bd5d8a7e13e, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: f32fd3a05b152db4caae2ac13d19dc8b, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: e3c9eb263fc1d96468b01804aca7b6aa, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 0fa1782a17a0455468c5b8d88c0c4ee1, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: c9896053383c23c49b372ad7b9918a92, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 748cbd53a57d2f14fae4f7c68a006d4a, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: c8927115ef9f9524bbb9313e7c2b9cce, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: a9ef4bbbb51d36d47afa1fe6ff7efacc, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 7023f44d4cac7f045ae3a0a5da9e8cc7, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 280b2a6e7c4bc9a41a4023f4d24f2e7f, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 5e277e811eacf724d9765d5ed50a151c, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 9b37dc4bded8f754eba13533202fd6cb, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: c8477946bda57fa499cb178f3b92af00, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 0da39a30f54e0f9499d15e2a48273298, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 55c3c3676af09ef4e96079f8a9c9a511, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 86742bae9eff641409794ca3bd587545, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 367ef5b44414b8646b918e15f7c8d749, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 87cae015ff3a48542a2b6a4b4ca86b1e, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 90534bcb8d8ba734e8a3af54373f7866, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 2ecb5f048dbd0e449b9cf6566dc4234a, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 200bddb282a517840b2cdbe668a7802c, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 9523b437907ed9244a13988bf3956e44, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 49cf6c3e9e8f10b40867d43efd49a89d, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: eb5a2071f207ffe46b01786b71a63750, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: b77c524797768804e87eaa1d702d7387, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: ece69e7ecfb48114fb0e04a9b81cd50d, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: e7a9e7fd448c92d44af28ae44b3ed5ae, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: e93330aff5e578140aeda1df1bd9c3fd, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: c3bf44fd17b57cc45ada01c994136939, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 5b2cf29b99d70f043807bc48a675dc2a, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 072b9c4f6dc9e0641a6de52fea4282c8, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 9bf70b1f54200b2418ce2d1b4c62fb3f, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: e1695fae39a53014bb5b1638cbac43c3, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: cfedce5369cf9ee4594ea3f5769569e9, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: acae9d9051c102549b9be071be354917, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: c7705ba0e678eb14795507cb1e67f357, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: d77d5229e5bac554b9f635caac49e6ea, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 3eb844fc0b833b84b8e03b9be03f1516, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: b62c2235d223eb94fabb9012cda2fa76, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 8b95899aa72aafc428d880f2af580a78, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 0bd130986b1290c489372fda84637243, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 23cd30827044cb340895e473840eab3d, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: e2125793081ac4445bdd2032ec64d99c, type: 2}
+  - resourcePath: items/items_food
+    sprite: {fileID: 21300000, guid: 024f0c59f16b1494ba7d702feadac3f4, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 359b1c71155ee7f49a3e343b07744d44, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 71f167ea03881b341b762fee55dc7e76, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 874b82e9a6ec79f48ae37d703ccd904d, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 4775dcb3ab828594dbb98ce706ad0908, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 7cd01948b2ac56649923f4656f0c8130, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 61280f70c825eb94497bccda26ffcf03, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: eabd4a1d1a933364ca2237d907e5b239, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 9f01232c55282164497f545fcf23a8e5, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: f6c5fca4315ab6548b84e514144f077c, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 8cac83cfeace97947886af267080f64a, type: 2}
+  - resourcePath: items/items_furniture
+    sprite: {fileID: 21300000, guid: 3c82b821428d4f843bd2edf29f795e3e, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 57c1e2996eb96d74aa8f0a737f35d913, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: d5f9663cbe7320c43bc10fb04f010cdd, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 8cd409dceb486ea4c981d01234c53ff6, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 74d817c5b7a1bf54fa9a33933a3e140a, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: df7c65738aace294084d9794cefce2fb, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 45651d922e11b124ab6deb909018868b, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 9b5a2a2715e5e404d8987412a51fa8dd, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 4847388b7272dff419029d716b600859, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: e1f67eb8d2a3f004cb41d7bfcb8756c1, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 8925443dfe98b68499d9670aa44dfe6c, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: b72fd1c624f82e0469a5540094fc361a, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 2c4985a6b49161e44bda003f3f151127, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: cd08a3088612b29478ae8b2161170fd9, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: ed00dc5b5fa4e7245b9e56a77974e123, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: b4d61c673bd949148a3d9e2bed2fa5e1, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: e6b4f8df03fa9354090ef46b63c05343, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 2f788d663bbf9e54f8a3d7f64c4880ff, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: d0cd38ed9ad36e04eb635fe8f8184575, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 70629fd725bccd149b4b19a63e1d59fb, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 19b74543ca7c7d94abbe8a3362a7c1ee, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 9c0ca1e86ad8b904bbb54c1d0a59b5fc, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: fe90a0a115c381d4c89bc9b9a2fcfd1a, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 3568ae072bebb2b40af11f7a754edd07, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: fcd33009a4d677d4387ddb988b9cc82a, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 527dbb2f3c6c3414c93c0530f656eddd, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: f809f7c33c56f9446a7b9804eaf77166, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 27b7d9218f0cc154087a61836be40442, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 267e5cee76a46ca45a4aef70f86af352, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 210a2202ebd060e48a593626cc7a33f5, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 31006d74cb925a743938659ab6fb8b90, type: 2}
+  - resourcePath: items/items_husbandry
+    sprite: {fileID: 21300000, guid: 60b01ece4c49eb942b5ffe35e96e9ed0, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: f8000433d06dda545b08d905fe75f09e, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 8bf0b75672677a344985058fa517b422, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 3e07cbe9a94c92840b54e02dff65c6ae, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 09515f40d67cb5642a4c59b672066520, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 2330971e5503a6f459329c3ba8f7f23d, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 69686f21a10a33345877402a5b8849f5, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 57414e80a569b8444a264e6a103e4b40, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: b4c2c66de0720c34abb949874c2a3d77, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 73997764842f73747a264b2b4bd86166, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 252413bf9b54dfb40ac3c41ddff1a65e, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: cff573dbe9ceb3c4394a4af2128b352a, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 5cd3081cea05c53498080bc1df76afdb, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 2f71db0961665fd4f86cbfdbb1e7e26e, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: d49ae6628477cd1438e2837443138bfb, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 2e91e58ab3d23d745a97923ad6fd5cc2, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 79e584d0ebf235b4590c5781f64f1ed0, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 3b7b81bb4730c0449a2429d1d07bd069, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 519f22b114805184fa794fc53bafe7b1, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: d1b04057d1c45904f954c55923c68c19, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: ce4f0937515845742bd6b7978c9ff8a4, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 4df90002eda0cf74d9f51368e78c79fe, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 2ca7430efeec9fa4e90f1ca8527147a0, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: e81fc9c93ab326841a1617ec1e46e3fb, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 30ea900cf0852094b9bf6b14bf610e11, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 4ecdfaebcc21fc44f9b3af1877c1251b, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 8d8ebf30468bbee40b3a0a4766713aaf, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 793213c08de0a704babc0a49ed03c40d, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: ef7c850afe1b20145a36706c18e76868, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 97e5ffdbb613c4142b7a7fbae16cabdc, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: b5031d0f85d22df44850538d74ac273c, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 5ddcee942061e774d8d1e80a11fa370f, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: f8c3d5e6d7f7f0d48a56fe23b82f260a, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: e14487aacd9092e44bbcece10501f59f, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: e32ffacdd3c60c14ab379add84e80bca, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 7f73d717cf07ae548882776adcba2b9b, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 4a1508f66022a7d45ae24f3d336b55cc, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 3e73826f951f7f94c9354a825fd036ef, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: ee1a54ce7b48736439e00b93f7af8ad2, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 7771a286cb22d8d409d97cd7f3011559, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 390de401349b0844b91ab41e54187a5e, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 375d19be61ca51c4eb9070b93094b5ed, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: ad1b33f8a75181f408200be455230807, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 6c8ed84e3a0a75a41af6227ffe3da32b, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 772da7fb5d9060249a720bc8c15a776f, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: a1b02cdaff1b6534d98cc47a1d7554f5, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: df34cceb301bcd34fae1f0dadaf56fc9, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: b4fc767e8c750694eaffffc3436320e5, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: c8059c321e93ece41a3a3dd96fe4b87b, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 8c4920b935604a94c8c7dbe3273857e6, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 20f5811b2cbd9a14c85a5c691a3727a7, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: c02b86b60c3dc554587c0f27d1d333b1, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: a411ad0cb9154a341a9220c0ac2df517, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 7a83eca4a6df1664f8eb39a0d9f40fc5, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: df46902182adf3b438376142a9a3ca3a, type: 2}
+  - resourcePath: items/items_hydroponic_plant
+    sprite: {fileID: 21300000, guid: 6d91640642d840f45bed3b5efb7d0db8, type: 2}
+  - resourcePath: items/items_inspectable
+    sprite: {fileID: 21300000, guid: a699f09470a8352458aa25720c8bd138, type: 2}
+  - resourcePath: items/items_inspectable
+    sprite: {fileID: 21300000, guid: d2822bc4ac92ad846ae2b438f7ae2d8f, type: 2}
+  - resourcePath: items/items_inspectable
+    sprite: {fileID: 21300000, guid: 498f032c63ab7174a85ff6dd1c032815, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 966588c7f1ba4d04ea32a345a88375ee, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 1558d9ea9f963cb43b93077600a3e200, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 56494690fa8521244b96a1e00ec36006, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 029d9e6ff04de7d45a36662c9d0c1c92, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 71f2fbd6f706627409f5daf46ff5d2d9, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: ee9d5b029bbdce6449881cf1d050d46d, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 9423a10d2d1023247982dc3c05dc29b6, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 3cf4fcf012e818e4cbc085fa19b4ff11, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 2c0751b86a8f8204fadb35d373cf1809, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: ecc13d032211753488ae8841fac1e2b2, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: e2ccb9914e468844c89b9bc648b2d007, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: fee68872c7a67c0428ac38fbcd87a712, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 60b2bd37505ebe1459be7ed73ef8b16c, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 204e91ef075cc0f4f89a99cb8f4d6520, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 9eb72e7801cb7574199cb322578107e5, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: bedabf8246c71304aa8d330b6aeacc0e, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 01ee594ef1a35ce40afa54040b9faefb, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 4412b38f7e66c1f45b999b0c558d5694, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: aa5adec11d1e394478745c836be3b5b9, type: 2}
+  - resourcePath: items/items_material
+    sprite: {fileID: 21300000, guid: 6032e7ddd9d2509468e8faef796513c8, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: c1f7d5ff91a2ef44b942d3ea983e4e60, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: d906444cc8577f546b5158fb1930fa18, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 447085952faa8484d85e3a6570a613eb, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 4be2e41b1f4090e499b0dd1f5f9c08fb, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: ae8bc2534c536ac4fb050af2da822be1, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 324dc7c3b78b1f64380fd5a1b2c7de92, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 7541523b9e354b24e9e5fb426350fdd6, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 9bf99da6f1b95904392c04f20b962c27, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: db53e9d22518f6a4787bd050bbcc670e, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: c28d874d4f3d63d4e869a7d140c066b7, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: faa01b5a7c2026646b0f834b3c9014ca, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: fd949c6b049935a44889f972226aa32e, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: c66c740e7ff82174d9053fe557e63403, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: b5234ca5a9401c341a0742e64db52d77, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: e2c5909e136117243895ab57cad48e03, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: f8738018cb19ee94188aec1227875b6f, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: c945750dd0a07fe4887b2f14d5fecb0f, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: f2513fa7ffb229944a6af6a0f7f639b1, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 02b8e1097c225f54ea47f1a98e75cb00, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 5011d0fd9384d0d4c8bc1b14507e8d79, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: e5f2e45694d64aa4384db0eb91847506, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: c9706b64d58177046a1193d40cfc5445, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 98a9c35fcf76bf84f8d3fc56143bc762, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 743f1825ee11acb4dab6d9c0a232d75b, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 97e3c6ed9b8fdd9478dfb2de311b4f10, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 81036b5f1e0895447bb15907342f60d1, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 9b60e31524e09094cbead957f67afcad, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: c4ff24e3fa329ac40a9892cca3e7eef1, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 7c9e7e7e0cdb022488bbfdc8f78d3ea3, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 007ec3a1def874644b0e05e0ae2823b9, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 54be02ca6fa5adb4792d5b26da72fbed, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: ca03c38943e3949449ecd605e6421c46, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 2b8f0209bfaafe64999f089976b414e7, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 4d58c3ab073fde243bee65b5519452a4, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: facc137c75939534eb06f7edb1277027, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 315e84e7ba4a2a24cadfb6e96057149b, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 8bf86a946a773734dbf92140ffdffc2c, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: e7ccbbfc5a8a2e7459686d41bbe700c2, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 42860b086a1f01d4ea628cdd821e8d03, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 00ada59d2ccd3e847ae673d7c66eb536, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 349222ffc88f6bd4eaa6b1f45e8bb9d1, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 9b85d559a1f9b684b9e7fbe850204e81, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 2719c9f351fbb034bb3703cbd84a8063, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 4ad879bcf0ce0444ab65bb106cd814a2, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 595312f19773b1e40a888376b7295c5e, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 21f8404bb02699a4183be09f6513585b, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 6027950dfc6958a4a933a827ff2019d5, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: a898739d7e7eae648aa5d79f9f1bf3bf, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: daa803cc0622fba4080d3b3f340e2f22, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: b0dc6d2b03375004d893325f14f7abbf, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 20af4e7cd4f5a784aa2539561b3f6431, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 55c251a4324c66c429431bedb7755b30, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 13ce1dff377f3fc4098dc20b1571e189, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 955ef95ef28d01d479dc2c440be39181, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: ccec58cad2c75d949bb79d01fa7d925e, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 8f1eb54345fecce4b85b0c082f614dda, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 0bb030d560f242248a942e71876998d0, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: cefd75fee0ba63b4bac5799a5137f30d, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: a9a22b4ac0b0c114ebf9b3b069c21343, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 5db2ef5607f4bce4eb501d7d732de0ef, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 126455ec4d35dff4da61c88e5ca0f151, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: b2d3f2dbba64a7347975577b438835bb, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 6b76a604e2b9aac418dde51781196e98, type: 2}
+  - resourcePath: items/items_medical
+    sprite: {fileID: 21300000, guid: 6829d5793c92b1f4398e98bb4f69d89f, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 2809ec168c1d5ce4aac0f9498112a0f6, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 15e17081d2675224980230320e16e9c4, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: ce0240c97d080a949ba930fea6c81d0e, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 0f405cccca5d5bb4d859a57041d794bf, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 7c005bd00c9d3c648888206138e350e9, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 6b5f0536441a90543b346bd09e62a0de, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: da1c3061b23e882448bf981876778d20, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: c339c9db7dc680143b3cca7175ba0678, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 22a90da90aa30c7499a96413725a8034, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 68150ac98aba80d468b11f08842ba310, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 594407b5bf5722d4c836dba780628dfa, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: f142ac3269f07184892bb4cc6dee195d, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: aca376826391f544a97a01c389924f40, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: aad8028df7b09624890e9231c07aa154, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 455cf58f2a1859b4b82f0abeea957b2c, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 31961b4e99d899e42a8f3301eb3bfeb5, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: b399aa073bd28b34db5a03641f12a86b, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: b12b00ee0edd7994b90d42fd42222305, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 3ddf502399132e34d829456bd600c1fb, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: c13a6566e4aad564390c62722f8e4752, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 72b80d7eafd60b0488c06908444e3253, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: e0b92a682b3c1464291344861051c116, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: f38cdb05f9204ed41943c6198f69d18a, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 6c554cf9e9880224a9fa1560752d3730, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 5e830add4229ff345ab9314720df2612, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: ad074442a90832b488c4935fd660daa2, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 7edd0a752e209aa4586f8576100add3c, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 53eeb5f759436ea458376174a5364676, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 3c2c2cc889129b44d9913945e71ff212, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 8d644536996ca6f4a892481145d7da92, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: a71bfec7b6dcecf4ba5b347fd91864ed, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 41829ff0c9dac5444a75409f998b9d48, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 2581e0c3f8b22b44ba67717b18e61c20, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 2f0f2e150864a4c4caaf465cfb09f0f4, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: babbd5ed066e7c645834c89fd1e60b86, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 6cce41769a9d9bb4fbb306dce2736d0d, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: ece11267066b28c4a9b4874aa78f803c, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 6f3ee368b2022894388f0fc9b7251af9, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 3e0826fcb76bb6745a7cba979bbf9567, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 4721fe85ca3bc714597f9a417649b4b0, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: a6490b0a586049d438b30e81b5291fb5, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 99413dfcc2ef3ac40aeb324b2ad2c9d8, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: aa5476177209d8041839564bf5ba342b, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 6e67fdf476d1b4c48a6f416e612d328d, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: b27fb334daf891c41be351d116508f2b, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: a0e004e50aad7fe468fd6e2f965e1a2f, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 57ee89c3feb46064ca364b0d9ca93686, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 296362e115a76e243a6f2b0b82cab3fb, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 93f1ce24627e7124ab95e92863fc2626, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 29fe5440d9584454c96f58ab1bf89af5, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 7fd84495ad514724989f2bc56938d864, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 3d2839f173e3d024e96580ce4f10c4d6, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 0f743a46ba25fe14ea1509caaa0655b7, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 55683b21d202b9947918c71ff0442eb5, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: d184176a2a38f0c489fe73f546bc2b62, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 8735c59d07602714eacb45d196a07708, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 84d02068bd7581345b1b35937a298230, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: a4e7128da3e226a4b91868ac3e2f4977, type: 2}
+  - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: f6bab2108ef9fec4f88d96b65e918de4, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 7c8ec0cf3137fb54091374f3523eaa75, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: c4ab981363bca9545bfa3bbf52f531a9, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: c845e92e535cd584d9c25c5fc759f8d8, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: a78739f15c8d8894fa5dcb8fd80585f1, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: fbcc5ce34a417af4d868d54dacb6c3bf, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: d254eb7f45898e4409938335fd4b6d34, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 259c16c4b48e68f4985e722e168897da, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 8915d035d0987684ea334dd7f18f1e5f, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: ce20d2614e064d4419b254b28ab8dedf, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: ad3b78baec804fb4b85c983ef337326b, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: cd692244863259b49bf1db0f36047f51, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: ac07e8e00a25a3d4f83d860ad9a4af58, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 0975c85064dc54646bfd4b6185913da3, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 560fafa0956e6f9429d9adca7eacb9b4, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 4d56dd344b8d68e4a8850005ac81f45a, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: fbe716ba0633ff64f8035ecc2dd1efa1, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 909764dc0fbde60448290013e5c1f3bb, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 723d82d70eccf3d46881c1120b1ead83, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: c661860b04b4d1141bc8a0830c813bb4, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 6fc1896a7210f354ab8b5bc2c9ee57b1, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 565b3f96700bf00448e8bdd1d1060530, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: c6a8a9e1703a32a4ab3e9c6f0b36c8e9, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 539d8913debf5324ebb2206b63bd716d, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: f96abcf2b006d6841ad4b2dbaaf910e0, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 31bd0d7217b2da24d9cc0b36441cb786, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 6424db9017b364849b9d4d4f9d3ef48d, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 602b25460101db04e8bddf6707efc6d2, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 1319bc36cfc5b054fb2374d7a05f986c, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: dd8393f66ab6aaf45b2371655c41c27c, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 520244a64279011449ee862d8974931a, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 7aa097131c28ae64d96231741cd2bc95, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 6b9c27f3092ec5d4f9e9d09dba9e52ca, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 69bdf2d8409fb0b44b66dea652273117, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 470db126cf1aa834c998fc90efcbef5c, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: b6edce1dbf4e33247bf54fb636ff81b8, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 2c32e2e1e2cf52045b9473928dc541d9, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: e2ab759044befd942846389a19e213e7, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: aef8813aceac41f41badf32e0c9a52ad, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: aa890e9e99af78f42bd2ca5692e23296, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 8eca8148a9302f34e8924f16cd7cf9bb, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 8d05eba8b80835a42aa5e5017fa3dede, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 5d72c8ec5e3300949b50a98b25e97023, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: db075afebe6d98c45830d96ca6c93dbd, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 388d428161b74c34daaa2de0034b1703, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: cdfec0f37e573184985cbc497405e875, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 8851ee99fdcefe54cac1cca14db97e5e, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 8c464a71281f2e34b9eaa278ec226140, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 9a4a5ac0528ec1442ae9da10b73f733d, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 77f628c9b87887745a7abbba36d901f3, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: 1092337e5c7bdc34e927742cd2930782, type: 2}
+  - resourcePath: items/items_mod
+    sprite: {fileID: 21300000, guid: ca30032cafbd28d43a7971621ac4dba6, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 8a1afa3f8ab1b2247a03990f42493557, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 2b87dbab7aacdb1428ef490f63962299, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 71ee8c22610f1fd49b7aa964e2d63b14, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 8c02e59925ba5ca4e993dc83c4f24c30, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 8a1dbc78b8fb2c74ba4668e07121b0f1, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 6cb14d5123261ea44b4842da8d49829f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 521c20d56e9a32542ab2846e12d37b1b, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: d73ebb5a7702aff4eafb96a81c579535, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: e0a76be45fbfb684db7ae849b8f26126, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: b9bc401662043d94e884873142762bab, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 67743cedbd48c474eba622b0a1dbda77, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: b940563c51f8b3a49a324fed5f74ccd0, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 1a7d51c07835fa8498767761ab1b0a2f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: ffb0a79e6e52033449bbd9f7066e2135, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 45ee06c623647d642adebb4eed164e80, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: c4adcbaac1a47b1439524353b21d5306, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 94672db5e85a6714097e0ff68142de5f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 15730d64504c8f54cb762649c6dc589f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 03f5cafdc7eb03e40b6c0349c11e7781, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: f938e547777d46d47ad866cc6f317eae, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 7779cc23178d3ec4998b4bdede0a10db, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 26f6f2ddefa958a48802a3fca8c047fa, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: eb07caa3ea1c45e498acc52d0f1e8083, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 7b3ef14ee057fb445b96628bce768f89, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: d544f198b823cde44bfdab9f1eca3372, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: e44f8dad1c6fe084087f1c3c36de2007, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 6cb50dbf6b57ff640a798529ee390372, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 0e4910750ddba184193c75bd3d510847, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 9427da0ffeacdb9449259df540ad5e9e, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 90330172a3ddcbd45a3786f140c8ab20, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 5e9812a45c54f714d911402059894a3c, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 0708b7797551ad349946e9470a5c38e8, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 2941e9746a6f18e489992e5d3bd9721f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: c5ae1cb0b2f57f245978364b96369a72, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 5f197ba919f4f0d44b607280aebba38a, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: bfd00c0918193124a921c899c454dd46, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 6986ca0d29e0efd4bb0f2d1905157e03, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 48ab81c965d7259479bfe8e61b5982a5, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 73e28baba5280c34b8b195316387bd1c, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 32cf4347b10051345929584530eb64da, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 711503a46b2ee244a8ab7015a4749207, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 60ba3a7222cc83d4fa2bae28796f6a4f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: a76b1f92a9e79094f89d7a2d7d8c238a, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: f222b5af1eb285c47b0e133a7804861f, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 65f6204f20cbcc346b4eb30e8d5ad5de, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 4a350a7ee0b710c488c6351441038e91, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 29a22825f8b5c4e4a9a2f8c1360c8d4d, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: ce8b732bfcf21d940b7af114fe4e3e19, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 8761cb1c4bda21a4a8bc8580144c15c5, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: df22915e13450b648a634516d319713d, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: 8423ba8cb899553409568902b38ff885, type: 2}
+  - resourcePath: items/items_module
+    sprite: {fileID: 21300000, guid: e28aa9a269eaa5d44928bad4f3304f14, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: 6463921f462037f488b2ff25c1089b56, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: 184edbdc0375d754a9cbf9bb7e19c2e8, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: fafbf3eb4eaa0cd4eb428ca2a978dc48, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: c4a0c6dd666dba342a37592c9e6388c7, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: e0464876e8fe3a346bab7f38f818810e, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: 224832b31fa7eb346b6ffbb38705b448, type: 2}
+  - resourcePath: items/items_organ
+    sprite: {fileID: 21300000, guid: 1d74552d2209b6c48afe9187138f1f84, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 9a99391387c692c4a8324f0bf611f1a4, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: fb83bcbdff5fdbe468be697e3830db5b, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: c1c24df4b2523c74fa08497e0599e9f6, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 51f072f609418c54698bfbe90cf67e74, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: cb5ae88c939d9ae49a8593c9a2fce7d5, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 2d8f3f5bc8066094685d326d26776160, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: f7c756b2f639d6041b3cbcca630fdad1, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: bbec51e93a61575489a410742c32377b, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 034f4dc46d310d14683a1ff9867a1874, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 424b74ae681dee7469626987150cdb01, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 4dbfb60cf004fa6489be6f4f52b1a33f, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: a2fe5deafd807864c941b5a68677b08a, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 7cd9bc5b3abc0e147980074ad55a754a, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 5b6719670c0fe5c49acb343cff0adf77, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: ca34609709028ce4e871f410cc3c4288, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 7f1c093e85b0ddd41ad9069deef23e17, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: a34de205a00f0e84cbc90a12452c1e58, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 19562b79a50d6c141b7b4f71aaa3c834, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 6e3edf18695d4ae4c95ac8fec212b03a, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: e8f181ccc21050b4097693f46bc220d6, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 82046942f2cafb54a82ef3b16dc7b3aa, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 9167b87b4f7c9974c813c0b8cee06f2d, type: 2}
+  - resourcePath: items/items_sec
+    sprite: {fileID: 21300000, guid: 2ecf53174d61f7f4cadf03702b1c6605, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 5377a158760d33c4ca9cd0a272c880de, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: ea43ec350fa6c504cb2e9ebffd8e1d61, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 562bc170d3071a74bb1ca00d4fb55405, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 6fde61c1f09d1124592f2d63ddecf0ae, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 3c3b3b650a8ac2243aa9a80f12d78df4, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: cdc4afdfc67d5ed4cb86be6e34d5d143, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 300547c6bb83e2643ad736352ef55351, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 14393193a946e4642b694c971eabfec3, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 31aa640a740f9ff4a91bf2c13882ffeb, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 7eab52064192e154aae6861ec9f13fec, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 5b994bfccfec43749a1cb97c38188a40, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 127eabd71773441458246578de013599, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 91d823d42a647a14fab21eaf9e8cd82a, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: d22083c6f7d94e24a9b16acb5bbb3ff6, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 2c6754256cb672d4382f8002dc137a8b, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: e8f7db67ab6daea44a45779f338276d9, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 3f0e3b487ab865546b1d994f6710e841, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: d8e5ae97e958d6446a30d9a85255c75b, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 691a3dda904c63c459826c0d624622b8, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 4ee4abedc2540d241ac9c594bd9029c3, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: d28a72ccc9f160840834a15f6ca70441, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: abfc42b55cb137f43bb31b153233234a, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 464a9402400be42448a29deebd0c150c, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: a6fa7cc83bfae0949964587fc0d6e006, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 8a3447c85a3254643ba4e12d93296909, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: ca66ce060657f6549b93a32ab5097124, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 22fe82956f278d54fb5388df84cce4c8, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: ebf2e98828fa73f40bebafd4cc615dd8, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 502cc4b6ea10e884393463cdce2ca3e7, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: e2d4090e485553149943f602fdde2d6c, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: df38271ddbfe5154890bb9a1281b9836, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: b9a4962e715af0b48b27ea32080c7e6f, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 54ab4e7f8f7603d45a4757277f0e24d3, type: 2}
+  - resourcePath: items/items_ship
+    sprite: {fileID: 21300000, guid: 12707f756303d2849924c8e063538727, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 556bf2a7e810d924aa4d993e900c61c7, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 4ea2ce8539e260f42957a99e8dd2af82, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 5d77e0af0f8c8064aa6056452670082c, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 3ede2899e5ec44b42a20344e1d791bbd, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: b857da7cf1795984387898c3a4bc7ac1, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 786e73faa3c064f45b7b7d6c098f834c, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 28300c7b1fd942c45b8580c6f23773ed, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: e93f20f57dd9bbd4d9255f02431dc133, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: a5b2887f49be87945ad32a545fef38ab, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: f8ecb4415143d1a439c1e5de54033ed2, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: f9e01b5ea59b59c4aa6091d0f4d53e44, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 632d500cb50caac4c8de60bfd01b71d6, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: dbf81484d991e1d49a75a98867df99a7, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: f4a95b651f7e9014c9588f44b3217bc8, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: e5b25f2ce48263f4998ec966701715ef, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 7cd83ad499f659c46ac9065fa74cc865, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 628a5a32b0d2aff48a6ae33891ec4df5, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 8c39a186371ee03439e10967e7c2471d, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: 17dfbc9f73134eb45a1e7508692f4383, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: c3e9441c8de512f45a27c2b03fc088ec, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: c36542139c16392458b5eadd736e5b38, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 647f5fbea724efc409bf1141d25ac8a8, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: a10e6175f48eb4e449c33ef0cce5f58b, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 43729da88615dd14c9b50b27887dfe4f, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: d86824dc3c939dd45b73c5f8aa348af7, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 8eedbd0487604b54082643ee0d2d7477, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: be30af9da43f856488a2d49400310c15, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: c491ab96c1b352e419d2dfbf5ca4cc96, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 44aeb0ce5746b3e419c8ba27b8213c1b, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: f1cd3418877572b4eb31138582f8d5f9, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: acb32c65469386d4e886ce10286e1da2, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 4618de0ac37956e4fbd7d115e45a1203, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 208a9478d1773f842a0813c509de68cc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 5c32ceb5f22466e4e9dd09df4f45a0a8, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: ba1d9861b2a30db439d6ef5e4850c0d8, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: e706a3fb967d6ef4685a33fc269d381c, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: ca92a1d509b1dd04f81ff2decc3cafe3, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 4d98a88314b4cae4ebcab1ef42ae07dc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: cb07bca257401184fb3f6aaf12c4644b, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: a33f14d6b0e2a4a4592b10f7919d7cd2, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 75d30e173b2db994f948a7fa480ffe2b, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 199d6365429e8484d9d66d7ba5149e88, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 0bd6b5f4cb2b62c4cbe40597bc1b3a23, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 184515066fed1e14191aaf92c04630b2, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: e051c76e25be6c54aba3e0f9e6af377b, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: cd2484a7e9774914e83060a84e699919, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 6863884f106c81846a00f51fd5994428, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: cae1a8c0c89ede44fa7427fc85721dd1, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: a161417632b16cf4388726da82013ef3, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 6a4b7ae30c4472441947003787065af3, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 2ab5bc20849021b41a13ac154c3f3f4d, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 0181fd2f22420a6489d5721c00b1d534, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 8a5c21e734b767645be5952c76e850b8, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: d80ecbceee6bef047b744bed8eec0642, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: c9d6dbf56c721884ebf00add5352e995, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 1184f726cd05e9748aeeede0ec1dd551, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: a2951afdacca13e44b8f0153f61760bc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 4d3b9240aec75614bb26cdabf031fdbc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: df7ebcb0fee242f4da43fb38f0d1e97c, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 039534e26e86635459b817db722d7ea4, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: eb12daaef188f644296c7227b3fcc722, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 2d45f2485056969418324b5b0009ade9, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 9598da3abb814d74c80dd69ace3206cd, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 9e43cc3a1a1d45140854961c11d453dc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: a221809b6c1c3f743b5d527d62f55e9a, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: e8d126189c807fb459e14444209be108, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 8bf9683da51dfa741b1554013d93a8a5, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 3a083afaaa899934d913e0825438befc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: fdaecfbec2bdf3841b8466be152ea2b9, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: e5bafb3d536798b42abe87efb8928dc3, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 380fa1e6ce4eb3d4cbe2e60f6988c290, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 5f90f1320eca50b4e816ad14a06e7efc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: f86dafb89c7f1cc4ba2aef24ba7a26dc, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 9f67e9b6a83c78b448f1eee450f91b70, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 2222d514597244e45bbbe5a7c0b774a8, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: c9c6e49516d498f439cb136eb15693f3, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 7b2349bf778212048bfb4195bee77874, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 4d007374ca9197b4f84747c803cf505d, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 5b319d6e2ecc02240ba3bd65cc4347ad, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: c4d800eed2e9e994384ab640b4874e8a, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: b8fae190f7dc64e47ad6090e25dd5733, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 1e7ff51076c72ba4fadf1431766437a2, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 4014da99559d0364e9a1f2467aa72972, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: b50a315e734139f4384fdf80b746c7c1, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 52df888b403157d44895c95f87c920ac, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: a6362d776c325b943b4a3b68e1cc81c9, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 8ddb1022364488d45888bb0836006023, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 8cfa1f78aedd33d4aa43aef4d73a3067, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: bf70c4441c228474a86b88f5d7249a36, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: e53101417e8cdf14b84b304e8e745f13, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: ba9ec96c03c0c3247a43c40185476b99, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: fcdb7eb076850544e96899f30f013e43, type: 2}
+  - resourcePath: items/items_tool
+    sprite: {fileID: 21300000, guid: 0390ab21a8665f74b9f912618cf96c13, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 556341ac2a5e304419901c9e015d162f, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 703fd5e69df75d34db7887a824c9e701, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 240a0a12e5cb1384495bededfd2e6941, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 484e31d9c90fed8489367f11e616b786, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: c58975843f4dc3d44acd15b22fa51cc8, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: bcaf8164f377f9a44aea5a3235ffaedc, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: ccd15d0f8b65b1f4a9f8d9052319c8e9, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: e3619fa6eabefe54baa6af5fb39e4e0f, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: a827319684c055d4c991777f1b777b64, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: be995d1e06a50e247aeb0301b29b758e, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: c44d7fecb6a13734f87e2308f10d0112, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 7e020b52e7d09f84e9b9f6c892c05704, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 266c8de353e885040b840febe5075b95, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 3c9cde69de3a22244a4b1845a9e91ea3, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: be119ebf5fd677b41bd8bd742ef1605e, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 0292ff1b6db52ca41a18bc2d226ba287, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 8786bdc07cc1c2a49b11e5edbe89a4ff, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 3c6fdcf2534a09a4ba4e4dbe18984d12, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: fe4b14e92e6d4284891ca0fccfc815f3, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: b5ade5688e3d19941b1330330c214dc1, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 5b170fbaa1c13d34fb4d437231512126, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: d326de137f502a044833357f8fb80872, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: f83da8b0c1b297045a64ea61cdb92ed2, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: f57f0170d38e02b458321726788d9d9c, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 0c932562513ecd24da93b4bc6ce4f54f, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: e21b4e436f8a4a74b959e908e1a55080, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 40d5849038f89cb489ccca0593f15b53, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: d59317eff7391504dad93b4529bcf538, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 00925e503b434d44abd040caf14c1dd6, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 8a9f602959560804d9ab1ab456966218, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 620106cfeffdaf2469b47c5bc42b22df, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 0c30b42d358ec7e47baa5d8f5ae770d3, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: f1cc6374edf3291479f3ecb73858bade, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 1d9ab3830328a244b8a6bf5e092bfea0, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 8bab7aba1a16e5249bdfb869b8e5d001, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: a9d79041fa7ca0542863c37d3572f520, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 85849530c09bed648bfad6ae30ab7d7b, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 8ddb207448d573a42be996684e7f2193, type: 2}
+  - resourcePath: items/items_tool2
+    sprite: {fileID: 21300000, guid: 03d2b145a63a9d14bb3fee6f78184595, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 094a99c7e42e23842aa03c76cd6dac6f, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: a8cd3ec08b5d6874090896af26c7f185, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 6192fe6e5c17fb24789a3b4f27844d00, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 68e9aa84e6b916642aab56d662d8d5d2, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 128ee34066cc3c341be23fe689f0678e, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: bd1b097367b6a6a4fa1c805ec1797c93, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 3c83b7f94e6993b48abfc5b70782fa66, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: d59cf3a6f57afbd448c0908bc89e89a5, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: e44a45160b800a0439ab46587fb01b12, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: ae3917572c46a0442a9d902652cd8ad5, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: d4c6668359dd32548b1fef54f052964e, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 78f12e341ab3c7c449f49dbeec2d6175, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 21e737ed94de728428c8ad6268536f45, type: 2}
+  - resourcePath: items/items_vending
+    sprite: {fileID: 21300000, guid: 75a352add8af4a949804ee220b879749, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 64392dc49b080bc4fb7d48e9d4a5f36b, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 23f9fe49ede3f9642a035da0ee832d5d, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: a48831892938e344eb0b3b9bf3de810e, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 9fe4f590bc130dc4690a5a84c9ed7199, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 99fcb17b71a26d545a98db08820e8a0b, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: f037b91af0f8f3e4991abec788b85936, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 6f505fe139f96f74ca4407a450534863, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: d335ffb07d4123a4d98f2668ba3dc0ae, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 64568203a7cf8104a8368cf5aba3b1be, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 63a180e482ded024889c9fbe2ea3a0a3, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 6b57717e66bc6c24698771c2f31c0ad9, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: a0240250fdcd4af4ea70e999d2b8e2bb, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 43b03556bffa6134e9dec361247fb075, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 328e950f106912243b9ea842f59e616b, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 7b6f8b7f6caec204093b235689e754b0, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: afc44d2fbdcc24641bba33dfecd8c7a6, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 5ec4064e55ccd054e844572c22946cb7, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 3ed6e1f200455eb44893b6f7cefca22d, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: a73c32896a580024d8e00911fe7c215e, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 98b414df681d98a4e993650faad60080, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 0d0415831062bb547bbcdde3705d8ad8, type: 2}
+  - resourcePath: items/items_weapons_melee
+    sprite: {fileID: 21300000, guid: 7b4187dad6474df4181467b5c99fa415, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 67bd079cc62ee0747a07622a83aa89d7, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: d53a01b2a0e04744e8e42fdf3c7b8bf9, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 7c9b6aa927178cd46a38005edc33d425, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 2a3f6c6cd5c24eb458495a59b7724068, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: ad2bb2ac7fab28745bfbb5bec572e5d0, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 9ad9a6947466fba45abe43914b5e6749, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 50fe5b1e96a7afb458fe4d4f39309b73, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 28797998c7b6cec4ea2384fcb6955ac7, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 207bd41bf0d5e6e45a6ee6eac5ad3d36, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 931e69cc90478f04e942bdb7c1cbb7e8, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 2f4600f42d00e0745a00b4fd23095957, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 91f03855f84c7ad449bb5b6cd212d3b6, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 06f8e60281b6d32458a51713e97bd337, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: a4e7d4d91693b1542918a041f9e37e57, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: f846835bf3c2c15458b0109ae9ce434d, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: aae5839f9bf2dc64582f17c1980800df, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: ddc2ca8ff3c74ca42b26bb16f5b86c1a, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 22b1a836cc417fa4eb3a2ab45becbad2, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 5d1a36f267c79ab41bfd6e9f37711ac8, type: 2}
+  - resourcePath: items/items_weapons_ranged_antique
+    sprite: {fileID: 21300000, guid: 633410431b786684bb8b0062e668bea4, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: 442d5e6a362a91e448017616b8f58551, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: 0d9b8d8e410d1974e9de88cd3e1c6d35, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: 66f8e6958ff22274fa3a010b9b189234, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: 365e37518bb1fa644a8f00a572638d6c, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: f7c87f0197ff6b24d892977bd23798bf, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: 513c7ec3b40e7e743880d58e9c42b28d, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: 7feb4bf90508ab94dae946017dae1000, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: b4b8a4f1b279c20469911d50d1637d42, type: 2}
+  - resourcePath: items/items_weapons_ranged_energy
+    sprite: {fileID: 21300000, guid: d336b2c45b7d97a4cb77136d88edebe8, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 5233154c15778b94f8d03331a6e02493, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: b8323f7cd89bf3f448d1a181bc5c1e2e, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 2f4a2d0a799360f4e8dcecd90946d0ab, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 1dd5ae22b602c8041be30facb87f8af9, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 756ea604d0445194e8851ae544b5bae9, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 6c6b6dbf05a236541aaf4f890861ef88, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 826634d4e0c268e4a99413a6eba67498, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 0c9190f554081544bb03204f76ebbddd, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 5dad1ae059c87c34a88b844a9f083301, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: dd167a12371053c418acdf3e771d064d, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 7de2aca48233467498d5612633cd8913, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: f2d07f0f651ae964da3cee54deaa19ba, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 0b07d8eefce5b2947b605263d16e164f, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: f9f2c939609a36746be2661eaa96bafb, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: cc4a58a67741aec418175379212e6113, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 96b64aeb2a313414bafb0b782098bed9, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 48efa96c82302664cb877ef2ef4e7149, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: bff4efaed2b1410428cd3a231b7d2ce4, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: b8789dd83a394254bb95310a1013c544, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 0b941f03a613b18448940058191adf52, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 806be830da963e7498e4f8374a7c6f5f, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 8fe2e78285d959e4d8bf569b2e27670d, type: 2}
+  - resourcePath: items/items_winemaking
+    sprite: {fileID: 21300000, guid: 2d531683db2013f4dbe800a90981f6c4, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 732dd23abe1610d4cac65c9c01d0c4f1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e6c3853c3b098324c9a2edf1de3882d3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 045346832ce7a204c8f04906463957b5, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7b88e991b16694847b695ee15500d1c6, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: f7f02021a9e38124998ae348c62beccf, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 93145dab122fbfb4ebedf2f5012d6543, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: c1bcb85b75ea25b45a6536c4f62290ed, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: b442d62b4c7921c4fbf56aa3e8ab01a3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 54c9fec33336680419794a94ed0c1bf0, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5002e2cb073665a41b5a5a25d4df8f01, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: f4cf0359475cb8f41a21aad238cdc705, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: ef17cb90b13ce2a4fb04ede0a763bc27, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8d8c49720c2c965418816852b5fa3090, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: c1aaf015b962e0d44bb1c488d5790a8b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: aac4abd8884bead44a777dfb31dd497f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 136450729ddb4084c90a362e56ed89e5, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8b6a0dd9be4768547ae7711105762f7e, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a6f49181792d40742ad91d2c80e394de, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5dc72802c62da104c8ba7b2d53d99a32, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 1b8633257afb27c48bc8343695c170e5, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 2702f697752b08f4f9883e1cac999e59, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8ed20229583485542ab2b020223af68a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 2db78b7c8e302f848a95f02f1b0bb677, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 40d655798bf35bb49b575a5ddd2a0a9f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 49bfca146c1325340a53089a21a41c38, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 4d0f00d6b6eab2e4ab9eea3b860c2a0b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 2bec632cb56bf414192743937027dd33, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 13270e9bb083ab745b2109e8c147f099, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8ec69ac10513a464ba1d397687bb75f1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5cfdc569687d30a48b4413d217b5b651, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 626de93dba80e374fb48f89a4dd7d5b0, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a161b4e2f763c76458169b5c93d65311, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a3746b3986347d7469e350e9045f50dd, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 3632f67ef0039ea4ea9b8287bf65e840, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: dc750ef97a145be46986797907b17dc0, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: ece23a810fc1c284a81e63f0cee9fc84, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d01b1eafb767e9646a219b8219e46cb2, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 95bd709955f436047a35c60e19d77178, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a83f38602a6d5914c94374638c4fc5af, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6374a4e8ab4b71f449fc8f4787883b4c, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 1b2e1a10df03e1c4e9926261b3662299, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8b7e60a8a2ada81449b4d8ebd495bfc6, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 84799250875d5eb45995ff75b27ac58f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d2b2a3a3a3947084c98c8c15881b25dc, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8d50c3968b4c2514482b124ab4b60f9b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e9071c1260aff204bac822e69089b243, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d2a8e4d9429bb0248961eefe20e2ea0b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a46a98b87d3de744eba33be93a31a73b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 3453e02f3433ae94eb6364dc6833f53e, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: ae68c6805a37c7b46af62ae6ed086269, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: eb0a12abc0d2fb448a85ca53f990d9d3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: b90f204209477a146909fff76e71705a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 371422ab493012547a177bcdf0fc86d2, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6e9ab37bf3cde7048a42cf15ec1cc2e8, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 296d916af591b9c47a46c46f1b4ea64d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 0a357e90648777a40b454bd2a5bd7ff2, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5bcff77188c6c3342b563ac76764a077, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 55e498ae23e5bc1438608fc18e604c74, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 544dc00c1a233674696ca31f83eb24c6, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e9904f2c26d39824b86123772190f598, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e3da27a146cbe9a4e9c7d37ccd4dfbd2, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: cf28fc99b96fda946b28225f9185b921, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 3cec67f53ec8d554d96e853a3323b1bd, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: eba895fe6a6a91c429bd826758c269f8, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 47e6b499a1e2aca458ca3ad6174b755b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: fbb33eff30202a941bae8e0afe487850, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7a81eee1709260242828b809e176fd6f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 3f282cc188e246740b896610b2444794, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: f1d3fbfc300bd9c4095ef54de8a01223, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 748827fa8f3bc4d4c9fe17290581fd89, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d2de19aeef0232845a1f830b1db1d03c, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7fe5fbd96e2a1d24ca5c981f6cf6172b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d2352ea3bf3e84e4f948cf0ad6847198, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d65f8a64cb30b2a4aba8ea155f88a491, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 686914761da7362428dccba87bb4c9c4, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: fd42e6ba638966e41bcd2f6e9f97f0c9, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a5e2cfbef890270498e068af029254cc, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 01af7c3ad2ff28247976afbc6fc5551f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: c202630932176eb4fa13a2b60aede378, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 68e2ce12e7a5b8d48897d7893b26105b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5ede4f2900661ac47a5b47b48425e3b7, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 28160c488c9252e469e576b485798504, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 2cdca158abab8ef498c49df559c1003b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 072032e3137b8a34796db2a70b62cbce, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 391419d5448481b4aa1f436c281c92e4, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 9dc004327af0f8d4aa2dd2a95a5ee5fc, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 9d20116a332d06645ae9b9bb3056bac9, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e014b97280f41f448b6a31fc88916dae, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 028df74e9cb0b8e48a152930efd61dba, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: de9fa4d324ee3224c82ac959bf997b8b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7f2747ab8cc06f54f9bc305b8a0178a4, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 1da66d5ed13aedf4483ec01796c4f006, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e8166ee9cd7583942a2e8f9c6391f02d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8f35d87a9ceedb0478a6ba4afa49946a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: f1d9932829aa74548b948bafeb488437, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 75d65dadca40fcd40a8d1c53cf81b1a4, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5304f37a86a2d5e40a81d2c3c144529a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7965c2730c25d5140a3f33aa7f01df72, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 1de40a03fca9d9844bb585c311794d2c, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: df129f6eee4c4ef40ac0689507cdf09a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7b6a2f131b73e3f439f7a3500b36ddf6, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6f4847b71294ac242842212ee93adbc1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 482e050cba2f53f4e93febefb9985516, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6c43dd93fe2a2844591dc19e8a7e5553, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5fa4583539fcc2b429e0d021bc4c5352, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 4314d2cbc2aa713489e20ddb48d3432a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: b19d494ea5e09c342b86d502cf667346, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e47712d0017956f44bf56da8c02dc391, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 9333da7aaa1900f4fa379a018313f623, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 4483220a3c04b2241919b7672229ecba, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 4c9af4c42024b6842ae049af82f983c7, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: c1eb2e344ee88c145a3f8fc12d6a1368, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 86b5a34dcc0a7a5409ca9ed9f943741a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5a2709537423d2a42b5924398bbd0e2d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 97dcefd292181e8429a1e2a82e4fee99, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: bb0c51cf4b07a074bbe81ee954a0e530, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 22a36ccb92d00fa4c99d47f1809fe23d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: fb32726d5c807394fbd16112f23b81be, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 07d77420cf052494b97c8c16716ecc8b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: ceae671f62b57774cbd0a179b9baf9ef, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 69dee014adf7da74b9eccb185e4f57a2, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 0e306f68133ad9347a096e6a208cc9e8, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 73c24aac195ce3b4983df17e8a67cac8, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 9947d85e39b5d4c469fceedd5a298854, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 152f75414e5228444b00eeff8911258c, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: f692e75338ad479428f4cf96626a829d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a562bcfdb4014724c9e0c367004551de, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: b18e894952261674e845e406e9c63e27, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6d5b7bccf0b2e444e9c582a70acf7f90, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 2465b61120f98d542a4cfc9a3ccc3e02, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: bd00635ee11bc2145ab21840aaa3dc56, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6a1d53151f3709a40a79624e72938eeb, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8e2b105d97ceecf4b8d0af7c3a3abc81, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: cbf97ce25ae68db4c9329ca458b4a14a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 82593fea2f2aea34281998422092725f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 0830339efbc036248910d37f39e0053a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6973e9f29ba04154a94f10814a64e42d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 19e537cf1a1dcc7449de2ab8a93fc1eb, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 999a8f81b20398a4984def25f6e7b135, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8fd4e48be779d6543918f5be83af0ade, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 1978d3cef1489b146b6aa0bf2f96eeb8, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 7dc18c0d25beccb47a6b907846108d1e, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 305bbf42f7c985646b47389c3c65b035, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 9ff15be25b3fbb94681f946da6629a94, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 734da216bb8712a4b9e424b03b75fd7a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e792bb9be07af684a8a48357d3c3f68f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e8dc0b72ffdde5243bfa5583a570fdf1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 30d5ff352f3b3614191bc1e197bbea45, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: cb6b3f95fcf3fed439fb12b67d776846, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 3895006c427dc494e89d4dcda55ed375, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6cd774ef57154534e8c4300e37f49bfa, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 17f973f2a2f025d468b09b63b08465d3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: eb1892d4739514a42be17c90b3e24838, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 57f331a0564b85241babac0ef5518ebf, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e187e268f81b03f4aba1f2d618b7ef21, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 1861a621225027b4a9209eb3156fecd7, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: b8d73f7e9fa4a5c4088732aa5dc51ec3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5e72489c231cc97449301f2c45cb0087, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6946100475c78e54fa12a0457d16586a, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 79e50df0f9a6506419c90f4a645c05a1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 225ec1b804b081a498d495188d0658f0, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 0a3086bfbe615044a9b92cb3c45a5fab, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8cdefbe1ebe44b7478f605d469418510, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 4a14446faf8d1674dbf02473cb011103, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: c62d9b89a1be32e4296063d377686233, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 5fee969440bd3ca47bff0af0de70dc7f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6f6009e73836849489c541c825de5f32, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 8cd47b59ee5637b4994af9dea2801c4d, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: bf12b73d565abe148947225eba14988b, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 6a2c0de996f583c41a8099685c2c119f, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 34151bbdcfedb11459b77d8d716db752, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 69f841574af352e4488a0fe12cda16a1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 9a2b6e48f7b22204e9900ee0007627e0, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 06892814073b3a54a93375114de07cb3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 10bed8e7d354b7e4eae94ca0604d2440, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: ecea3be18f50da345aeaa9542cafaeb1, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 628efb800e061fc468e25c8408ee3efd, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 03cc07cbcd71db94dad56315c447a5e3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: e1640bc50067b3d48b070eaff62802b3, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 654f0a480222c5946aeb9b3c6ae315dc, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: d807b8894adc60246b69287fd8db1d63, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: 0b628d786120eaf428f4715cf1644021, type: 2}
+  - resourcePath: items/water_container3
+    sprite: {fileID: 21300000, guid: a377adfc27a5c844fa830d309f94ebd7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 9f9b5e56272fabe478c2141b8a80e2bb, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: b4fb54fbbe4395f46b6cb2e497d4a55e, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 524ff832a25ef4c478207027cb9f67e7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 4493ea6daaa4607449bb4f12fccd7052, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 488c75263edbbd141a0f992c7b777c11, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 6eb8b1e4355c7134490a103e292f7b45, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: e839732c1fed51944b85a9ee5c2a5072, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 7e61b62a9ed1abd4091c73da4165cd8c, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: a20188dec39131444913d4676c90a66a, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: d353685681c48564bae524982d4aba93, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 0aa00433c2c4967489209c706c6dc604, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 75d76876b6b14344ead30c745579ebf9, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: ee264b8d6dcb09a42a5f2ac3c8fccaf3, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: fd39b506a2ffa474eb25f0b335a5ee98, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 1f3bd8fd707994a4a88f80d4f44f3cf3, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 24b8307dde7596b4dbc600185d7cb867, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 878e17bcec386564594cf8eb70c33578, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: f1d9227c597546b41b4c1f30c2d041ed, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: fa976ab04554a8f4198f6070bd4545e7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: af26413ada5f29e43b586553114b2387, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 97a91f841a466064abf2c578c8e55e79, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 37076a58048b055448df9ebba8e6acda, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: e84ea5229f078b147a02eac9ff2c1087, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 23e1977a944cae9458ed1a4bd914ca23, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: bfb7e3944ec1fba4da004e086182fbf4, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: f6c206c38f918e549acf08945b29b540, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 53c1c29d921603244b8a1a059d7426f1, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: d19d210a3c78df947adb7e357bf038e7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: ae0e1a30949f21441a01db8f15187c9f, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 03b70325f43b24345aa98cb2a5c20519, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 9ee46dd3d83ef11488c16eb60b254843, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: d1d8b11c4ba19da4eb271a791d1732b5, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 25048b5e056b3334aa49f72b1a2b2e34, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 7c05894bea928cc45bbb334e1b8d31bf, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: ed0fe3821f6e5f947a6e38d509da53f1, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: cb9a7dae6610a3c4a80f18011e4cd061, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 25f20e869f7466c47b0eb60d748f4ed7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 8e912b21e1a13b7458e93cead05ac1c7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: eb7b52f6e894aea499ae884dcc2e487b, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 1416dbdcd06253e4786de351dd197e8b, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 72f9e48bc2a15014094f42963901b46a, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 6c39790cd142c7d428593858ac7dddf7, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 55f7b8941b1e66045b88400ed2580e4f, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 244ce9c1e1a1c17429a60303368e79e3, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: d3868798f8f55cb4fa64ccac6c7c4144, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: af4531145f9776b4a9a871643b2ff313, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 6a9455dacc70efd45aee3546b3eba218, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: b19696a005c794944b91a8a304afb164, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 3cd5a85e88f946e49bccfa6436754199, type: 2}
+  - resourcePath: items/water_container4
+    sprite: {fileID: 21300000, guid: 0ecb3448bec9ad54194424f515f41665, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: f8ed7b59c1f6427468e5a286cf8bedd4, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 6571669d43362f64695611a4bc34233e, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: ee96f45addbd91d4d8b6ebaa4a0bdac9, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 0e5094266d4bb1b4c93285b0bda86737, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 314934914b4033f4bb24bd978cc0075e, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: c824e8a5755601c44a4a0d8e31959b41, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 4cf7d4dcf9fb5304592a06e3f4fcef3d, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 50f892d7bf57f7246bd566ea872e139c, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: ed8a2b9638df59141aa525600281bb7e, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 5849baa9d18b05a41a4ec886f621bb49, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: bda8a4107498bad4ab6e883de76f83bc, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 14e1e475c7dfd3e4e831bade1c09cd6a, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: fe2a6ecb97f289a4f941008d339a9632, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 7e9658a6b049572439771c23a198f51b, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 3af07880b43545a4d99a4ad1b4d1eda5, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: d315dda883a40f54a95bf3d35d759627, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: decd8506874a6174bbc56e05e69183c5, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: c4744e275c008e046bd85d70453b4538, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 37b4a0afd763b6542806d51ab9aa520f, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 82ccf59e07676044682afb4da09ee38d, type: 2}
+  - resourcePath: window/background
+    sprite: {fileID: 21300000, guid: 53841e35c56e8a34dacfcd257b993b01, type: 2}
+  - resourcePath: window/background_fill
+    sprite: {fileID: 21300000, guid: 9ab7cb0e036f3a54c89129ea18067ed4, type: 2}
+  - resourcePath: window/background_fill
+    sprite: {fileID: 21300000, guid: 47052e883a1e89244b48caa0a203184b, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 75811c58f2b79ce43a48f0c9277fb629, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 2ffb4d990e06e614a9e436f3499af1d8, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 9edf043540504a248806d425fdc6778b, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 5bd1cd978b599c44094a8f4dddd23ccc, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 6d56517b7126aa149862439a60e3bfd5, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 0e6d73b4ff2bc634098323bba04ae95c, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 8a649a52c2806df4794816aeeb8ca977, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: bab88c4dc728f384e83da636552e991b, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 0c44688a43429e64b9c0291f7c3069cc, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: 2be0abbe61f2bc348861e3431e7bc6c0, type: 2}
+  - resourcePath: window/border
+    sprite: {fileID: 21300000, guid: b6f82cdefcf213c449b7141ed9129c2d, type: 2}
+  - resourcePath: window/border-export
+    sprite: {fileID: 21300000, guid: f89807bf763da6c489ebed998a5a78fb, type: 2}
+  - resourcePath: window/borderold
+    sprite: {fileID: 21300000, guid: b0fe035a1114e7c488a260b35f53ebf6, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: add7a5f165404b945a1f1158eeeb7c68, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 30db16ca9838fbb4aa3176c3d6302054, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 0fce3f60a8abcf741b5055ef5be6664e, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: f27bddf01e217df4394eb9ed10aac97e, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: cef4112b57d60c8409e160f12db09f71, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: d171eacd4d799e34dadfadd75dbfb1f6, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 5ac98c2a427027f4f940046a186d83d0, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: fcb5c31c60555284280435d781e00188, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: c233160aa1e8d4c4797fc40e9b648bed, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: f4d30ef3db0b86c4ea02e03cad319e95, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 3a2644695480efb41b8f7b956a41f324, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 683810f74f9abb6468d33893afad38b5, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 0bb132222ab967542adc064071f0d164, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 2b9a904d4fe99094988c57e05f3117b6, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 47320465665c3a34a8ab737fcd301e9f, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 1d567c628b6683842a04e311b902e1a2, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 7c13d3e15bf929245b52961e03ca24b8, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: e0cbc2428226add4e9e62163b48a1487, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 823d63167cda3a9489c74077581d6a79, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 20e52ba218f7a6f429a64d005a8ae3a0, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 6462f6769737a65429b98e44a5d8d314, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: d97e2c9f60449e948a5c3c7a0a61d560, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: b7804cc21af9558419b0c3052c1470bc, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: e52f40dc53c1dac44b583f338f8b1ffd, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 71202c69c943aa6418c82ac281dd03c7, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 928e20816809f91468f6e51bfca5bed5, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 87004435b5cc30944bbf981dbe9cae12, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 91e4a6fa291964341a503de6f4be7cf9, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 6cee7b5d69a5a36498dfa621e550dd09, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 9a49f2eea69f7474999a05bbf7549a45, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: c4f6c394eeba98040aee216e1e82d921, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 6bc6e9d55c2591346b8d3d97fcce9710, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 9a8f929896da2f64798f691dab814490, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 4c5d56b4a76a18b4e8654ff3cfb414ca, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: adf9e171b90518f42a62ea3f9d6f160f, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: b72348ac623224f4b83dae607511155c, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: f0b0d813aa579c941b6120e5b282ff74, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 10e02d016cf38c8418ca2d67d8359e7f, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 3c2b938e325969244b13cb97c6ddfdc1, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 7c2d9dbf71fe96f4d84f882ab58ef591, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 8282a264c31a10e41a686c738c0de057, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 53d1113a248fa3245b3865a666d48d2f, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 1d4bfc526b70a8a4696d56f820a97d01, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 6b0eb79cdc3d5fe4090de32964e84680, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: a4590b2392c13994b907faf911e9c81f, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: cda0f30909bf57441af913c2d99dff6c, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: a16528d093c87884e98c82827c54e8c0, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 5da319462dc276542bf0030958b27940, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: e40bf0dea1a22ea4ea68f5820df2c2ac, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: dbceeeb9f8e19174a9a5c9cc0f80e2df, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: b2f8d7b38037ebc43b091a98eee47d32, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 756fe8d27d37ee242931340504227d64, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 500d8eabf22efdc43acfbdad9b859191, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 5bf0222e1822d7d45aee92b0c290a2bd, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 6f0a9d70e955beb48a4aa8cb3650fc2d, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: c1f1e5c84c2358d4584ff634ac6cbb19, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 38e2b1f501c18e14094458611ee086c1, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 9eeb8ab65dfeaa844aa9c3b00795e85d, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: f4b4db0d46fbb1149893b24c4d72d483, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 7a190600690f6a548abd3dd0be4c1fa7, type: 2}
+  - resourcePath: window/elements_inner
+    sprite: {fileID: 21300000, guid: 8e95cf8c9159c384392597461847675d, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 566bfee4dc1ff9b438e959883efcd9cd, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: c28dc35f5784c0d44bdeee556788e865, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 1beafaa46d7d3a048aa2df071552c00a, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: dc02f8cfd74541a4ea85dc5f2626efa0, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: a13dbbb91a670144281587838371b0f4, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 93b0ae8595b295345a1e31c3c69974b8, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: fce2d5b7bb02f2c4f8b065cee4062429, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 0f6949f1dacd91043a0e3e65cf34fa82, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: b1424b3b1e10a1748a8f3e1e457375b2, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 0ce1086a55d282e4aa1fcfd3a7cbfe59, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 07bb69c9a25e41843ac262ac5f55903c, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 3223eccb66bd18549be99925f01cc021, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 4d30caa9f83b8c345b8dcb74da87542f, type: 2}
+  - resourcePath: window/elements_outer
+    sprite: {fileID: 21300000, guid: 328de73e885cd7c458cf5967593a2655, type: 2}
+  - resourcePath: window/machinery/bevel_frame
+    sprite: {fileID: 21300000, guid: 5f0eed01fab5d0d4da006d4ac866d63d, type: 2}
+  - resourcePath: window/machinery/button_hover
+    sprite: {fileID: 21300000, guid: 60ccfd2dba64fdd48b7e24c73394335a, type: 2}
+  - resourcePath: window/machinery/button_normal
+    sprite: {fileID: 21300000, guid: dee9e621271150a4994a4b2f7a8f31cd, type: 2}
+  - resourcePath: window/machinery/button_pressed
+    sprite: {fileID: 21300000, guid: 7d68fb532fe4e3044bc119b236bee5e2, type: 2}
+  - resourcePath: window/machinery/cell
+    sprite: {fileID: 21300000, guid: e5b792e994cc2714fba5d32c393bf598, type: 2}
+  - resourcePath: window/machinery/flat
+    sprite: {fileID: 21300000, guid: aed923c7db65ec3499bbc785e410e367, type: 2}
+  - resourcePath: window/machinery/icon_note
+    sprite: {fileID: 21300000, guid: 4bda07622ed704741a9059f546642381, type: 2}
+  - resourcePath: window/machinery/icon_power
+    sprite: {fileID: 21300000, guid: 8113969e12bc03e4b8f87a43a6334a8d, type: 2}
+  - resourcePath: window/machinery/intake
+    sprite: {fileID: 21300000, guid: 742a1bfcef5b47f4c9cc6e1ad04e6df3, type: 2}
+  - resourcePath: window/machinery/plate_notched
+    sprite: {fileID: 21300000, guid: f302706278f2fe04f9973eb4b0a4aeac, type: 2}
+  - resourcePath: window/machinery/progress_frame
+    sprite: {fileID: 21300000, guid: a5bc3882dae2ebd4e8ed6a15fec7eca5, type: 2}
+  - resourcePath: window/machinery/radio_off
+    sprite: {fileID: 21300000, guid: 4eb43fea9d0c9d4478ca2895acf06640, type: 2}
+  - resourcePath: window/machinery/radio_off_hover
+    sprite: {fileID: 21300000, guid: f9ff71dcf9bf05a4baafe3dc724ac777, type: 2}
+  - resourcePath: window/machinery/radio_on
+    sprite: {fileID: 21300000, guid: 51f3dae2a44e1114b90ba289c522cb49, type: 2}
+  - resourcePath: window/machinery/radio_on_hover
+    sprite: {fileID: 21300000, guid: 4d143bb36f4e4864996275054b74f078, type: 2}
+  - resourcePath: window/machinery/radio_pressed
+    sprite: {fileID: 21300000, guid: 9911ddcbdf1195f4aa98c4ea8716e57f, type: 2}
+  - resourcePath: window/machinery/slider_thumb_hover
+    sprite: {fileID: 21300000, guid: cbe6f315857488f4d94ba845d889b552, type: 2}
+  - resourcePath: window/machinery/slider_thumb_normal
+    sprite: {fileID: 21300000, guid: 93814219c79990c49bd53a3782e8c0ce, type: 2}
+  - resourcePath: window/machinery/tab_plate
+    sprite: {fileID: 21300000, guid: f78e618e60af8294f90edfd6b1b19b9b, type: 2}
+  - resourcePath: window/machinery/vent
+    sprite: {fileID: 21300000, guid: 53065fb47e699bc47b3e6bc7ba261e7b, type: 2}

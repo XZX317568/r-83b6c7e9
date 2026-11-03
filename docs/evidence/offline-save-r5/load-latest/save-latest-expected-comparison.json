@@ -1,0 +1,10 @@
+{
+  "slot": 2,
+  "freshProcess": true,
+  "entryPoint": "LoadGameUI production button listeners",
+  "inventoryCount": 11,
+  "differences": [
+    ".settings.musicVolume",
+    ".settings.dialogSpeed"
+  ]
+}
