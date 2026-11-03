@@ -205,3 +205,13 @@ PlayMode 入口不加 `-quit`，测试结束自动退出；其他同步验证入
 - 证据：`docs/evidence/custom-shaders/report.json`、同目录 PNG；原日志 `work/unity-custom-shaders-r1.log`。
 - 准确命令：固定 Unity 带 `-batchmode -quit -force-d3d11 -projectPath <ios-port> -executeMethod IOSCustomShaderSmoke.Run -logFile <log>`。此 GPU 测试不可加 `-nographics`。
 - 下一步：剩余18个 EPOOutline 占位 Shader、字体图集以及实际游戏画面。P2未整体通过。
+
+## 2026-11-04 P2 EPOOutline 兼容恢复
+
+- 剩余18个占位 Shader 已按原 `OutlineEffect`/`BlitUtility` 合约恢复，保留原路径、名称、属性和GUID。几何着色、cutout、深度/Stencil、扩张边界的实例化 blit、膨胀、五种模糊核、info buffer、最终合成与各类填充分别实现；不是统一纹理直通。
+- 补正原 `SetupCutout` 的状态遗留：Sprite 分支重置 `_CutoutTexture_ST` 并关闭上一个 mesh 的 texture-array keyword。否则新的 shader 会使用前一个对象留下的采样方式/坐标。
+- `IOSOutlineShaderSmoke.Run` 调用真实 `Outliner` → `OutlineEffect` → `BlitUtility`，实际Camera.Render：无描边基线、cutout与透明孔、物体内部Stencil保护、加厚、柔化、Interactable所用BlurShift=0信息缓冲、前/后深度颜色、填充不泄漏、点阵/条纹/Fresnel、障碍物遮挡、各质量/模糊分支通过，日志0错误。
+- 证据：`docs/evidence/outline-shaders/report.json` 和同目录实际256×256 GPU输出。已查看柔化及前/后遮挡图像，边线没有覆盖物体内部，遮挡两侧颜色正确。
+- 准确命令：固定Unity带 `-batchmode -quit -force-d3d11 -projectPath <ios-port> -executeMethod IOSOutlineShaderSmoke.Run -logFile <log>`。最终日志 `work/unity-outline-shaders-r4.log`，退出0。
+- 这是依据现存C#恢复的兼容实现；没有原Shader源码的逐像素一致性证据。18个均通过导入/支持检查，生产主路径已GPU运行；原C#未实际调用的辅助pass、复杂场景交叠、iOS Metal及完整游戏画面仍待对应验收。
+- 下一步：字体图集/源引用审计与恢复、实际菜单/游戏画面。不要因占位Shader已消除就宣布P2整体通过。

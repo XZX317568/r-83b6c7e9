@@ -1,43 +1,23 @@
 Shader "Hidden/FinalBlit" {
 	Properties {
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType" = "Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
-			}
-
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
-			}
-
-			ENDHLSL
-		}
-	}
+    // Reconstructed against EPOOutline.OutlineEffect and BlitUtility's retained contract.
+    SubShader
+    {
+        Cull Off ZTest Always ZWrite Off Blend SrcAlpha OneMinusSrcAlpha
+        Stencil { Ref [_OutlineRef] Comp [_Comparison] Pass [_Operation] ReadMask [_ReadMask] }
+        Pass
+        {
+            CGPROGRAM
+            #pragma target 3.5
+            #pragma vertex EPOBoundsVert
+            #pragma fragment EPOFinalFrag
+            #pragma multi_compile_instancing
+            #pragma multi_compile __ USE_INFO_BUFFER
+            #pragma multi_compile __ INFO_BUFFER_STAGE
+            #include "Assets/Shader/CGIncludes/PortOutline.cginc"
+            
+            ENDCG
+        }
+    }
 }

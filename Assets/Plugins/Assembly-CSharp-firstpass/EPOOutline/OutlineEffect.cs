@@ -629,6 +629,10 @@ namespace EPOOutline
 					return;
 				}
 				parameters.Buffer.EnableShaderKeyword(KeywordsUtility.GetCutoutKeyword());
+				// A preceding mesh target may have left a texture-array keyword or UV transform.
+				// Sprite UVs already address their atlas and must use the identity transform.
+				parameters.Buffer.DisableShaderKeyword(KeywordsUtility.GetTextureArrayCutoutKeyword());
+				parameters.Buffer.SetGlobalVector(CutoutTextureSTHash, new Vector4(1f, 1f, 0f, 0f));
 				parameters.Buffer.SetGlobalFloat(CutoutThresholdHash, target.CutoutThreshold);
 				parameters.Buffer.SetGlobalTexture(CutoutTextureHash, spriteRenderer.sprite.texture);
 				return;
