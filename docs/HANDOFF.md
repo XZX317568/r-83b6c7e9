@@ -538,3 +538,5 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - **工坊选品已取得有效依据：**独立采集run41735631867成功（https://github.com/XZX317568/probably-stolen-ios/actions/runs/41735631867），官方两榜各前30合并36条。已下载原HTML/详情；新增准确SSR查询解析，从app4348910、sort、page1提取条目及star_rating/total_votes，与旧采集ID和顺序全量核对一致。原数据与核对结果在`docs/evidence/workshop-inventory-r1`。评分不是好评人数，保留Steam原字段意义。
 - 首批十项选择及真实状态见`docs/WORKSHOP-PORT.md`，包括好评榜1/2/3/4/5/7/8名及常用热门信息增强，不以简单显示功能替代扩展玩法。《物品详情》作者公开AGPL-3.0源码已克隆到`../work/workshop-sources/item-details`，固定ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7，已有简体中文和11语言；静态编译、全部Harmony生产入口适配仍待实施，尚未装入游戏。
 - 新增仅手动的`workshop-content.yml`，使用Valve官方SteamCMD尝试匿名取得首选鉴定助手3828921912；不执行模组，无用户凭据，12分钟上限，artifact保留1天。先验证官方匿名下载是否可用再扩展其余条目；要求拥有游戏的登录时停止该路线而不绕过授权。actionlint和更新后的SSR解析/资料完整性测试3项通过，云端获取待运行。
+- 工坊内容获取r1（run41737896538）未通过：Valve SteamCMD正常更新并连入Steam Public，但在匿名账号资料阶段`Waiting for user info...ERROR! (Timed out)`，尚未发起鉴定助手内容下载；不能据此判定需要购买或订阅权限。原日志及终态在`docs/evidence/workshop-content-r1`。下一次仅改用SteamCMD的TCP传输以区分连接传输问题，仍为匿名官方通路，不改登录与内容ID，不循环重跑默认失败。
+- Xcode工程artifact已完整下载到`../work/ci-build-r3-export/xcode-project.tar.gz`，下载会话35928已exit0。主构建41732164008仍为macOS编译阶段；Unity成功的候选是40f6fe8，随后提交只改资料采集/文档，不混淆来源。

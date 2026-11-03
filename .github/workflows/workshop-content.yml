@@ -25,7 +25,10 @@ jobs:
           # First establish whether the most-subscribed selected item permits
           # official anonymous acquisition before attempting the rest.
           cd steamcmd
-          ./steamcmd.sh +login anonymous +workshop_download_item 4348910 3828921912 validate +quit 2>&1 | tee ../evidence/steamcmd.log
+          # The first default-transport attempt timed out while obtaining
+          # anonymous user info, before any content request. Force Steam's TCP
+          # transport for this diagnosed network failure; do not change login.
+          ./steamcmd.sh -tcp +login anonymous +workshop_download_item 4348910 3828921912 validate +quit 2>&1 | tee ../evidence/steamcmd.log
           test -d steamapps/workshop/content/4348910/3828921912
           find steamapps/workshop/content/4348910/3828921912 -type f -printf '%P\t%s bytes\n' > ../evidence/files.txt
           test -s ../evidence/files.txt
