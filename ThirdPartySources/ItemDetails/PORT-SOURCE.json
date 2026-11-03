@@ -1,0 +1,9 @@
+{
+  "workshopId": "3828868413",
+  "modId": "item_details",
+  "upstream": "https://github.com/Nwflower/item-details",
+  "commit": "ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7",
+  "version": "0.7.5",
+  "license": "AGPL-3.0",
+  "state": "Unmodified author snapshot outside Unity import; static iOS adaptation not yet enabled"
+}

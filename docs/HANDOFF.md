@@ -547,3 +547,10 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 新增`prepare-xcode.sh`：切换到指定Xcode16.2并执行官方runFirstLaunch，记录SDK/runtime，在全量C++编译之前用真实iPad启动Storyboard执行ibtool；仅遇到上述明确18.2缺失错误时，用官方`xcodebuild -downloadPlatform iOS -buildVersion 18.2`补匹配平台并再次检查，其他错误直接失败。所有诊断always上传，不用`|| true`吞错。
 - workflow增加仅手动`mode=xcode`与`export_run_id`，复用已成功Unity导出，不重复耗时导入。新增来源门禁：源run必须同仓库ios.yml、Unity job成功、artifact未过期；源提交必须是当前祖先且Assets/Packages/ProjectSettings无变更（含重命名前路径），比较列表不完整时拒绝。实际GitHub API已确认41732164008可复用，来源40f6fe864f8e839cb9dddbb80018dd4d4984185a/export4；来源校验单元测试与既有IPA检查5项通过，actionlint通过。成品报告区分sourceCommit与packagingCommit。
 - 工坊官方获取TCP尝试r2（run41739948440）匿名登录/用户资料已成功，真正下载3828921912返回`Failure`，未取得文件。证据`docs/evidence/workshop-content-r2`。这只能证明该官方匿名请求未成功，日志未给出具体授权原因；不擅自宣称已下载或绕过访问条件。下一获取条件为用户通过官方Steam登录取得订阅文件，或取得作者公开发行包/源码；已有《物品详情》源码的静态适配可以独立继续。
+
+## 2026-11-04 Xcode 定点恢复运行与作者源码快照
+
+- 恢复 run [41740582360](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41740582360)，提交 `c59d0c2`，`mode=xcode`，复用成功导出 run `41732164008`。最新实时查询：preflight success、Unity 按设计 skipped；真实启动图预编译步骤 success，正在 `Compile device ARM64 Release without Apple developer signing`。启动图定点修复已有实际通过证据，设备编译及 IPA 仍待终态。不要重复 Unity 激活/导出。
+- 原 watcher 会话 `67970`，输出 `D:/Documents/深空当铺/work/ci-xcode-r1-watch.txt`。查询命令：`gh run view 41740582360 --repo XZX317568/probably-stolen-ios --json status,conclusion,jobs`。下载产物时及时保存，artifact 保留一天。
+- 完整作者源码快照已经放入 `ThirdPartySources/ItemDetails/`（116 文件，含来源记录，作者固定提交 `ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7`）。保留 AGPL-3.0、原测试、语言表和资源，无嵌套 Git，位于 Unity 导入路径之外。它本身没有启用模组，不改变正在构建的基础候选。详细范围、十项榜单与获取依赖见 `WORKSHOP-PORT.md`。
+- 下一步：收取当前 Xcode 终态和产物；本地继续《物品详情》静态生命周期及全部生产入口适配，不能通过开启动态 Mod/Harmony 来接入 iOS。其他九项获取依赖、iPad 型号/系统/已有安装工具分别留给内容获取和真机阶段，不阻断本地适配。
