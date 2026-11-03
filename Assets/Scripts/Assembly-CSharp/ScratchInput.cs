@@ -1,3 +1,4 @@
+using Input = ProbablyStolen.Port.PortInput;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -77,6 +78,12 @@ public class ScratchInput : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 
 	private void Update()
 	{
+		if (Input.Cancelled)
+		{
+			isScratching = false;
+			hasLastPos = hasLastPixel = false;
+			return;
+		}
 		if (Input.GetMouseButtonUp(0))
 		{
 			hasLastPos = false;

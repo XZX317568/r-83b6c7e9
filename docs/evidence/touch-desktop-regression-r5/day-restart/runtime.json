@@ -1,0 +1,19 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "EmporiumMenu",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "startup",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Expected smoke slot is not the most recent; refusing to load a different save\r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<LoadFlow>d__11.MoveNext () [0x00101] in <fef838cbbb5546e78f80f488ddf9dc5d>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <fef838cbbb5546e78f80f488ddf9dc5d>:0 "
+    ],
+    "warnings": []
+}

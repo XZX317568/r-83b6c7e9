@@ -192,3 +192,36 @@ P5 必须替换为双 job、固定已核对的 action 提交、手动触发、�
 最终验收必须包括：触屏完成一个营业日、中英文、物品移动/旋转/翻转/分堆、交易、刮刮卡、
 保存后杀进程重启、离线启动、后台恢复、横屏旋转、连续 20 分钟游玩。
 没有对应设备证据就保留“真机待验收”。
+
+## 触屏预览与生产输入回归
+
+普通 Windows 启动保留原鼠标/键盘；只有 iOS 自动启用触屏。
+Windows 自测包加 `-port-touch-preview` 才将鼠标左键当成一根手指：轻点、拖动、停住约0.4秒长按。
+Editor 不因自身平台自动劫持鼠标。双指与工具按钮的多触点需要下述自动测试或真实设备。
+
+```powershell
+& ./tools/Test-OfflinePlayer.ps1 -TouchInput -EvidenceDirectory '<新的绝对证据目录>'
+```
+
+该模式把原始触点送入实际Player里的 `TouchInputBridge.Update`，经过统一快照、41个显式别名消费者、
+`InputActionManager` 和适配的 `StandaloneInputModule`。菜单按钮由UGUI射线及Down/Up触发，
+不是直接调用 `onClick`。测试包括新游戏各页、物品拖动/旋转/取消/正常放下、长按、按钮触点独占及修饰键清理；
+具体已执行项以该目录的 `touch-production.json` 和 `runtime.json` 为准。
+这是生产输入链测试，不是iPad硬件触屏/软键盘/Metal证明。
+
+状态机测试（固定Unity）：
+
+```text
+-batchmode -quit -nographics -projectPath <工程>
+-executeMethod IOSInputSmoke.Run -logFile <新日志>
+```
+
+结果：`Logs/input-smoke.json`；覆盖Down/Up分帧、8逻辑点阈值、长按互斥、快速划动、连续轻点、双指与取消。
+正式ValidateProject同时检查游戏消费者别名，报告 `Logs/input-consumers.json`。
+不要只运行状态机测试就把实际界面、存档、交易或工具条功能标为通过。
+
+工具条复用游戏UGUI按钮样式。返回/继续/操作常驻，拖拽期间显示旋转、翻转、复位、数量及倍率。
+快捷转移先选择目标，再轻点物品；在抬起帧之后释放绑定修饰键。
+双指目标在手势开始时锁定：列表/库存滚动，原可移动面板平移，原可缩放面板使用既有保存的缩放档位。
+持有物品时加入第二根游戏手指取消拖拽，不把捏合送入分堆/旋转滚轮路径。
+工具条手指不计入游戏双指手势，按下后移出按钮也不会穿透。

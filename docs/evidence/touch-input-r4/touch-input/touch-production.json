@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "production-UGUI-tap:Button",
+    "production-UGUI-tap:ContinueButton",
+    "production-UGUI-tap:ContinueButton",
+    "production-UGUI-tap:ContinueButton",
+    "production-item-drag-and-keybind-rotation",
+    "dual-cancel-restores-item-without-drop",
+    "production-long-press-no-left-click",
+    "production-drag-drop-changes-position-without-duplication",
+    "reserved-finger-no-game-click-and-focus-cancel",
+    "modifier-release-on-reset"
+  ],
+  "source": "raw contacts injected before production bridge Update",
+  "hardwareTouchVerified": false,
+  "inputModule": "ProbablyStolen.Port.PortStandaloneInputModule"
+}

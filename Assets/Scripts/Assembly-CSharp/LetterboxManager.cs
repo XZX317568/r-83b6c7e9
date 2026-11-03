@@ -506,20 +506,21 @@ public class LetterboxManager : MonoBehaviour
 			{
 				continue;
 			}
+			bool fullViewport = canvas2 == canvas || canvas2.GetComponent<ProbablyStolen.Port.PortTouchCanvas>() != null;
 			if (canvas2.renderMode == RenderMode.ScreenSpaceOverlay)
 			{
 				canvas2.renderMode = RenderMode.ScreenSpaceCamera;
-				canvas2.worldCamera = ((canvas2 == canvas) ? dockCamera : uiCamera);
+				canvas2.worldCamera = fullViewport ? dockCamera : uiCamera;
 				canvas2.planeDistance = 500f;
 				convertedCanvases.Add(canvas2);
 			}
 			else if (canvas2.renderMode == RenderMode.ScreenSpaceCamera)
 			{
-				if (canvas2 == canvas && canvas2.worldCamera == uiCamera)
+				if (fullViewport && canvas2.worldCamera == uiCamera)
 				{
 					canvas2.worldCamera = dockCamera;
 				}
-				else if (canvas2 != canvas && canvas2.worldCamera == dockCamera)
+				else if (!fullViewport && canvas2.worldCamera == dockCamera)
 				{
 					canvas2.worldCamera = uiCamera;
 				}

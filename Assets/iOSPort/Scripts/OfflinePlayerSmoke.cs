@@ -17,7 +17,7 @@ namespace ProbablyStolen.Port
         [Serializable] private class Evidence
         {
             public string unity, scene, company, product, savePath, stage;
-            public bool offline, steamInitialized, analyticsInitialized;
+            public bool offline, steamInitialized, analyticsInitialized, touchMode, touchBridgeRunning;
             public int loadedMods, guardedMethods, errorCount;
             public string[] hotReloadAssemblies, errors, warnings;
         }
@@ -84,6 +84,7 @@ namespace ProbablyStolen.Port
 
         private IEnumerator NewGameFlow()
         {
+            bool touch = Environment.GetCommandLineArgs().Contains("-port-smoke-touch");
             var menu = MainMenuUIController.Instance;
             if (menu == null) throw new Exception("Menu controller did not initialize");
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
@@ -96,23 +97,31 @@ namespace ProbablyStolen.Port
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "menu-zh.png"));
             yield return new WaitForSecondsRealtime(1);
             stage = "specialization";
-            menu.OnNewGameClick();
+            if (touch) yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("OnNewGameClick"));
+            else menu.OnNewGameClick();
             yield return new WaitForSecondsRealtime(2);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "specialization.png"));
             yield return new WaitForSecondsRealtime(1);
-            ClickFrame<NewGameSpecializationFrame>();
+            if (touch) yield return OfflineTouchSmoke.Tap(FindObjectOfType<NewGameSpecializationFrame>().continueButton);
+            else ClickFrame<NewGameSpecializationFrame>();
             yield return new WaitForSecondsRealtime(1);
-            if (menu.confirmPanelUIManager.panel.activeSelf) menu.confirmPanelUIManager.OnYesClick();
+            if (menu.confirmPanelUIManager.panel.activeSelf)
+            {
+                if (touch) yield return OfflineTouchSmoke.Tap(menu.confirmPanelUIManager.yesTMP.GetComponentInParent<Button>());
+                else menu.confirmPanelUIManager.OnYesClick();
+            }
             stage = "perks";
             yield return new WaitForSecondsRealtime(2);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "perks.png"));
             yield return new WaitForSecondsRealtime(1);
-            ClickFrame<NewGamePerksFrame>();
+            if (touch) yield return OfflineTouchSmoke.Tap(FindObjectOfType<NewGamePerksFrame>().continueButton);
+            else ClickFrame<NewGamePerksFrame>();
             stage = "difficulty";
             yield return new WaitForSecondsRealtime(2);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "difficulty.png"));
             yield return new WaitForSecondsRealtime(1);
-            ClickFrame<NewGameDifficultyFrame>();
+            if (touch) yield return OfflineTouchSmoke.Tap(FindObjectOfType<NewGameDifficultyFrame>().continueButton);
+            else ClickFrame<NewGameDifficultyFrame>();
             stage = "loading-game";
             float deadline = Time.realtimeSinceStartup + 45;
             while (SceneManager.GetActiveScene().name != "InventoryScene" && Time.realtimeSinceStartup < deadline) yield return null;
@@ -128,6 +137,12 @@ namespace ProbablyStolen.Port
             if (StoreUIManager.Instance.controlHintOverlay.activeSelf) StoreUIManager.Instance.ToggleControlHintOverlay();
             yield return new WaitForSecondsRealtime(2);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "game-without-overlay.png"));
+            if (touch)
+            {
+                stage = "touch-production";
+                yield return OfflineTouchSmoke.Game(output);
+                stage = "touch-production-verified";
+            }
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-day"))
             {
                 stage = "business-day";
@@ -158,15 +173,33 @@ namespace ProbablyStolen.Port
             var menu = MainMenuUIController.Instance;
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
             var slots = SaveUIManager.GetOrderedSlotIds();
-            if (slots.Count == 0 || slots[0] != slot)
-                throw new Exception("Expected smoke slot is not the most recent; refusing to load a different save");
+            if (!slots.Contains(slot))
+                throw new Exception("Expected smoke slot is missing; refusing to load a different save");
             stage = "load-ui";
             menu.OnLoadGameClick();
             yield return new WaitForSecondsRealtime(2);
+            var frame = FindObjectOfType<LoadGameFrame>();
+            // The list is virtualized. Scroll the real view and read its bound slot
+            // identity; never change save dates or assume the newest row is ours.
+            var boundPlate = typeof(LoadGameUI).GetMethod("BoundPlate", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            object plate = null;
+            for (int step = 0; step <= 100; step++)
+            {
+                frame.scroll.verticalNormalizedPosition = 1f - step / 100f;
+                yield return null;
+                plate = boundPlate.Invoke(null, new object[] { slot });
+                if (plate != null) break;
+            }
+            if (plate == null) throw new Exception("Expected slot not bound after scrolling production load view");
+            var root = (RectTransform)plate.GetType().GetField("root").GetValue(plate);
+            if (history && !root.GetComponentsInChildren<Button>().Any(b => b.name == "Load"))
+            {
+                root.GetComponentsInChildren<WildNetworkSlot>().Single(s => s.id == "plate").onClick("plate");
+                yield return null;
+            }
             ScreenCapture.CaptureScreenshot(Path.Combine(output, history ? "load-history-ui.png" : "load-latest-ui.png"));
             yield return new WaitForSecondsRealtime(1);
-            var frame = FindObjectOfType<LoadGameFrame>();
-            var buttons = frame.content.GetComponentsInChildren<Button>();
+            var buttons = root.GetComponentsInChildren<Button>();
             var button = buttons.Where(b => b.name == (history ? "Load" : "LoadLatest") && b.IsActive() && b.IsInteractable())
                 .OrderByDescending(b => b.transform.position.y).FirstOrDefault();
             if (button == null) throw new Exception("No interactable production load button");
@@ -224,6 +257,7 @@ namespace ProbablyStolen.Port
                 unity = Application.unityVersion, scene = SceneManager.GetActiveScene().name, stage = stage,
                 company = Application.companyName, product = Application.productName,
                 savePath = Application.persistentDataPath, offline = PortPlatform.Offline,
+                touchMode = PortInput.TouchMode, touchBridgeRunning = TouchInputBridge.IsRunning,
                 steamInitialized = SteamManager.Initialized, analyticsInitialized = EmporiumAnalytics.isAnalyticsInitialized,
                 loadedMods = ModLoader.Mods.Count, guardedMethods = ModSteamGuard.GuardedCount,
                 hotReloadAssemblies = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetName().Name)

@@ -134,6 +134,8 @@ public static class IOSProjectValidation
 
         try { IOSSaveAot.Validate(); }
         catch (Exception error) { errors.Add("Save AOT: " + error.Message); }
+        try { IOSInputValidation.Validate(); }
+        catch (Exception error) { errors.Add("Input wiring: " + error.Message); }
 
         if (includeResources)
         {

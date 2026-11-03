@@ -1,0 +1,9 @@
+{
+  "stage": "touch-input",
+  "pid": 27892,
+  "exitCode": 0,
+  "completed": true,
+  "passed": true,
+  "runtimeStage": "touch-production-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-input-r4\\touch-input"
+}

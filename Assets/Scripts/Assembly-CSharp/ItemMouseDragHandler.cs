@@ -1,3 +1,4 @@
+using Input = ProbablyStolen.Port.PortInput;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -81,6 +82,16 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 	public KeyCode resetKey => KeyBindHelper.Get("reset_orientation");
 
 	public bool IsDraggingItem => isDragging;
+
+	public void AdjustTouchAmount(int delta)
+	{
+		if (!isDragging || maxRemove <= 1 || IsDragTargetDestroyed()) return;
+		// Quantity controls never take the single-item wheel rotation branch and
+		// do not synthesize Ctrl/Shift, which are also quick-transfer bindings.
+		currentRemove = Mathf.Clamp(currentRemove + delta, 1, maxRemove);
+		currentItem.UpdateFakeReal(currentRemove);
+		RefreshDragHighlight();
+	}
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private void Awake()
@@ -355,6 +366,23 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 			return currentItem.IsDestroyed();
 		}
 		return true;
+	}
+
+	public void CancelTouchDrag()
+	{
+		// No EndDrag: it may commit the highlighted target even on a reset.
+		if (isDragging && currentItem != null && !currentItem.IsDestroyed())
+		{
+			currentItem.ToggleFakeBackground(enabled: false);
+			currentItem.Validate();
+		}
+		isDragging = false;
+		foreach (var node in highlightedMayNodes)
+			if (node != null) node.image.enabled = false;
+		highlightedMayNodes.Clear();
+		isScrollIgnore = false;
+		if (OverlayHandler.current != null) OverlayHandler.current.HideTooltip();
+		OnEventReset();
 	}
 
 	private void AbortDrag()

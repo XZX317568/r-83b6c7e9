@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "table",
+    "id": "POI_dumpingGround",
+    "entries": 3,
+    "sample": "junk_pile"
+  },
+  {
+    "kind": "table",
+    "id": "junkTable",
+    "entries": 6,
+    "sample": "junk"
+  },
+  {
+    "kind": "table",
+    "id": "accessCardTable",
+    "entries": 5,
+    "sample": "eng_keycard"
+  },
+  {
+    "kind": "table",
+    "id": "allModuleTable",
+    "entries": 10,
+    "sample": "system_module_performance"
+  },
+  {
+    "kind": "table",
+    "id": "makeshiftWeaponTable",
+    "entries": 4,
+    "sample": "box_cutter"
+  },
+  {
+    "kind": "table",
+    "id": "materialTable",
+    "entries": 8,
+    "sample": "nuts_metal"
+  },
+  {
+    "kind": "table",
+    "id": "householdTable",
+    "entries": 8,
+    "sample": "water_filter"
+  },
+  {
+    "kind": "table",
+    "id": "packedFoodTable",
+    "entries": 13,
+    "sample": "processed_meat"
+  },
+  {
+    "kind": "table",
+    "id": "t1moduleTable",
+    "entries": 3,
+    "sample": "random_performance_module"
+  },
+  {
+    "kind": "table",
+    "id": "t2moduleTable",
+    "entries": 3,
+    "sample": "system_module_eco"
+  },
+  {
+    "kind": "table",
+    "id": "toolTable",
+    "entries": 6,
+    "sample": "crowbar"
+  },
+  {
+    "kind": "table",
+    "id": "medicalTable",
+    "entries": 8,
+    "sample": "salve"
+  },
+  {
+    "kind": "table",
+    "id": "dumpingGroundMedical",
+    "entries": 3,
+    "sample": "topical_bandage_item"
+  },
+  {
+    "kind": "group",
+    "id": "dumpingGroundTG",
+    "entries": 9,
+    "sample": "beis_icecream"
+  },
+  {
+    "kind": "group",
+    "id": "dumpingGroundFreshTG",
+    "entries": 6,
+    "sample": "kotton_fabric"
+  }
+]

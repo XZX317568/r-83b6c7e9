@@ -1,0 +1,23 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "loading-game",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 1,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "NullReferenceException: Object reference not set to an instance of an object\nOverlayHandler.HideTooltip () (at <e3dc0a9289484f77881559a8d6661adb>:0)\nItemMouseDragHandler.CancelTouchDrag () (at <e3dc0a9289484f77881559a8d6661adb>:0)\nInputActionManager.CancelPointerActions () (at <e3dc0a9289484f77881559a8d6661adb>:0)\nTouchInputBridge.ResetState () (at <e3dc0a9289484f77881559a8d6661adb>:0)\nTouchInputBridge.SceneLoaded (UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode) (at <e3dc0a9289484f77881559a8d6661adb>:0)\nUnityEngine.SceneManagement.SceneManager.Internal_SceneLoaded (UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode) (at <37d484f4070f4518bfa99fa57b7a2871>:0)\n",
+        "System.Exception: Game scene did not complete initialization; inspect runtime errors and screenshot.\r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<NewGameFlow>d__10.MoveNext () [0x00532] in <e3dc0a9289484f77881559a8d6661adb>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <e3dc0a9289484f77881559a8d6661adb>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}

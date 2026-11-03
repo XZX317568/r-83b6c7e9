@@ -1,3 +1,4 @@
+using Input = ProbablyStolen.Port.PortInput;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -79,6 +80,11 @@ public class InputActionManager : MonoBehaviour
 
 	private void Update()
 	{
+		if (Input.Cancelled)
+		{
+			CancelPointerActions();
+			return;
+		}
 		Vector3 mousePosition = Input.mousePosition;
 		Vector3 mouseDelta = mousePosition - lastMousePosition;
 		actionHandlers.Sort((InputActionHandler a, InputActionHandler b) => b.priority.CompareTo(a.priority));
@@ -99,6 +105,19 @@ public class InputActionManager : MonoBehaviour
 			}
 		}
 		lastMousePosition = Input.mousePosition;
+	}
+
+	public void CancelPointerActions()
+	{
+		// The legacy ItemMouseDragHandler.Reset commits a drop. Touch cancellation
+		// must restore its visual ghost before resetting the other handlers.
+		if (ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.IsDraggingItem)
+			ItemMouseDragHandler.current.CancelTouchDrag();
+		foreach (var handler in actionHandlers)
+			if (handler != null) handler.UpdateReset();
+		Reset();
+		lastMousePosition = Input.mousePosition;
+		CustomEventHandler.ClearDoubleClickTarget();
 	}
 
 	private void UpdateKeys(List<KeyCode> keyListeners)

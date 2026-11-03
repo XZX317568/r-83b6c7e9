@@ -1,0 +1,9 @@
+{
+  "stage": "day-restart",
+  "pid": 24736,
+  "exitCode": 0,
+  "completed": true,
+  "passed": true,
+  "runtimeStage": "business-day-restart-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-desktop-regression-r6\\day-restart"
+}

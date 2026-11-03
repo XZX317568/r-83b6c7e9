@@ -365,3 +365,38 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 开始P4：先读`Assets/iOSPort/Scripts/TouchInputBridge.cs`、`InputActionManager.cs`、`KeyBindHelper.cs`、`InputActionHandler.cs`及当前UGUI输入模块。重构为命名空间内显式PortInput＋每帧唯一快照；内部采集始终读取UnityEngine.Input；禁止全局Input遮蔽。普通Windows鼠标保持原行为，预览显式开关。
 优先打通真实消费者与UI模块、按下/保持/释放时序、长按互斥/拖拽/取消，再做安全区原风格工具条和生产路径测试。当前触控仍是旧方案，**P4未通过**。
 后续仍包含离线热门工坊选品/分发条件/静态集成/中文/逐项开关，P5双job与真实IPA，P6设备验收。私有仓库推送/额度/固定镜像与目标iPad信息只阻塞对应后期环节，未因本轮本地测试完成而消失。
+
+## 2026-11-04 P4 统一触控链与真实 Player 检查点（touch-r6）
+
+### 已确认
+
+- 41个游戏输入消费者显式接入命名空间内PortInput；第三方保持原输入。TouchInputBridge采集原始UnityEngine.Input，每帧同一快照供InputActionManager及UGUI使用，关闭触摸转鼠标重复路径。无全局Input类。iOS默认启用，Windows仅`-port-touch-preview`启用，Editor不强制接管。
+- PortGestureMachine：轻点Down/Up分帧，8逻辑点拖动（起点Down先于移动），0.4秒长按仅右键，快速划动保留末端，连续轻点不丢失。双指/取消/后台释放，不提交物品落点。ItemMouseDragHandler.CancelTouchDrag恢复ghost而不调用EndDrag；PaperEditor取消还原编辑，ScratchInput清除笔划。
+- 原UGUI风格工具条通过fingerId独占，第二根工具条手指不会进入游戏双指手势；KeyBindHelper负责动作绑定。快捷转移修饰键持续到目标轻点Up完成后释放；数量使用生产AdjustTouchAmount，不伪造Ctrl/Shift。
+- 工具条经PortTouchCanvas标识，纳入LetterboxManager既有全屏dockCamera，不另造相机/缩放体系。1440×1080实际截图已检查：黑边不再遮住工具条，中文按钮完整，核心交易区域不被挡。
+- `input-state-machine-r3.json`七组状态机测试通过；其后状态机未改，复用有效证据。`input-consumers-r3.json`41个显式消费者。Unity真实构建/运行时及Editor编译均通过。
+- `touch-input-r6/result.json`：PID10108，exit0，0运行时错误。原始触点经过实际桥、生产handlers、UGUI：新游戏菜单/配置页各一次点击；拖物；第二指点击顺/逆旋转、翻转、复位；双指取消且完整库存编码不变；长按无左击；正常落物改变位置而不增减实例/数量；操作→展示柜→点物品成功转移并释放修饰键；独占按钮和取消清理通过。
+- `touch-desktop-regression-r6/`：PID24736冷进程通过原LoadGameUI加载day2存档，11库存、资金/日期/剧情/设置0差异。runtime明确`touchMode=false`、`touchBridgeRunning=false`，无触控模式劫持；此项是普通模式启动/加载回归，不冒充物理鼠标操作验收。
+
+### 已修正的真实失败与测试限制
+
+- touch-r1：sceneLoaded取消调用尚未初始化的OverlayHandler.HideTooltip；改为只有真实拖拽物品时调用CancelTouchDrag，遵守其余handler自己的初始化门禁。
+- touch-r2：测试错误理解GraphUtils.TryAcceptOnce返回值。它返回未转移余数（成功0），SlotMarker.TryAcceptOnce才返回接收量。修测试并核对parent，未改业务规则。
+- touch-r4：自动输入通过，但实际4:3画面工具条被Letterbox黑边遮盖；修复至既有dockCamera后r5/r6通过。保留失败画面，不能只看自动测试绿灯。
+- desktop-r5：新建触控档改变了最近存档排序，旧测试拒绝加载原营业日档。r6测试滚动真实虚拟列表，以BoundPlate只读反射核对slot，再点击该行的生产加载按钮。没有改存档日期/内容、删除新档或绕过LoadGameUI。历史入口也按同槽位展开；修改后的历史入口尚未重跑。
+- r6只新增测试/报告字段，生产输入实现与r5一致。触点由测试注入；欢迎层关闭/语言切换的fixture仍使用原回调。未证明iPad硬件触摸、软键盘、Metal或IL2CPP。
+
+### 当前候选及复现
+
+- `build/windows-smoke/ProbablyStolenSmoke.exe`：touch-r6，808130884字节，25.725秒，Unity退出0；独立存档域ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke。工程company/product已恢复。
+- 构建证据：`docs/evidence/windows-touch-build-r6.json`、`unity-project-validation-touch-r6.json`。完整Unity日志`../work/unity-touch-build-r6.log`含本机许可证标识，不提交。r1～r5旧包已保留在build/windows-smoke-touch-r*。
+- 构建命令：固定Unity `-batchmode -quit -nographics -buildTarget Win64 -projectPath <工程绝对路径> -executeMethod IOSBuildSetup.BuildWindowsSmoke -logFile <新日志>`。构建前必须将旧build/windows-smoke移动到验证过的工程内新归档目录，不覆盖旧包。
+- 触点：`& ./tools/Test-OfflinePlayer.ps1 -TouchInput -EvidenceDirectory '<新的绝对路径>'`。
+- 普通模式既有营业日档：`& ./tools/Test-OfflinePlayer.ps1 -BusinessDay -ResumeLoad -EvidenceDirectory '<新的绝对路径>'`。
+
+### 下一条实质工作：P4仍未通过
+
+1. 验证数量±与×10/×100、实际分堆落物及保存重启；按原物品容量规则选fixture，不把junk强行改成可堆叠。
+2. 双指列表/库存滚动、面板移动/缩放目前已接原API，但尚未生产回归；补真实命中、互斥和不同dpi/宽高比。
+3. 继续/返回/设置/排序/丢弃/固定/下一客等情境入口与完整触点营业日尚未完成。文本输入与iPad软键盘待验收。requiresHold源码目前仅发现定义，无业务SetRequiresHold调用；后续若实际内容使用再核实，不能宣称已验收。
+4. 后续离线工坊、P5双job workflow/真实IPA、P6真机仍未完成。旧workflow不要触发。私有仓库推送授权/Actions额度、固定镜像可取得性、目标iPad型号/系统/安装工具仍只阻塞对应云端和安装环节。Unity登录/许可证已确认有效，不要求用户重新登录。

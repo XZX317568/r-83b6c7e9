@@ -4,7 +4,8 @@ param(
     [int]$TimeoutSeconds = 180,
     [switch]$ResumeLoad,
     [switch]$BusinessDay,
-    [switch]$BargainLayout
+    [switch]$BargainLayout,
+    [switch]$TouchInput
 )
 $ErrorActionPreference = 'Stop'
 $Project = (Resolve-Path -LiteralPath $Project).Path
@@ -23,6 +24,10 @@ $stages = @(
     @{ name='load-history'; args=@('-port-smoke-load-history'); expected='history-restart-verified' }
 )
 $results = @()
+if ($TouchInput) {
+    if ($BusinessDay -or $BargainLayout -or $ResumeLoad) { throw 'TouchInput is a separate new-game input fixture.' }
+    $stages = @(@{ name='touch-input'; args=@('-port-smoke-new-game','-port-smoke-touch','-port-touch-preview'); expected='touch-production-verified' })
+}
 if ($BusinessDay) {
     $TimeoutSeconds = [Math]::Max($TimeoutSeconds, 360)
     $stages = @(

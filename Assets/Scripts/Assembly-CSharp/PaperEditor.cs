@@ -1,3 +1,4 @@
+using Input = ProbablyStolen.Port.PortInput;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -1865,6 +1866,21 @@ public class PaperEditor : MonoBehaviour
 
 	private void HandleMouse(Vector2 point, bool overBook)
 	{
+		if (Input.Cancelled && drag != DragMode.None)
+		{
+			if (drag == DragMode.Move || drag == DragMode.Resize)
+				foreach (var pair in dragOrigins)
+				{
+					pair.Key.x = pair.Value.x; pair.Key.y = pair.Value.y;
+					pair.Key.w = pair.Value.width; pair.Key.h = pair.Value.height;
+					if (dragOriginEnds.TryGetValue(pair.Key, out var end)) { pair.Key.x2 = end.x; pair.Key.y2 = end.y; }
+					LiveRect(pair.Key);
+				}
+			if (drag == DragMode.Panel) Ui.Rect.anchoredPosition = panelStart;
+			Overlay.HideGuides(); Overlay.HideMarquee(); Overlay.UpdateLive();
+			drag = DragMode.None;
+			return;
+		}
 		if ((Input.GetMouseButtonDown(0) & overBook) && drag == DragMode.None)
 		{
 			dragStart = point;

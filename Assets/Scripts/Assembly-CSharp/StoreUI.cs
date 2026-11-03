@@ -66,6 +66,21 @@ public class StoreUI : MonoBehaviour
 		ApplyZoom(num);
 	}
 
+	public void StepTouchZoom(int direction)
+	{
+		if (!zoomable || direction == 0) return;
+		float current = GetSavedZoom() == 2 ? zoomScaleAlt : GetSavedZoom() == 3 ? zoomScaleAlt2 : zoomScaleNormal;
+		float best = direction > 0 ? float.PositiveInfinity : float.NegativeInfinity;
+		int chosen = GetSavedZoom();
+		float[] scales = { zoomScaleNormal, zoomScaleAlt, zoomScaleAlt2 };
+		for (int i = 0; i < scales.Length; i++)
+			if (direction > 0 ? scales[i] > current && scales[i] < best : scales[i] < current && scales[i] > best)
+			{ best = scales[i]; chosen = i + 1; }
+		if (!string.IsNullOrEmpty(identifier) && PlayerStore.Instance != null)
+			PlayerStore.Instance.storeUIZoomLevels[identifier] = chosen;
+		ApplyZoom(chosen);
+	}
+
 	private void ApplyZoom(int level)
 	{
 		currentZoomLevel = level;

@@ -1,3 +1,4 @@
+using Input = ProbablyStolen.Port.PortInput;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -217,6 +218,17 @@ public class UIDragHandler : MonoBehaviour, IPointerDownHandler, IEventSystemHan
 				ClampToWindow();
 			}
 		}
+	}
+
+	public void PanTouch(Vector2 screenDelta)
+	{
+		if (!CanDrag()) return;
+		EnsurePanelDock();
+		rectTransform.SetAsLastSibling();
+		MoveFront();
+		rectTransform.anchoredPosition += screenDelta / canvas.scaleFactor;
+		if (pixelPerfect) SnapToPixelGrid();
+		if (!ignoreClamp) ClampToWindow();
 	}
 
 	public void OnEndDrag(PointerEventData eventData)

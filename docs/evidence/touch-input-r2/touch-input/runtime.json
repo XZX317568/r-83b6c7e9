@@ -1,0 +1,22 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "touch-production",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Touch smoke: Could not place item fixture\r\n  at ProbablyStolen.Port.OfflineTouchSmoke.Require (System.Boolean value, System.String message) [0x0000e] in <c019202ea4cd4f0a98db1c30add90295>:0 \r\n  at ProbablyStolen.Port.OfflineTouchSmoke+<Game>d__9.MoveNext () [0x000ab] in <c019202ea4cd4f0a98db1c30add90295>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <c019202ea4cd4f0a98db1c30add90295>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}
