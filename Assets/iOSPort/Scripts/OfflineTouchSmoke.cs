@@ -77,6 +77,129 @@ namespace ProbablyStolen.Port
             yield return Frame(C(held, TouchPhase.Stationary));
             Require(ItemMouseDragHandler.current.IsDraggingItem && !PortInput.Pointer.TwoFinger, name + " interrupted held item");
         }
+        private static Vector2 WorldControlPoint(Component target)
+        {
+            var renderer = target.GetComponentInChildren<Renderer>();
+            Require(renderer != null, "World control has no renderer: " + target.name);
+            var hits = new List<RaycastResult>();
+            foreach (var camera in Camera.allCameras)
+            {
+                Vector2 point = camera.WorldToScreenPoint(renderer.bounds.center);
+                hits.Clear();
+                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+                if (hits.Count > 0 && hits[0].gameObject.GetComponentInParent(target.GetType()) == target) return point;
+            }
+            throw new Exception("No unobstructed production raycast for " + target.name);
+        }
+        private static bool PrivateFlag(object target, string name) => (bool)target.GetType().GetField(name,
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(target);
+        private static IEnumerator HoldControls(string output)
+        {
+            var store = PlayerStore.Instance;
+            var oldClient = store.currentClientInstance;
+            var oldState = store.storeState;
+            bool oldInstant = EmporiumOption.Instance.instantCallNextCustomer;
+            // Unsaved condition fixture: a present client requires confirmation.
+            // Closed shop keeps RingBell's verified audio effect from changing
+            // the real queue. No production click/hold handler is called here.
+            store.currentClientInstance = StoreClientInstance.CreateClientInstance(StoreClientListStory.CreateFoodSellerStory());
+            store.storeState = PlayerStore.StoreState.CLOSED;
+            EmporiumOption.Instance.instantCallNextCustomer = false;
+            var bell = UnityEngine.Object.FindObjectOfType<StoreBell>();
+            var interactable = bell.GetComponent<Interactable>();
+            try
+            {
+                yield return Frame();
+                var point = WorldControlPoint(bell);
+                Require(bell.ShouldRequireHold() && interactable.isAvailable, "Bell hold fixture unavailable");
+                bell.audioSource.Stop();
+                yield return Frame(C(point, TouchPhase.Began));
+                Require(PrivateFlag(interactable, "holdActive") && PortInput.GetMouseButton(0), "World bell did not begin production hold");
+                yield return Frame(C(point, TouchPhase.Ended));
+                yield return Frame();
+                Require(!bell.audioSource.isPlaying, "Short world tap bypassed hold confirmation");
+                yield return Frame(C(point, TouchPhase.Began));
+                float deadline = Time.unscaledTime + .5f;
+                while (Time.unscaledTime < deadline) yield return Frame(C(point, TouchPhase.Stationary));
+                Require(!PortInput.GetMouseButton(1), "World hold became right click");
+                TouchInputBridge.ResetState();
+                yield return Frame(C(point, TouchPhase.Ended));
+                yield return Frame();
+                Require(!PrivateFlag(interactable, "holdActive") && !bell.audioSource.isPlaying, "Focus cancellation committed world hold");
+                yield return Frame(C(point, TouchPhase.Began));
+                deadline = Time.unscaledTime + .5f;
+                while (Time.unscaledTime < deadline) yield return Frame(C(point, TouchPhase.Stationary));
+                yield return Frame(C(point, TouchPhase.Ended));
+                yield return Frame();
+                Require(bell.audioSource.isPlaying && !PrivateFlag(interactable, "holdActive"), "Completed world hold did not ring production bell");
+                checks.Add("production-world-bell-short-hold-cancel-and-confirm");
+                bell.audioSource.Stop();
+                yield return Toolbar("Actions");
+                var control = PortTouchControl.Controls.Single(c => c.name == "Touch Next customer");
+                point = Center(control.transform as RectTransform);
+                yield return Frame(C(point, TouchPhase.Began, 80));
+                Require(PrivateFlag(bell, "keyHoldActive"), "Toolbar did not start production hotkey hold");
+                deadline = Time.unscaledTime + .5f;
+                while (Time.unscaledTime < deadline) yield return Frame(C(point, TouchPhase.Stationary, 80));
+                TouchInputBridge.ResetState();
+                yield return Frame(C(point, TouchPhase.Ended, 80));
+                yield return Frame();
+                Require(!bell.audioSource.isPlaying && !PrivateFlag(bell, "keyHoldActive"), "Cancelled toolbar hold rang bell");
+                yield return Frame(C(point, TouchPhase.Began, 80));
+                deadline = Time.unscaledTime + .5f;
+                while (Time.unscaledTime < deadline) yield return Frame(C(point, TouchPhase.Stationary, 80));
+                yield return Frame(C(point, TouchPhase.Ended, 80));
+                Require(bell.audioSource.isPlaying && !PortInput.GetKey(KeyBindHelper.Get(KeyBindHelper.CALL_NEXT_CUSTOMER)),
+                    "Toolbar confirmation did not ring or left held key");
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-hold-confirm.png"));
+                checks.Add("production-toolbar-customer-hold-cancel-confirm-release");
+                yield return Toolbar("Actions");
+            }
+            finally
+            {
+                TouchInputBridge.ResetState();
+                store.currentClientInstance = oldClient; store.storeState = oldState;
+                EmporiumOption.Instance.instantCallNextCustomer = oldInstant;
+            }
+            yield return Frame();
+        }
+        private static IEnumerator OptionsScroll(string output)
+        {
+            yield return Toolbar("Actions");
+            yield return Toolbar("Settings");
+            yield return new WaitForSecondsRealtime(.5f);
+            var options = GameOptionUIManager.Instance;
+            Require(options.IsOpen, "Settings binding did not open production options");
+            var window = (CustomUIWindow)typeof(GameOptionUIManager).GetField("window",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(options);
+            var scroll = window.root.GetComponentsInChildren<ScrollRect>().Single(s => s.IsActive() && s.vertical);
+            Require(scroll.content.rect.height > scroll.viewport.rect.height, "Production options have no scrollable content");
+            var point = Center(scroll.viewport);
+            var hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+            Require(hits.Count > 0 && hits[0].gameObject.GetComponentInParent<ScrollRect>() == scroll, "Options viewport is obscured");
+            float before = scroll.verticalNormalizedPosition;
+            var left = point - new Vector2(25, 0); var right = point + new Vector2(25, 0);
+            yield return Frame(C(left, TouchPhase.Began), C(right, TouchPhase.Began, 72));
+            for (int i = 1; i <= 6; i++)
+            {
+                var delta = new Vector2(0, i * 12);
+                yield return Frame(C(left + delta, TouchPhase.Moved), C(right + delta, TouchPhase.Moved, 72));
+                Require(!PortInput.GetMouseButton(0) && !PortInput.GetMouseButton(1), "Two-finger list scroll generated a click");
+            }
+            yield return Frame(C(left + new Vector2(0, 72), TouchPhase.Ended), C(right + new Vector2(0, 72), TouchPhase.Ended, 72));
+            yield return Frame();
+            Require(scroll.verticalNormalizedPosition < before, "Two-finger motion did not scroll production options down");
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-options-scroll.png"));
+            File.WriteAllText(Path.Combine(output, "touch-scroll.json"), new JObject {
+                ["target"] = "GameOptionUIManager production ScrollRect", ["before"] = before,
+                ["after"] = scroll.verticalNormalizedPosition, ["noPointerClick"] = true
+            }.ToString());
+            yield return Toolbar("Back"); // Collapse the tools first.
+            yield return Toolbar("Back");
+            Require(!options.IsOpen, "Back binding did not close production options");
+            checks.Add("toolbar-settings-two-finger-production-scroll-and-back");
+        }
         internal static IEnumerator Game(string output)
         {
             OfflineSaveSmoke.RequireDomain();
@@ -202,6 +325,8 @@ namespace ProbablyStolen.Port
             yield return Frame();
             Require(!PortInput.GetKey(KeyCode.LeftControl), "Modifier stuck after focus/reset");
             checks.Add("modifier-release-on-reset");
+            yield return HoldControls(output);
+            yield return OptionsScroll(output);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "touch-after-cancel.png"));
             File.WriteAllText(Path.Combine(output, "touch-production.json"), new JObject {
                 ["checks"] = new JArray(checks), ["source"] = "raw contacts injected before production bridge Update",

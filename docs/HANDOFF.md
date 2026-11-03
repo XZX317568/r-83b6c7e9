@@ -400,3 +400,26 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 2. 双指列表/库存滚动、面板移动/缩放目前已接原API，但尚未生产回归；补真实命中、互斥和不同dpi/宽高比。
 3. 继续/返回/设置/排序/丢弃/固定/下一客等情境入口与完整触点营业日尚未完成。文本输入与iPad软键盘待验收。requiresHold源码目前仅发现定义，无业务SetRequiresHold调用；后续若实际内容使用再核实，不能宣称已验收。
 4. 后续离线工坊、P5双job workflow/真实IPA、P6真机仍未完成。旧workflow不要触发。私有仓库推送授权/Actions额度、固定镜像可取得性、目标iPad型号/系统/安装工具仍只阻塞对应云端和安装环节。Unity登录/许可证已确认有效，不要求用户重新登录。
+
+## 2026-11-04 P4 按住确认与真实设置列表（touch-r8）
+
+### 已确认与修复
+
+- 上一检查点提交`98cd146`。继续审查发现真正的按住确认入口是`IHoldClickable`：StoreBell、StoreDismissButton、StoreSecButton、Shotgun；不是没有调用点的SelectableElement.SetRequiresHold。通用长按右键会让这些入口无法按住确认，原工具条下一客短脉冲也无法满足StoreBell的0.4秒门禁。
+- TouchInputBridge只在手势起点通过EventSystem真实第一命中、Interactable可用状态和IHoldClickable.ShouldRequireHold解析语义。明确需要确认的控件使用左键保持；其他区域继续0.4秒长按右键。PortGestureMachine仍是唯一边沿状态机，快速连续点击进入按住控件也保留分帧Up/Down。
+- 修复取消时的真实副作用风险：旧PortStandaloneInputModule.CancelPointers会发送pointerUp，若按住已超过阈值，Interactable可能在失焦时执行确认。现在先取消原hold再释放UI指针，Interactable也拒绝Cancelled帧提交。
+- 下一位顾客工具条改为原KeyBindHelper绑定的真实按住/释放，不自动伪造满足时间的长按。移出按钮或取消先清StoreBell的原计时，再释放键；普通短按呼叫新客仍保留原规则。StoreBell对取消快照停止计时，不把后台释放当确认。
+- `input-state-machine-r7.json`8组通过，增加明确左键按住、取消、连续触点进入及释放顺序。
+- `touch-input-r7/`与`touch-input-r8/`真实Player均exit0、0错误。新增生产门铃回归：短按不响；按住0.5秒后ResetState取消不响；正常按住释放响铃；工具条相同取消/确认路径且键释放。验证实际Interactable/StoreBell计时字段与实际AudioSource播放，不直接调用OnClick/RingBell。**这是未保存的“已有顾客＋店铺关闭”条件fixture，使用真实响铃效果验证生产回调，关闭店铺避免改变客户队列；不是实际接待/遣返客户完成证明。**
+- `touch-input-r8/touch-input/touch-scroll.json`：从工具条打开生产设置窗口，原始双指触点命中其真实ScrollRect，位置1.0→0.96674186，期间无左/右点击；返回先收起操作面板、再关闭设置通过。已查看实际`touch-options-scroll.png`：中文及图标可见，窗口完整，工具条未遮住内容。库存双指、面板移动/捏合尚未验收。
+- Test-OfflinePlayer增加模式门禁：预览要求touchMode/touchBridgeRunning为true；普通模式要求两者为false。不能只在报告里记值而不检查。
+
+### 候选与证据
+
+- 当前`build/windows-smoke/ProbablyStolenSmoke.exe`：touch-r8，808139076字节，构建25.452秒，exit0。`windows-touch-build-r8.json`、`unity-project-validation-touch-r8.json`及touch-input-r8是有效证据；r7只相差新增设置列表测试，生产实现相同。完整Unity日志仍仅在`../work/unity-touch-build-r7.log`、r8.log，不提交。
+- touch-r6/r7旧包分别保留在build/windows-smoke-touch-r6/r7。本轮没有修改正式存档域、游戏物品容量、Unity版本或远端。
+- 初查分堆数据：maxSlotAmountItemFunc设置集中于UnusedDirectory；其脚本GUID未在现有场景/prefab中找到引用。不能用不堆叠的junk编造100份库存，也不能擅自启用未用物品目录改变内容。下一步先从实际运行DirectoryMaster注册表确认可堆叠物品/库存规则；若本版无实际可堆叠物品，区分原能力覆盖与后续离线内容需求。
+
+下一步仍为P4生产触点营业日、真实库存/面板双指、文本输入及更高dpi/宽iPad布局，之后离线工坊和P5/P6。下一条可执行调查是`OfflineBusinessDaySmoke.cs`的真实营业日流程：将现有回调驱动改成可选触点驱动，先接门铃/卷帘门、对话与交易，不改原回调模式已通过的合同。所有新失败保留证据，不能把r8基础输入通过标为P4完成。
+
+补充已确认：`touch-desktop-regression-r8/result.json`普通模式冷进程PID15884退出0；原day2档11库存及资金/日期/剧情/设置0差异，touchMode=false、touchBridgeRunning=false。当前没有运行中的构建或测试Player。

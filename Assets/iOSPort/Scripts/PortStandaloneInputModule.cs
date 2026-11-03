@@ -22,6 +22,9 @@ namespace ProbablyStolen.Port
             {
                 var p = pair.Value;
                 p.eligibleForClick = false;
+                // Focus loss can happen between Updates, before Cancelled is
+                // published. Cancel hold confirmation before sending pointerUp.
+                if (p.pointerPress != null) p.pointerPress.GetComponent<Interactable>()?.CancelTouchHold();
                 ExecuteEvents.Execute(p.pointerPress, p, ExecuteEvents.pointerUpHandler);
                 if (p.dragging) ExecuteEvents.Execute(p.pointerDrag, p, ExecuteEvents.endDragHandler);
                 p.pointerPress = p.rawPointerPress = p.pointerClick = p.pointerDrag = null;

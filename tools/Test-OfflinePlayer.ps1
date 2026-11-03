@@ -68,8 +68,10 @@ foreach ($stage in $stages) {
     $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
     $earlyErrors = @(Select-String -LiteralPath $log -Pattern 'Burst failed|DllNotFoundException|NullReferenceException|MissingMethodException|TypeLoadException')
     $resourceWarnings = @($report.warnings | Where-Object { $_ -match 'character with Unicode|has no enabled entry|Sprite name .* was not found|Measuring .* under an inactive parent' })
+    $expectedTouch = $stage.args -contains '-port-touch-preview'
     $passed = $finished -and $process.ExitCode -eq 0 -and $report.stage -eq $stage.expected -and
-        $report.errorCount -eq 0 -and @($report.errors).Count -eq 0 -and $earlyErrors.Count -eq 0 -and $resourceWarnings.Count -eq 0
+        $report.errorCount -eq 0 -and @($report.errors).Count -eq 0 -and $earlyErrors.Count -eq 0 -and $resourceWarnings.Count -eq 0 -and
+        $report.touchMode -eq $expectedTouch -and $report.touchBridgeRunning -eq $expectedTouch
     $results += [pscustomobject]@{ stage=$stage.name; pid=$process.Id; exitCode=$process.ExitCode;
         completed=$finished; passed=$passed; runtimeStage=$report.stage; evidence=$dest }
     $results | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8

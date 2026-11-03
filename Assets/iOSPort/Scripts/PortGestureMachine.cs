@@ -34,15 +34,18 @@ namespace ProbablyStolen.Port
     // Deterministic production state machine, independent of Unity frame timing.
     public sealed class PortGestureMachine
     {
-        private enum Mode { Idle, Pending, Drag, Right, TapRelease, DragFinalMove, DragRelease, Dual, Blocked }
+        private enum Mode { Idle, Pending, LeftHold, Drag, Right, TapRelease, DragFinalMove, DragRelease, Dual, Blocked }
         private Mode mode;
         private int primary;
         private Vector2 origin, previousCenter, finalPosition;
         private float started, previousDistance;
-        private bool cancelRequested;
+        private bool cancelRequested, pendingLeftHold;
         public readonly PortPointerFrame Frame = new PortPointerFrame();
         public float LongPressSeconds = 0.4f;
         public float DragPoints = 8f;
+        // Resolve only at gesture start. Explicit hold-to-confirm controls keep
+        // their left-button hold semantics instead of becoming a right click.
+        public System.Func<Vector2, bool> RequiresLeftHold;
 
         public void Cancel() { cancelRequested = true; }
 
@@ -111,6 +114,7 @@ namespace ProbablyStolen.Port
                 if (active == 1)
                 {
                     primary = first.Id; origin = first.Position; started = time;
+                    pendingLeftHold = RequiresLeftHold != null && RequiresLeftHold(origin);
                     mode = Mode.Pending;
                 }
                 return Frame;
@@ -120,6 +124,9 @@ namespace ProbablyStolen.Port
                 if (active == 0) return Frame;
                 primary = first.Id; origin = first.Position; started = time;
                 Frame.Position = origin; mode = Mode.Pending;
+                pendingLeftHold = RequiresLeftHold != null && RequiresLeftHold(origin);
+                if (pendingLeftHold)
+                { Frame.Button(0, true); mode = Mode.LeftHold; }
             }
             else if (!found || own.Phase == TouchPhase.Ended)
             {
@@ -133,7 +140,7 @@ namespace ProbablyStolen.Port
                         finalPosition = own.Position; mode = Mode.DragFinalMove;
                     }
                 }
-                else if (mode == Mode.Drag)
+                else if (mode == Mode.Drag || mode == Mode.LeftHold)
                 {
                     Frame.Position = own.Position; mode = Mode.DragRelease;
                 }
@@ -142,7 +149,9 @@ namespace ProbablyStolen.Port
             else if (mode == Mode.Pending)
             {
                 float movement = Vector2.Distance(origin, own.Position) / Mathf.Max(1, pixelsPerPoint);
-                if (movement >= DragPoints)
+                if (pendingLeftHold)
+                { Frame.Position = origin; Frame.Button(0, true); mode = Mode.LeftHold; }
+                else if (movement >= DragPoints)
                 {
                     // Emit Down at the original item, then movement next frame. Both UGUI
                     // and ItemMouseDragHandler must see the same source before displacement.

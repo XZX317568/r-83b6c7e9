@@ -12,6 +12,7 @@ namespace ProbablyStolen.Port
     {
         internal static readonly List<PortTouchControl> Controls = new List<PortTouchControl>();
         public Action Pressed, Released, Clicked;
+        public Action<bool> HoldEnded;
         private RectTransform rect;
         private Button button;
         private void Awake() { rect = GetComponent<RectTransform>(); button = GetComponent<Button>(); }
@@ -33,7 +34,9 @@ namespace ProbablyStolen.Port
         {
             if (button != null) button.OnPointerUp(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
             Released?.Invoke();
-            if (!cancelled && Contains(position)) Clicked?.Invoke();
+            bool accepted = !cancelled && Contains(position);
+            HoldEnded?.Invoke(accepted);
+            if (accepted) Clicked?.Invoke();
         }
     }
 

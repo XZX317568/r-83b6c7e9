@@ -68,7 +68,7 @@ public class StoreBell : TooltipInterface, IHoldClickable, IClickable, IPointerE
 
 	private void HandleHotkey()
 	{
-		if (!CanUseHotkey())
+		if (ProbablyStolen.Port.PortInput.Cancelled || !CanUseHotkey())
 		{
 			CancelKeyHold();
 		}
@@ -116,6 +116,8 @@ public class StoreBell : TooltipInterface, IHoldClickable, IClickable, IPointerE
 			CustomUIManager.Instance?.HideHoldRing();
 		}
 	}
+
+	public void CancelTouchHotkeyHold() { CancelKeyHold(); }
 
 	private void OnDisable()
 	{

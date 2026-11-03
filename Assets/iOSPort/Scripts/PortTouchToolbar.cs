@@ -24,6 +24,7 @@ namespace ProbablyStolen.Port
         private bool expanded;
         private int multiplier = 1;
         private KeyCode transferKey;
+        private KeyCode customerKey;
         private int releaseTransferFrame = -1;
         private string locale;
         private bool dragging;
@@ -71,7 +72,19 @@ namespace ProbablyStolen.Port
             AddAction("固定模式", "Pin mode", 2, KeyBindHelper.PIN_MODE);
             AddAction("设置", "Settings", 2, KeyBindHelper.OPEN_OPTIONS);
             AddAction("操作提示", "Controls", 2, KeyBindHelper.CONTROL_HINTS);
-            AddAction("下一位顾客", "Next customer", 2, KeyBindHelper.CALL_NEXT_CUSTOMER);
+            Add("下一位顾客", "Next customer", 2, null);
+            var customer = entries[entries.Count - 1].Control;
+            customer.Pressed = () =>
+            {
+                if (StoreUIManager.IsAnyTyping() || KeyBindHelper.SuppressHotkeys) return;
+                customerKey = KeyBindHelper.Get(KeyBindHelper.CALL_NEXT_CUSTOMER);
+                PortInput.HoldKey(customerKey, true);
+            };
+            customer.HoldEnded = accepted =>
+            {
+                if (!accepted) FindObjectOfType<StoreBell>()?.CancelTouchHotkeyHold();
+                PortInput.HoldKey(customerKey, false); customerKey = KeyCode.None;
+            };
             dirty = true;
         }
         private void AddAction(string zh, string en, int group, string id) => Add(zh, en, group, () => PortInput.PulseAction(id));

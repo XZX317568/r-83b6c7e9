@@ -109,6 +109,11 @@ public class Interactable : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 
 	public void OnPointerUp(PointerEventData eventData)
 	{
+		if (ProbablyStolen.Port.PortInput.Cancelled)
+		{
+			CancelHold();
+			return;
+		}
 		if (holdActive)
 		{
 			bool num = Time.unscaledTime - holdStartTime >= holdDuration;
@@ -119,6 +124,8 @@ public class Interactable : MonoBehaviour, IPointerEnterHandler, IEventSystemHan
 			}
 		}
 	}
+
+	public void CancelTouchHold() { CancelHold(); }
 
 	public void OnDoubleClick()
 	{

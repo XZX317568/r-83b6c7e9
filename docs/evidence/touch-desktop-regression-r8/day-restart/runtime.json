@@ -1,0 +1,22 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "business-day-restart-verified",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": false,
+    "touchBridgeRunning": false,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}

@@ -80,6 +80,26 @@ public static class IOSInputSmoke
                 Require(f.Cancelled && !f.Held[0] && !f.Down[0], "Cancel failed");
             }
             passed.Add("focus-and-touch-cancel-clear-held-state");
+            g = new PortGestureMachine { RequiresLeftHold = position => position.x == 100 };
+            f = g.Step(new[] { C(1, 100, TouchPhase.Began) }, 0, 1);
+            Require(f.Down[0] && !f.Down[1], "Explicit hold control did not begin left hold");
+            f = g.Step(new[] { C(1, 100, TouchPhase.Stationary) }, .6f, 1);
+            Require(f.Held[0] && !f.Down[1] && !f.Held[1], "Hold confirmation became a right click");
+            g.Cancel();
+            f = g.Step(new[] { C(1, 100, TouchPhase.Stationary) }, .7f, 1);
+            Require(f.Cancelled && f.Up[0] && !f.Held[0], "Explicit hold cancellation failed");
+            g.Step(Array.Empty<PortContact>(), .8f, 1);
+            g.Step(new[] { C(2, 200, TouchPhase.Began) }, .9f, 1);
+            g.Step(new[] { C(2, 200, TouchPhase.Ended) }, 1f, 1);
+            f = g.Step(new[] { C(3, 100, TouchPhase.Began) }, 1.1f, 1);
+            Require(f.Up[0] && !f.Down[0], "Rapid hold overlapped previous tap release");
+            f = g.Step(new[] { C(3, 100, TouchPhase.Stationary) }, 1.2f, 1);
+            Require(f.Down[0] && f.Held[0], "Rapid hold target lost hold semantics");
+            f = g.Step(new[] { C(3, 100, TouchPhase.Ended) }, 1.8f, 1);
+            Require(f.Held[0] && !f.Down[1], "Hold end lost ordered release");
+            f = g.Step(Array.Empty<PortContact>(), 1.9f, 1);
+            Require(f.Up[0], "Hold did not release");
+            passed.Add("explicit-left-hold-confirm-cancel-and-rapid-start");
             System.IO.Directory.CreateDirectory("Logs");
             File.WriteAllText("Logs/input-smoke.json", JsonConvert.SerializeObject(new { passed, productionPlayerVerified = false }, Formatting.Indented));
             Debug.Log("[iOSPort] Input state machine: " + passed.Count + " groups passed");

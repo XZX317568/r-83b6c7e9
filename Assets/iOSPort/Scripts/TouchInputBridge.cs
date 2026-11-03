@@ -21,6 +21,7 @@ public sealed class TouchInputBridge : MonoBehaviour
     private readonly PortTwoFingerRouter twoFinger = new PortTwoFingerRouter();
     private bool mousePreview, previousSimulation;
     private EventSystem installedSystem;
+    private readonly List<RaycastResult> holdHits = new List<RaycastResult>();
     public float PixelsPerPoint => Screen.dpi > 0 ? Mathf.Max(1, Screen.dpi / 163f) : 1f;
 #if PORT_OFFLINE_DESKTOP
     // Test seam replaces raw contacts only; the production state machine, facade,
@@ -42,6 +43,7 @@ public sealed class TouchInputBridge : MonoBehaviour
         previousSimulation = RawInput.simulateMouseWithTouches;
         RawInput.simulateMouseWithTouches = false; RawInput.multiTouchEnabled = true;
         PortInput.TouchMode = true;
+        gestures.RequiresLeftHold = RequiresLeftHold;
         gameObject.AddComponent<PortTouchToolbar>();
         SceneManager.sceneLoaded += SceneLoaded;
     }
@@ -55,6 +57,17 @@ public sealed class TouchInputBridge : MonoBehaviour
     }
     private void OnApplicationFocus(bool value) { if (!value) ResetState(); }
     private void OnApplicationPause(bool value) { if (value) ResetState(); }
+    private bool RequiresLeftHold(Vector2 position)
+    {
+        var system = EventSystem.current;
+        if (system == null || Interactable.isPaused) return false;
+        holdHits.Clear();
+        system.RaycastAll(new PointerEventData(system) { position = position }, holdHits);
+        if (holdHits.Count == 0) return false;
+        var target = holdHits[0].gameObject.GetComponentInParent<Interactable>();
+        return target != null && target.isAvailable && !target.isControlable &&
+            target.TryGetComponent<IHoldClickable>(out var hold) && hold.ShouldRequireHold();
+    }
     public static void ResetState()
     {
         if (Instance == null) return;
