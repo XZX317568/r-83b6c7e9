@@ -2,7 +2,7 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动和文本编辑已取得证据，对话选择分支仍未通过。P5 云端预检已成功，首次正式构建41725073375在镜像解压时磁盘不足，尚未启动Unity；正在修复临时runner磁盘准备，尚无成功IPA。真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5 云端预检已成功，首次build磁盘不足已修复；第二次build41726629619完整拉取镜像成功，正在GameCI导出步骤，尚无成功IPA。真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
 新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
@@ -24,8 +24,8 @@
 | P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
-| P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本取消/完成、真实列表/库存及平板双指已确认（Windows注入触点） | 对话选择分支、剩余动作入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 预检41724888383成功，首个build在镜像解压时磁盘不足，修复后再运行 | Unity激活/导出、Xcode与IPA检查实际成功 |
+| P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
+| P5 CI / IPA | 预检成功，磁盘修复后41726629619完整镜像pull成功、GameCI导出步骤运行中 | Unity激活/导出、Xcode与IPA检查实际成功 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
 ## 外部条件（相互独立）
@@ -507,3 +507,15 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - P4对话布局继续定位但尚未修改：场景中3个普通对话选项根高20、上下padding各10，子TMP可分配高度因此为0；ContentSizeFitter仅水平PreferredSize、垂直Unconstrained。三个根localScale=2，y为-658/-698/-738，不能仅增加高度而不检查相邻选项重叠。电话对话也有同型组件。AdvancedContentSizeFitter不在这条选项布局链，不应为本问题全局修改它。原`$`选择数据告警仍需单独追溯，不新增假物品消警。
 - **未通过：**正式build41725073375最终在Unity job退出125，明确错误为`docker: failed to register layer: write /opt/unity/Editor/libRL.so: no space left on device`。checkout成功，镜像各层下载完成，但解压失败；不是许可证、C#或IL2CPP错误。Unity未启动、无Unity导出日志，Xcode job skipped，未产生IPA。证据`docs/evidence/ci-build-r1/run.json`、`failed-sanitized.log`；诊断artifact只有README。不会原样重跑。
 - 修复：仅在GitHub-hosted Linux runner验证环境后，移除明确不用的预装Android/.NET/Swift/Haskell/CodeQL SDK目录；保留Docker、系统Python/Node和checkout。记录清理前后磁盘、要求拉取前至少35GiB，将固定镜像完整pull独立为15分钟超时步骤，记录镜像展开大小和pull后磁盘。镜像/Unity版本不变，用户本机不执行清理。
+- a5f7617通过actionlint并已推送。修正后的build41726629619已启动：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41726629619>。目前预检、checkout、SDK清理和完整镜像pull均成功，正在GameCI导出步骤；旧的磁盘解压失败已解除，仍需导出日志确认激活/导入/构建结果。不要再操作41725073375或重复触发新run。可读取`gh run view 41726629619 --repo XZX317568/probably-stolen-ios --json status,conclusion,jobs`。
+
+## 2026-11-04 P4 对话选项真实触点与可视修复
+
+- DialogChoiceBubble仅在触屏模式为原选项行计算非零文字高度、至少44逻辑点点击区和16逻辑点文字，按实际行高加8逻辑点间距排列，限定于原Canvas相机视口及safe area；不换按钮/回调/剧情。隐藏或退出触控时恢复原尺寸、坐标、字体大小和ContentSizeFitter设置。
+- touch-choices-r3：Unity构建成功，Player PID13036 exit0/error0，三项选择布局、禁用项不执行、Continue不替代选择、选项1真实UGUI点击及day+7原回调均完成（中英×1440/1728）；但总门禁失败，因为切英文后原DialogueTMP及物品描述仍有中文，英文字体缺字。没有把行为检查通过冒充整体通过。
+- FontLoader运行时将现有简体中文字体注册为TMP全局fallback，保留原角色的Western主字体，解决历史/物品描述/用户名称混排；未改字体图集或语言表，也没有清掉原文字掩盖缺字。touch-choices-r4 Player PID19372 exit0/error0，缺字告警已消失、测试通过，构建808179692字节/26.072秒。
+- r4实际画面复查发现英文1728截图中的旧悬停物品tooltip覆盖后两个选项，测试此前未检查此视觉状态，因此r4仍不作为最终可视通过。修复ItemTooltipHandler：触控正在选择普通/电话对话分支时隐藏并不生成库存悬停tooltip，普通鼠标模式不变；新增生产tooltip窗口不可见断言。下一轮r5需要完整重跑并查看真实截图，不移动测试指针掩盖问题。
+- r5未通过：新tooltip判断调用了电话管理器的IsChoice，但电话版方法不像普通对话版那样处理currentDialog=null，空闲电话产生NullReferenceException。新调用方已增加“当前电话对话非空”的实际前置条件，保留原业务方法及其他调用契约；修复后以r6重新验收。r5的589条异常和失败报告保留，不清日志冒充通过。
+- **r6已确认：**Unity构建退出0（808180204字节、25.790秒），Player PID10584 exit0/errorCount0、无缺字告警。实际原始触点→统一输入→UGUI完成鉴定师3选项分支；资金0的接受选项不执行，Continue不隐式选项，选项1单击调用原回调使重试日为day2+7=9，现金和等级不变。中英×1440/1728四组文字不溢出，点击区至少44逻辑点、不重叠、无库存tooltip遮挡；4张实际截图全部已检查。测试先核对现有营业日档，fixture未保存。
+- 成功证据`docs/evidence/touch-choices-r6`，构建/校验`windows-touch-choices-build-r6.json`、`unity-project-validation-touch-choices-r6.json`。r3–r5失败或未满足视觉条件的证据和原包保留。当前可执行包`build/windows-smoke/ProbablyStolenSmoke.exe`为r6。复现：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -TouchChoices -EvidenceDirectory '<新目录>'`。电话对话选择、高dpi与iPad硬件触屏仍未执行；原`$`物品告警仍在，没有新增假物品消警。
+- 当前云端run41726629619使用a5f7617，不包含随后完成的这批P4修改；即使它产出IPA，也只是该旧提交的出包通路证据，不能替代最新候选包验收。当前不要另开重复build；先收取此run终态和过滤后的诊断，再按实际失败层修复/决定下一次候选构建。CLI watcher会话46940可继续收取；本地Unity/Player会话均已结束。

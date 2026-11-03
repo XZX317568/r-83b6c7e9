@@ -475,6 +475,9 @@ namespace ProbablyStolen.Port
                     Require(!disabled.IsInteractable() && !disabled.GetComponent<Button>().IsInteractable() && enabled.IsInteractable(), "Original insufficient-funds gate was lost");
                     ScreenCapture.CaptureScreenshot(Path.Combine(output, "choices-" + language + "-" + width + ".png"));
                     yield return Frame();
+                    Require(!OverlayHandler.current.GetTooltipWindow().IsVisible(), "Retained item tooltip obscures dialogue choices");
+                    var targets = new JArray();
+                    float previousBottom = float.PositiveInfinity;
                     for (int i = 0; i < 3; i++)
                     {
                         var bubble = manager.dialogChoiceBubbles[i];
@@ -483,6 +486,15 @@ namespace ProbablyStolen.Port
                             "Choice label missing or clipped index=" + i + " text=" + bubble.TMP.text +
                             " expected=" + branch.choices[i].Item2.plainText + " overflow=" + bubble.TMP.isTextOverflowing +
                             " rect=" + bubble.TMP.rectTransform.rect + " preferred=" + bubble.TMP.preferredHeight);
+                        var rect = (RectTransform)bubble.transform;
+                        Vector2 bottomLeft = RectPoint(rect, 0, 0), topRight = RectPoint(rect, 1, 1);
+                        Vector2 logicalSize = (topRight - bottomLeft) / TouchInputBridge.Instance.PixelsPerPoint;
+                        Require(logicalSize.x >= 43.9f && logicalSize.y >= 43.9f, "Choice touch target below 44 logical points: " + logicalSize);
+                        Require(topRight.y < previousBottom, "Choice touch targets overlap");
+                        Require(Screen.safeArea.Contains(bottomLeft) && Screen.safeArea.Contains(topRight), "Choice outside screen safe area");
+                        previousBottom = bottomLeft.y;
+                        targets.Add(new JObject { ["index"] = i, ["widthPoints"] = logicalSize.x, ["heightPoints"] = logicalSize.y,
+                            ["textHeight"] = bubble.TMP.rectTransform.rect.height, ["preferredTextHeight"] = bubble.TMP.preferredHeight });
                     }
                     ScreenCapture.CaptureScreenshot(Path.Combine(output, "choices-" + language + "-" + width + ".png"));
                     yield return Frame();
@@ -507,7 +519,7 @@ namespace ProbablyStolen.Port
                     report.Add(new JObject { ["locale"] = language, ["width"] = width, ["height"] = 1080,
                         ["source"] = "StoreClientListAppraisal.CreatePromotionOffer", ["disabledIndex"] = 0,
                         ["selectedIndex"] = 1, ["retryDay"] = store.appraisalPromotionDay,
-                        ["continueDoesNotSelect"] = true, ["singleUGUIClick"] = true });
+                        ["continueDoesNotSelect"] = true, ["singleUGUIClick"] = true, ["touchTargets"] = targets });
                     File.WriteAllText(Path.Combine(output, "touch-choices.json"), report.ToString());
                     // Stop before the deferred follow-up leaves the customer. This is
                     // an unsaved branch fixture, not a completed promotion quest.

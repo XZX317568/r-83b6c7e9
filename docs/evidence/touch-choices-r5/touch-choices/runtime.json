@@ -1,0 +1,25 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "touch-choices-verified",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 0,
+    "guardedMethods": 0,
+    "errorCount": 589,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "NullReferenceException: Object reference not set to an instance of an object\nDialoguePhoneUIManager.IsChoice () (at <a5da2e3767144e82b21d8a99bd1a6154>:0)\nItemTooltipHandler.OnEventUpdate () (at <a5da2e3767144e82b21d8a99bd1a6154>:0)\nInputActionHandler.UpdateUpdate () (at <a5da2e3767144e82b21d8a99bd1a6154>:0)\nInputActionManager.Update () (at <a5da2e3767144e82b21d8a99bd1a6154>:0)\n"
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped.",
+        "Could not find GameItem identifier '$' when attempting to create GameItem! Creating dummy GameItem instead..."
+    ]
+}

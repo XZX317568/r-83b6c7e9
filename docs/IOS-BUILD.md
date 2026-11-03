@@ -3,7 +3,7 @@
 ## 当前能做什么
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
-**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的完整触点营业日和存档冷重启。对话选择分支仍未通过，iPad硬件触屏未验；云端预检已通过，首次正式构建在镜像解压时磁盘不足，尚无成功IPA。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
+**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的完整触点营业日、鉴定师对话选择和存档冷重启。iPad硬件触屏未验；云端预检已通过，镜像解压磁盘不足已修复，第二次正式构建运行中，尚无成功IPA。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -182,6 +182,7 @@ Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS r
 首次正式构建：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41725073375>，状态与失败处理以HANDOFF最新记录为准，不重复触发同样失败。
 
 首次构建镜像解压报`no space left on device`，没有进入Unity激活或工程编译。当前workflow先在临时Ubuntu runner清理不用的预装SDK，要求拉取前35GiB可用空间，再独立拉取固定镜像并记录展开大小及剩余空间；不在用户本机执行这些清理。
+修复后的构建：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41726629619>，镜像完整拉取已成功。该run使用a5f7617，不包含后续对话选项修复；先取得当前run终态，再决定下一次候选构建，不并发重复出包。
 
 `BuildIOS`包含项目校验、编辑器内输入状态机检查和Addressables内容构建。导出tar保留执行权限。
 Mac从固定build settings确认目标app，不递归取第一个app；使用系统codesign逐个验证ad-hoc签名，不需要开发者账号。
@@ -268,3 +269,12 @@ Editor 不因自身平台自动劫持鼠标。双指与工具按钮的多触点�
 ```
 
 触屏模式的原操作提示层显示六行手势指南，教程不再要求Ctrl/鼠标/空格键；工具条返回可关闭它。普通模式仍使用原键鼠提示，语言表和剧情数据不变。测试覆盖真实教程组件、中英文切换、同帧日历文字/字体以及1440×1080和1728×1080提示布局；它不替代双击、框选或硬件触屏操作验收。
+
+### 对话选择与触屏点击区
+
+```powershell
+& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -TouchChoices -EvidenceDirectory '<新的绝对证据目录>'
+```
+
+先核对既有营业日档，再进入未保存的原鉴定师晋级分支，检查资金不足的禁用项、“继续”不代替选择、真实触点点击“暂时拒绝”执行原day+7回调。中英×1440/1728检查原按钮文字、至少44逻辑点点击区、选项间距、safe area及tooltip不遮挡，截图和报告一起验收。原字体角色不变；英文界面残留的中文历史/描述由现有中文字体fallback显示，不清空原文。
+当前有效证据为`docs/evidence/touch-choices-r6`；电话对话分支和高dpi另待实测，不能由该鉴定师fixture代替。

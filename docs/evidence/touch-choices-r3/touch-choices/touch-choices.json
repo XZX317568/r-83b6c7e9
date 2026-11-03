@@ -1,0 +1,138 @@
+[
+  {
+    "locale": "zh",
+    "width": 1440,
+    "height": 1080,
+    "source": "StoreClientListAppraisal.CreatePromotionOffer",
+    "disabledIndex": 0,
+    "selectedIndex": 1,
+    "retryDay": 9,
+    "continueDoesNotSelect": true,
+    "singleUGUIClick": true,
+    "touchTargets": [
+      {
+        "index": 0,
+        "widthPoints": 213.269958,
+        "heightPoints": 54.6749878,
+        "textHeight": 15.45,
+        "preferredTextHeight": 15.45
+      },
+      {
+        "index": 1,
+        "widthPoints": 135.07489,
+        "heightPoints": 54.6749878,
+        "textHeight": 15.45,
+        "preferredTextHeight": 15.45
+      },
+      {
+        "index": 2,
+        "widthPoints": 215.069885,
+        "heightPoints": 54.6749878,
+        "textHeight": 15.45,
+        "preferredTextHeight": 15.45
+      }
+    ]
+  },
+  {
+    "locale": "zh",
+    "width": 1728,
+    "height": 1080,
+    "source": "StoreClientListAppraisal.CreatePromotionOffer",
+    "disabledIndex": 0,
+    "selectedIndex": 1,
+    "retryDay": 9,
+    "continueDoesNotSelect": true,
+    "singleUGUIClick": true,
+    "touchTargets": [
+      {
+        "index": 0,
+        "widthPoints": 225.57605,
+        "heightPoints": 60.98401,
+        "textHeight": 12.88,
+        "preferredTextHeight": 12.88
+      },
+      {
+        "index": 1,
+        "widthPoints": 147.365967,
+        "heightPoints": 60.98401,
+        "textHeight": 12.88,
+        "preferredTextHeight": 12.88
+      },
+      {
+        "index": 2,
+        "widthPoints": 227.375977,
+        "heightPoints": 60.984024,
+        "textHeight": 12.88,
+        "preferredTextHeight": 12.88
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "height": 1080,
+    "source": "StoreClientListAppraisal.CreatePromotionOffer",
+    "disabledIndex": 0,
+    "selectedIndex": 1,
+    "retryDay": 9,
+    "continueDoesNotSelect": true,
+    "singleUGUIClick": true,
+    "touchTargets": [
+      {
+        "index": 0,
+        "widthPoints": 228.644958,
+        "heightPoints": 53.2949829,
+        "textHeight": 14.53,
+        "preferredTextHeight": 14.53
+      },
+      {
+        "index": 1,
+        "widthPoints": 191.9549,
+        "heightPoints": 53.2950134,
+        "textHeight": 14.53,
+        "preferredTextHeight": 14.53
+      },
+      {
+        "index": 2,
+        "widthPoints": 198.629944,
+        "heightPoints": 53.2950134,
+        "textHeight": 14.53,
+        "preferredTextHeight": 14.53
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "width": 1728,
+    "height": 1080,
+    "source": "StoreClientListAppraisal.CreatePromotionOffer",
+    "disabledIndex": 0,
+    "selectedIndex": 1,
+    "retryDay": 9,
+    "continueDoesNotSelect": true,
+    "singleUGUIClick": true,
+    "touchTargets": [
+      {
+        "index": 0,
+        "widthPoints": 240.948,
+        "heightPoints": 59.598053,
+        "textHeight": 12.11,
+        "preferredTextHeight": 12.11
+      },
+      {
+        "index": 1,
+        "widthPoints": 204.245972,
+        "heightPoints": 59.5979919,
+        "textHeight": 12.11,
+        "preferredTextHeight": 12.11
+      },
+      {
+        "index": 2,
+        "widthPoints": 210.92395,
+        "heightPoints": 59.5980072,
+        "textHeight": 12.11,
+        "preferredTextHeight": 12.11
+      }
+    ]
+  }
+]

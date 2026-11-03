@@ -43,6 +43,16 @@ public class ItemTooltipHandler : EmptyActionHandler
 
 	protected override bool OnEventUpdate()
 	{
+		// A retained touch position may still hit an inventory item underneath
+		// the dialogue choices. Do not put its tooltip above the choice buttons.
+		if (Input.TouchMode &&
+			((DialogUIManager.Instance != null && DialogUIManager.Instance.IsChoice()) ||
+			 (DialoguePhoneUIManager.Instance != null && DialoguePhoneUIManager.Instance.currentDialog != null && DialoguePhoneUIManager.Instance.IsChoice())))
+		{
+			OverlayHandler.current.HideTooltip();
+			currentTooltipListener = null;
+			return false;
+		}
 		if (PlayerStore.Instance.cinematicMode)
 		{
 			return false;

@@ -1,0 +1,9 @@
+{
+  "stage": "touch-choices",
+  "pid": 24736,
+  "exitCode": 1,
+  "completed": true,
+  "passed": false,
+  "runtimeStage": "touch-choices-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\touch-choices-r5\\touch-choices"
+}

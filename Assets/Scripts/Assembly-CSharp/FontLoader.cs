@@ -73,6 +73,12 @@ public class FontLoader : MonoBehaviour
 		else
 		{
 			Instance = this;
+			// Dialogue history, item descriptions and user names can retain Chinese
+			// after switching to English. Keep the chosen Western face for Latin
+			// glyphs and use the existing Chinese asset only for missing glyphs.
+			// This is runtime fallback registration, not an atlas/font rebuild.
+			if (simplifiedChineseFont != null && !TMP_Settings.fallbackFontAssets.Contains(simplifiedChineseFont))
+				TMP_Settings.fallbackFontAssets.Add(simplifiedChineseFont);
 		}
 	}
 
