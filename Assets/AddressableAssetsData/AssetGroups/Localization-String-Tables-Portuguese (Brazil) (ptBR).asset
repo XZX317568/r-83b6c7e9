@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Portuguese (Brazil) (ptBR)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-String-Tables-Portuguese (Brazil) (ptBR)
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 1a95945eb2244d148ba4767399bf0638
+  m_SerializeEntries:
+  - m_GUID: 8f702eb3d12281b459433d3502097104
+    m_Address: ClientName_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f99593e51700074684a356e5789c5dc
+    m_Address: Dialogue_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 09b7574b161df114e8985faaa7979c6a
+    m_Address: PhoneDialogue_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 704dbe17884716844be1f20f50f18a4f
+    m_Address: Interactable_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0f8b137142f42c4d8783230a165f6f2
+    m_Address: Hint_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe8de4e3707bfac4e8b4d493683a1029
+    m_Address: Item_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fe87a4e8d2631f4ab67d104a592c710
+    m_Address: MainMenu_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8916d173b16e0134d82fdc2efe7698ec
+    m_Address: Mechanic_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 931d886cbd7616a46a2af2b783a655f6
+    m_Address: NetworkUpgrade_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 155ef458435c5ef4e8aa6b0d62ec9e00
+    m_Address: NewGame_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acceccde8bd29504797e131087c9d6c9
+    m_Address: PerkTable_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc4ec621f4c9fb644988d4207bddcf03
+    m_Address: RepPerkTable_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 69f02c2e226d2bc438626936d00b9f28
+    m_Address: Tutorial_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb543d941293fa742b00c6abc0a7d007
+    m_Address: UI_ptBR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ptBR
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 9e14680e6d4ff1949bd7095727aa7912, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: e07ea0a3c3a6d2241876779444bf0fbf, type: 2}
+    - {fileID: 11400000, guid: d916b2d8adac70e419bde17044f681b4, type: 2}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Mechanic
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: 332905d6768305f478dc6952f9f0ac7c, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 2dbdec2db92005042b75d3f0367d2001, type: 2}
+  - {fileID: 11400000, guid: 887370dae1dad7843be9b70e396f64d2, type: 2}
+  - {fileID: 11400000, guid: 6eb3fe4c2f219494b9dc952d016c7d20, type: 2}
+  - {fileID: 11400000, guid: 4576162ab75ddfe4497b62ca5a6a1678, type: 2}
+  - {fileID: 11400000, guid: 5ee600c60b7e6a0418af1bffb2254a90, type: 2}
+  - {fileID: 11400000, guid: cb08440b9b51c854eb3f6251166a8a17, type: 2}
+  - {fileID: 11400000, guid: 76560b05fdabeb94981887eb2cadbe92, type: 2}
+  - {fileID: 11400000, guid: 516b0569155aeed448d9d6194957308c, type: 2}
+  - {fileID: 11400000, guid: 8916d173b16e0134d82fdc2efe7698ec, type: 2}
+  - {fileID: 11400000, guid: 56a0789819af6a74daeab5c382363387, type: 2}
+  - {fileID: 11400000, guid: 785cb06f67a1d344987563a597fe8355, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

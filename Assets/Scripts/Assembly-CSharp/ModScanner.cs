@@ -6,7 +6,6 @@ using System.Text;
 using DseCecil;
 using DseCecil.Cil;
 using HarmonyLib;
-using Mono.Collections.Generic;
 using UnityEngine;
 
 public static class ModScanner
@@ -312,7 +311,7 @@ public static class ModScanner
 				{
 					continue;
 				}
-				Collection<CustomAttributeArgument> constructorArguments = attribute.ConstructorArguments;
+				var constructorArguments = attribute.ConstructorArguments;
 				if (!attribute.IsResolved || (attribute.Constructor.Parameters.Count > 0 && constructorArguments.Count == 0))
 				{
 					Hard("unreadable", location, "[HarmonyPatch] arguments could not be read");
@@ -386,7 +385,7 @@ public static class ModScanner
 			{
 				Capability("native", location, "pointer local");
 			}
-			Collection<Instruction> instructions = body.Instructions;
+			var instructions = body.Instructions;
 			HashSet<Instruction> branchTargets = BranchTargets(instructions);
 			for (int num = 0; num < instructions.Count; num++)
 			{

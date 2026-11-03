@@ -1,0 +1,787 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: ClientName_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: d4e8a77185edad245b52ef9f623c4fb6, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1256899526656
+    m_Localized: Ashish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1293192839168
+    m_Localized: Caulson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385803071488
+    m_Localized: Dale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1402513178624
+    m_Localized: Odin Haraldsson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1490727780352
+    m_Localized: Agente Lun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1565721935872
+    m_Localized: Joe Wild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1601390297088
+    m_Localized: Sawyer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1638467944448
+    m_Localized: Mentor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1662761353216
+    m_Localized: El casero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2041150488576
+    m_Localized: Georgio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96070660967415808
+    m_Localized: Ayudante de Joe Wild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96070596811341824
+    m_Localized: Comercial de El Diablillo Rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96393252068704256
+    m_Localized: James Bailey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96393311434883072
+    m_Localized: Arthur Lafleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96394096562454528
+    m_Localized: Lou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96394134080503808
+    m_Localized: Li Bei Wen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96394240880066560
+    m_Localized: Juan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96394291748585472
+    m_Localized: John Smith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96394655776423936
+    m_Localized: Leroy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96396315055669248
+    m_Localized: Abuelo Cheng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96396442461847552
+    m_Localized: Ingeniera en jefe Nellis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96396618454843392
+    m_Localized: Cadete Serpico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96396678919929856
+    m_Localized: Eleanor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96403726340505600
+    m_Localized: Comidista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96403726340505601
+    m_Localized: Perista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96403726340505602
+    m_Localized: '[g:Ciudadano|Ciudadana] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96403726340505603
+    m_Localized: '[g:Ciudadano|Ciudadana] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96403726340505604
+    m_Localized: Agente de Seguridad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96407527839547392
+    m_Localized: '[g:Residuero|Residuera]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96407527852130304
+    m_Localized: '[g:Trabajador|Trabajadora] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96407527852130305
+    m_Localized: El Carnicero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990354276352
+    m_Localized: '[g:Ciudadano|Ciudadana]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990358470656
+    m_Localized: '[g:Drogadicto desesperado|Drogadicta desesperada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990358470657
+    m_Localized: '[g:Abastecedor|Abastecedora] de expediciones'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990358470658
+    m_Localized: '[g:Estacionauta hambriento|Estacionauta hambrienta]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990358470659
+    m_Localized: '[g:Estacionauta herido|Estacionauta herida]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990358470660
+    m_Localized: Médico infranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664960
+    m_Localized: '[g:Mecánico|Mecánica] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664961
+    m_Localized: '[g:Inventor|Inventora] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664962
+    m_Localized: '[g:Padre|Madre] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664963
+    m_Localized: '[g:Trabajador de mantenimiento|Trabajadora de mantenimiento]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664964
+    m_Localized: '[g:Enfermero|Enfermera] de los niveles intermedios'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664965
+    m_Localized: Segurata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664966
+    m_Localized: '[g:Residuero|Residuera]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664967
+    m_Localized: '[g:Comprador|Compradora] de chatarra'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664968
+    m_Localized: Entusiasta de la defensa personal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664969
+    m_Localized: '[g:Padre|Madre] con niño enfermo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664970
+    m_Localized: Estacionauta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664971
+    m_Localized: '[g:Cocinero|Cocinera]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664972
+    m_Localized: '[g:Ingeniero|Ingeniera] de la estación'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664973
+    m_Localized: '[g:Estacionauta sediento|Estacionauta sedienta]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664974
+    m_Localized: '[g:Proveedor sanitario|Proveedora sanitaria] supranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664975
+    m_Localized: '[g:Chef privado|Chef privada] supranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664976
+    m_Localized: '[g:Criado|Criada] supranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664977
+    m_Localized: '[g:Acaparador|Acaparadora] de agua'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664978
+    m_Localized: '[g:Estacionauta cansado|Estacionauta cansada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664979
+    m_Localized: Estacionauta joven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664980
+    m_Localized: '[g:Mensajero|Mensajera]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664981
+    m_Localized: Mensajero de la Cooperativa Minera GP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664982
+    m_Localized: '[g:Corredor|Corredora] de armamento infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664983
+    m_Localized: Comerciante infranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664984
+    m_Localized: Mercader infranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664985
+    m_Localized: '[g:Mercenario|Mercenaria]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664986
+    m_Localized: Mensajero de El Diablillo Rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664987
+    m_Localized: Guerrillero revolucionario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664988
+    m_Localized: Mercader de ferralla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664989
+    m_Localized: '[g:Drogadicto sospechoso|Drogadicta sospechosa]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664990
+    m_Localized: '[g:Camello sospechoso|Camella sospechosa]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664991
+    m_Localized: '[g:Vecino inquieto|Vecina inquieta]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664992
+    m_Localized: '[g:Ciudadano|Ciudadana] supranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96412990362664993
+    m_Localized: '[g:Vecino preocupado|Vecina preocupada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149120589824
+    m_Localized: '[g:Ingeniero crispado|Ingeniera crispada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978432
+    m_Localized: '[g:Intermediario|Intermediaria] del cártel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978433
+    m_Localized: Soldado del cártel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978434
+    m_Localized: '[g:Conspiranoico|Conspiranoica]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978435
+    m_Localized: '[g:Gestor|Gestora] de residuos empresariales'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978436
+    m_Localized: '[g:Camello|Camella]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978437
+    m_Localized: '[g:Novio desesperado|Novia desesperada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978438
+    m_Localized: Especialista en hidroponía
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978439
+    m_Localized: '[g:Enfermero|Enfermera] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978440
+    m_Localized: '[g:Anciano|Anciana] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978441
+    m_Localized: Minero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978442
+    m_Localized: '[g:Residuero anciano|Residuera anciana]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978443
+    m_Localized: Intendente de la Revolución
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978444
+    m_Localized: '[g:Bandolero revolucionario|Bandolera revolucionaria]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978445
+    m_Localized: Piloto de nave recolectora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978446
+    m_Localized: '[g:Agricultor sospechoso|Agricultora sospechosa]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978447
+    m_Localized: '[g:Enfermo|Enferma] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978448
+    m_Localized: '[g:Residuero enfermo|Residuera enferma]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978449
+    m_Localized: Hombre herido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978450
+    m_Localized: '[g:Ciudadano enfadada|Ciudadana enfadada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978451
+    m_Localized: '[g:Mendigo|Mendiga]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978452
+    m_Localized: '[g:Chantajeador|Chantajeadora]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978453
+    m_Localized: '[g:Sanitario voluntario|Sanitaria voluntaria]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978454
+    m_Localized: '[g:Empresario|Empresaria]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978455
+    m_Localized: '[g:Agricultor|Agricultora]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978456
+    m_Localized: '[g:Comprador|Compradora] de comida'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978457
+    m_Localized: '[g:Capataz|Capataza]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978458
+    m_Localized: '[g:Minero|Minera] de hielo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978459
+    m_Localized: '[g:Tendero asustado|Tendera asustada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978460
+    m_Localized: Farmaceuta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978461
+    m_Localized: Químico jubilado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978462
+    m_Localized: Agricultor jubilado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978463
+    m_Localized: Armero jubilado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978464
+    m_Localized: '[g:Chatarrero jubilado|Chatarrera jubilada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978465
+    m_Localized: '[g:Aguador jubilado|Aguadora jubilada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978466
+    m_Localized: '[g:Cliente sospechoso|Clienta sospechosa]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978467
+    m_Localized: '[g:Ciudadano|Ciudadana] supranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978468
+    m_Localized: Cabecilla de la turba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978469
+    m_Localized: '[g:Asesino|Asesina] a sueldo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978470
+    m_Localized: '[g:Asesino|Asesina] del cártel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978471
+    m_Localized: '[g:Residuero drogadicto|Residuera drogadicta]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978472
+    m_Localized: '[g:Residuero pobre|Residuera pobre]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978473
+    m_Localized: '[g:Drogadicto|Drogadicta]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978474
+    m_Localized: '[g:Químico|Química] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978475
+    m_Localized: Mentor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978476
+    m_Localized: Joe Wild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978477
+    m_Localized: Agente Lun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978478
+    m_Localized: Miembro de la Asociación de Tasadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978479
+    m_Localized: Agente fuera de servicio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978480
+    m_Localized: '[g:Gestor|Gestora] de préstamos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978481
+    m_Localized: Dr. Jackson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978482
+    m_Localized: '[g:Chatarrero|Chatarrera]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978483
+    m_Localized: Casero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978484
+    m_Localized: Mercader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978485
+    m_Localized: Voluntari[g:o|a] supranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978486
+    m_Localized: Prestamista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978487
+    m_Localized: Proveedor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978489
+    m_Localized: Mercader sospechoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978491
+    m_Localized: Agente de requisición
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978493
+    m_Localized: Turista estacionauta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978494
+    m_Localized: Farmaceuta supranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978495
+    m_Localized: '[g:Chatarrero|Chatarrera]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978497
+    m_Localized: Perista de comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978498
+    m_Localized: Distribuidor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978499
+    m_Localized: '[g:Mercenario|Mercenaria]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978500
+    m_Localized: '[g:Residuero pálido|Residuera pálida]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978502
+    m_Localized: Inspector[g:|a] de Seguridad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978503
+    m_Localized: Registradora mercantil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978504
+    m_Localized: Visitante supranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978505
+    m_Localized: '[g:Inspector|Inspectora] de Seguridad [g:sospechoso|sospechosa]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978506
+    m_Localized: '[g:Inspector|Inspectora] de Seguridad [g:dejado|dejada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978507
+    m_Localized: '[g:Proveedor|Proveedora] del Banco de Alimentos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978508
+    m_Localized: Vendedora de lotería
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978509
+    m_Localized: '[g:Comprador sospechoso|Compradora sospechosa]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978510
+    m_Localized: Mercader de artículos inusuales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978512
+    m_Localized: '[g:Armero|Armera] infranivelense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149128978513
+    m_Localized: '[g:Ladrón|Ladrona]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149133172736
+    m_Localized: Turista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149133172737
+    m_Localized: Aguador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96434149133172738
+    m_Localized: Perista de poca monta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784342097920
+    m_Localized: pastel Inc.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875136
+    m_Localized: Farma Carmicheal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875137
+    m_Localized: Alimentación Davre S. L.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875138
+    m_Localized: Grupo industrial MNSL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875139
+    m_Localized: Realux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875140
+    m_Localized: Fealux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875141
+    m_Localized: Oficina de diseño de la República n.º 13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875142
+    m_Localized: Fuerza Naval de la República
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875143
+    m_Localized: Iglesia Neuronal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875144
+    m_Localized: Vigías Neuronales S. A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875145
+    m_Localized: Frente Socialista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875146
+    m_Localized: Industrias Pesadas Sokolov
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875147
+    m_Localized: Univision Lab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875148
+    m_Localized: Construcciones Navales ZhongHua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875149
+    m_Localized: Estacionasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875150
+    m_Localized: Balística Meridian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875151
+    m_Localized: Sistemas Tácticos Echelon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875152
+    m_Localized: Explosivos Guardazul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875153
+    m_Localized: Armamentística Frontier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875154
+    m_Localized: Ashvin Medical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875155
+    m_Localized: Bioingeniería Solana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98626784358875156
+    m_Localized: A.L.I.S.O.N.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98647732051034112
+    m_Localized: Niveles inferiores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98647732059422720
+    m_Localized: Niveles superiores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98647732059422721
+    m_Localized: Seguridad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98647732059422722
+    m_Localized: Mercado negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98647732059422723
+    m_Localized: Revolución
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98647732059422724
+    m_Localized: Cártel del Sector 13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102613085076635648
+    m_Localized: '[g:Inspector privado|Inspectora privada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103108984169086976
+    m_Localized: Vertedero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107368985712705536
+    m_Localized: '[g:Criador de ratas jubilado|Criadora de ratas jubilada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136975101362749440
+    m_Localized: '[g:Vinífero jubilado|Vinífera jubilada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136975101396303872
+    m_Localized: Hedonista supranivelense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 177674309933514752
+    m_Localized: '[g:Acuicultor jubilado|Acuicultora jubilada]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183888579314630656
+    m_Localized: Especulador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 184153730559295488
+    m_Localized: M. Harvey Bee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 186448655309127680
+    m_Localized: Fan de las cajas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 186688265071149056
+    m_Localized: Tío de Eleanor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 186688265100509184
+    m_Localized: Matón del mercado negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 186991818453073920
+    m_Localized: Contrabandista de Hypertech
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

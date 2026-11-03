@@ -2,8 +2,12 @@
 
 ## 当前进度（2026-11-03）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；当前已落实 P0 基线和 P1 首批迁移，等待 Unity 正常激活后继续真实导入。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过，正在推进 P2。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
+
+新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
+工坊选品、来源/分发条件、依赖、IL2CPP 兼容性及存档开关语义需要逐项验证；尚未选定或下载任何模组。
+不恢复 iOS 上的外部 DLL 动态加载。数据型内容离线打包；必要的代码型内容评估静态集成，不以一个空“模组管理”界面代替实际内容。
 
 - 工作工程：`D:\Documents\深空当铺\ios-port`
 - 只读基线：`D:\Documents\深空当铺\work\rip-project\ExportedProject`
@@ -16,9 +20,9 @@
 
 | 阶段 | 状态 | 通过所需证据 |
 | --- | --- | --- |
-| P0 可恢复基线 | 基线完成；外部条件未齐 | 许可恢复，镜像可取得，仓库/额度确认 |
-| P1 Unity 工程恢复 | 首批迁移已验证；阶段未通过 | 实际 Unity 导入/编译、无 Missing Script |
-| P2 资源恢复 | TMP 源码已恢复；阶段未通过 | 14 组本地化、字体与效果实际可用 |
+| P0 可恢复基线 | 基线及本机许可已确认；云端条件未齐 | 镜像可取得，仓库/额度确认 |
+| P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
+| P2 资源恢复 | 本地化重建、内容构建和 packed-bundle PlayMode 已确认；阶段未通过 | 字体与效果实际可用、游戏场景视觉验收 |
 | P3 平台与存档 | 未执行 | 平台隔离和保存/重启回归 |
 | P4 触控 | 未执行 | 生产入口手势测试及触屏核心流程 |
 | P5 CI / IPA | 未执行 | Actions 成功运行链接、IPA 检查 |
@@ -28,7 +32,7 @@
 
 | 条件 | 状态 | 恢复条件 / 负责人 |
 | --- | --- | --- |
-| 本地 Unity 许可 | 未通过：No valid Unity Editor license found | 用户通过 Unity Hub 正常登录激活 |
+| 本地 Unity 许可 | 已确认：登录后实际完成导入、编译和 Addressables 构建 | 无需再次登录；不代表 CI 容器许可已可用 |
 | GameCI iOS 镜像 | Docker Hub 连接超时；标签未核实 | 网络恢复后检查 `unityci/editor:ubuntu-2021.3.45f2-ios-3`，不得擅自换版本 |
 | 私有 GitHub 仓库、推送授权 | 待用户确认 | 拟用 `XZX317568/probably-stolen-ios`；未创建、未推送 |
 | Actions 额度 | 待用户确认 | 首次云端运行前确认；不购买额度 |
@@ -126,3 +130,68 @@ Set-Location 'D:\Documents\深空当铺\ios-port'
 ```
 
 不要重新运行 `--apply`：迁移已应用，原 DLL 已隔离。`--verify` 使用现存备份和报告复核。
+
+## 2026-11-03 Unity Hub 操作接续
+
+- 用户要求代为操作 Unity Hub 设置。已从 Unity 官方版本化下载地址取得并安装 **Unity Hub 3.22.5 x64**，Authenticode 有效、发布者 Unity Technologies SF；安装返回码 0。
+- 已打开 `C:\Program Files\Unity Hub\Unity Hub.exe`，进程窗口标题确认为 `Unity Hub 3.22.5`。
+- 桌面操作组件无法连接 native pipe，重试/重置后仍失败；未操作登录、密码或验证码。
+- Hub 自带 headless `editors --add` 未产生已注册编辑器；查询 `editors --installed --json` 返回空列表。不要将命令 exit 0 误认为关联成功。
+- 当前需要用户在已打开的 Hub 中完成登录。许可激活和编辑器关联尚未确认；完成后先复核许可，再继续上方 Unity 导入命令。
+- 本次没有升级或重装 Unity 2021.3.45f2，没有运行 CI，也没有修改游戏代码。
+
+## 2026-11-03 登录后：真实导入、本地化与启动修复
+
+### 已确认
+
+- 用户完成登录后，固定 Unity 可以实际导入、编译并执行 Editor 入口。Hub 编辑器关联不再阻塞工作。
+- 修复真实编译暴露的 `ModScanner` Cecil `Collection<T>` 冲突（改用类型推断，逻辑不变）、三个 Editor API/名称冲突，及批处理空场景恢复错误。
+- 固定原六包，Unity 生成 lock/meta；原场景顺序保留。最终结构校验：**8,606 个脚本引用、67 个 prefab、2 场景，0 错误**。
+- `Prepare-Localization.ps1` 先全文比对 **179 对副本**：154 StringTable、14 SharedTableData、11 Locale。所有内容等价后精确归并引用，原资产/meta 全备份。
+- 发现 AssetRipper 给 SharedData 分配了新资产 GUID，但场景 `LocalizedString` 仍使用原集合 GUID；恢复资产中保存的原 GUID，并精确迁移对象引用。没有生成新的 key、条目 ID 或集合身份。
+- 14 个空损坏集合和空 GridlySettings 已经资产 GUID/代码引用排查后隔离；使用官方 `CreateCollectionFromLooseTables` 重建完整集合，不创建新 SharedData。
+- 本地化移至 `Assets/Localization`，注册原 LocalizationSettings，使用官方 Addressables 本地分组。旧 `StreamingAssets/aa` catalog/settings/Windows bundles 整体保存在备份中，不再参与新包。
+- **14 集合、154 表、11 Locale** 内容构建成功。`Verify-LocalizationRecovery.ps1` 将全部 179 个现存资产与原文件全文比对，只有 SharedData 对象引用的计划内变化；中文 Dialogue **2,448** 条。
+- `IOSLocalizationSmoke.Run` 使用 **Packed PlayMode** 和实际新 bundle，通过生产 `LocalizationSettings.StringDatabase` 按 GUID 加载全部表。比对 **53,574 条**文本、key、Smart 标记无差异；11 Locale 冷初始化、中英文选择及带 count 参数文本通过，0 错误。
+- 测试明确检查加载对象不是 AssetDatabase 原对象，避免“测试了编辑器直接读源文件却以为 bundle 可用”。这是本地化 PlayMode 测试，不是游戏核心循环或视觉通过。
+
+### 由真实失败引入的必要依赖调整
+
+- 首次 PlayMode 在旧 `Unity.Burst.dll` 的 `CompileAsync` 原生调用中 SIGSEGV；调用方是导出的 Unity 2D Animation DLL 的 Burst 初始化器。只有运行时 DLL、没有匹配 Editor 编译器并不足以运行。
+- 因此在原六包之外，**仅增加 `com.unity.burst 1.6.6`、其依赖 `com.unity.mathematics 1.2.6`**。Unity 版本不变，其他插件保留。
+- 中途验证 1.8.18 能避免原生崩溃，但旧插件调用的 `CompileILPPMethod` 在该版直接抛 `NotImplementedException`；已撤销此版本，固定到真正实现旧入口的 1.6.6，实测无异常。不升级全部 2D/Collections 插件，也不吞掉初始化异常。
+- 被官方包替代的七个 DLL/meta（Burst、Unsafe、四个 Cecil、Mathematics）在迁移工具中预检：**0 序列化引用、0 阻断**，隔离后校验 0 错误。无场景组件删除。
+- 正式来源为 Unity registry，版本固定在 manifest/lock。全球 CDN 下载缓慢，本机通过 Unity 官方中国 CDN取得同版本包并填充标准 UPM 缓存；工程没有 `file:` 本机路径依赖，也没有修改包源码。
+- 迁移验证工具现在跳过 Unity 不导入的包内隐藏目录（Burst `.Runtime` 带平台原生编译器），并按报告名输出验证文件，避免后续验证覆盖首批迁移证据。
+
+### 证据与恢复
+
+- `docs/evidence/unity-structure-validation.json`：真实结构验证。
+- `docs/evidence/localization-preparation.json`：每对副本、原始/恢复 GUID、归并对象、备份位置。
+- `docs/evidence/localization-content-preservation.json`：179 个完整资产内容保留验证。
+- `docs/evidence/localization-recovery.json`：154 表逐表数量及标识。
+- `docs/evidence/localization-playmode.json`：实际 bundle 加载及参数文本结果。
+- `docs/evidence/burst-script-migration.json`、`burst-migration-verification.json`：七 DLL 安全隔离记录。
+- `D:\Documents\深空当铺\work\localization-backup-p2`：本地化旧副本、空集合、Gridly 及旧 `aa` 内容。
+- `D:\Documents\深空当铺\work\migration-backup-burst`：七 DLL/meta。
+- 原始日志：`work/unity-localization-recovery-r1.log`（退出0）、`unity-localization-build-r1.log`（退出0）、`unity-localization-playmode-r2.log`（旧 Burst 原生崩溃）、`r3`（1.8.18 API不兼容）、`r4`（UPM下载停滞后终止本次自建进程）、`r5`（1.6.6，退出0）。完整日志含本机许可标识，不提交。
+
+### 下一步与准确入口
+
+继续 P2：恢复 **23 个占位 Shader（5 自定义 + 18 EPOOutline）**，重建有字体源的缺失图集并保持字形坐标/实际尺寸，实际打开主菜单/游戏检查画面。此前恢复的 24 后处理、12 ComputeShader、4 TMP Shader 保留。
+
+下次需要重新检查本地化时（资源或依赖改变才重跑），先执行 `IOSLocalizationRecovery.BuildAndValidateContent`，再用独立批处理执行：
+
+```powershell
+$unity = 'D:\Documents\深空当铺\work\Unity2021\Editor\Unity.exe'
+$log = 'D:\Documents\深空当铺\work\unity-localization-playmode-next.log'
+$p = Start-Process $unity -WindowStyle Hidden -PassThru -ArgumentList @(
+  '-batchmode', '-nographics', '-projectPath', '"D:\Documents\深空当铺\ios-port"',
+  '-executeMethod', 'IOSLocalizationSmoke.Run', '-logFile', ('"' + $log + '"'))
+$p.WaitForExit()
+$p.ExitCode
+```
+
+PlayMode 入口不加 `-quit`，测试结束自动退出；其他同步验证入口加 `-quit`。不要重复执行已应用的 `Prepare-Localization.ps1 -Apply` 或脚本迁移 `--apply`。旧首批迁移报告是当时的有效证据，后续本地化已经搬迁/归并，不能再以旧路径重放并误报这些计划内变化。
+
+**未通过 / 未执行：** 字体/画面、游戏核心流程、存档回归、触屏、iOS/Metal/IL2CPP、工坊内容与开关、CI实跑、IPA、iPad真机。外部条件只阻塞对应后期环节，继续本地工作。

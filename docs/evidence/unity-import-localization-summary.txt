@@ -1,0 +1,12 @@
+Unity 2021.3.45f2 (88f88f591b2e)
+ModScanner compile fixed: infer Cecil collection types rather than ambiguous Collection<T>.
+Editor APIs fixed: iOSXcodeBuildConfig, public profile variable names, qualified PackageInfo.
+unity-localization-recovery-r1.log: exit 0; recovered 14 collections / 154 tables / 11 locales.
+unity-localization-build-r1.log: exit 0; structure validation 0 errors; Addressable content successfully built.
+unity-localization-playmode-r2.log: exit 1; native SIGSEGV at BurstCompilerService::CompileAsync from imported Unity.2D.Animation.Runtime Burst initializer.
+Full logs are in D:/Documents/深空当铺/work (not committed; include local licensing identifiers).
+unity-localization-playmode-r3.log: native crash removed with Burst 1.8.18, but old CompileILPPMethod API throws NotImplementedException; this candidate rejected.
+unity-localization-playmode-r4.log: UPM global-CDN transfer stalled; only this owned batch editor/package-manager process stopped. Official China CDN package seeded into UPM cache.
+unity-localization-playmode-r5.log: Burst 1.6.6 + Mathematics 1.2.6; exit 0; packed-bundle PlayMode 154 tables / 53574 entries / 11 locales, English and Chinese parameter text passed, no errors.
+unity-structure-validation-r5.log: exit 0; 8606 script references / 67 prefabs / 2 scenes; no structure errors.
+burst-migration-verification.json: no asset-reference rewrites needed; all seven replaced DLL/meta originals retained; no assembly-identity conflicts or duplicate GUIDs.

@@ -1,0 +1,10 @@
+{
+    "passed": true,
+    "mode": "Editor PlayMode / packed StandaloneWindows64 bundles",
+    "tables": 154,
+    "entries": 53574,
+    "locales": 11,
+    "englishSmart": "There are 7 customers waiting in line.",
+    "chineseSmart": "还有7位顾客在排队等候。",
+    "errors": []
+}

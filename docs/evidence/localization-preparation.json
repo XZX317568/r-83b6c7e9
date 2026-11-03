@@ -1,0 +1,1481 @@
+{
+  "applied": true,
+  "equivalentPairs": [
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Chinese (Simplified) (zh)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Chinese (Simplified) (zh).asset",
+      "oldGuid": "cdfc7a12ddf386c4c87ea52b77c8e940",
+      "newGuid": "6beef467869781142910b317e818acf9"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/English (en)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/English (en).asset",
+      "oldGuid": "508cd31e69f9c8a4e8c279c9c7e47b2c",
+      "newGuid": "5a6368cebb043204098dfdf571994472"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/French (fr)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/French (fr).asset",
+      "oldGuid": "08e60772ad4846949b0464e805181097",
+      "newGuid": "4565a9c41e75e6b4dba1d691389b90fa"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/German (de)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/German (de).asset",
+      "oldGuid": "2527aa69adb603e409cdca7fa8cedf4d",
+      "newGuid": "ad31282e0bc831c4bbd4c8161fc11528"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Italian (it)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Italian (it).asset",
+      "oldGuid": "bfb2ddbc8f2d8cc45800f4af3c0f4a8d",
+      "newGuid": "31d4418f71814be4f8ebcd3e4d7c1ab4"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Japanese (ja)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Japanese (ja).asset",
+      "oldGuid": "d6501e07dcf390346bcecc83475a9986",
+      "newGuid": "b8e3109db3dd6ea4f93f1ac7f4287a1d"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Korean (ko)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Korean (ko).asset",
+      "oldGuid": "5082b8c153f917d4a899f9900b753949",
+      "newGuid": "dffa591544633c94abfed3f7424c16ab"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Polish (pl)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Polish (pl).asset",
+      "oldGuid": "32bb4762258f09243b736f595b3838d0",
+      "newGuid": "ea41845d9e18d9a4dad7f8884fc38476"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Portuguese (Brazil) (pt-BR)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Portuguese (Brazil) (pt-BR).asset",
+      "oldGuid": "8b0d75439cdcd67479de3f33827b5682",
+      "newGuid": "16ee01a3a3ba11a49ab4dde86d3002f7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Russian (ru)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Russian (ru).asset",
+      "oldGuid": "6831edcd43f96a14eaeaed82902447df",
+      "newGuid": "c23c806fcb590724384583fd70101519"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/Spanish (es)_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/Spanish (es).asset",
+      "oldGuid": "ff6db59c5dfdf154988d391a7d12391e",
+      "newGuid": "a1c18c99a89b4eb4faf260a11798d615"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName Shared Data.asset",
+      "oldGuid": "2ba73d8fd2f59be4692843ff571fdce9",
+      "newGuid": "a020a6cfa17ad9b4eb2d905e7d105b06"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_de.asset",
+      "oldGuid": "c3b007cb7550cd04ab268b4631646bb3",
+      "newGuid": "9e62bb1f7a12b5244b9b20664aed2d18"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_en.asset",
+      "oldGuid": "6a353432e75b7de48b4e0255efbf0fc0",
+      "newGuid": "17fd40c34c8c4b7419e5a04ed7cbe492"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_es.asset",
+      "oldGuid": "d2c060e530323914ab317f3e9938224f",
+      "newGuid": "2ad78619cb3d5c14c865fcec1e39829b"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_fr.asset",
+      "oldGuid": "b8a89f9dc826c60448c922600492f1fd",
+      "newGuid": "5d7eff2ebb9ceb744ad27e8a3828b1ce"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_it.asset",
+      "oldGuid": "9891db6cd102c2e428df271846143ee2",
+      "newGuid": "4ffb8e970bbe9384b99ae542f13e9cd0"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ja.asset",
+      "oldGuid": "b5027850535549e42a0d1c4a0919e0c1",
+      "newGuid": "f035a0b60e3e4e549a699cdb5108c36c"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ko.asset",
+      "oldGuid": "29bee62c69d29dc44a9aba66464647ea",
+      "newGuid": "079ecaa54c5cd2a438b2c9b2c4afed13"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_pl.asset",
+      "oldGuid": "beb6cfebce8221b488b8811c7597425c",
+      "newGuid": "111a9d272b184674ea979925025a86b3"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ptBR.asset",
+      "oldGuid": "ffbd1dfee4528a84e8511d2d1786a42a",
+      "newGuid": "8f702eb3d12281b459433d3502097104"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ru.asset",
+      "oldGuid": "3b87f024ac6734349a2f6a15eb95d2e4",
+      "newGuid": "02cb5afbd22c2474e8636fe099d80f3f"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_zh.asset",
+      "oldGuid": "8eb00090811124244ae091317109d783",
+      "newGuid": "caf71a9319f96114081ca1d161c1e7cc"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue Shared Data.asset",
+      "oldGuid": "b3ba7641a12a6a74b89d38e8981e7d58",
+      "newGuid": "004d2d416fd2f0d4cb9c3c3d7c8fcfff"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_de.asset",
+      "oldGuid": "25433cad13ac45f4e858d1066f942bc2",
+      "newGuid": "5e41a1065067e034b825723166021494"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_en.asset",
+      "oldGuid": "88a62598bf2015049a6c714916264ca6",
+      "newGuid": "9bebd27550c554749925afb080d4666b"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_es.asset",
+      "oldGuid": "593e7b039a6e21444be31a6d2d309fdb",
+      "newGuid": "e4ae7087413071c45a4a2f1435151964"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_fr.asset",
+      "oldGuid": "231ab5beaa37bf34280c6394c83dc1f2",
+      "newGuid": "81709da4f6df59d4987c53c5568a0ebb"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_it.asset",
+      "oldGuid": "197384ea4a352534bb7cec130fc55efc",
+      "newGuid": "feefad7954ba67e409694ffefebbfa96"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ja.asset",
+      "oldGuid": "24b34283c39d80640b50d63fcc641338",
+      "newGuid": "ae61047201c532a40acbe0988703269d"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ko.asset",
+      "oldGuid": "02f8414dfd6a9c140af6ab815338f3ff",
+      "newGuid": "715152a7f151e564fae1d97c412ddcfe"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_pl.asset",
+      "oldGuid": "74a52ca591c9ce942bfe3f96e194a515",
+      "newGuid": "2eb0aa0ca487de04bbb401bc1c751824"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ptBR.asset",
+      "oldGuid": "2ac4d695f77d2d948a0d3cffaa6f9ccb",
+      "newGuid": "3f99593e51700074684a356e5789c5dc"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ru.asset",
+      "oldGuid": "f36e8fa509bee13439b5b074e7125d6f",
+      "newGuid": "3ffe2ce2df4157a45861d8da40efbcc6"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_zh.asset",
+      "oldGuid": "fb902aee80b4cd24eaa13ac0da8ab77c",
+      "newGuid": "5b0a1f244a27969418b30fdbf0191f60"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue Shared Data.asset",
+      "oldGuid": "e0a72386a468dd94fbe482de91427a19",
+      "newGuid": "07dd2545007c4fc469432932a190bec7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_de.asset",
+      "oldGuid": "e473e455d1e8609409c4b4fef4365e66",
+      "newGuid": "8e37b414b47b72f46be3a6357838ebf7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_en.asset",
+      "oldGuid": "8555cccfc473eaa44a82e02ce9e960db",
+      "newGuid": "f2ce38054a870ea46b2f9df39b521e12"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_es.asset",
+      "oldGuid": "3b3bc7f674015c540ac91e04dbca9bfb",
+      "newGuid": "75f88c81252033a4bb4830c08f8f81e2"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_fr.asset",
+      "oldGuid": "cac85b0d89373b04e8e4a0bc224c9c96",
+      "newGuid": "9651c046d6e45f542abc55aa587e60c0"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_it.asset",
+      "oldGuid": "3694411092833204e81b200273e35c99",
+      "newGuid": "3823ec47acc1e3a46b43c96ce12b78a4"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ja.asset",
+      "oldGuid": "67c78aba05dcabc4585e280d914e374b",
+      "newGuid": "49415ef07174ffe46a33dd9c19b31163"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ko.asset",
+      "oldGuid": "c135312fb6c5824468b55243ff8b0fdc",
+      "newGuid": "56503c535dc2ac44dace641fcc9556af"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_pl.asset",
+      "oldGuid": "7665dece7f7ad3d48ba07be87eddce05",
+      "newGuid": "9bb9cd114693259498cb6b2fa7c0f8ae"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ptBR.asset",
+      "oldGuid": "6fd089a59f3c37a408d9b20230049df5",
+      "newGuid": "09b7574b161df114e8985faaa7979c6a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ru.asset",
+      "oldGuid": "ad576b7b02fb10742995395d937f7fbd",
+      "newGuid": "8ac005bdfa2045446a11f9758813158a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_zh.asset",
+      "oldGuid": "9ee1d70578937a44ca39166fe161a483",
+      "newGuid": "d714f36ebb86d5642b61ce1848010d21"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable Shared Data.asset",
+      "oldGuid": "43f14606403fa254cac2cde5b3b242fd",
+      "newGuid": "388a94de6b44bda40bfc7dc7a626cc32"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_de.asset",
+      "oldGuid": "f2dace5fdc9772544a7cd398e741a44e",
+      "newGuid": "4fab63af811b1be48b699cb576f632e7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_en.asset",
+      "oldGuid": "b2b07efa67fd0da47a9cd05cf08f8a6a",
+      "newGuid": "e39ecf849b2de524fbab9d29a0aec792"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_es.asset",
+      "oldGuid": "4381b3d331603b043a5c1d53e85bd74c",
+      "newGuid": "cb2957342f27373478a472682f0925c4"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_fr.asset",
+      "oldGuid": "d9d4f2e330c310347b95a57bc4ef60d6",
+      "newGuid": "b7d861b2e77f0c343aca844bbc669bfa"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_it.asset",
+      "oldGuid": "1c9f47e36a58fac44b8858414477f6e2",
+      "newGuid": "30dae012e1aa028428407ad69a61b22d"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_ja.asset",
+      "oldGuid": "8ff457353ecc9324eb7fdc20e4ad3358",
+      "newGuid": "3b39bb8a7dc6a8843bdc3b7e6d8250b2"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_ko.asset",
+      "oldGuid": "1814267e42e2cb8459d9c1ad8c5c697d",
+      "newGuid": "7d6a278e6b10ccf4eaa0e0cf9ec124bb"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_pl.asset",
+      "oldGuid": "3992b775ec7aeed4193c128a62313b79",
+      "newGuid": "1e0a876315bb4864485ec403135ba050"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_ptBR.asset",
+      "oldGuid": "75853a2466c023d40bf980b70f5cca16",
+      "newGuid": "704dbe17884716844be1f20f50f18a4f"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_ru.asset",
+      "oldGuid": "b05eed49e33b5f841bca99d5ac2970d8",
+      "newGuid": "d7bc5a265fe417044866bd377fc7d7af"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/interactable/Interactable_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/interactable/Interactable_zh.asset",
+      "oldGuid": "8cf6ab651e5dffe498e5ce4433f9d7a8",
+      "newGuid": "ad1e0072b0f3e6542ada55fc7e0c8762"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint Shared Data.asset",
+      "oldGuid": "ba558d6888af02f428436eee7ed5d630",
+      "newGuid": "dd8bb2e13917842479e6ca28f9658e57"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_de.asset",
+      "oldGuid": "9710f0886e5e0ae439e15f0b2c80686f",
+      "newGuid": "af141df04805f404fa9263018c272e4b"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_en.asset",
+      "oldGuid": "ae834f8057c52114399617da5804a9cb",
+      "newGuid": "3f897cb6669a23e46ad33555248aff44"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_es.asset",
+      "oldGuid": "b9b2b3c62fcf19c448d05d4316683a20",
+      "newGuid": "f034c6b44dafe9241a810772e49b63ab"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_fr.asset",
+      "oldGuid": "54ab60426c56da34f9c6dcd1ef066c84",
+      "newGuid": "ff27b0f727ceafd46ad8e85cd771c8b7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_it.asset",
+      "oldGuid": "72d3cf78b57cf2741b3c00624f871fc8",
+      "newGuid": "4ad6fb76b0e53fe4f99dfb5b3b4ec7a5"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_ja.asset",
+      "oldGuid": "7daf339b3bf0b6d45a2958da98ab4966",
+      "newGuid": "65fd701c740cb8b47a7acad3559f4ccf"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_ko.asset",
+      "oldGuid": "41301229c7b76af469e164bbf9eeecbf",
+      "newGuid": "3fd8acc57f7887f4fa03223cde6b4291"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_pl.asset",
+      "oldGuid": "5f8840a495858274bbe4bebba586aaf5",
+      "newGuid": "827cbd14940437841a365202b0df1dd7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_ptBR.asset",
+      "oldGuid": "62f1f10d8aeb26d43bafe0d8c44ed77c",
+      "newGuid": "b0f8b137142f42c4d8783230a165f6f2"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_ru.asset",
+      "oldGuid": "8195b6de91390614a87bc686fd6598af",
+      "newGuid": "f519d1b97d036624ab40ab1837f7d953"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablehint/Hint_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablehint/Hint_zh.asset",
+      "oldGuid": "c3497c66f3d65e14598b7ace32ba9cc4",
+      "newGuid": "00826a7502b2f044bb66097158d40b52"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item Shared Data.asset",
+      "oldGuid": "013c599bb3cfc75439d7f26bbf6da5a3",
+      "newGuid": "ebc6d91b24f6aaa4e9999bb3c9c674b9"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_de.asset",
+      "oldGuid": "eaec0b478a2a89b4e9a162d223d80ab8",
+      "newGuid": "4934a46c24ae9f34094dd8acbc089688"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_en.asset",
+      "oldGuid": "9fa5a5a8e0b88ed4aa4058ffa0ad8e55",
+      "newGuid": "910645aac8805514592b4af6b5a32f98"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_es.asset",
+      "oldGuid": "2b3373a25730bc44dbabb16d61c59346",
+      "newGuid": "e4be8b8967e42be459d57f46e40689c9"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_fr.asset",
+      "oldGuid": "2f00750312b634b4d903dd98d3c84701",
+      "newGuid": "6dcc8c02b478a3948b7a660a0d5ffee1"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_it.asset",
+      "oldGuid": "4481c2be2b8851f4a9d40bf4b28b0ae5",
+      "newGuid": "ee0932167822d7644a0bb37b4c8f9e5c"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_ja.asset",
+      "oldGuid": "ec5ff79e55546de49842cacd570dc6fa",
+      "newGuid": "0123b5e532d903d4b8786fc498caf86f"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_ko.asset",
+      "oldGuid": "3379c5e72d2f9034fba993a66cbfa8d1",
+      "newGuid": "502d89e2c83388d4493b84b54a295282"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_pl.asset",
+      "oldGuid": "5d8e94fcadc940a46b152b877640bdb1",
+      "newGuid": "f7bdff7423858a549a77b111b3e1159f"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_ptBR.asset",
+      "oldGuid": "fec4ea07db365644ab7659384a54c64c",
+      "newGuid": "fe8de4e3707bfac4e8b4d493683a1029"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_ru.asset",
+      "oldGuid": "cf403defb538e7148a577c3b8263d148",
+      "newGuid": "50620edef64d67342bf185ab358c05a1"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableitem/Item_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableitem/Item_zh.asset",
+      "oldGuid": "490db50abc91aac40a9710b493453c82",
+      "newGuid": "9d68394310cb689419aabae52e365f65"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu Shared Data.asset",
+      "oldGuid": "98c575377a7d26b4bb4a3ea50a786598",
+      "newGuid": "3bf6886617b3a024f91df20e64979349"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_de.asset",
+      "oldGuid": "0478187a6dcde1b479da1e063cbcab6d",
+      "newGuid": "d437f9e2fb2362c4092efe33ac425fee"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_en.asset",
+      "oldGuid": "5ce1b305458f33e4db0421465f15cb10",
+      "newGuid": "594d6d8a237c94a4ab97f14f9f2525ad"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_es.asset",
+      "oldGuid": "4583f1dbe6f800b4dbe79738d1c38330",
+      "newGuid": "a399d989c0f00fe49b95b33f28d41520"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_fr.asset",
+      "oldGuid": "fad5762bc3e8cb241bfbca58861375da",
+      "newGuid": "26fca45fe6b651244bad734e073c742c"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_it.asset",
+      "oldGuid": "d8be47905f901f048afbeeb8a8aa093f",
+      "newGuid": "66671403a3405d748bb8cfab21e528f0"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ja.asset",
+      "oldGuid": "a1a92c49d2e431a49b06ebd98bc2c412",
+      "newGuid": "0c041aba051389f4da2f74271c91bcdb"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ko.asset",
+      "oldGuid": "8e64513c00725084c88e593067f4de6a",
+      "newGuid": "29d71f833726cce489bf6dd027c5073c"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_pl.asset",
+      "oldGuid": "240aae492746be545b8ee936597d7b9e",
+      "newGuid": "a82ecf3d03aa2ad4f8cbe315d09aebd1"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ptBR.asset",
+      "oldGuid": "7636fc7c0fef61e458bb985ed149ecd9",
+      "newGuid": "8fe87a4e8d2631f4ab67d104a592c710"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ru.asset",
+      "oldGuid": "e45fd0b1c221dfd459e1629a0eeda7d6",
+      "newGuid": "3b330672575f4344eab174980f3c151f"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_zh.asset",
+      "oldGuid": "07a3555df84b50748a9f7d8550233db0",
+      "newGuid": "4c19572657fe17c4d853415e6c3e7aea"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic Shared Data.asset",
+      "oldGuid": "3542e1cad26c6b7499d0fc42da9b1e82",
+      "newGuid": "b0b4c646a5f1794479cadae10d3f80d0"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_de.asset",
+      "oldGuid": "a7de83d213d6d8b4998baf99e714c7cd",
+      "newGuid": "2dbdec2db92005042b75d3f0367d2001"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_en.asset",
+      "oldGuid": "bf35071e583fc4542a683cc868d33739",
+      "newGuid": "887370dae1dad7843be9b70e396f64d2"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_es.asset",
+      "oldGuid": "509cc09e65544cd4196cfa7801962568",
+      "newGuid": "6eb3fe4c2f219494b9dc952d016c7d20"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_fr.asset",
+      "oldGuid": "34b8631fc61ab2547b0f3647482ac0c1",
+      "newGuid": "4576162ab75ddfe4497b62ca5a6a1678"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_it.asset",
+      "oldGuid": "6fb64ccc04e12784d9168b5807f9d235",
+      "newGuid": "5ee600c60b7e6a0418af1bffb2254a90"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ja.asset",
+      "oldGuid": "c1d6a011cbe673a42ba97d7b9fab2984",
+      "newGuid": "cb08440b9b51c854eb3f6251166a8a17"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ko.asset",
+      "oldGuid": "bda589f1d2cfa53458c0d4d5ca3d74ff",
+      "newGuid": "76560b05fdabeb94981887eb2cadbe92"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_pl.asset",
+      "oldGuid": "07ee69a68d57c5e41aaa3cb7f52adea2",
+      "newGuid": "516b0569155aeed448d9d6194957308c"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ptBR.asset",
+      "oldGuid": "6e0facf4758abe1479867338f9791b2e",
+      "newGuid": "8916d173b16e0134d82fdc2efe7698ec"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ru.asset",
+      "oldGuid": "7f12382df228fa24fbd8622b9fa13c81",
+      "newGuid": "56a0789819af6a74daeab5c382363387"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablemechanic/Mechanic_zh.asset",
+      "oldGuid": "a9cf46378fc894345ae6127e612e3e84",
+      "newGuid": "785cb06f67a1d344987563a597fe8355"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade Shared Data.asset",
+      "oldGuid": "e8743b5fc7b668a42a29fe661503ae73",
+      "newGuid": "629c86b6e10cd2f4e91075aa92816f07"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_de.asset",
+      "oldGuid": "094f0762a9acc324d8e842c71bead541",
+      "newGuid": "99eb340cdb4cf6f4a89fe2f02b53dd48"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_en.asset",
+      "oldGuid": "1c0dac875354cf345b80a87964fd67c5",
+      "newGuid": "0bece505faa92c14a9bce1a130a19705"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_es.asset",
+      "oldGuid": "c00b554e80db2ab4fbd9559010220683",
+      "newGuid": "4d4151245feed3e45a7e0a58d2d278ef"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_fr.asset",
+      "oldGuid": "02b7dde7a02085745890cae3f748874e",
+      "newGuid": "b2a2650f8f04a8f4faa4907f054d45cc"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_it.asset",
+      "oldGuid": "80008312479247a45ba2e22bb3858ebf",
+      "newGuid": "0f32536042fc63d41ad591b08e3eb8ca"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ja.asset",
+      "oldGuid": "7178839ba33c66d4bac57c53f4206b4d",
+      "newGuid": "1b7812c9633b8d04f9d80bc351d30f36"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ko.asset",
+      "oldGuid": "e04e9c02998c36c4c9f8e4520ff50540",
+      "newGuid": "519bdb9052d89114cb5bfd524652b732"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_pl.asset",
+      "oldGuid": "28f98ef96fd794d4eb24b722ad01e1dc",
+      "newGuid": "a743930e16875e748a1969f46643234b"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ptBR.asset",
+      "oldGuid": "d21f42036e591c641be3c10281599254",
+      "newGuid": "931d886cbd7616a46a2af2b783a655f6"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ru.asset",
+      "oldGuid": "ae4933d7ea6a8c847ac9c6ba702bc52a",
+      "newGuid": "e1dfcfdb4da059e43a46eba29b277ea7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_zh.asset",
+      "oldGuid": "cc3e488136b76d3438e137c658458ef6",
+      "newGuid": "b9370bffb6175e543a25a37e555edd86"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame Shared Data.asset",
+      "oldGuid": "0edf702c69278a8468cec76714afcc3e",
+      "newGuid": "6923d7fef82bb224cac2ce4d2a0e2666"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_de.asset",
+      "oldGuid": "39fdc69ffc142cc4abd9c4f8eab301b4",
+      "newGuid": "7069f8342a805f146959ba97a4d670fd"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_en.asset",
+      "oldGuid": "150d55b03ff08634c8b3126456bdc53a",
+      "newGuid": "0d2c83bbc7db26e448758f2e25e4a970"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_es.asset",
+      "oldGuid": "7e415bb526c041a448ede893bcbe4d23",
+      "newGuid": "4e46e128fefc9fe43aab63b6006f6d22"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_fr.asset",
+      "oldGuid": "5848a5c81913e834985d3f4bd5f7e857",
+      "newGuid": "9f7cdc6b76d0e7d4482e687abb4a8047"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_it.asset",
+      "oldGuid": "26dc4d7681c73844bb80c5ea99b39c6e",
+      "newGuid": "ce0602a257d5ea04cb1f2785677b6846"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ja.asset",
+      "oldGuid": "81faa71b75a81e04085b264abe3b7eb7",
+      "newGuid": "40548a6b550c59844a5b54cd467885ff"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ko.asset",
+      "oldGuid": "d0349edc83d3f6441a1a5912d292d935",
+      "newGuid": "40c3685373e14204982ed69cd807e4aa"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_pl.asset",
+      "oldGuid": "8c85718e43286dd47913b1fb43188d44",
+      "newGuid": "ce4332ec58757fd4aa2945030ee1ed9a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ptBR.asset",
+      "oldGuid": "86991c44e59211644b2c0bbdca8389e6",
+      "newGuid": "155ef458435c5ef4e8aa6b0d62ec9e00"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_ru.asset",
+      "oldGuid": "321dd06b890b8e64cba2d0a96e359d52",
+      "newGuid": "b280f3aceff06c740bb006fb83774a9a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablenewgame/NewGame_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablenewgame/NewGame_zh.asset",
+      "oldGuid": "0755bfa6194d0f540ab9332c6e3640e6",
+      "newGuid": "09dbabc2fcb851548a2c79a2307ece79"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable Shared Data.asset",
+      "oldGuid": "c2369966ba8734245aa68980c61ec8f9",
+      "newGuid": "0616d1cf96c2cfc449239de42d9dc532"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_de.asset",
+      "oldGuid": "0fed752c54472eb44b28b7995997f06b",
+      "newGuid": "2633573496b28cb478f50690d59651ea"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_en.asset",
+      "oldGuid": "2410851c4f043a748b412ba9474948f8",
+      "newGuid": "0b2fcd5adb624e348bf1c467ee41a8cc"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_es.asset",
+      "oldGuid": "e28babea8c519344bb4495001bef5795",
+      "newGuid": "a0ae40ce36ca04d4fa2fd67402b5d752"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_fr.asset",
+      "oldGuid": "9e54fef0c9398d041af3b553e27a7728",
+      "newGuid": "6bc63b3ccb3ff1c4e9269ce237ee92c7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_it.asset",
+      "oldGuid": "50cf1d344248b714c849c2d24aa5507e",
+      "newGuid": "b530fb2d014361649a175f374eca5434"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_ja.asset",
+      "oldGuid": "638299cdaeeee6949bbbb3b24bb58e3e",
+      "newGuid": "36e1478f71a5b2d479e09a81527c5901"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_ko.asset",
+      "oldGuid": "74962306752068049ba87c63193aa38b",
+      "newGuid": "793f9929e0519b545a7712cd15f558a8"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_pl.asset",
+      "oldGuid": "362e8d5f97874484eb22367c1f94e862",
+      "newGuid": "cd3ce0f68a1cd4d448f8b9fe656247e2"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_ptBR.asset",
+      "oldGuid": "aa68790a1e543c54186387818d3e28bd",
+      "newGuid": "acceccde8bd29504797e131087c9d6c9"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_ru.asset",
+      "oldGuid": "1e7e7fb75ad201c44803bacb204bba21",
+      "newGuid": "9b049113f2ed9114c9be1bbafbf84233"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableperk/PerkTable_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableperk/PerkTable_zh.asset",
+      "oldGuid": "b465c6316deb6c842aa16449f41124a1",
+      "newGuid": "396cbd92f3ce3774bb3649178836da2a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable Shared Data.asset",
+      "oldGuid": "24cf709811702684e9cc8171ffefe8ec",
+      "newGuid": "139b75915602840438a8df506337be4f"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_de.asset",
+      "oldGuid": "e70cba59ff11c66459d059ae86b95a2c",
+      "newGuid": "91aa7738cc9d73d419d99a59f1beb8ab"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_en.asset",
+      "oldGuid": "2b4681e8d5c58da478e7ebb08bba61a9",
+      "newGuid": "6fad4d676a7795c44a31821259ac2fb3"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_es.asset",
+      "oldGuid": "c6c8cbb3ca82a6e45bed7885b3b1c280",
+      "newGuid": "5844a377913183240bdf25cbc2e5beca"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_fr.asset",
+      "oldGuid": "594c26aed8fd2394793bc849a3f92001",
+      "newGuid": "c055c06698ae8bd46803deb89a4aed40"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_it.asset",
+      "oldGuid": "c246848631d670548ab81a9281054ddb",
+      "newGuid": "00c61551c3a40374fb18b7a8bdb00d21"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ja.asset",
+      "oldGuid": "8acf786b2ef6bcc4fb1d32ae768855d6",
+      "newGuid": "3d5095f34cfaed34c85eea05d6abd785"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ko.asset",
+      "oldGuid": "556f3c0568dea844a94b2caeb410b0d7",
+      "newGuid": "c44fc4e5fbaf73f448834039263dd52a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_pl.asset",
+      "oldGuid": "7cbbd4cfa9372a1499d4581e1ac69652",
+      "newGuid": "41de2b21176b9c74bae3bd8070f07536"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ptBR.asset",
+      "oldGuid": "c07ecf36d6c0b9f4088c6f9d5049324b",
+      "newGuid": "dc4ec621f4c9fb644988d4207bddcf03"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ru.asset",
+      "oldGuid": "01bcfe3decb422e4cb1465aabdb82704",
+      "newGuid": "434e2c45340ba8c4e9dad9b0716f4a58"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_zh.asset",
+      "oldGuid": "e39a5ea536215274ba016bbd6dfed5ed",
+      "newGuid": "ad3b0a33b82a02d4491c4b849f98484d"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial Shared Data.asset",
+      "oldGuid": "54cd0348470c2db4c9457c84ddb6b5fb",
+      "newGuid": "465ae4d979007f148a91dee70e589eb9"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_de.asset",
+      "oldGuid": "e9621226d3c9502458a01871568c1b14",
+      "newGuid": "04543772617dfb54eab696795577fc50"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_en.asset",
+      "oldGuid": "44afe4593d0500947aa95bc420d2275d",
+      "newGuid": "7943033a2f478554086df7471e50b196"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_es.asset",
+      "oldGuid": "15ee380450976294498d0ab3125672ec",
+      "newGuid": "c65598f9870f85446a5c07455ce1e846"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_fr.asset",
+      "oldGuid": "bfc223f8f2420db48a567945dc27fcce",
+      "newGuid": "bf2c3f874598fdd4bab6d671a46cc68e"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_it.asset",
+      "oldGuid": "bcdb32e4ce707ec4c8b528bcc510b6a3",
+      "newGuid": "cd581f9c6d873f944b9c65f65fd36bd4"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ja.asset",
+      "oldGuid": "0806dade57eb8df4d853fb4e4f5eab0d",
+      "newGuid": "3f5138d2ba523c441b0b7817cf5f8ca8"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ko.asset",
+      "oldGuid": "a143c67faec195a4f871eec567eba50d",
+      "newGuid": "9a5ee926deb6b3b4a8deb3ec6ed39faf"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_pl.asset",
+      "oldGuid": "0870c1c995dcd6345aee5aef6737e722",
+      "newGuid": "377129a8df303bd4b984de4a1b24a869"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ptBR.asset",
+      "oldGuid": "1bd94bd35b60d4d409899adad75d0e8a",
+      "newGuid": "69f02c2e226d2bc438626936d00b9f28"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ru.asset",
+      "oldGuid": "740065a3483bb314ab307f929663e61b",
+      "newGuid": "7164459546047194fb144efb2026b3b8"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tabletutorial/Tutorial_zh.asset",
+      "oldGuid": "71c6dc9e181834e40bc8e18a5ef0ed4a",
+      "newGuid": "662ffc4d3582f8d4ea556eaa356b7cb7"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI Shared Data_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI Shared Data.asset",
+      "oldGuid": "ee111f4fa3333dd46bab867927f6d4c5",
+      "newGuid": "343bc084e74739e4da8b86b40810cc9a"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_de_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_de.asset",
+      "oldGuid": "a056c97a107a2f642804ab9a678fcd38",
+      "newGuid": "7a3fcc7507debce4d903340bc6251320"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_en_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_en.asset",
+      "oldGuid": "5c39c40366de4124b9483dedd94fb878",
+      "newGuid": "143ba2e3936b77d45b562d26c1171f77"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_es_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_es.asset",
+      "oldGuid": "6fcfff6bf6494d54dbd7623fabc11ae1",
+      "newGuid": "fcf8bf4686316f7488665bca6f985143"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_fr_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_fr.asset",
+      "oldGuid": "e3ca3619b75b8b3428c1457f4a6a3730",
+      "newGuid": "76b232374210ef04aa1bcc723c8630a9"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_it_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_it.asset",
+      "oldGuid": "34fc4ba7c9a4bc646a34a0ca0ab277a1",
+      "newGuid": "3ed77f7eacd47d44095c62c88cc02ecc"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_ja_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_ja.asset",
+      "oldGuid": "f71ce6a77464ecb469cc33e71e82c0be",
+      "newGuid": "1218a85d6f63d3f46ba67a6acef23609"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_ko_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_ko.asset",
+      "oldGuid": "61912245463505340a61cf094c0d2714",
+      "newGuid": "94bbdd497b17a004586be8be64e21c76"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_pl_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_pl.asset",
+      "oldGuid": "ab5d81f1be3bf6540a7829ecc5845269",
+      "newGuid": "7a27a4d158c9a5a4fa361daa9b4ab37b"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_ptBR_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_ptBR.asset",
+      "oldGuid": "8f3270c90c5a4104d8de4310cea9997e",
+      "newGuid": "eb543d941293fa742b00c6abc0a7d007"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_ru_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_ru.asset",
+      "oldGuid": "9bf0acb99c91fe04b954308cc1f1a907",
+      "newGuid": "9c2875f6c54ae284998e0074e4c8ea22"
+    },
+    {
+      "duplicate": "Assets/Resources/emporium/localization/tableui/UI_zh_0.asset",
+      "canonical": "Assets/Resources/emporium/localization/tableui/UI_zh.asset",
+      "oldGuid": "5f9ad05d62df17047b95975d198ca297",
+      "newGuid": "97018fd0a27beb24f9211feccc8a7008"
+    }
+  ],
+  "rewrittenReferences": 308,
+  "rewrittenFiles": [
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_de_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_de.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_en_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_en.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_es_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_es.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_fr_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_fr.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_it_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_it.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ja_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ja.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ko_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ko.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_pl_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_pl.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ptBR.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ru_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_ru.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_zh_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName_zh.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_de_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_de.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_en_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_en.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_es_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_es.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_fr_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_fr.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_it_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_it.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ja_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ja.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ko_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ko.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_pl_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_pl.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ptBR.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ru_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_ru.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_zh_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue_zh.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_de_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_de.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_en_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_en.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_es_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_es.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_fr_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_fr.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_it_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_it.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ja_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ja.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ko_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ko.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_pl_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_pl.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ptBR.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ru_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_ru.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_zh_0.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue_zh.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_de_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_de.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_en_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_en.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_es_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_es.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_fr_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_fr.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_it_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_it.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ja_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ja.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ko_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ko.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_pl_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_pl.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ptBR.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ru_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_ru.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_zh_0.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable_zh.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_de_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_de.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_en_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_en.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_es_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_es.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_fr_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_fr.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_it_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_it.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ja_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ja.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ko_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ko.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_pl_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_pl.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ptBR.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ru_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_ru.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_zh_0.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint_zh.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_de_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_de.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_en_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_en.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_es_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_es.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_fr_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_fr.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_it_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_it.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ja_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ja.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ko_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ko.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_pl_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_pl.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ptBR.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ru_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_ru.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_zh_0.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item_zh.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_de_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_de.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_en_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_en.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_es_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_es.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_fr_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_fr.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_it_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_it.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ja_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ja.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ko_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ko.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_pl_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_pl.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ptBR.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ru_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_ru.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_zh_0.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu_zh.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_de_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_de.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_en_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_en.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_es_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_es.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_fr_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_fr.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_it_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_it.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ja_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ja.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ko_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ko.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_pl_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_pl.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ptBR.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ru_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_ru.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_zh_0.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic_zh.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_de_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_de.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_en_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_en.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_es_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_es.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_fr_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_fr.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_it_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_it.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ja_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ja.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ko_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ko.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_pl_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_pl.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ptBR.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ru_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_ru.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_zh_0.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade_zh.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_de_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_de.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_en_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_en.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_es_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_es.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_fr_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_fr.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_it_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_it.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ja_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ja.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ko_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ko.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_pl_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_pl.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ptBR.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ru_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_ru.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_zh_0.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame_zh.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_de_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_de.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_en_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_en.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_es_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_es.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_fr_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_fr.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_it_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_it.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ja_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ja.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ko_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ko.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_pl_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_pl.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ptBR.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ru_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_ru.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_zh_0.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable_zh.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_de_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_de.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_en_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_en.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_es_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_es.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_fr_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_fr.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_it_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_it.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ja_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ja.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ko_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ko.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_pl_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_pl.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ptBR.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ru_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_ru.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_zh_0.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable_zh.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_de_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_de.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_en_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_en.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_es_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_es.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_fr_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_fr.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_it_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_it.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ja_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ja.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ko_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ko.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_pl_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_pl.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ptBR.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ru_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_ru.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_zh_0.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial_zh.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_de_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_de.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_en_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_en.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_es_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_es.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_fr_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_fr.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_it_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_it.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ja_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ja.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ko_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ko.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_pl_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_pl.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ptBR_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ptBR.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ru_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_ru.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_zh_0.asset",
+    "Assets/Resources/emporium/localization/tableui/UI_zh.asset"
+  ],
+  "unreferencedEmptyEditorAssets": [
+    "Assets/Resources/GridlySettings.asset",
+    "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade.asset",
+    "Assets/Resources/emporium/localization/interactable/Interactable.asset",
+    "Assets/Resources/emporium/localization/tableperk/PerkTable.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue.asset",
+    "Assets/Resources/emporium/localization/tablemainmenu/MainMenu.asset",
+    "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable.asset",
+    "Assets/Resources/emporium/localization/tablemechanic/Mechanic.asset",
+    "Assets/Resources/emporium/localization/tableui/UI.asset",
+    "Assets/Resources/emporium/localization/tableitem/Item.asset",
+    "Assets/Resources/emporium/localization/tablehint/Hint.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName.asset",
+    "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue.asset",
+    "Assets/Resources/emporium/localization/tabletutorial/Tutorial.asset",
+    "Assets/Resources/emporium/localization/tablenewgame/NewGame.asset"
+  ],
+  "restoredSharedIdentities": [
+    {
+      "path": "Assets/Resources/emporium/localization/dialoguetables/clientname/ClientName Shared Data.asset",
+      "exportedGuid": "a020a6cfa17ad9b4eb2d905e7d105b06",
+      "originalGuid": "d4e8a77185edad245b52ef9f623c4fb6"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/dialoguetables/dialogue/Dialogue Shared Data.asset",
+      "exportedGuid": "004d2d416fd2f0d4cb9c3c3d7c8fcfff",
+      "originalGuid": "07725c4f101d3ad4fb95b402af695f02"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/dialoguetables/phonedialogue/PhoneDialogue Shared Data.asset",
+      "exportedGuid": "07dd2545007c4fc469432932a190bec7",
+      "originalGuid": "66a9bddb98cef014eb6a833108c418a3"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/interactable/Interactable Shared Data.asset",
+      "exportedGuid": "388a94de6b44bda40bfc7dc7a626cc32",
+      "originalGuid": "93fc43ec783557b4086801c3fab1fafc"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tablehint/Hint Shared Data.asset",
+      "exportedGuid": "dd8bb2e13917842479e6ca28f9658e57",
+      "originalGuid": "214c9de5fc65f374b9b1554f71b1db55"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tableitem/Item Shared Data.asset",
+      "exportedGuid": "ebc6d91b24f6aaa4e9999bb3c9c674b9",
+      "originalGuid": "216477c064e2e5749b32947f7b40a919"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tablemainmenu/MainMenu Shared Data.asset",
+      "exportedGuid": "3bf6886617b3a024f91df20e64979349",
+      "originalGuid": "24240f2be6c8b6d47bff53b69918bf4b"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tablemechanic/Mechanic Shared Data.asset",
+      "exportedGuid": "b0b4c646a5f1794479cadae10d3f80d0",
+      "originalGuid": "332905d6768305f478dc6952f9f0ac7c"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tablenetwork/NetworkUpgrade Shared Data.asset",
+      "exportedGuid": "629c86b6e10cd2f4e91075aa92816f07",
+      "originalGuid": "91c54b3ad804e624eaf631a413f9be0b"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tablenewgame/NewGame Shared Data.asset",
+      "exportedGuid": "6923d7fef82bb224cac2ce4d2a0e2666",
+      "originalGuid": "b0b38759848d236458ed2d4dd4d829bc"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tableperk/PerkTable Shared Data.asset",
+      "exportedGuid": "0616d1cf96c2cfc449239de42d9dc532",
+      "originalGuid": "90931c9e8308ea948981fef95a5fa7eb"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tablerepperk/RepPerkTable Shared Data.asset",
+      "exportedGuid": "139b75915602840438a8df506337be4f",
+      "originalGuid": "1f325f4dfd14e6145bd45206cda287d0"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tabletutorial/Tutorial Shared Data.asset",
+      "exportedGuid": "465ae4d979007f148a91dee70e589eb9",
+      "originalGuid": "86c36667b2e65ec4bbff38821dbacde4"
+    },
+    {
+      "path": "Assets/Resources/emporium/localization/tableui/UI Shared Data.asset",
+      "exportedGuid": "343bc084e74739e4da8b86b40810cc9a",
+      "originalGuid": "c3f8e2fa01044e94e82ca0e98dc40850"
+    }
+  ],
+  "legacyContent": "Assets/StreamingAssets/aa",
+  "backup": "D:\\Documents\\深空当铺\\work\\localization-backup-p2"
+}

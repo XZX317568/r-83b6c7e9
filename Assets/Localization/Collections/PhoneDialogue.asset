@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: PhoneDialogue
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: 66a9bddb98cef014eb6a833108c418a3, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 8e37b414b47b72f46be3a6357838ebf7, type: 2}
+  - {fileID: 11400000, guid: f2ce38054a870ea46b2f9df39b521e12, type: 2}
+  - {fileID: 11400000, guid: 75f88c81252033a4bb4830c08f8f81e2, type: 2}
+  - {fileID: 11400000, guid: 9651c046d6e45f542abc55aa587e60c0, type: 2}
+  - {fileID: 11400000, guid: 3823ec47acc1e3a46b43c96ce12b78a4, type: 2}
+  - {fileID: 11400000, guid: 49415ef07174ffe46a33dd9c19b31163, type: 2}
+  - {fileID: 11400000, guid: 56503c535dc2ac44dace641fcc9556af, type: 2}
+  - {fileID: 11400000, guid: 9bb9cd114693259498cb6b2fa7c0f8ae, type: 2}
+  - {fileID: 11400000, guid: 09b7574b161df114e8985faaa7979c6a, type: 2}
+  - {fileID: 11400000, guid: 8ac005bdfa2045446a11f9758813158a, type: 2}
+  - {fileID: 11400000, guid: d714f36ebb86d5642b61ce1848010d21, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

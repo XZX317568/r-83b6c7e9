@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Tutorial
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: 86c36667b2e65ec4bbff38821dbacde4, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 04543772617dfb54eab696795577fc50, type: 2}
+  - {fileID: 11400000, guid: 7943033a2f478554086df7471e50b196, type: 2}
+  - {fileID: 11400000, guid: c65598f9870f85446a5c07455ce1e846, type: 2}
+  - {fileID: 11400000, guid: bf2c3f874598fdd4bab6d671a46cc68e, type: 2}
+  - {fileID: 11400000, guid: cd581f9c6d873f944b9c65f65fd36bd4, type: 2}
+  - {fileID: 11400000, guid: 3f5138d2ba523c441b0b7817cf5f8ca8, type: 2}
+  - {fileID: 11400000, guid: 9a5ee926deb6b3b4a8deb3ec6ed39faf, type: 2}
+  - {fileID: 11400000, guid: 377129a8df303bd4b984de4a1b24a869, type: 2}
+  - {fileID: 11400000, guid: 69f02c2e226d2bc438626936d00b9f28, type: 2}
+  - {fileID: 11400000, guid: 7164459546047194fb144efb2026b3b8, type: 2}
+  - {fileID: 11400000, guid: 662ffc4d3582f8d4ea556eaa356b7cb7, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

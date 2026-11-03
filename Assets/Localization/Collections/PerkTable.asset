@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: PerkTable
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: 90931c9e8308ea948981fef95a5fa7eb, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 2633573496b28cb478f50690d59651ea, type: 2}
+  - {fileID: 11400000, guid: 0b2fcd5adb624e348bf1c467ee41a8cc, type: 2}
+  - {fileID: 11400000, guid: a0ae40ce36ca04d4fa2fd67402b5d752, type: 2}
+  - {fileID: 11400000, guid: 6bc63b3ccb3ff1c4e9269ce237ee92c7, type: 2}
+  - {fileID: 11400000, guid: b530fb2d014361649a175f374eca5434, type: 2}
+  - {fileID: 11400000, guid: 36e1478f71a5b2d479e09a81527c5901, type: 2}
+  - {fileID: 11400000, guid: 793f9929e0519b545a7712cd15f558a8, type: 2}
+  - {fileID: 11400000, guid: cd3ce0f68a1cd4d448f8b9fe656247e2, type: 2}
+  - {fileID: 11400000, guid: acceccde8bd29504797e131087c9d6c9, type: 2}
+  - {fileID: 11400000, guid: 9b049113f2ed9114c9be1bbafbf84233, type: 2}
+  - {fileID: 11400000, guid: 396cbd92f3ce3774bb3649178836da2a, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

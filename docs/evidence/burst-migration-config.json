@@ -1,0 +1,26 @@
+{
+  "Project": "D:\\Documents\\深空当铺\\ios-port",
+  "Backup": "D:\\Documents\\深空当铺\\work\\migration-backup-burst",
+  "Report": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\burst-script-migration.json",
+  "Packages": [
+    {
+      "Version": "1.6.6",
+      "Name": "com.unity.burst",
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.burst-1.6.6\\package"
+    },
+    {
+      "Version": "1.2.6",
+      "Name": "com.unity.mathematics",
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.mathematics-1.2.6\\package"
+    }
+  ],
+  "Dlls": [
+    "Assets/Plugins/Unity.Burst.dll",
+    "Assets/Plugins/Unity.Burst.Unsafe.dll",
+    "Assets/Plugins/Unity.Burst.Cecil.dll",
+    "Assets/Plugins/Unity.Burst.Cecil.Mdb.dll",
+    "Assets/Plugins/Unity.Burst.Cecil.Pdb.dll",
+    "Assets/Plugins/Unity.Burst.Cecil.Rocks.dll",
+    "Assets/Plugins/Unity.Mathematics.dll"
+  ]
+}

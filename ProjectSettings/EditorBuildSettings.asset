@@ -2,8 +2,8 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1045 &1
 EditorBuildSettings:
-  serializedVersion: 2
   m_ObjectHideFlags: 0
+  serializedVersion: 2
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/EmporiumMenu.unity
@@ -11,4 +11,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/InventoryScene.unity
     guid: 3ce6c3744d19ab446b79b0b599f73726
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 5d61480787d2a2d4b8313a36615bd3f2, type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: e40853648caaadf4a8b48559056dcb36, type: 2}

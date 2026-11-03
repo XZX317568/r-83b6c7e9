@@ -1,0 +1,66 @@
+{
+  "Applied": true,
+  "SourcePackageCount": 2,
+  "ChangedFiles": 0,
+  "ReferenceCount": 0,
+  "Errors": [],
+  "Mappings": [],
+  "QuarantinedFiles": [
+    {
+      "Source": "Assets/Plugins/Unity.Burst.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Unsafe.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Unsafe.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Unsafe.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Unsafe.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.Mdb.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.Mdb.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.Mdb.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.Mdb.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.Pdb.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.Pdb.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.Pdb.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.Pdb.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.Rocks.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.Rocks.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Burst.Cecil.Rocks.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Burst.Cecil.Rocks.dll.meta"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Mathematics.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Mathematics.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.Mathematics.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-burst\\Unity.Mathematics.dll.meta"
+    }
+  ]
+}

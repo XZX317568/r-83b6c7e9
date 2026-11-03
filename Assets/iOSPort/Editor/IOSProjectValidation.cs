@@ -20,7 +20,8 @@ public static class IOSProjectValidation
     private static readonly Dictionary<string, string> RequiredPackages = new Dictionary<string, string> {
         { "com.unity.ugui", "1.0.0" }, { "com.unity.textmeshpro", "3.0.6" },
         { "com.unity.localization", "1.4.5" }, { "com.unity.addressables", "1.21.21" },
-        { "com.unity.scriptablebuildpipeline", "1.21.23" }, { "com.unity.nuget.newtonsoft-json", "3.0.2" }
+        { "com.unity.scriptablebuildpipeline", "1.21.23" }, { "com.unity.nuget.newtonsoft-json", "3.0.2" },
+        { "com.unity.burst", "1.6.6" }, { "com.unity.mathematics", "1.2.6" }
     };
     private static readonly Regex ScriptReference = new Regex(@"m_Script:\s*\{fileID:\s*(-?\d+),\s*guid:\s*([a-f0-9]{32}),\s*type:\s*3\}");
 
@@ -45,7 +46,7 @@ public static class IOSProjectValidation
         var report = new Report { unityVersion = Application.unityVersion,
             target = EditorUserBuildSettings.activeBuildTarget.ToString(), includesResources = includeResources };
         if (Application.unityVersion != "2021.3.45f2") errors.Add("Required Unity: 2021.3.45f2");
-        var packages = PackageInfo.GetAllRegisteredPackages();
+        var packages = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
         foreach (var expected in RequiredPackages)
         {
             var package = packages.FirstOrDefault(p => p.name == expected.Key);
@@ -120,7 +121,15 @@ public static class IOSProjectValidation
                     report.scenes++;
                 }
             }
-            finally { EditorSceneManager.RestoreSceneManagerSetup(setup); }
+            finally
+            {
+                // Batch mode can start without a loaded scene. RestoreSceneManagerSetup
+                // rejects that empty setup; create a clean empty scene in that case.
+                if (setup.Any(s => s.isLoaded) && setup.Any(s => s.isActive))
+                    EditorSceneManager.RestoreSceneManagerSetup(setup);
+                else
+                    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
         }
 
         if (includeResources)
@@ -129,6 +138,8 @@ public static class IOSProjectValidation
                 errors.Add("Legacy Windows Addressables content is still in StreamingAssets");
             if (UnityEditor.AddressableAssets.AddressableAssetSettingsDefaultObject.Settings == null)
                 errors.Add("Addressables settings have not been rebuilt");
+            try { IOSLocalizationRecovery.Validate(); }
+            catch (Exception error) { errors.Add("Localization: " + error.Message); }
         }
         report.errors = errors.Distinct().ToArray();
         IO.Directory.CreateDirectory("Logs");

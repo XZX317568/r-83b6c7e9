@@ -3,7 +3,7 @@
 ## 当前能做什么
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
-**还没有完成 Unity 导入、Windows 可玩验收、iOS 导出或 IPA 构建。** 最新状态见 `docs/HANDOFF.md`。
+**已完成真实 Unity 导入、C# 编译、结构校验和桌面本地化内容构建；尚未通过 Windows 可玩验收、iOS 导出或 IPA 构建。** 最新状态见 `docs/HANDOFF.md`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -12,23 +12,36 @@ $project = 'D:\Documents\深空当铺\ios-port'
 $unity = 'D:\Documents\深空当铺\work\Unity2021\Editor\Unity.exe'
 ```
 
-2026-11-03 实际启动被 Unity 许可阻断，日志为 `No valid Unity Editor license found`。
-先通过 Unity Hub 正常登录、激活合规许可，并将上述编辑器添加到 Hub。不要在聊天或脚本中填写密码；不要关闭 2FA。
+2026-11-03 用户完成 Hub 登录后，本机许可已支持真实导入和资源构建。
+不要在聊天或脚本中填写密码；不要关闭 2FA。本机许可成功不等于 CI 容器激活成功。
 
 ## 激活后的第一步：导入与结构验证
 
-首次导入由 Unity 下载固定包并生成 `Packages/packages-lock.json` 与缺失 `.meta`。
+首次导入已由 Unity 下载固定包并生成 `Packages/packages-lock.json` 与缺失 `.meta`。
 保留所有原有 `.meta`；不要手工伪造 package lock 或批量重建 GUID。
 
 ```powershell
-& $unity -batchmode -quit -nographics -projectPath $project `
-  -executeMethod IOSProjectValidation.ValidateStructure `
-  -logFile 'D:\Documents\深空当铺\work\unity-structure-validation.log'
+$log = 'D:\Documents\深空当铺\work\unity-structure-validation.log'
+$process = Start-Process -FilePath $unity -WindowStyle Hidden -PassThru -ArgumentList @(
+  '-batchmode', '-quit', '-nographics', '-projectPath', ('"' + $project + '"'),
+  '-executeMethod', 'IOSProjectValidation.ValidateStructure', '-logFile', ('"' + $log + '"'))
+$process.WaitForExit()
+$process.ExitCode
 ```
 
 导入/编译错误先修复；方法尚未执行不能记作验证通过。结构报告写入工程的
-`Logs/structure-validation.json`。当前已知 14 个本地化集合和一个 GridlySettings 资产有失效脚本 GUID；
-必须按真实数据和调用关系重建或隔离，不能删除场景组件换取通过。
+`Logs/structure-validation.json`。14 个损坏集合已通过官方 loose-table API 重建，
+空 GridlySettings 已证明无资产及代码引用后隔离。当前结构校验为 0 错误。
+PowerShell 启动 GUI 编辑器时要使用上面的等待方式，不能把启动器的返回码当成 Unity 构建结果。
+
+本地化已有 14 集合、154 语言表、11 Locale；179 对副本全文等价验证后归并，
+原 SharedData 标识、条目、Smart String 元数据均保留；中文 Dialogue 仍为 2,448 条。
+`IOSLocalizationRecovery.BuildAndValidateContent` 可校验结构并重新构建当前目标的本地化资源。
+`IOSLocalizationSmoke.Run` 是实际 packed-bundle PlayMode 检查，启动时不要加 `-quit`，完成后自动退出。
+该运行检查已通过：实际新 bundle 的 154 表 / 53,574 条记录与源数据一致，11 Locale 及中英文参数文本通过。
+为修复旧运行时 Burst DLL 引发的原生崩溃，额外固定 `com.unity.burst 1.6.6` 和
+`com.unity.mathematics 1.2.6`，只隔离明确被替代的七个 DLL/meta。不要升级到 1.8.18：
+旧插件使用的 ILPP 入口在该版会抛 `NotImplementedException`。详见交接记录的失败与修复证据。
 
 `IOSBuildSetup.ValidateProject` 是包含资源检查的构建门禁；当前会因尚未恢复的资源而失败。
 它检查包、场景顺序、脚本引用与 Missing Script、重复 GUID、占位 Shader、旧 Windows Addressables 等。

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "completeAssetsCompared": 179,
+  "tables": 154,
+  "sharedData": 14,
+  "locales": 11,
+  "comparison": "Complete original YAML, only exact SharedData object references normalized",
+  "sourceBackup": "D:\\Documents\\深空当铺\\work\\localization-backup-p2"
+}

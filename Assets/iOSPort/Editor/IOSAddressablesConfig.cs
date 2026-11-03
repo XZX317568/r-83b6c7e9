@@ -18,8 +18,8 @@ public static class IOSAddressablesConfig
         if (settings == null)
             throw new BuildFailedException("Addressables settings missing. Complete localization/group reconstruction first.");
         if (string.IsNullOrEmpty(settings.profileSettings.GetProfileName(settings.activeProfileId)) ||
-            string.IsNullOrEmpty(settings.profileSettings.GetVariableId(AddressableAssetSettings.kLocalBuildPath)) ||
-            string.IsNullOrEmpty(settings.profileSettings.GetVariableId(AddressableAssetSettings.kLocalLoadPath)))
+            !settings.profileSettings.GetVariableNames().Contains(AddressableAssetSettings.kLocalBuildPath) ||
+            !settings.profileSettings.GetVariableNames().Contains(AddressableAssetSettings.kLocalLoadPath))
             throw new BuildFailedException("Active Addressables profile or default path variables are missing.");
         settings.profileSettings.SetValue(settings.activeProfileId, AddressableAssetSettings.kLocalBuildPath, LocalBuildPathValue);
         settings.profileSettings.SetValue(settings.activeProfileId, AddressableAssetSettings.kLocalLoadPath, LocalLoadPathValue);

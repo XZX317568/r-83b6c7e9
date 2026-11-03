@@ -7,6 +7,8 @@ internal static class MigrationVerification
 {
     public static int Run(Config config)
     {
+        static bool PackageImportIgnored(string root, string path) => Path.GetRelativePath(root, path)
+            .Split(Path.DirectorySeparatorChar).Any(p => p.StartsWith('.') || p.EndsWith('~') || p == "Tests");
         var errors = new List<string>();
         var report = JsonDocument.Parse(File.ReadAllText(config.Report)).RootElement;
         if (!report.GetProperty("Applied").GetBoolean()) errors.Add("Migration report is not an applied run");
@@ -39,7 +41,7 @@ internal static class MigrationVerification
         foreach (var root in new[] { Path.Combine(config.Project, "Assets") }.Concat(config.Packages.Select(p => p.Path)))
             foreach (var meta in Directory.EnumerateFiles(root, "*.meta", SearchOption.AllDirectories))
             {
-                if (Path.GetRelativePath(root, meta).Split(Path.DirectorySeparatorChar).Any(p => p.EndsWith('~') || p == "Tests")) continue;
+                if (PackageImportIgnored(root, meta)) continue;
                 var guid = Regex.Match(File.ReadAllText(meta), @"(?m)^guid: ([a-f0-9]{32})").Groups[1].Value;
                 if (guid.Length == 0) continue;
                 if (!guidIndex.TryGetValue(guid, out var paths)) guidIndex[guid] = paths = new();
@@ -73,11 +75,14 @@ internal static class MigrationVerification
         {
             foreach (var path in Directory.EnumerateFiles(package.Path, "*.asmdef", SearchOption.AllDirectories))
             {
-                if (Path.GetRelativePath(package.Path, path).Split(Path.DirectorySeparatorChar).Any(p => p.EndsWith('~') || p == "Tests")) continue;
+                if (PackageImportIgnored(package.Path, path)) continue;
                 Register(JsonDocument.Parse(File.ReadAllText(path)).RootElement.GetProperty("name").GetString()!, path);
             }
             foreach (var path in Directory.EnumerateFiles(package.Path, "*.dll", SearchOption.AllDirectories))
             {
+                // Burst ships platform compiler binaries under .Runtime. Unity does
+                // not import hidden folders as managed plug-ins; they are not PE assemblies.
+                if (PackageImportIgnored(package.Path, path)) continue;
                 // Newtonsoft has target-specific duplicate binaries; report each separately only if Assets conflicts.
                 using var stream = File.OpenRead(path);
                 using var pe = new PEReader(stream);
@@ -89,7 +94,9 @@ internal static class MigrationVerification
         }
         var conflicts = assemblyOwners.Where(p => p.Value.Count > 1).Select(p => new { Assembly = p.Key, Paths = p.Value }).ToArray();
         foreach (var conflict in conflicts) errors.Add("Assembly identity conflict: " + conflict.Assembly);
-        var output = Path.Combine(Path.GetDirectoryName(config.Report)!, "p1-migration-verification.json");
+        var stem = Path.GetFileNameWithoutExtension(config.Report);
+        var output = Path.Combine(Path.GetDirectoryName(config.Report)!,
+            (stem.EndsWith("-script-migration") ? stem.Replace("-script-migration", "-migration-verification") : stem + "-verification") + ".json");
         File.WriteAllText(output, JsonSerializer.Serialize(new {
             VerifiedAssets = verifiedAssets, References = mappings.Length, Errors = errors,
             DuplicateGuids = duplicateGuids, AssemblyIdentityConflicts = conflicts,
