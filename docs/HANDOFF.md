@@ -195,3 +195,13 @@ $p.ExitCode
 PlayMode 入口不加 `-quit`，测试结束自动退出；其他同步验证入口加 `-quit`。不要重复执行已应用的 `Prepare-Localization.ps1 -Apply` 或脚本迁移 `--apply`。旧首批迁移报告是当时的有效证据，后续本地化已经搬迁/归并，不能再以旧路径重放并误报这些计划内变化。
 
 **未通过 / 未执行：** 字体/画面、游戏核心流程、存档回归、触屏、iOS/Metal/IL2CPP、工坊内容与开关、CI实跑、IPA、iPad真机。外部条件只阻塞对应后期环节，继续本地工作。
+
+## 2026-11-03 P2 自定义 Shader GPU 恢复
+
+- 已恢复五个自定义 Shader，保持原 shader 名、属性和 meta/GUID：像素刮擦累积、遮罩揭示、UGUI 灰度、顾客剪影混合和面板 GrabPass 模糊。
+- `IOSCustomShaderSmoke.Run` 在 Unity 2021.3.45f2 / Direct3D11 / RTX 5060 执行通过（退出0）。通过真实 `ScratchInput.DrawPixel` 检查四角、顶部起始坐标、累积保留、未刮区域、RevealAll/ResetScratch；实际材质验证灰度/透明度/裁剪/剪影；Camera.Render 验证真实 GrabPass 模糊而非手动贴图。
+- 发现生产绘制只提交一个半屏三角形；笔刷顶点阶段扩成覆盖整个 RT 的三角形，四个象限均有 GPU 读回证据。
+- 已人工查看 `docs/evidence/custom-shaders/contact-sheet.png`：局部刮开、灰度切换/裁剪、透明剪影和模糊均有对应可视变化。当前为隔离渲染测试，完整游戏视觉和 Metal 仍未执行。刮擦沟纹为依据属性重建，原版逐像素一致性未验证。
+- 证据：`docs/evidence/custom-shaders/report.json`、同目录 PNG；原日志 `work/unity-custom-shaders-r1.log`。
+- 准确命令：固定 Unity 带 `-batchmode -quit -force-d3d11 -projectPath <ios-port> -executeMethod IOSCustomShaderSmoke.Run -logFile <log>`。此 GPU 测试不可加 `-nographics`。
+- 下一步：剩余18个 EPOOutline 占位 Shader、字体图集以及实际游戏画面。P2未整体通过。

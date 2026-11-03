@@ -1,0 +1,26 @@
+{
+    "graphicsDevice": "Direct3D11: NVIDIA GeForce RTX 5060",
+    "checks": [
+        "Graphics device is available (not -nographics)",
+        "Emporium_ScratchBrushPixel imports and is supported",
+        "UI_ScratchReveal imports and is supported",
+        "UI_Grayscale imports and is supported",
+        "Sprites_SolidBlend imports and is supported",
+        "QFSW_Blur imports and is supported",
+        "Production brush reaches (12, 12) with top-left game coordinates",
+        "Production brush reaches (43, 12) with top-left game coordinates",
+        "Production brush reaches (12, 43) with top-left game coordinates",
+        "Production brush reaches (43, 43) with top-left game coordinates",
+        "New scratches preserve previous marks and do not expose untouched pixels",
+        "Scratch reveal uses mask instead of revealing the whole ticket",
+        "Production RevealAll clears the entire mask to white",
+        "Production ResetScratch clears the entire mask to black",
+        "Grayscale amount 0 preserves color and 1 produces luminance",
+        "Grayscale retains transparent pixels",
+        "UI rectangle clipping is respected",
+        "Client solid blend restores texture at 0 and the configured silhouette at 1",
+        "Client silhouette preserves sprite transparency",
+        "Actual camera GrabPass increases mixed edge pixels at nonzero blur radius"
+    ],
+    "error": ""
+}
