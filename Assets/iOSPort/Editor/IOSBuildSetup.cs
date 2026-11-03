@@ -63,6 +63,7 @@ public static class IOSBuildSetup
             RequireTarget(BuildTarget.iOS);
             ApplyPlayerSettings();
             ValidateProject();
+            IOSInputSmoke.Run();
             IOSAddressablesConfig.BuildContent();
             Build(IOSBuildOutputDir, BuildTarget.iOS);
             if (!IO.Directory.Exists(Path.Combine(IOSBuildOutputDir, "Unity-iPhone.xcodeproj")) ||

@@ -432,6 +432,99 @@ namespace ProbablyStolen.Port
                 TouchInputBridge.ResetState();
             }
         }
+        internal static IEnumerator Choices(string output)
+        {
+            OfflineSaveSmoke.RequireDomain();
+            yield return Toolbar("Back");
+            TutorialUIManager.Instance.CloseAllTutorial();
+            var store = PlayerStore.Instance;
+            var manager = DialogUIManager.Instance;
+            Require(manager.currentDialog == null, "Existing conversation must finish before choice fixture");
+            var oldClient = store.currentClientInstance;
+            var oldCash = store.playerCash;
+            int oldPromotionDay = store.appraisalPromotionDay;
+            int oldRank = store.appraiserLevel;
+            var report = new JArray();
+            var choiceItems = new List<GameItem>();
+            try
+            {
+                foreach (string language in new[] { "zh", "en" })
+                foreach (int width in new[] { 1440, 1728 })
+                {
+                    LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(language);
+                    Screen.SetResolution(width, 1080, false);
+                    yield return new WaitForSecondsRealtime(1);
+                    store.playerCash = 0;
+                    store.appraisalPromotionDay = -1;
+                    // Original promotion conversation and callbacks, not a replacement
+                    // button. Enter its choice line without advancing/saving this quest.
+                    var client = StoreClientListAppraisal.CreatePromotionOffer();
+                    store.currentClientInstance = StoreClientInstance.CreateClientInstance(client);
+                    var branch = client.mainDialogue;
+                    while (branch != null && branch.choices.Count == 0) branch = branch.nextDialogue;
+                    Require(branch != null && branch.choices.Count == 3, "Original promotion branch changed");
+                    choiceItems.AddRange(branch.choices.Select(c => c.Item1));
+                    Require(manager.StartDialogue(branch), "Production choice dialogue did not start");
+                    yield return Toolbar("Continue");
+                    float deadline = Time.realtimeSinceStartup + 10;
+                    while (!manager.dialogChoiceBubbles[1].gameObject.activeInHierarchy && Time.realtimeSinceStartup < deadline)
+                        yield return Frame();
+                    var disabled = manager.dialogChoiceBubbles[0];
+                    var enabled = manager.dialogChoiceBubbles[1];
+                    Require(disabled.gameObject.activeInHierarchy && enabled.gameObject.activeInHierarchy, "Choice bubbles did not appear through dialogue flow");
+                    Require(!disabled.IsInteractable() && !disabled.GetComponent<Button>().IsInteractable() && enabled.IsInteractable(), "Original insufficient-funds gate was lost");
+                    ScreenCapture.CaptureScreenshot(Path.Combine(output, "choices-" + language + "-" + width + ".png"));
+                    yield return Frame();
+                    for (int i = 0; i < 3; i++)
+                    {
+                        var bubble = manager.dialogChoiceBubbles[i];
+                        bubble.TMP.ForceMeshUpdate();
+                        Require(bubble.TMP.text == branch.choices[i].Item2.plainText && !bubble.TMP.isTextOverflowing,
+                            "Choice label missing or clipped index=" + i + " text=" + bubble.TMP.text +
+                            " expected=" + branch.choices[i].Item2.plainText + " overflow=" + bubble.TMP.isTextOverflowing +
+                            " rect=" + bubble.TMP.rectTransform.rect + " preferred=" + bubble.TMP.preferredHeight);
+                    }
+                    ScreenCapture.CaptureScreenshot(Path.Combine(output, "choices-" + language + "-" + width + ".png"));
+                    yield return Frame();
+                    // Continue may finish typing but must never pick the first choice.
+                    yield return Toolbar("Continue");
+                    Require(manager.currentDialog == branch && store.appraisalPromotionDay == -1, "Continue selected a choice implicitly");
+                    Vector2 point = Center(disabled.transform as RectTransform);
+                    var hits = new List<RaycastResult>();
+                    EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+                    Require(hits.Count > 0 && hits[0].gameObject.GetComponentInParent<DialogChoiceBubble>() == disabled, "Disabled choice was obscured, not tested");
+                    yield return Frame(C(point, TouchPhase.Began));
+                    yield return Frame(C(point, TouchPhase.Ended));
+                    yield return Frame();
+                    yield return Frame();
+                    Require(manager.currentDialog == branch && store.playerCash == 0 && store.appraiserLevel == oldRank && store.appraisalPromotionDay == -1,
+                        "Disabled choice executed a promotion or changed branch");
+                    yield return Tap(enabled.GetComponent<Button>());
+                    Require(manager.currentDialog == branch.choices[1].Item2 && store.appraisalPromotionDay == StoreStation.Instance.dayCounter + AppraisalRankHelper.PROMOTION_RETRY_DAYS,
+                        "Enabled choice did not execute original postpone callback");
+                    Require(manager.dialogChoiceBubbles.All(b => !b.gameObject.activeSelf), "Choice buttons stayed active after selection");
+                    Require(store.playerCash == 0 && store.appraiserLevel == oldRank, "Postpone changed cash or rank");
+                    report.Add(new JObject { ["locale"] = language, ["width"] = width, ["height"] = 1080,
+                        ["source"] = "StoreClientListAppraisal.CreatePromotionOffer", ["disabledIndex"] = 0,
+                        ["selectedIndex"] = 1, ["retryDay"] = store.appraisalPromotionDay,
+                        ["continueDoesNotSelect"] = true, ["singleUGUIClick"] = true });
+                    File.WriteAllText(Path.Combine(output, "touch-choices.json"), report.ToString());
+                    // Stop before the deferred follow-up leaves the customer. This is
+                    // an unsaved branch fixture, not a completed promotion quest.
+                    manager.EndConversation();
+                    manager.StopAllTrackedDialogueCoroutines();
+                    yield return Frame();
+                }
+            }
+            finally
+            {
+                manager.EndConversation(); manager.StopAllTrackedDialogueCoroutines();
+                store.currentClientInstance = oldClient; store.playerCash = oldCash;
+                store.appraisalPromotionDay = oldPromotionDay;
+                foreach (var item in choiceItems) item.Destroy();
+                TouchInputBridge.ResetState();
+            }
+        }
         internal static IEnumerator Hints(string output, bool touch)
         {
             OfflineSaveSmoke.RequireDomain();

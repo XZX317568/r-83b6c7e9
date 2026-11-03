@@ -165,19 +165,25 @@ Addressables 采用包的默认 `Local.BuildPath` / `Local.LoadPath` 模板，�
 目标为 **Ubuntu 22.04 + GameCI v4 导出 → macos-15-intel + Xcode 16.2 编译打包**。
 Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS runner 进行。
 
-当前 `.github/workflows/ios.yml` 仍是待替换的旧实现，**不要据此配置凭据或触发出包**。
-P5 必须替换为双 job、固定已核对的 action 提交、手动触发、失败即停，并实际运行验证。
-固定镜像标签 `unityci/editor:ubuntu-2021.3.45f2-ios-3` 的检查遭遇网络超时，尚未确认可拉取。
-不能通过换 Unity 版本掩盖镜像问题。
+`.github/workflows/ios.yml` 已改为三段：轻量预检 → Ubuntu Unity导出 → macOS Xcode编译。
+仅手动触发。`mode=preflight`只检查固定镜像和Secrets是否存在；`mode=build`才尝试激活/导出。
+两种模式均需`budget_confirmed=true`，先检查当前额度；不购买额度。
 
-首次远端操作前需要用户确认：
+私有仓库：https://github.com/XZX317568/probably-stolen-ios 。用户已授权推送和编译。
+固定Unity镜像：`unityci/editor:ubuntu-2021.3.45f2-ios-3`；本地Docker Hub连接超时，远端预检结果见HANDOFF。
+固定Xcode路径：`/Applications/Xcode_16.2.app/Contents/Developer`，runner为`macos-15-intel`。
 
-1. 私有仓库（拟用 `XZX317568/probably-stolen-ios`）和推送授权；不公开游戏资源。
-2. Actions 可用额度；不自动购买。
-3. 当前 GameCI/Linux 路线可用的许可证方式；凭据只进 GitHub Secrets，不提交 `.ulf`。
+凭据只在仓库Actions Secrets配置：`UNITY_LICENSE`、`UNITY_EMAIL`、`UNITY_PASSWORD`。
+固定GameCI v4会从许可文件提取序列号，再在容器中激活；本机Hub登录不等于云端已激活。
+不要在聊天中发送密码，不关闭2FA。如果此账户的许可不能用于该激活方式，保留失败日志后暂停云端环节，不买Pro或重复重跑。
 
-不保证配置三个 secret 就能完成激活。不得把本机许可、容器许可和 macOS 激活流程混为一谈。
-无成功运行记录时，状态只能是“workflow 已实现，出包未验证”。
+`BuildIOS`包含项目校验、编辑器内输入状态机检查和Addressables内容构建。导出tar保留执行权限。
+Mac从固定build settings确认目标app，不递归取第一个app；使用系统codesign逐个验证ad-hoc签名，不需要开发者账号。
+IPA只有Payload内的目标app，无provisioning profile。ad-hoc不是Apple开发者签名，也不等于已在目标iPad安装成功。
+IPA/Xcode中间产物保留1天，诊断3天；及时下载需要保留的包，避免长期占用免费存储。
+
+本地打包门禁测试：`python tools/ci/test_ios_artifact.py`。
+没有正式build成功记录时只能记“workflow已实现，出包未验证”；预检成功不是IPA成功。
 
 ## 安装与完成条件
 

@@ -1,203 +1,167 @@
-# LEGACY / UNVERIFIED: P5 must replace this macOS-only implementation with Ubuntu export + macOS Xcode.
-# Do not configure secrets or run this workflow using the obsolete activation assumptions.
-# Current status and requirements: docs/HANDOFF.md and docs/IOS-BUILD.md.
-
-name: iOS Unsigned Build
+name: iPad private build
 
 on:
-  workflow_dispatch:        # 手动触发（推荐：CI 出包是低频操作）
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preflight checks image and secret presence without activating Unity
+        type: choice
+        options: [preflight, build]
+        default: preflight
+      budget_confirmed:
+        description: Confirm available included Actions allowance (no paid overage)
+        type: boolean
+        default: false
 
-# 同一分支只保留一个 iOS 构建，避免 Unity 许可证并发冲突
+permissions:
+  contents: read
 concurrency:
-  group: ios-build-${{ github.ref }}
+  group: ipad-unity-license
   cancel-in-progress: false
-
 env:
-  UNITY_VERSION: '2021.3.45f2'
-  # 产物根目录（相对仓库根），与 iOSBuildSetup.IOSBuildOutputDir 保持一致
+  UNITY_IMAGE: unityci/editor:ubuntu-2021.3.45f2-ios-3
   XCODE_PROJECT_DIR: build/ios/UnityProject
-  APP_NAME: ProbablyStolen-unsigned
 
 jobs:
-  build-ios:
-    name: Unity → Xcode → unsigned ipa
-    runs-on: macos-14
-    timeout-minutes: 120
-
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    outputs:
+      license_ready: ${{ steps.license.outputs.ready }}
     steps:
-      # ---------------------------------------------------------------------
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-          # 场景/资源体积大（本工程约 500MB+），浅克隆即可
-          fetch-depth: 1
-
-      # ---------------------------------------------------------------------
-      # 命中缓存可显著缩短 Unity 导入时间（Library 目录）
-      - name: Cache Unity Library
-        uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-iOS-${{ env.UNITY_VERSION }}-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}
-          restore-keys: |
-            Library-iOS-${{ env.UNITY_VERSION }}-
-            Library-
-
-      # ---------------------------------------------------------------------
-      # 预检：确认 runner 上真的有 Unity 2021.3.45f2 + iOS module
-      # 没有就立刻失败，并打印安装方法（避免等 40 分钟才报 “Unity not found”）
-      - name: Preflight - require Unity editor with iOS module
+      - name: Require private repository and confirmed allowance
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+          BUDGET: ${{ inputs.budget_confirmed }}
         run: |
           set -euo pipefail
-          UNITY_BIN="/Applications/Unity/Hub/Editor/${UNITY_VERSION}/Unity.app/Contents/MacOS/Unity"
-          if [ ! -x "$UNITY_BIN" ]; then
-            echo "::error::Runner 上没有 Unity ${UNITY_VERSION}。"
-            echo "GitHub 托管 runner 不会预装 Unity，请二选一："
-            echo "  A) 改用自建 macOS runner，先执行："
-            echo "     Unity Hub → Installs → Install 2021.3.45f2 → 勾选 iOS Build Support"
-            echo "  B) 在本 workflow 前面加一个安装步骤（Unity Hub 无头安装，需要联网）："
-            echo "     brew install --cask unity-hub"
-            echo "     '/Applications/Unity Hub.app/Contents/MacOS/Unity Hub' -- --headless install \\"
-            echo "       --version ${UNITY_VERSION} --changeset <该版本的 changeset> --module ios"
-            echo "     changeset 可在 Unity 官方下载页 https://unity.com/releases/editor/archive 查到"
-            echo "详见 docs/IOS-BUILD.md 的 C 节。"
-            exit 1
+          test "$PRIVATE" = true
+          test "$BUDGET" = true
+      - name: Check fixed image manifest
+        run: |
+          set -euo pipefail
+          timeout 180 docker manifest inspect "$UNITY_IMAGE" > image-manifest.json
+          echo 'Fixed Unity iOS image manifest is accessible.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check secret presence without displaying values
+        id: license
+        env:
+          LICENSE: ${{ secrets.UNITY_LICENSE }}
+          EMAIL: ${{ secrets.UNITY_EMAIL }}
+          PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$LICENSE" && -n "$EMAIL" && -n "$PASSWORD" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+            echo 'Required secret names are configured. Activation remains unverified.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo 'Unity activation blocked: configure UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD in repository Secrets.' >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$MODE" = build ]]; then exit 1; fi
           fi
-          echo "找到 Unity：$UNITY_BIN"
-          # 确认 iOS 模块在位
-          if [ ! -d "/Applications/Unity/Hub/Editor/${UNITY_VERSION}/PlaybackEngines/iOSSupport" ]; then
-            echo "::error::Unity ${UNITY_VERSION} 缺少 iOS Build Support 模块。"
-            exit 1
-          fi
-          echo "iOS Build Support 模块已就绪"
-          xcodebuild -version
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: image-manifest-${{ github.run_number }}
+          path: image-manifest.json
+          if-no-files-found: error
+          retention-days: 1
 
-      # ---------------------------------------------------------------------
-      # Unity 导出 Xcode 工程
-      # buildMethod 指向我们自己的构建脚本：它会先 Apply 全部 PlayerSettings
-      # （bundle id / 横屏 / Metal / IL2CPP / ARM64 / iOS 12.0 …）再 BuildPipeline。
-      # 注意：GameCI v4 通过环境变量读取许可证，无需在 with: 里重复声明。
-      - name: Unity build (iOS Xcode project)
-        uses: game-ci/unity-builder@v4
+  unity:
+    needs: preflight
+    if: inputs.mode == 'build' && needs.preflight.outputs.license_ready == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Prepare diagnostics directory
+        run: mkdir -p Logs
+      - name: Export with fixed Unity and iOS target from startup
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4 inspected source
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          unityVersion: ${{ env.UNITY_VERSION }}
-          targetPlatform: iOS          # 导出 Xcode 工程，不做真机签名
+          unityVersion: 2021.3.45f2
+          customImage: unityci/editor:ubuntu-2021.3.45f2-ios-3
+          targetPlatform: iOS
           buildMethod: IOSBuildSetup.BuildIOS
-          allowDirtyBuild: true       # 允许工作区不干净（缓存还原后常见）
-          # 不要加 customImage：macOS runner 走本地 Unity，不加 Docker 镜像
-
-      # ---------------------------------------------------------------------
-      # 校验 Unity 真的产出了 xcodeproj
-      - name: Verify Xcode project exists
+          versioning: None
+          allowDirtyBuild: true
+          customParameters: -logFile /github/workspace/Logs/unity-export.log
+      - name: Verify and archive Xcode export with executable permissions
         run: |
           set -euo pipefail
-          test -d "${XCODE_PROJECT_DIR}/Unity-iPhone.xcodeproj" || {
-            echo "::error::没有找到 ${XCODE_PROJECT_DIR}/Unity-iPhone.xcodeproj，Unity 导出失败"
-            ls -la build/ios || true
-            exit 1
-          }
-          echo "Xcode 工程就位：${XCODE_PROJECT_DIR}/Unity-iPhone.xcodeproj"
-
-      # ---------------------------------------------------------------------
-      # 编译：不签名、不要求 provisioning profile
-      - name: xcodebuild (unsigned)
-        run: |
-          set -euo pipefail
-          cd "${XCODE_PROJECT_DIR}"
-          xcodebuild \
-            -project Unity-iPhone.xcodeproj \
-            -scheme Unity-iPhone \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath ./build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            EXPANDED_CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM="" \
-            PROVISIONING_PROFILE_SPECIFIER="" \
-            ONLY_ACTIVE_ARCH=NO \
-            build
-
-      # ---------------------------------------------------------------------
-      # 找到编译出来的 .app（xcodebuild 的 -derivedDataPath 路径可能随版本变化，兜底全局搜）
-      - name: Locate built .app
-        id: find_app
-        run: |
-          set -euo pipefail
-          APP_PATH="$(find "${XCODE_PROJECT_DIR}/build" -type d -name '*.app' -maxdepth 6 | head -n 1)"
-          if [ -z "$APP_PATH" ]; then
-            echo "::error::xcodebuild 结束但没找到 .app 产物"
-            find "${XCODE_PROJECT_DIR}" -maxdepth 4 -name '*.app' -print || true
-            exit 1
-          fi
-          echo "APP_PATH=$APP_PATH" >> "$GITHUB_OUTPUT"
-          echo "找到 app：$APP_PATH"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist" || true
-
-      # ---------------------------------------------------------------------
-      # ldid：给主可执行文件打伪签名
-      # - 越狱 + AppSync Unified：其实可以完全不签名，但打了更稳
-      # - TrollStore：**必须**有可用签名（ldid 伪签名即可，不能是空签名）
-      - name: Pseudo-sign with ldid
-        run: |
-          set -euo pipefail
-          brew install ldid
-          APP_PATH="${{ steps.find_app.outputs.APP_PATH }}"
-          EXEC_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")"
-          echo "主可执行文件：$EXEC_NAME"
-          ldid -S "$APP_PATH/$EXEC_NAME"
-          # 顺带把 .app 里其它 Mach-O（Framework/插件）也签一遍，TrollStore 更稳
-          find "$APP_PATH" -type f -perm +111 -not -path '*/_CodeSignature/*' | while read -r f; do
-            if file "$f" | grep -q 'Mach-O'; then
-              ldid -S "$f" || true
-            fi
-          done
-          echo "ldid 完成"
-          ldid -e "$APP_PATH/$EXEC_NAME" | head -n 3 || true
-
-      # ---------------------------------------------------------------------
-      # 打包 ipa（必须是 Payload/xxx.app 结构）
-      - name: Package unsigned ipa
-        run: |
-          set -euo pipefail
-          APP_PATH="${{ steps.find_app.outputs.APP_PATH }}"
-          APP_DIR_NAME="$(basename "$APP_PATH")"
-          rm -rf Payload "${APP_NAME}.ipa"
-          mkdir -p Payload
-          cp -R "$APP_PATH" "Payload/$APP_DIR_NAME"
-          # 去掉可能残留的签名描述文件，避免安装器混淆
-          rm -rf "Payload/$APP_DIR_NAME/_CodeSignature" "Payload/$APP_DIR_NAME/embedded.mobileprovision" || true
-          # 用 zip 而不是 ditto，保证结构正确且体积可接受
-          zip -qry "${APP_NAME}.ipa" Payload
-          ls -lh "${APP_NAME}.ipa"
-          unzip -l "${APP_NAME}.ipa" | head -n 20
-          echo "IPA_SHA256=$(shasum -a 256 "${APP_NAME}.ipa" | awk '{print $1}')" >> "$GITHUB_ENV"
-
-      # ---------------------------------------------------------------------
-      - name: Upload ipa artifact
-        uses: actions/upload-artifact@v4
+          python3 tools/ci/ios_artifact.py export "$XCODE_PROJECT_DIR"
+          tar -czf xcode-project.tar.gz -C "$XCODE_PROJECT_DIR" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ${APP_NAME}-${{ github.run_number }}
-          path: ${{ env.APP_NAME }}.ipa
+          name: xcode-project-${{ github.run_number }}
+          path: xcode-project.tar.gz
+          compression-level: 0
           if-no-files-found: error
-          retention-days: 30
-
-      # 失败时把 Unity / xcodebuild 日志一起传上去，方便排查
-      - name: Upload logs on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
+          retention-days: 1
+      - name: Prepare safe diagnostics
+        if: always()
+        run: python3 tools/ci/ios_artifact.py logs Logs ci-logs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
-          name: ios-build-logs-${{ github.run_number }}
+          name: unity-diagnostics-${{ github.run_number }}
+          path: ci-logs
+          if-no-files-found: warn
+          retention-days: 3
+
+  xcode:
+    needs: unity
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: xcode-project-${{ github.run_number }}
+          path: incoming
+      - name: Extract and verify exact toolchain
+        run: |
+          set -euo pipefail
+          test -d "$DEVELOPER_DIR"
+          xcodebuild -version | tee xcode-version.txt
+          grep -qx 'Xcode 16.2' xcode-version.txt
+          mkdir -p "$XCODE_PROJECT_DIR"
+          tar -xzf incoming/xcode-project.tar.gz -C "$XCODE_PROJECT_DIR"
+          python3 tools/ci/ios_artifact.py export "$XCODE_PROJECT_DIR"
+      - name: Compile device ARM64 Release without Apple developer signing
+        run: bash tools/ci/build-xcode.sh
+      - name: Validate, ad-hoc sign and package
+        run: python3 tools/ci/ios_artifact.py package build/ios-products build/ProbablyStolen-unsigned.ipa
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ProbablyStolen-unsigned-${{ github.run_number }}
           path: |
-            build/ios/UnityProject/*.log
-            build/ios/UnityProject/Unity-iPhone/**/*.log
-            ~/Library/Logs/Unity/*.log
-          if-no-files-found: ignore
-          retention-days: 7
+            build/ProbablyStolen-unsigned.ipa
+            build/ipa-validation.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Describe installation boundary
+        run: |
+          echo 'IPA has ad-hoc signatures, no Apple developer signature or provisioning profile. For existing supported TrollStore / jailbreak installation environments; device acceptance is pending.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: xcode-diagnostics-${{ github.run_number }}
+          path: |
+            xcode-version.txt
+            build/xcodebuild.log
+            build/build-settings.json
+            build/ios-build.xcresult
+            build/ipa-validation.json
+          if-no-files-found: warn
+          retention-days: 3

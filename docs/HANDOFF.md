@@ -25,7 +25,7 @@
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本取消/完成、真实列表/库存及平板双指已确认（Windows注入触点） | 对话选择分支、剩余动作入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 未执行 | Actions 成功运行链接、IPA 检查 |
+| P5 CI / IPA | 双job及预检已实现，正式出包未验证 | Actions 成功运行链接、IPA 检查 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
 ## 外部条件（相互独立）
@@ -34,8 +34,8 @@
 | --- | --- | --- |
 | 本地 Unity 许可 | 已确认：登录后实际完成导入、编译和 Addressables 构建 | 无需再次登录；不代表 CI 容器许可已可用 |
 | GameCI iOS 镜像 | Docker Hub 连接超时；标签未核实 | 网络恢复后检查 `unityci/editor:ubuntu-2021.3.45f2-ios-3`，不得擅自换版本 |
-| 私有 GitHub 仓库、推送授权 | 待用户确认 | 拟用 `XZX317568/probably-stolen-ios`；未创建、未推送 |
-| Actions 额度 | 待用户确认 | 首次云端运行前确认；不购买额度 |
+| 私有 GitHub 仓库、推送授权 | 已授权且创建 | `XZX317568/probably-stolen-ios`；推送/运行见最新记录 |
+| Actions 额度 | 已查询本月用量，无构建分钟条目 | 首次限额运行；不购买额度 |
 | iPad 型号 / iPadOS / 安装工具 | 待用户提供 | 只用现有 TrollStore 或越狱/AppSync，不修改系统 |
 
 ## 构建路线与边界
@@ -477,3 +477,14 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 复现命令：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -ControlHints -EvidenceDirectory '<新绝对路径>'`；普通模式改用`-BusinessDay`。
 - 工坊实际AppID为4348910（ModWorkshop/SteamManager）。官方热门浏览URL：`https://steamcommunity.com/workshop/browse/?appid=4348910&browsesort=trend&section=readytouseitems&days=90&actualsort=trend&p=1`。现有Playwright访问22.7秒后ERR_CONNECTION_TIMED_OUT；agent-browser CLI不在PATH。未取得排名证据、未选定/下载模组，不创建空开关冒充完成。此网络问题只阻塞选品。
 - 下一步：P4真实对话分支（含禁用项）、剩余动作与高dpi；云端仍待私有仓库推送授权/额度，目标iPad信息仍待提供。本机登录无需再次处理。
+
+## 2026-11-04 用户授权私有推送和云端编译 / P5接线
+
+- 用户明确回复“授权你推送编译”，随后要求代操作。已创建私有仓库`https://github.com/XZX317568/probably-stolen-ios`，origin绑定该仓库，权限admin/push已确认；尚未把“已创建”算成“已推送”。本地分支master，首次推送保持该分支。
+- 账户GitHub Free；2026年11月billing usage API目前只列Actions storage（净费用0），没有Linux/Windows/macOS构建分钟条目。正式workflow限制Ubuntu90分钟、macOS60分钟；artifact短期保留1天（诊断3天），不购买额度，不开启缓存扩充存储。
+- 本地Docker manifest检查仍因registry-1.docker.io超时失败，不能据此判定标签不存在。新增独立preflight模式，可在GitHub Ubuntu检查固定镜像而不激活Unity/启动macOS。模式默认preflight，正式build必须明确选择并确认额度。
+- 已用GitHub API核对固定action提交：GameCI v4 4423ee75828dff56037d1d1cfdac6b68e3a6ba00、checkout 11d5960a326750d5838078e36cf38b85af677262、upload ea165f8d65b6e75b540449e92b4886f43607fa02、download d3f86a106a0bac45b974a628896c90dbdf5c8093。官方macos-15镜像清单仍含Xcode16.2。
+- GameCI真实许可链：build-parameters.ts从UNITY_LICENSE的DeveloperData解出序列号并遮蔽；Ubuntu activate.sh仍需邮箱/密码+序列号激活。不能只读activate.sh就误判UNITY_LICENSE无效，也不能把本机Hub会话当容器许可。新仓库Secrets列表为空，尚无云端激活证据；没有读取本机密码/许可内容。用户须经安全交互提供凭据，不在聊天提交。
+- 替换旧macOS-only workflow：Ubuntu启动即iOS→BuildIOS项目校验/输入状态机/Addressables/导出→验证Data/Raw/aa与tar→macOS16.2设备ARM64 Release→固定build settings定位app→校验iPad/横屏/iOS12/Bundle ID/资源→逐Mach-O和framework/app ad-hoc签名并验证→Payload IPA。没有使用ldid、没有Apple开发者签名，设备安装仍待验收。
+- `tools/ci/test_ios_artifact.py`5项通过（真实打包检查函数的配置/路径/旧bundle/IPA结构/日志过滤），actionlint1.7.12通过。Python测试不替代Mac签名或iOS编译。完整Unity日志不直接上传，CI导出诊断逐行过滤许可/身份/凭据类信息。
+- P4新对话测试touch-choices-r1实际未通过：Unity构建成功、Player PID16996 exit1，提示“Choice label missing or clipped”；原鉴定师晋级分支还记录了`$`物品标识缺失。尚未确认裁剪根因。已将截图移到断言前并增加索引/文字/尺寸诊断，后续修复不放宽断言。测试走原CreatePromotionOffer的三项分支，计划核验资金不足禁用与“以后再说”真实回调；不保存fixture，不能宣称该项通过。

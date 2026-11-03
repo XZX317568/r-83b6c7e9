@@ -10,7 +10,8 @@ param(
     [switch]$TouchPanels,
     [switch]$TouchText,
     [switch]$TouchGrid,
-    [switch]$ControlHints
+    [switch]$ControlHints,
+    [switch]$TouchChoices
 )
 $ErrorActionPreference = 'Stop'
 $Project = (Resolve-Path -LiteralPath $Project).Path
@@ -77,6 +78,10 @@ if ($ControlHints) {
     if (!$ResumeLoad -or !($TouchBusinessDay -or $BusinessDay) -or $TouchPanels -or $TouchText -or $TouchGrid) { throw 'ControlHints requires ResumeLoad and one BusinessDay mode, without other UI fixtures.' }
     $mode = if ($TouchBusinessDay) { @('-port-smoke-touch-day','-port-touch-preview') } else { @('-port-smoke-day') }
     $stages = @(@{ name='control-hints'; args=@('-port-smoke-load','-port-smoke-control-hints') + $mode; expected='control-hints-verified' })
+}
+if ($TouchChoices) {
+    if (!$ResumeLoad -or !$TouchBusinessDay -or $TouchPanels -or $TouchText -or $TouchGrid -or $ControlHints) { throw 'TouchChoices requires TouchBusinessDay and ResumeLoad, without other UI fixtures.' }
+    $stages = @(@{ name='touch-choices'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-smoke-touch-choices','-port-touch-preview'); expected='touch-choices-verified' })
 }
 foreach ($stage in $stages) {
     $dest = (New-Item -ItemType Directory -Path (Join-Path $evidence $stage.name)).FullName

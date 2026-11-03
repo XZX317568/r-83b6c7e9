@@ -225,6 +225,12 @@ namespace ProbablyStolen.Port
             yield return new WaitForSecondsRealtime(2);
             stage = touchDay ? "touch-day-restart-verified" : businessDay ? "business-day-restart-verified" : history ? "history-restart-verified" : "latest-restart-verified";
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-text")) stage = "touch-text-verified";
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-touch-choices"))
+            {
+                stage = "touch-choices";
+                yield return OfflineTouchSmoke.Choices(output);
+                stage = "touch-choices-verified";
+            }
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-control-hints"))
             {
                 stage = "control-hints";

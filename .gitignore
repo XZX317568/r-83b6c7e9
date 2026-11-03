@@ -20,6 +20,10 @@
 *.p12
 *.mobileprovision
 .DS_Store
+__pycache__/
+/ci-logs/
+/incoming/
+/xcode-project.tar.gz
 /tools/**/bin/
 /tools/**/obj/
 /Assets/AddressableAssetsData/*/*.bin*
