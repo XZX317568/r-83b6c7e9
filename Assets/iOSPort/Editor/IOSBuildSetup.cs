@@ -78,6 +78,15 @@ public static class IOSBuildSetup
     {
         string previousVersion = PlayerSettings.bundleVersion, previousBuild = PlayerSettings.iOS.buildNumber;
         string run = Environment.GetEnvironmentVariable("GITHUB_RUN_NUMBER");
+        // GameCI's fixed container environment does not forward GITHUB_RUN_NUMBER.
+        // Its supported customParameters input passes this explicit CLI argument.
+        var args = Environment.GetCommandLineArgs();
+        int index = Array.IndexOf(args, "-portBuildNumber");
+        if (index >= 0)
+        {
+            if (index + 1 >= args.Length) throw new BuildFailedException("Missing -portBuildNumber value");
+            run = args[index + 1];
+        }
         if (string.IsNullOrEmpty(run)) run = "1";
         if (!uint.TryParse(run, out var number) || number == 0)
             throw new BuildFailedException("GITHUB_RUN_NUMBER must be a positive integer for the iOS build number");
@@ -109,9 +118,10 @@ public static class IOSBuildSetup
     // without requiring the iOS module on this Windows editor.
     public static void TestIOSPackageVersion()
     {
-        string version = PlayerSettings.bundleVersion, build = PlayerSettings.iOS.buildNumber;
+        string version = PlayerSettings.bundleVersion, build = PlayerSettings.iOS.buildNumber, appliedBuild = null;
         WithIOSPackageVersion(() => {
             if (PlayerSettings.bundleVersion != IOSBundleVersion) throw new Exception("iOS package version was not applied");
+            appliedBuild = PlayerSettings.iOS.buildNumber;
         });
         var sentinel = new InvalidOperationException("version-scope-test");
         try { WithIOSPackageVersion(() => { throw sentinel; }); }
@@ -119,7 +129,7 @@ public static class IOSBuildSetup
         if (PlayerSettings.bundleVersion != version || PlayerSettings.iOS.buildNumber != build)
             throw new Exception("Original version settings were not restored");
         IO.Directory.CreateDirectory("Logs");
-        File.WriteAllText("Logs/ios-package-version-smoke.json", "{\"passed\":true,\"packageVersion\":\"" + IOSBundleVersion + "\",\"restoredAfterSuccessAndFailure\":true}");
+        File.WriteAllText("Logs/ios-package-version-smoke.json", "{\"passed\":true,\"packageVersion\":\"" + IOSBundleVersion + "\",\"buildNumber\":\"" + appliedBuild + "\",\"restoredAfterSuccessAndFailure\":true}");
         Debug.Log("[iOSPort] Package version scope passed (not Xcode export acceptance)");
     }
 
