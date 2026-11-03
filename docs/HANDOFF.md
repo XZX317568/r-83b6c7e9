@@ -2,7 +2,7 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。当前推进 P4：Windows真实Player的触点营业日、保存冷重启、平板手势、列表/库存滚动和文本编辑已取得证据；iOS编译与真机尚未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动和文本编辑已取得证据，对话选择分支仍未通过。P5 云端预检已成功，首次正式构建41725073375在镜像解压时磁盘不足，尚未启动Unity；正在修复临时runner磁盘准备，尚无成功IPA。真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
 新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
@@ -20,12 +20,12 @@
 
 | 阶段 | 状态 | 通过所需证据 |
 | --- | --- | --- |
-| P0 可恢复基线 | 基线及本机许可已确认；云端条件未齐 | 镜像可取得，仓库/额度确认 |
+| P0 可恢复基线 | 本地基线、本机许可、私有推送、镜像manifest及首次额度检查已确认 | 容器实际激活随P5验证 |
 | P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本取消/完成、真实列表/库存及平板双指已确认（Windows注入触点） | 对话选择分支、剩余动作入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 双job及预检已实现，正式出包未验证 | Actions 成功运行链接、IPA 检查 |
+| P5 CI / IPA | 预检41724888383成功，首个build在镜像解压时磁盘不足，修复后再运行 | Unity激活/导出、Xcode与IPA检查实际成功 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
 ## 外部条件（相互独立）
@@ -33,8 +33,9 @@
 | 条件 | 状态 | 恢复条件 / 负责人 |
 | --- | --- | --- |
 | 本地 Unity 许可 | 已确认：登录后实际完成导入、编译和 Addressables 构建 | 无需再次登录；不代表 CI 容器许可已可用 |
-| GameCI iOS 镜像 | Docker Hub 连接超时；标签未核实 | 网络恢复后检查 `unityci/editor:ubuntu-2021.3.45f2-ios-3`，不得擅自换版本 |
-| 私有 GitHub 仓库、推送授权 | 已授权且创建 | `XZX317568/probably-stolen-ios`；推送/运行见最新记录 |
+| GameCI iOS 镜像 | 已确认：GitHub Ubuntu成功取得固定标签manifest | `unityci/editor:ubuntu-2021.3.45f2-ios-3`；完整镜像拉取随正式构建验证 |
+| 私有 GitHub 仓库、推送授权 | 已授权，c3f5ebb已推送，workflow已登记 | `XZX317568/probably-stolen-ios`，禁止公开资源 |
+| CI 凭据 | 三项Secrets已配置，预检非空检查通过 | 激活成功仍需Unity job的实际结果；不在聊天索取密码 |
 | Actions 额度 | 已查询本月用量，无构建分钟条目 | 首次限额运行；不购买额度 |
 | iPad 型号 / iPadOS / 安装工具 | 待用户提供 | 只用现有 TrollStore 或越狱/AppSync，不修改系统 |
 
@@ -494,3 +495,15 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - `db3a9e6`已成功推送origin/master（仓库保持PRIVATE，默认分支master）。首次请求workflow_dispatch收到404，Actions workflows列表暂时为空；远端contents API已确认`.github/workflows/ios.yml`存在，Actions enabled=true、allowed_actions=all，仓库未归档/未禁用。尚未取得预检run，不能报告云端运行成功；后续检查GitHub对首次大体积推送的工作流登记状态。
 - GameCI官方`docs/03-github/02-activation.mdx`要求Hub许可证页Add→Get a free personal license生成ULF，即使已登录/已有许可也可能尚未生成。仅检查文件存在性：`C:/ProgramData/Unity/Unity_lic.ulf`与用户Roaming路径均不存在；没有读取凭据内容。用户已要求代操作，但Computer Use native pipe连续恢复尝试仍不可用，不能代点Hub。已请用户只完成Hub免费个人许可添加；没有该选项时发页面截图。不要求用户学GitHub，不在聊天索取密码。
 - 触屏对话r2：构建exit0，运行仍未通过。新增诊断定位原选项0的TMP rect.height=0，preferredHeight=11.59，text与预期一致但isTextOverflowing=true。实际截图里选项文字可见，因此此前泛称“裁剪”尚未证实；应检查原DialogBubbleWidth/布局容器的零高、可点击范围与44逻辑点要求，不能直接取消门禁。r2截图已查看，位于touch-choices-r2/touch-choices/choices-zh-1440.png。没有改原晋级数据/保存fixture。当前Windows包为r2；仅增加失败诊断，生产UI仍未修此问题。
+
+## 2026-11-04 免费个人许可配置、云端预检成功与首次正式构建
+
+- 用户回复“获取了”后，仅检查标准路径确认`C:/ProgramData/Unity/Unity_lic.ulf`存在；用官方`gh secret set UNITY_LICENSE`的文件标准输入直接上传，不把内容打印、解析或提交。用户在独立交互窗口通过CLI隐藏输入配置UNITY_EMAIL与UNITY_PASSWORD；三项名称均已在仓库Secrets列表确认。
+- 辅助交互脚本在`../work/Configure-UnitySecrets.ps1`，没有凭据值，不属于Unity工程。窗口PID21460为用户交互窗口，完成后可自行关闭。
+- 前一轮push会话51258已收终态：连接超时，123a3e9当时没有推送成功；本轮默认节点连接仍失败。实际DNS为20.205.243.166；官方meta声明的140.82.112.0/20内节点140.82.112.3经TLS验证可达。使用单次命令`git -c http.version=HTTP/1.1 -c http.curloptResolve=github.com:443:140.82.112.3 push origin master`成功推送123a3e9及c3f5ebb，没有改系统DNS/代理或Git全局配置。GitHub状态页同时报告Git Operations事故，不能把所有服务端登记延迟归因于本地DNS。
+- c3f5ebb为workflow添加按mode/branch区分的run-name，actionlint通过。该次推送后工作流已登记为active，ID406245069；此前404问题已解除，无需重建仓库或公开资源。
+- **已确认：**预检41724888383成功：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41724888383>。Ubuntu22.04取得固定Unity iOS镜像manifest，私有仓库/额度确认/三项Secret非空检查均成功，Unity与Xcode按设计跳过。证据`docs/evidence/ci-preflight-r1/run.json`与`image-manifest.json`。
+- 首次正式build41725073375基于c3f5ebb启动：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41725073375>。仅手动运行一次，失败先分类，不自动重复触发。初始状态为预检通过、Unity job checkout中；下一条检查命令：`gh run view 41725073375 --repo XZX317568/probably-stolen-ios --json status,conclusion,jobs`。容器激活、IL2CPP、Metal、Xcode、IPA均不能以预检成功代替。
+- P4对话布局继续定位但尚未修改：场景中3个普通对话选项根高20、上下padding各10，子TMP可分配高度因此为0；ContentSizeFitter仅水平PreferredSize、垂直Unconstrained。三个根localScale=2，y为-658/-698/-738，不能仅增加高度而不检查相邻选项重叠。电话对话也有同型组件。AdvancedContentSizeFitter不在这条选项布局链，不应为本问题全局修改它。原`$`选择数据告警仍需单独追溯，不新增假物品消警。
+- **未通过：**正式build41725073375最终在Unity job退出125，明确错误为`docker: failed to register layer: write /opt/unity/Editor/libRL.so: no space left on device`。checkout成功，镜像各层下载完成，但解压失败；不是许可证、C#或IL2CPP错误。Unity未启动、无Unity导出日志，Xcode job skipped，未产生IPA。证据`docs/evidence/ci-build-r1/run.json`、`failed-sanitized.log`；诊断artifact只有README。不会原样重跑。
+- 修复：仅在GitHub-hosted Linux runner验证环境后，移除明确不用的预装Android/.NET/Swift/Haskell/CodeQL SDK目录；保留Docker、系统Python/Node和checkout。记录清理前后磁盘、要求拉取前至少35GiB，将固定镜像完整pull独立为15分钟超时步骤，记录镜像展开大小和pull后磁盘。镜像/Unity版本不变，用户本机不执行清理。

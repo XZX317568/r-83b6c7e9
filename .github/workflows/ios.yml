@@ -78,6 +78,34 @@ jobs:
           persist-credentials: false
       - name: Prepare diagnostics directory
         run: mkdir -p Logs
+      - name: Reclaim unused hosted SDKs for the Unity iOS image
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          df -h / /var/lib/docker | tee Logs/disk-before.txt
+          # Only stock SDKs on this disposable Ubuntu runner. Unity contains its
+          # own toolchain; keep Docker, system Python, Node and the checkout.
+          for sdk in /usr/local/lib/android /usr/share/dotnet /usr/share/swift /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if [[ -d "$sdk" ]]; then
+              sudo du -sh "$sdk" | tee -a Logs/removed-hosted-sdks.txt
+              sudo rm -rf -- "$sdk"
+            fi
+          done
+          df -h / /var/lib/docker | tee Logs/disk-after-cleanup.txt
+          available=$(df --output=avail -B1 /var/lib/docker | tail -1)
+          if (( available < 35 * 1024 * 1024 * 1024 )); then
+            echo 'Insufficient disk: require 35 GiB before pulling Unity.' >&2
+            exit 1
+          fi
+      - name: Pull fixed Unity iOS image before activation
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          docker pull "$UNITY_IMAGE"
+          docker image inspect --format 'Expanded image bytes: {{.Size}}' "$UNITY_IMAGE" | tee Logs/unity-image-size.txt
+          df -h / /var/lib/docker | tee Logs/disk-after-pull.txt
       - name: Export with fixed Unity and iOS target from startup
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4 inspected source
         env:

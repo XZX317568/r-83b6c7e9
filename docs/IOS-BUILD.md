@@ -3,7 +3,7 @@
 ## 当前能做什么
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
-**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的菜单→新游戏场景。完整营业日、触屏、iOS 导出和 IPA 尚未通过。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
+**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的完整触点营业日和存档冷重启。对话选择分支仍未通过，iPad硬件触屏未验；云端预检已通过，首次正式构建在镜像解压时磁盘不足，尚无成功IPA。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -76,7 +76,7 @@ $process.ExitCode
 
 2026-11-04 已用固定 Unity 实际生成并运行 Windows x64 / Mono 自测包。
 此入口单次定义 `PORT_OFFLINE_DESKTOP`，与 iOS 使用同一离线平台策略：禁用 Steam、Analytics、外部 DLL Mod/Harmony、HotReload及桌面外链，不改变普通桌面/Editor的行为。
-真实菜单、中英文切换、新游戏配置按钮及InventoryScene初始化已运行。**这不等于完整营业日或触屏可玩。**
+真实菜单、中英文切换、新游戏配置按钮及InventoryScene初始化已运行；后续独立Player已通过完整触点营业日及保存冷重启。各项复现入口见下文；这不替代iPad真机验收。
 
 ```powershell
 $log = 'D:\Documents\深空当铺\work\unity-windows-smoke-next.log'
@@ -160,7 +160,7 @@ Unity -batchmode -quit -nographics -projectPath <工程> -buildTarget iOS
 Addressables 采用包的默认 `Local.BuildPath` / `Local.LoadPath` 模板，构建失败中止。
 必须先恢复本地化集合、Addressables 分组与本地内容；把表放入 Resources 并不能自动完成运行时本地化配置。
 
-## 云端路线：尚未接通
+## 云端路线：预检通过，正式出包待验
 
 目标为 **Ubuntu 22.04 + GameCI v4 导出 → macos-15-intel + Xcode 16.2 编译打包**。
 Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS runner 进行。
@@ -170,12 +170,18 @@ Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS r
 两种模式均需`budget_confirmed=true`，先检查当前额度；不购买额度。
 
 私有仓库：https://github.com/XZX317568/probably-stolen-ios 。用户已授权推送和编译。
-固定Unity镜像：`unityci/editor:ubuntu-2021.3.45f2-ios-3`；本地Docker Hub连接超时，远端预检结果见HANDOFF。
+固定Unity镜像：`unityci/editor:ubuntu-2021.3.45f2-ios-3`；GitHub Ubuntu已成功读取其manifest，本地连接超时不代表标签不存在。
 固定Xcode路径：`/Applications/Xcode_16.2.app/Contents/Developer`，runner为`macos-15-intel`。
 
 凭据只在仓库Actions Secrets配置：`UNITY_LICENSE`、`UNITY_EMAIL`、`UNITY_PASSWORD`。
 固定GameCI v4会从许可文件提取序列号，再在容器中激活；本机Hub登录不等于云端已激活。
 不要在聊天中发送密码，不关闭2FA。如果此账户的许可不能用于该激活方式，保留失败日志后暂停云端环节，不买Pro或重复重跑。
+
+2026-11-04 已通过GitHub CLI将本机ULF从标准输入加密上传，邮箱/密码由用户在CLI隐藏输入中配置，三项Secrets非空检查通过。
+预检成功记录：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41724888383>。
+首次正式构建：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41725073375>，状态与失败处理以HANDOFF最新记录为准，不重复触发同样失败。
+
+首次构建镜像解压报`no space left on device`，没有进入Unity激活或工程编译。当前workflow先在临时Ubuntu runner清理不用的预装SDK，要求拉取前35GiB可用空间，再独立拉取固定镜像并记录展开大小及剩余空间；不在用户本机执行这些清理。
 
 `BuildIOS`包含项目校验、编辑器内输入状态机检查和Addressables内容构建。导出tar保留执行权限。
 Mac从固定build settings确认目标app，不递归取第一个app；使用系统codesign逐个验证ad-hoc签名，不需要开发者账号。

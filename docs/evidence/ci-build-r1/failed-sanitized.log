@@ -1,0 +1,97 @@
+[sensitive diagnostic line omitted]
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8445238Z with:
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8445592Z   unityVersion: 2021.3.45f2
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8446171Z   customImage: unityci/editor:ubuntu-2021.3.45f2-ios-3
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8446794Z   targetPlatform: iOS
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8447610Z   buildMethod: IOSBuildSetup.BuildIOS
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8448427Z   versioning: None
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8449186Z   allowDirtyBuild: true
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8450042Z   customParameters: -logFile /github/workspace/Logs/unity-export.log
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8461907Z   androidExportType: androidPackage
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8462538Z   androidSymbolType: none
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8462922Z   runAsHostUser: false
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8463295Z   dockerIsolationMode: default
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8463729Z   containerRegistryRepository: unityci/editor
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8464187Z   containerRegistryImageVersion: 3
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8464590Z   awsStackName: game-ci
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8464975Z   providerStrategy: local
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8465377Z   kubeVolumeSize: 5Gi
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8465886Z   watchToEnd: true
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8466253Z   cacheUnityInstallationOnMac: false
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8466688Z   dockerWorkspacePath: /github/workspace
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8467095Z   skipActivation: false
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8467445Z env:
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8467815Z   UNITY_IMAGE: unityci/editor:ubuntu-2021.3.45f2-ios-3
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8468270Z   XCODE_PROJECT_DIR: build/ios/UnityProject
+[sensitive diagnostic line omitted]
+[sensitive diagnostic line omitted]
+[sensitive diagnostic line omitted]
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:26.8476907Z ##[endgroup]
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.2713219Z ##[warning]
+unity	Export with fixed Unity and iOS target from startup	      Library folder does not exist.
+unity	Export with fixed Unity and iOS target from startup	      Consider setting up caching to speed up your workflow,
+unity	Export with fixed Unity and iOS target from startup	      if this is not your first build.
+unity	Export with fixed Unity and iOS target from startup	    
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.2723231Z (node:1887) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.2724490Z Versioning strategy is set to none, so android version code should not be applied.
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.2729111Z (Use `node --trace-deprecation ...` to show where the warning was created)
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.2729845Z Building locally
+[sensitive diagnostic line omitted]
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.3216517Z Unable to find image 'unityci/editor:ubuntu-2021.3.45f2-ios-3' locally
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:27.9345477Z ubuntu-2021.3.45f2-ios-3: Pulling from unityci/editor
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1359937Z 96c832531c38: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1360982Z 9a4d47d5aa13: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1362006Z 46805e80f2d7: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1363080Z dc7a969c82d9: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1364023Z a1ff4bc3f481: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1364968Z a636358af2c8: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1367504Z bef3b93c3984: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1368132Z d3a5feebe29b: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1368756Z 6fd4d890be0a: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1369341Z c4ff1210be21: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1369933Z 7494fb7ed8b8: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1370506Z 4f4fb700ef54: Pulling fs layer
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1371074Z dc7a969c82d9: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1371605Z a1ff4bc3f481: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1372086Z a636358af2c8: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1372443Z bef3b93c3984: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1373099Z d3a5feebe29b: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1373637Z 6fd4d890be0a: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1373986Z c4ff1210be21: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1374331Z 7494fb7ed8b8: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.1374691Z 4f4fb700ef54: Waiting
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.2980469Z 9a4d47d5aa13: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.2981174Z 9a4d47d5aa13: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.4592083Z 96c832531c38: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.4593213Z 96c832531c38: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.5700873Z dc7a969c82d9: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.5704625Z dc7a969c82d9: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.8073267Z a636358af2c8: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.8074028Z a636358af2c8: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.8327387Z a1ff4bc3f481: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.8430521Z 46805e80f2d7: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.8442546Z 46805e80f2d7: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.9668921Z bef3b93c3984: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.9669732Z bef3b93c3984: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.9802907Z d3a5feebe29b: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:28.9803895Z d3a5feebe29b: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:29.1316608Z 7494fb7ed8b8: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:29.1329678Z 7494fb7ed8b8: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:29.1567665Z c4ff1210be21: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:29.1569235Z c4ff1210be21: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:29.3065623Z 4f4fb700ef54: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:29.3068604Z 4f4fb700ef54: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:31.0738881Z 96c832531c38: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:52:31.5015026Z 9a4d47d5aa13: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:13.4836856Z 6fd4d890be0a: Verifying Checksum
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:13.4837890Z 6fd4d890be0a: Download complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:25.1460440Z 46805e80f2d7: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:27.0882609Z dc7a969c82d9: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:27.1877403Z a1ff4bc3f481: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:27.3045030Z a636358af2c8: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:27.3162167Z bef3b93c3984: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:53:27.3277909Z d3a5feebe29b: Pull complete
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:55:26.8231323Z docker: failed to register layer: write /opt/unity/Editor/libRL.so: no space left on device
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:55:26.8232469Z 
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:55:26.8232955Z Run 'docker run --help' for more information
+unity	Export with fixed Unity and iOS target from startup	2026-11-03T21:55:26.8276874Z ##[error]Build failed with exit code 125
