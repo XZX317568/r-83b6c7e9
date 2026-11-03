@@ -1,0 +1,34 @@
+[
+  {
+    "originalMetaPreserved": true,
+    "source": "TextMeshPro 3.0.6 / TMP Essential Resources",
+    "exactSourceMatch": true,
+    "compiledInUnity": false,
+    "shader": "TextMeshPro_Bitmap.shader",
+    "visuallyVerified": false
+  },
+  {
+    "originalMetaPreserved": true,
+    "source": "TextMeshPro 3.0.6 / TMP Essential Resources",
+    "exactSourceMatch": true,
+    "compiledInUnity": false,
+    "shader": "TextMeshPro_Mobile_Distance Field.shader",
+    "visuallyVerified": false
+  },
+  {
+    "originalMetaPreserved": true,
+    "source": "TextMeshPro 3.0.6 / TMP Essential Resources",
+    "exactSourceMatch": true,
+    "compiledInUnity": false,
+    "shader": "TextMeshPro_Distance Field.shader",
+    "visuallyVerified": false
+  },
+  {
+    "originalMetaPreserved": true,
+    "source": "TextMeshPro 3.0.6 / TMP Essential Resources",
+    "exactSourceMatch": true,
+    "compiledInUnity": false,
+    "shader": "TextMeshPro_Sprite.shader",
+    "visuallyVerified": false
+  }
+]

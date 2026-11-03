@@ -1,0 +1,18 @@
+{
+  "Applied": true,
+  "SourcePackageCount": 6,
+  "ChangedFiles": 0,
+  "ReferenceCount": 0,
+  "Errors": [],
+  "Mappings": [],
+  "QuarantinedFiles": [
+    {
+      "Source": "Assets/Plugins/Unity.InternalAPIEngineBridge.013.dll",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-p1-internalbridge\\Unity.InternalAPIEngineBridge.013.dll"
+    },
+    {
+      "Source": "Assets/Plugins/Unity.InternalAPIEngineBridge.013.dll.meta",
+      "Destination": "D:\\Documents\\\u6DF1\u7A7A\u5F53\u94FA\\work\\migration-backup-p1-internalbridge\\Unity.InternalAPIEngineBridge.013.dll.meta"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "tests": [
+    "Unknown DLL fileID blocks apply without modifying any input",
+    "Valid full type maps to package GUID and fileID",
+    "Post-apply comparison preserves non-script content and original backup"
+  ],
+  "scratch": "D:\\Documents\\深空当铺\\work\\migration-safety-test-01",
+  "result": "passed"
+}

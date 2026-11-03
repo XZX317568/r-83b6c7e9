@@ -1,0 +1,46 @@
+{
+  "Project": "D:\\Documents\\深空当铺\\ios-port",
+  "Packages": [
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\Unity2021\\Editor\\Data\\Resources\\PackageManager\\BuiltInPackages\\com.unity.ugui",
+      "Name": "com.unity.ugui",
+      "Version": "1.0.0"
+    },
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\textmeshpro-3.0.6\\package",
+      "Name": "com.unity.textmeshpro",
+      "Version": "3.0.6"
+    },
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.localization-1.4.5\\package",
+      "Name": "com.unity.localization",
+      "Version": "1.4.5"
+    },
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.addressables-1.21.21\\package",
+      "Name": "com.unity.addressables",
+      "Version": "1.21.21"
+    },
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.scriptablebuildpipeline-1.21.23\\package",
+      "Name": "com.unity.scriptablebuildpipeline",
+      "Version": "1.21.23"
+    },
+    {
+      "Path": "D:\\Documents\\深空当铺\\work\\tools\\pkgs\\com.unity.nuget.newtonsoft-json-3.0.2\\package",
+      "Name": "com.unity.nuget.newtonsoft-json",
+      "Version": "3.0.2"
+    }
+  ],
+  "Dlls": [
+    "Assets/Plugins/UnityEngine.UI.dll",
+    "Assets/Plugins/Unity.TextMeshPro.dll",
+    "Assets/Plugins/Unity.Localization.dll",
+    "Assets/Plugins/Unity.Addressables.dll",
+    "Assets/Plugins/Unity.ResourceManager.dll",
+    "Assets/Plugins/Unity.ScriptableBuildPipeline.dll",
+    "Assets/Plugins/Newtonsoft.Json.dll"
+  ],
+  "Report": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\p1-script-migration.json",
+  "Backup": "D:\\Documents\\深空当铺\\work\\migration-backup-p1"
+}

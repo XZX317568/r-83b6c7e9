@@ -1,0 +1,4 @@
+Command: docker manifest inspect unityci/editor:ubuntu-2021.3.45f2-ios-3
+Exit code: 1
+Result: connection to https://registry-1.docker.io/v2/ timed out before response headers.
+Tag existence and pullability are NOT established.
