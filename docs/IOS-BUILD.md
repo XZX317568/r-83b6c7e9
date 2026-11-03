@@ -107,6 +107,36 @@ $process.ExitCode
 `-ResumeLoad`仅适用于前次新建/保存已通过且该独立域fixture仍在的情况；它复用前次expected记录，只重跑两个冷启动读取，不生成新槽。
 UI自动运行调用真实控件listeners，**不代表鼠标物理点击或触控通过**。正常启动不带测试参数时不会自动操作或写测试fixture。
 
+### 完整营业日与议价布局回归
+
+```powershell
+& "$project/tools/Test-OfflinePlayer.ps1" -BusinessDay `
+  -EvidenceDirectory "$project/docs/evidence/business-day-$(Get-Date -Format yyyyMMdd-HHmmss)"
+```
+
+从生产新游戏入口进入第一天，操作卷帘门和铃、推进真实对话、用生产库存放置规则移物，调用交易平板实际按钮买入/卖出，再用睡袋及营业结算按钮进入第二天。结算入口自动保存后，只记录期望值，不额外保存掩盖失败；随后新进程从LoadGameUI读取并核对11库存、资金、日期、剧情和设置。
+
+已有成功的营业日fixture时，可单独检查议价窗口：
+
+```powershell
+& "$project/tools/Test-OfflinePlayer.ps1" -BusinessDay -ResumeLoad -BargainLayout `
+  -EvidenceDirectory "$project/docs/evidence/bargain-layout-$(Get-Date -Format yyyyMMdd-HHmmss)"
+```
+
+该模式先验证原存档，再设置**不保存的议价解锁/卖家布局fixture**，经交易平板议价按钮展开面板，检查1920×1080、1440×1080、打开期间变更尺寸及原有1/0.5/0.75倍缩放。断言双窗口在当前UI相机视口内、声望图标按可见TMP文字宽度对齐，最后切换关闭。不是自然推进到第八天或触屏交易的证明。
+
+### 存档反射与 AOT 保留
+
+`IOSSaveAot.Generate`依据真实ES3成员选择规则，从PlayerStore、StoreStation、存档预览/历史/索引根展开类型图，并补充JsonUtility物品节点字段。输出：
+
+- `Assets/iOSPort/link.xml`：精确数据字段、属性、构造器及实际ES3序列化器；不保留整个游戏程序集。
+- `Assets/iOSPort/Scripts/SaveAotHints.cs`：闭合泛型集合的IL2CPP代码生成提示，无运行时调用。
+- `Logs/save-aot-inventory.json`：类型、集合与计数证据。
+
+固定Unity执行 `-batchmode -quit -nographics -projectPath <工程> -executeMethod IOSSaveAot.Generate -logFile <日志>`，审查生成差异并提交。正式ValidateProject检查生成物是否与当前字段图一致，过期即阻断；正常构建不自动重写它们。跨平台比较规范化换行，避免Windows/Linux误报。
+
+当前为53个数据类型（含2个所需BCL类型）、659字段、3属性、32个闭合集合、14个ES3序列化器。保留ValueTuple日志字段与旧StoreEvent空Action字段；不改存档格式或业务字段名。**已通过Unity导入/Windows编译，IL2CPP实际执行仍未验证**，需在iOS包中重复保存/冷重启回归。
+
 ### 资源恢复入口不是日常构建步骤
 
 - `IOSSpriteResources.Rebuild`：从已核实的`docs/evidence/resource-sprite-map.json`生成Unity原生引用资产。正常构建只Validate，无需原Windows文件。

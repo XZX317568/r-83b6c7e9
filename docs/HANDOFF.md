@@ -322,3 +322,46 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 2. P3针对真实ES3反射路径建立AOT/link保留。入口：`Assets/Plugins/Assembly-CSharp-firstpass/ES3Internal/ES3TypeMgr.cs`、`ES3Reflection.cs`、`ES3Types/ES3ReflectedType.cs`，以及PlayerStore/StoreStation/SavePreviewData/SaveHistoryEntry/SaveItemNode的实际字段图。不要保留整个程序集来掩盖缺少分析，也不要把Mono通过当IL2CPP通过。
 3. P4先做显式PortInput统一快照及生产输入消费者/UGUI接入，保持普通鼠标模式；不使用全局Input遮蔽。再按原KeyBindHelper动作做安全区工具条和触控回归。
 4. 离线工坊选品/授权条件/静态适配/汉化/开关、P5双job/真实IPA、P6目标iPad均未完成，仍属于最终目标。
+
+## 2026-11-04 P2/P3 营业日、议价窗口与存档 AOT 检查点
+
+### 已确认：真实营业日与自动保存冷启动
+
+- 新增`OfflineBusinessDaySmoke`，由原`OfflinePlayerSmoke`的真实新游戏流程接入。测试驱动卷帘门/铃/对话/交易/睡袋/营业结算的生产回调；物品移动走实际GraphUtils/slot规则，没有伪造交易或保存器。
+- `docs/evidence/business-day-r1/result.json`：两个新进程均exit0。第一天买入5件物品共95资金，随后两次卖出29及32资金，余额550→455→484→516；夜间电力费5，第二天余额511。
+- 结算界面自己执行SaveGame，测试只在之后捕获期望值，没有再手动保存掩盖自动保存失败。新进程从当前LoadGameUI加载slot3，11库存完整节点、资金/日期/剧情/设置**0差异**。
+- 正常客户队列已耗尽且CanEndDay允许关店。事件记录`visited=4`是外层交易循环次数，不是总接待人数；最后剧情客户可在铃的自动下一位/对话推进期间完成，不把该字段宣传为精确客流统计。
+- 已实际查看导师到店、购买平板及营业结算截图：中文、物品、金额、按钮显示正确，无粉材质或缺字。测试仍是实际Player中的回调驱动，**物理鼠标和触屏未验收**。
+- 早期business构建r1仅测试代码把long物价赋给int导致编译失败，已修正为long，未改业务物价类型。成功营业日使用r2构建，现归档`build/windows-smoke-business-r1`。当前候选已更新到r4，见下文。
+
+### 已确认：议价窗口两处真实布局缺陷修复
+
+- `BargainUIManager`不再在隐藏Footer下测量“声望倍率”；等实际显示后再测量并定位信息图标。首场景和实际展开均无原警告。
+- 第一轮实际展开发现宽屏面板x最大2186，超过1920；4:3面板x最大1639，超过1440。`docs/evidence/bargain-layout-r1/`保留失败报告与画面。
+- 修复`BargainPanelDock`：在原ZoomFollower之后执行，只在打开、分辨率或原缩放档位变化时，将交易/议价整组窗口移回当前UI相机视口与safe area交集。没有增加另一套缩放，也不每帧阻止用户拖窗；LetterboxManager及原停靠体系保持负责视口。
+- `docs/evidence/bargain-layout-r2/`真实Player退出0，6个状态全部fitsScreen=true：1920×1080→1440×1080，1→0.5→0.75→1倍，再回1920×1080。两块窗口一起核对范围，图标x201.5与可见中文标题宽度72.01匹配；生产按钮切换关闭成功。已查看4:3实际截图，两面板完整可见。
+- 布局测试先验证day2存档，再采用**不保存的解锁/卖家fixture**，不是自然推进到议价解锁剧情。背景保留原晨报/教程层，不把该场景当触屏可用性成品。六个状态不是六台iPad或Metal证明。
+
+### 已确认：针对实际存档图的 AOT 配置已生成并接入门禁
+
+- `IOSSaveAot`从ES3真实GetSerializableFields/Properties展开PlayerStore、StoreStation、SavePreviewData、SaveHistoryEntry及索引集合；补充JsonUtility的SaveState/SaveItemNode及字形无关的数据字段。
+- 生成并固定`Assets/iOSPort/link.xml`和`SaveAotHints.cs`：**53数据类型（51游戏类型+System.Action/ValueTuple）、659字段、3属性、32闭合集合、14序列化器**。保留构造器和序列化回调，泛型集合提示方法不在运行时调用。没有全程序集preserve。
+- System.ValueTuple<string,int>是探险日志的真实反射类型，保留Item1/Item2；StoreEvent.AddClientFromEvent是未赋值的旧空Action字段，实际业务使用addClientFromEventActionId，保留原空字段语义，不删除或自造委托保存格式。
+- ValidateProject已调用IOSSaveAot.Validate，生成物与真实成员图不一致即失败。Windows/Linux换行规范化，避免跨平台假失败。正常构建仅校验，不偷偷改生成物。
+- `docs/evidence/save-aot-inventory.json`及r4项目门禁已通过；**IL2CPP裁剪/实例化尚未执行**。本机仍仅Windows Build Support，不把Mono冷启动结果算iOS验证。
+
+### 当前候选、命令、证据
+
+- `build/windows-smoke/ProbablyStolenSmoke.exe`：business-r4，808095946字节，构建25.86秒，exit0。独立company/product不变，工程设置已恢复。
+- 构建/门禁：`docs/evidence/windows-business-build-r4.json`、`unity-project-validation-business-r4.json`；完整日志`work/unity-windows-business-r4.log`不提交。
+- 完整营业日：`& ./tools/Test-OfflinePlayer.ps1 -BusinessDay -EvidenceDirectory '<新的绝对目录>'`。
+- 已有day2 fixture复用：`& ./tools/Test-OfflinePlayer.ps1 -BusinessDay -ResumeLoad -BargainLayout -EvidenceDirectory '<新的绝对目录>'`。
+- 重新生成AOT：固定Unity带`-batchmode -quit -nographics -projectPath <ios-port> -executeMethod IOSSaveAot.Generate -logFile <新日志>`。仅数据结构变更时生成并审查差异。
+- `OfflinePlayerSmoke`现在在最外层展开嵌套IEnumerator，子流程异常能被记录并返回非零，不再有子协程异常后悬挂的测试漏洞。
+- 当前没有待完成构建或测试Player。旧成功包与失败证据均保留，原游戏及原存档未写。
+
+### 下一条实质工作
+
+开始P4：先读`Assets/iOSPort/Scripts/TouchInputBridge.cs`、`InputActionManager.cs`、`KeyBindHelper.cs`、`InputActionHandler.cs`及当前UGUI输入模块。重构为命名空间内显式PortInput＋每帧唯一快照；内部采集始终读取UnityEngine.Input；禁止全局Input遮蔽。普通Windows鼠标保持原行为，预览显式开关。
+优先打通真实消费者与UI模块、按下/保持/释放时序、长按互斥/拖拽/取消，再做安全区原风格工具条和生产路径测试。当前触控仍是旧方案，**P4未通过**。
+后续仍包含离线热门工坊选品/分发条件/静态集成/中文/逐项开关，P5双job与真实IPA，P6设备验收。私有仓库推送/额度/固定镜像与目标iPad信息只阻塞对应后期环节，未因本轮本地测试完成而消失。

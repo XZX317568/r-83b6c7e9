@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "business-day",
+    "pid": 18868,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "business-day-saved",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\business-day-r1\\business-day"
+  },
+  {
+    "stage": "day-restart",
+    "pid": 24504,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "business-day-restart-verified",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\business-day-r1\\day-restart"
+  }
+]

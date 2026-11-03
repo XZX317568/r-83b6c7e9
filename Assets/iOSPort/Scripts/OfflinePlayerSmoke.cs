@@ -63,13 +63,19 @@ namespace ProbablyStolen.Port
             if (args.Contains("-port-smoke-new-game") || args.Contains("-port-smoke-load") || args.Contains("-port-smoke-load-history"))
             {
                 var flow = args.Contains("-port-smoke-new-game") ? NewGameFlow() : LoadFlow(args.Contains("-port-smoke-load-history"));
-                while (true)
+                // Flatten nested flows here so a failed sub-flow is recorded and
+                // terminates the player instead of leaving a hung coroutine.
+                var flows = new Stack<IEnumerator>();
+                flows.Push(flow);
+                while (flows.Count > 0)
                 {
                     bool next;
-                    try { next = flow.MoveNext(); }
+                    var current = flows.Peek();
+                    try { next = current.MoveNext(); }
                     catch (Exception e) { errors.Add(e.ToString()); WriteEvidence(); Application.Quit(1); yield break; }
-                    if (!next) break;
-                    yield return flow.Current;
+                    if (!next) { flows.Pop(); continue; }
+                    if (current.Current is IEnumerator nested) flows.Push(nested);
+                    else yield return current.Current;
                 }
                 WriteEvidence();
                 Application.Quit(errors.Count == 0 ? 0 : 1);
@@ -122,6 +128,12 @@ namespace ProbablyStolen.Port
             if (StoreUIManager.Instance.controlHintOverlay.activeSelf) StoreUIManager.Instance.ToggleControlHintOverlay();
             yield return new WaitForSecondsRealtime(2);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "game-without-overlay.png"));
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-day"))
+            {
+                stage = "business-day";
+                yield return OfflineBusinessDaySmoke.Run(output);
+                stage = "business-day-saved";
+            }
             if (Environment.GetCommandLineArgs().Contains("-port-smoke-save"))
             {
                 OfflineSaveSmoke.PrepareFixture();
@@ -139,7 +151,8 @@ namespace ProbablyStolen.Port
 
         private IEnumerator LoadFlow(bool history)
         {
-            string name = history ? "save-history-expected" : "save-latest-expected";
+            bool businessDay = Environment.GetCommandLineArgs().Contains("-port-smoke-day");
+            string name = businessDay ? "business-day-expected" : history ? "save-history-expected" : "save-latest-expected";
             var expected = JObject.Parse(File.ReadAllText(Path.Combine(output, name + ".json")));
             int slot = (int)expected["slot"];
             var menu = MainMenuUIController.Instance;
@@ -166,7 +179,13 @@ namespace ProbablyStolen.Port
             ValidateLoot();
             ScreenCapture.CaptureScreenshot(Path.Combine(output, history ? "loaded-history.png" : "loaded-latest.png"));
             yield return new WaitForSecondsRealtime(2);
-            stage = history ? "history-restart-verified" : "latest-restart-verified";
+            stage = businessDay ? "business-day-restart-verified" : history ? "history-restart-verified" : "latest-restart-verified";
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-bargain"))
+            {
+                stage = "bargain-layout";
+                yield return OfflineBargainSmoke.Run(output);
+                stage = "bargain-layout-verified";
+            }
         }
 
         private void ValidateLoot()

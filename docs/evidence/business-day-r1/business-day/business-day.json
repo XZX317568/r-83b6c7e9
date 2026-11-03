@@ -1,0 +1,121 @@
+[
+  {
+    "event": "open-shutter",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "id": "mentor",
+    "intent": "DIALOGUE",
+    "event": "customer",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "id": "food_scav_story",
+    "intent": "SELL",
+    "event": "customer",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "item": "galaxy_blend",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "item": "galaxy_blend",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "item": "cat_bar",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "item": "soda_red",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "item": "soda_red",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 550,
+    "day": 1
+  },
+  {
+    "items": 5,
+    "price": 95,
+    "before": 550,
+    "event": "purchase",
+    "cash": 455,
+    "day": 1
+  },
+  {
+    "id": "spacerFoodStory",
+    "intent": "BUY",
+    "event": "customer",
+    "cash": 455,
+    "day": 1
+  },
+  {
+    "item": "processed_meat",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 455,
+    "day": 1
+  },
+  {
+    "price": 29,
+    "before": 455,
+    "event": "sale",
+    "cash": 484,
+    "day": 1
+  },
+  {
+    "id": "spacerFoodStory2",
+    "intent": "BUY",
+    "event": "customer",
+    "cash": 484,
+    "day": 1
+  },
+  {
+    "item": "processed_meat",
+    "count": 1,
+    "target": "counter",
+    "event": "inventory-placement",
+    "cash": 484,
+    "day": 1
+  },
+  {
+    "price": 32,
+    "before": 484,
+    "event": "sale",
+    "cash": 516,
+    "day": 1
+  },
+  {
+    "visited": 4,
+    "purchases": 1,
+    "sales": 2,
+    "event": "day-two-auto-saved",
+    "cash": 511,
+    "day": 2
+  }
+]

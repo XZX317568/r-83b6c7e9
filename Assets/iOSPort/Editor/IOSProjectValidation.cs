@@ -132,6 +132,9 @@ public static class IOSProjectValidation
             }
         }
 
+        try { IOSSaveAot.Validate(); }
+        catch (Exception error) { errors.Add("Save AOT: " + error.Message); }
+
         if (includeResources)
         {
             if (IO.Directory.Exists("Assets/StreamingAssets/aa/StandaloneWindows64"))

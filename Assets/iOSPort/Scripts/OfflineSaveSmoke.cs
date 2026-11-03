@@ -112,7 +112,7 @@ namespace ProbablyStolen.Port
             else differences.Add(path);
         }
 
-        private static void RequireDomain()
+        internal static void RequireDomain()
         {
             if (Application.companyName != "ProbablyStolenPortTests" || Application.productName != "ProbablyStolen-WindowsSmoke")
                 throw new Exception("Refusing save fixtures outside the isolated smoke save domain");

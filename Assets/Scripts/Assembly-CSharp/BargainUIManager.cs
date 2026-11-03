@@ -122,6 +122,8 @@ public class BargainUIManager : MonoBehaviour
 
 	private Image repIcon;
 
+	private Image repHeaderIcon;
+
 	private const string REP_COLOR_DEFAULT = "#CC7755";
 
 	private const string REP_COLOR_PREVIEW_GAIN = "#7ab053";
@@ -309,9 +311,9 @@ public class BargainUIManager : MonoBehaviour
 		dock = uiObject.AddComponent<BargainPanelDock>();
 		frame.header.text = LocHelper.GetLocalizedUI("bargain_ui_title");
 		frame.repHeader.text = LocHelper.GetLocalizedUI("bargain_ui_rep_mult");
-		float num = TabletUI.MeasureWidth(frame.repHeader, frame.repHeader.text);
-		float x = (314f + num) * 0.5f + 8f;
-		TabletUI.InfoIcon(frame.footer, x, 7f, frame.infoCream, () => LocHelper.GetLocalizedUI("bargain_ui_rep_mult_info"));
+		// The prefab footer is inactive until a customer is present. Measure only
+		// after it is visible, when TMP has the current locale's font and layout.
+		repHeaderIcon = TabletUI.InfoIcon(frame.footer, 0f, 7f, frame.infoCream, () => LocHelper.GetLocalizedUI("bargain_ui_rep_mult_info"));
 		repLine = TabletUI.NewText(frame, frame.repLineHost, "Line", 0f, 0f, 296f, 25f, FontLoader.FontRole.Noto_Sans, 18f, TabletStyle.BARGAIN_RED, TextAlignmentOptions.Center);
 		TabletUI.AutoSize(repLine);
 		repIcon = TabletUI.InfoIcon(frame.repLineHost, 0f, 5.5f, frame.infoRed, () => LocHelper.GetLocalizedUI("bargain_ui_rep_mult_info2"));
@@ -442,8 +444,10 @@ public class BargainUIManager : MonoBehaviour
 			BuildGroups(list);
 		}
 		frame.footer.gameObject.SetActive(flag);
-		if (flag)
+		if (flag && frame.footer.gameObject.activeInHierarchy)
 		{
+			float width = TabletUI.MeasureWidth(frame.repHeader, frame.repHeader.text);
+			repHeaderIcon.rectTransform.anchoredPosition = new Vector2((314f + width) * 0.5f + 8f, repHeaderIcon.rectTransform.anchoredPosition.y);
 			UpdateRepGainText();
 		}
 	}

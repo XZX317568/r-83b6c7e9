@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "header": "声望倍率",
+    "headerWidth": 72.01,
+    "infoX": 201.5,
+    "fitsScreen": false,
+    "minX": 1786.0,
+    "maxX": 2186.0,
+    "minY": 229.0,
+    "maxY": 851.0
+  },
+  {
+    "width": 1440,
+    "height": 1080,
+    "header": "声望倍率",
+    "headerWidth": 72.01,
+    "infoX": 201.5,
+    "fitsScreen": false,
+    "minX": 1339.0,
+    "maxX": 1639.0,
+    "minY": 306.75,
+    "maxY": 773.249939
+  }
+]

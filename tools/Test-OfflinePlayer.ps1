@@ -2,7 +2,9 @@ param(
     [string]$Project = (Split-Path -Parent $PSScriptRoot),
     [Parameter(Mandatory=$true)][string]$EvidenceDirectory,
     [int]$TimeoutSeconds = 180,
-    [switch]$ResumeLoad
+    [switch]$ResumeLoad,
+    [switch]$BusinessDay,
+    [switch]$BargainLayout
 )
 $ErrorActionPreference = 'Stop'
 $Project = (Resolve-Path -LiteralPath $Project).Path
@@ -21,13 +23,25 @@ $stages = @(
     @{ name='load-history'; args=@('-port-smoke-load-history'); expected='history-restart-verified' }
 )
 $results = @()
+if ($BusinessDay) {
+    $TimeoutSeconds = [Math]::Max($TimeoutSeconds, 360)
+    $stages = @(
+        @{ name='business-day'; args=@('-port-smoke-new-game','-port-smoke-day'); expected='business-day-saved' },
+        @{ name='day-restart'; args=@('-port-smoke-load','-port-smoke-day'); expected='business-day-restart-verified' }
+    )
+}
 if ($ResumeLoad) {
-    foreach ($name in @('save-latest-expected.json','save-history-expected.json')) {
+    $expectedFiles = if ($BusinessDay) { @('business-day-expected.json') } else { @('save-latest-expected.json','save-history-expected.json') }
+    foreach ($name in $expectedFiles) {
         $path = Join-Path $runtime $name
         if (!(Test-Path -LiteralPath $path)) { throw "Missing previous fixture: $path" }
         Copy-Item -LiteralPath $path -Destination $evidence
     }
-    $stages = @($stages | Where-Object { $_.name -ne 'new-save' })
+    $stages = @($stages | Where-Object { $_.name -notin @('new-save','business-day') })
+}
+if ($BargainLayout) {
+    if (!$ResumeLoad -or !$BusinessDay) { throw 'BargainLayout requires BusinessDay and ResumeLoad to verify the existing isolated fixture first.' }
+    $stages = @(@{ name='bargain-layout'; args=@('-port-smoke-load','-port-smoke-day','-port-smoke-bargain'); expected='bargain-layout-verified' })
 }
 foreach ($stage in $stages) {
     $dest = (New-Item -ItemType Directory -Path (Join-Path $evidence $stage.name)).FullName
@@ -48,7 +62,7 @@ foreach ($stage in $stages) {
     if (!(Test-Path -LiteralPath $reportPath)) { throw "Stage $($stage.name) produced no fresh runtime report; inspect $log" }
     $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
     $earlyErrors = @(Select-String -LiteralPath $log -Pattern 'Burst failed|DllNotFoundException|NullReferenceException|MissingMethodException|TypeLoadException')
-    $resourceWarnings = @($report.warnings | Where-Object { $_ -match 'character with Unicode|has no enabled entry|Sprite name .* was not found' })
+    $resourceWarnings = @($report.warnings | Where-Object { $_ -match 'character with Unicode|has no enabled entry|Sprite name .* was not found|Measuring .* under an inactive parent' })
     $passed = $finished -and $process.ExitCode -eq 0 -and $report.stage -eq $stage.expected -and
         $report.errorCount -eq 0 -and @($report.errors).Count -eq 0 -and $earlyErrors.Count -eq 0 -and $resourceWarnings.Count -eq 0
     $results += [pscustomobject]@{ stage=$stage.name; pid=$process.Id; exitCode=$process.ExitCode;
