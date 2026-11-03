@@ -55,6 +55,9 @@ def app_from_settings(products, settings):
 
 
 def plist_check(info):
+    version = info.get("CFBundleShortVersionString", "")
+    require(len(version) <= 18 and re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", version), "Invalid numeric iOS package version")
+    require(re.fullmatch(r"[0-9]+", info.get("CFBundleVersion", "")) and int(info["CFBundleVersion"]) > 0, "Invalid iOS build number")
     require(info["CFBundleIdentifier"] == BUNDLE, "App bundle ID mismatch")
     require(info["MinimumOSVersion"] == "12.0", "App minimum system mismatch")
     require(info["UIDeviceFamily"] == [2], "Not iPad-only")
@@ -116,7 +119,8 @@ def package(products, output):
     report = {"bundleId": BUNDLE, "minimumOS": "12.0", "architecture": "arm64", "deviceFamily": "iPad",
               "signature": "ad-hoc, no Apple developer signature", "deviceAcceptance": "not executed",
               "sourceCommit": os.environ.get("GITHUB_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
-              "app": app.name, "machO": machos, "resources": resources, "bytes": output.stat().st_size}
+              "app": app.name, "version": info["CFBundleShortVersionString"], "buildNumber": info["CFBundleVersion"],
+              "machO": machos, "resources": resources, "bytes": output.stat().st_size}
     Path("build/ipa-validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 

@@ -3,7 +3,7 @@
 ## 当前能做什么
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
-**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的完整触点营业日、鉴定师对话选择和存档冷重启。iPad硬件触屏未验；云端预检已通过，镜像解压磁盘不足已修复，第二次正式构建运行中，尚无成功IPA。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
+**已完成真实 Unity 导入、C# 编译、资源门禁、本地化内容构建、自定义效果/描边/字体 GPU 检查，以及离线 Windows Player 的完整触点营业日、鉴定师对话选择和存档冷重启。云端Unity激活、iOS工程校验及内容构建已通过；完整导出被原版本号0.46D阻断，修复后待新候选构建。尚无成功IPA，iPad硬件触屏未验。** 最新状态和存档回归证据见 `docs/HANDOFF.md`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -148,6 +148,7 @@ UI自动运行调用真实控件listeners，**不代表鼠标物理点击或触�
 
 固定配置：iPad、ARM64、IL2CPP、Metal、最低 iOS 12.0、左右横屏自动旋转、
 Bundle ID `com.qqg.probablystolen`、低裁剪。
+仅iOS安装包使用数字版本`0.46.0`，构建号取`GITHUB_RUN_NUMBER`（本地手动导出为1）；导出成功/失败后均恢复工程原版本`0.46D`。原版数据及Windows版本不随之更改。
 
 在安装了匹配版本 iOS Build Support 的环境中，**启动时就指定 iOS**：
 
@@ -182,7 +183,7 @@ Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS r
 首次正式构建：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41725073375>，状态与失败处理以HANDOFF最新记录为准，不重复触发同样失败。
 
 首次构建镜像解压报`no space left on device`，没有进入Unity激活或工程编译。当前workflow先在临时Ubuntu runner清理不用的预装SDK，要求拉取前35GiB可用空间，再独立拉取固定镜像并记录展开大小及剩余空间；不在用户本机执行这些清理。
-修复后的构建：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41726629619>，镜像完整拉取已成功。该run使用a5f7617，不包含后续对话选项修复；先取得当前run终态，再决定下一次候选构建，不并发重复出包。
+修复后的构建：<https://github.com/XZX317568/probably-stolen-ios/actions/runs/41726629619>，镜像完整拉取、Unity激活、iOS导入/校验及内容构建已成功，但导出后处理拒绝含字母的原包版本。现已为BuildIOS增加独立数字包版本作用域和提前校验；新的候选构建还需验证完整导出与Xcode。该旧run不包含后续对话选项修复。
 
 `BuildIOS`包含项目校验、编辑器内输入状态机检查和Addressables内容构建。导出tar保留执行权限。
 Mac从固定build settings确认目标app，不递归取第一个app；使用系统codesign逐个验证ad-hoc签名，不需要开发者账号。

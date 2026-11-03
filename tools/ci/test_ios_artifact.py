@@ -21,10 +21,11 @@ class ArtifactTests(unittest.TestCase):
 
     def test_device_configuration(self):
         info = {"CFBundleIdentifier": artifact.BUNDLE, "MinimumOSVersion": "12.0", "UIDeviceFamily": [2],
-                "CFBundleExecutable": "Game", "UISupportedInterfaceOrientations": [
+                "CFBundleExecutable": "Game", "CFBundleShortVersionString": "0.46.0", "CFBundleVersion": "4", "UISupportedInterfaceOrientations": [
                     "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]}
         self.assertEqual(artifact.plist_check(info), "Game")
         for key, wrong in (("MinimumOSVersion", "13.0"), ("UIDeviceFamily", [1, 2]),
+                           ("CFBundleShortVersionString", "0.46D"), ("CFBundleVersion", "dev"), ("CFBundleVersion", "0"),
                            ("CFBundleExecutable", "../outside"), ("UISupportedInterfaceOrientations", ["UIInterfaceOrientationPortrait"])):
             with self.subTest(key=key), self.assertRaises(RuntimeError):
                 artifact.plist_check({**info, key: wrong})

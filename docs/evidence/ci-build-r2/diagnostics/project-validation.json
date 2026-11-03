@@ -1,0 +1,9 @@
+{
+    "unityVersion": "2021.3.45f2",
+    "target": "iOS",
+    "includesResources": true,
+    "scriptReferences": 8607,
+    "prefabs": 67,
+    "scenes": 2,
+    "errors": []
+}

@@ -2,7 +2,7 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5 云端预检已成功，首次build磁盘不足已修复；第二次build41726629619完整拉取镜像成功，正在GameCI导出步骤，尚无成功IPA。真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5第二次build已通过云端激活、iOS导入/校验与内容构建，但Xcode导出后处理拒绝原版本号0.46D；已修为独立iOS数字包版本，等待下一候选导出。尚无成功IPA，真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
 新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
@@ -25,7 +25,7 @@
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 预检成功，磁盘修复后41726629619完整镜像pull成功、GameCI导出步骤运行中 | Unity激活/导出、Xcode与IPA检查实际成功 |
+| P5 CI / IPA | 云端激活、iOS工程校验/输入测试/内容构建通过；导出后处理的版本号错误已修，待新候选构建 | 完整Xcode导出、Xcode编译与IPA检查实际成功 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
 ## 外部条件（相互独立）
@@ -35,7 +35,7 @@
 | 本地 Unity 许可 | 已确认：登录后实际完成导入、编译和 Addressables 构建 | 无需再次登录；不代表 CI 容器许可已可用 |
 | GameCI iOS 镜像 | 已确认：GitHub Ubuntu成功取得固定标签manifest | `unityci/editor:ubuntu-2021.3.45f2-ios-3`；完整镜像拉取随正式构建验证 |
 | 私有 GitHub 仓库、推送授权 | 已授权，c3f5ebb已推送，workflow已登记 | `XZX317568/probably-stolen-ios`，禁止公开资源 |
-| CI 凭据 | 三项Secrets已配置，预检非空检查通过 | 激活成功仍需Unity job的实际结果；不在聊天索取密码 |
+| CI 凭据 | 三项Secrets已配置，第二次build已实际运行Unity工程校验与BuildPlayer | 不再要求用户重复登录/配置；不在聊天索取密码 |
 | Actions 额度 | 已查询本月用量，无构建分钟条目 | 首次限额运行；不购买额度 |
 | iPad 型号 / iPadOS / 安装工具 | 待用户提供 | 只用现有 TrollStore 或越狱/AppSync，不修改系统 |
 
@@ -519,3 +519,10 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - **r6已确认：**Unity构建退出0（808180204字节、25.790秒），Player PID10584 exit0/errorCount0、无缺字告警。实际原始触点→统一输入→UGUI完成鉴定师3选项分支；资金0的接受选项不执行，Continue不隐式选项，选项1单击调用原回调使重试日为day2+7=9，现金和等级不变。中英×1440/1728四组文字不溢出，点击区至少44逻辑点、不重叠、无库存tooltip遮挡；4张实际截图全部已检查。测试先核对现有营业日档，fixture未保存。
 - 成功证据`docs/evidence/touch-choices-r6`，构建/校验`windows-touch-choices-build-r6.json`、`unity-project-validation-touch-choices-r6.json`。r3–r5失败或未满足视觉条件的证据和原包保留。当前可执行包`build/windows-smoke/ProbablyStolenSmoke.exe`为r6。复现：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -TouchChoices -EvidenceDirectory '<新目录>'`。电话对话选择、高dpi与iPad硬件触屏仍未执行；原`$`物品告警仍在，没有新增假物品消警。
 - 当前云端run41726629619使用a5f7617，不包含随后完成的这批P4修改；即使它产出IPA，也只是该旧提交的出包通路证据，不能替代最新候选包验收。当前不要另开重复build；先收取此run终态和过滤后的诊断，再按实际失败层修复/决定下一次候选构建。CLI watcher会话46940可继续收取；本地Unity/Player会话均已结束。
+
+## 2026-11-04 第二次云端构建终态与iOS包版本修复
+
+- run41726629619最终failure，Mac skipped；watcher46940已收终态。SDK清理使可用空间13G→38G，固定镜像展开9174274089字节，完整pull后可用30G；磁盘问题已解决。云端已实际完成Unity激活、iOS导入与C#编译、8607脚本引用/67prefab/2场景资源校验（0错误）、输入状态机8项和Addressables构建。
+- 实际失败在iOS后处理`CheckShortBundleVersion`：`0.46D`含字母，不符合iOS数字包版本要求。BuildPlayer失败报告已生成（iOS/IL2CPP、693202371字节、382.255秒），不能把这一报告中的字节数当作成功Xcode工程或IPA。证据在`docs/evidence/ci-build-r2`；两份约9MB的完整shader worker日志仅保留本地并忽略提交，紧凑报告及过滤后的失败日志提交。
+- `IOSBuildSetup.BuildIOS`现在使用生产版本作用域：安装包版本0.46.0，build number取正整数GITHUB_RUN_NUMBER（本地手动构建为1）。成功/失败均恢复原工程版本0.46D和原iOS build number；不修改业务存档版本或Windows包版本。非法版本提前被项目门禁阻断，不再等Shader编译后才失败。成品plist检查与IPA报告也核对/记录两项版本。
+- 固定Unity执行`-batchmode -quit -nographics -buildTarget Win64 -executeMethod IOSBuildSetup.TestIOSPackageVersion`已exit0，生产作用域的成功/异常恢复检查通过；证据`docs/evidence/ios-package-version-smoke-r1.json`。这是Editor API检查，不代替新的iOS导出。下一候选应包含已推送的P4检查点3a63e7b及此版本修复；只针对已修原因发起下一次build。

@@ -11,7 +11,7 @@ public static class IOSBuildSetup
 {
     [Serializable] private class BuildEvidence
     {
-        public string unity, target, result, output, company, product, scriptingBackend;
+        public string unity, target, result, output, company, product, scriptingBackend, bundleVersion, buildNumber;
         public long bytes;
         public double seconds;
         public bool offline;
@@ -19,6 +19,8 @@ public static class IOSBuildSetup
     public const string BundleIdentifier = "com.qqg.probablystolen";
     public const string ProductName = "Probably Stolen";
     public const string MinIOSVersion = "12.0";
+    // Packaging version only; the original desktop/game version is 0.46D.
+    public const string IOSBundleVersion = "0.46.0";
     public const string IOSBuildOutputDir = "build/ios/UnityProject";
 
     [MenuItem("Tools/iOS Port/Apply Player Settings")]
@@ -58,7 +60,7 @@ public static class IOSBuildSetup
 
     public static void BuildIOS()
     {
-        RunBuild(() =>
+        RunBuild(() => WithIOSPackageVersion(() =>
         {
             RequireTarget(BuildTarget.iOS);
             ApplyPlayerSettings();
@@ -69,7 +71,56 @@ public static class IOSBuildSetup
             if (!IO.Directory.Exists(Path.Combine(IOSBuildOutputDir, "Unity-iPhone.xcodeproj")) ||
                 !IO.Directory.Exists(Path.Combine(IOSBuildOutputDir, "Data")))
                 throw new BuildFailedException("Xcode export lacks project or Data directory");
+        }));
+    }
+
+    private static void WithIOSPackageVersion(Action action)
+    {
+        string previousVersion = PlayerSettings.bundleVersion, previousBuild = PlayerSettings.iOS.buildNumber;
+        string run = Environment.GetEnvironmentVariable("GITHUB_RUN_NUMBER");
+        if (string.IsNullOrEmpty(run)) run = "1";
+        if (!uint.TryParse(run, out var number) || number == 0)
+            throw new BuildFailedException("GITHUB_RUN_NUMBER must be a positive integer for the iOS build number");
+        try
+        {
+            PlayerSettings.bundleVersion = IOSBundleVersion;
+            PlayerSettings.iOS.buildNumber = number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            ValidateIOSPackageVersion();
+            action();
+        }
+        finally
+        {
+            PlayerSettings.bundleVersion = previousVersion;
+            PlayerSettings.iOS.buildNumber = previousBuild;
+            AssetDatabase.SaveAssets();
+        }
+    }
+
+    public static void ValidateIOSPackageVersion()
+    {
+        string version = PlayerSettings.bundleVersion;
+        if (version.Length > 18 || !System.Text.RegularExpressions.Regex.IsMatch(version, @"^[0-9]+(\.[0-9]+){0,2}$"))
+            throw new BuildFailedException("Invalid iOS numeric package version: " + version);
+        if (!uint.TryParse(PlayerSettings.iOS.buildNumber, out var build) || build == 0)
+            throw new BuildFailedException("iOS build number must be a positive integer");
+    }
+
+    // Exercise the same scope used by BuildIOS, including failure restoration,
+    // without requiring the iOS module on this Windows editor.
+    public static void TestIOSPackageVersion()
+    {
+        string version = PlayerSettings.bundleVersion, build = PlayerSettings.iOS.buildNumber;
+        WithIOSPackageVersion(() => {
+            if (PlayerSettings.bundleVersion != IOSBundleVersion) throw new Exception("iOS package version was not applied");
         });
+        var sentinel = new InvalidOperationException("version-scope-test");
+        try { WithIOSPackageVersion(() => { throw sentinel; }); }
+        catch (InvalidOperationException error) { if (!ReferenceEquals(error, sentinel)) throw; }
+        if (PlayerSettings.bundleVersion != version || PlayerSettings.iOS.buildNumber != build)
+            throw new Exception("Original version settings were not restored");
+        IO.Directory.CreateDirectory("Logs");
+        File.WriteAllText("Logs/ios-package-version-smoke.json", "{\"passed\":true,\"packageVersion\":\"" + IOSBundleVersion + "\",\"restoredAfterSuccessAndFailure\":true}");
+        Debug.Log("[iOSPort] Package version scope passed (not Xcode export acceptance)");
     }
 
     [MenuItem("Tools/iOS Port/Build Windows Smoke")]
@@ -127,6 +178,8 @@ public static class IOSBuildSetup
         var evidence = new BuildEvidence { unity = Application.unityVersion, target = target.ToString(),
             output = output, company = PlayerSettings.companyName, product = PlayerSettings.productName, offline = true,
             scriptingBackend = PlayerSettings.GetScriptingBackend(BuildPipeline.GetBuildTargetGroup(target)).ToString(),
+            bundleVersion = PlayerSettings.bundleVersion,
+            buildNumber = target == BuildTarget.iOS ? PlayerSettings.iOS.buildNumber : "",
             result = report == null ? "No report" : report.summary.result.ToString(),
             bytes = report == null ? 0 : (long)report.summary.totalSize,
             seconds = report == null ? 0 : report.summary.totalTime.TotalSeconds };

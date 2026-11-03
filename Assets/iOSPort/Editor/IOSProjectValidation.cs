@@ -136,6 +136,11 @@ public static class IOSProjectValidation
         catch (Exception error) { errors.Add("Save AOT: " + error.Message); }
         try { IOSInputValidation.Validate(); }
         catch (Exception error) { errors.Add("Input wiring: " + error.Message); }
+        if (EditorUserBuildSettings.activeBuildTarget == BuildTarget.iOS)
+        {
+            try { IOSBuildSetup.ValidateIOSPackageVersion(); }
+            catch (Exception error) { errors.Add("iOS package version: " + error.Message); }
+        }
 
         if (includeResources)
         {
