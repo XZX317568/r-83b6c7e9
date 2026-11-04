@@ -1,0 +1,7 @@
+<color=#c07d7d>（<b>未拥有</b>） </color><color=#c4c4b0><b>等离子燃料匣</b></color>
+<color=#429cbd> 双击以鉴定</color>
+<color=#548100>总价：360 ｜ 完美 342–378</color>
+<color=#c4c4b0>来源：</color><color=#c4c4b0>基础300</color><color=#c4c4b0>+王尔德载具加成60</color>
+<color=#88948a>一种紧凑型固态燃料匣，专供星际航行的脉冲等离子引擎使</color>
+<color=#88948a>用。其价值因燃料匣的质量不同而差异巨大。</color>
+<color=#429cbd><i>Item Details / 物品详情</i></color>

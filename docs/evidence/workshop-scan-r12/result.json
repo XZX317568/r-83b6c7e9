@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "workshop",
+    "pid": 9732,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "workshop-production-verified",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\workshop-scan-r12\\workshop"
+  },
+  {
+    "stage": "workshop-restart",
+    "pid": 22160,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "workshop-production-verified",
+    "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\workshop-scan-r12\\workshop-restart"
+  }
+]

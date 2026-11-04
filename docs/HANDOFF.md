@@ -600,3 +600,14 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - **未执行：** 长按右键菜单里的「扫描」行（需要持有 `chem_scanner`/`xray_scanner` 等真实设备夹具）、双击扫描、机器/水/顾客提示的触屏回归、IL2CPP/Metal 运行表现、iPad 真机。
 - **本轮无产品代码改动**（只扩展离线回归），因此没有重跑云端出包；`workshop-0.46.0-6` 仍是当前工坊版 IPA。下一版 IPA 会等到出现真实产品改动时再触发，避免空耗构建额度。
 - **工坊内容阻断不变：** 本机 Steam 库没有 `4348910`（`librarycache`/`appmanifest` 均无），`steamapps/workshop/content` 也没有对应目录；订阅页面本身不会产生文件，必须先拥有并安装游戏才会下载订阅内容。其余八项仍需真实文件或作者公开源码。
+
+## 2026-11-04 扫描行与双击扫描触屏回归（workshop-scan-r12）
+
+- **已确认（夹具根因）：** 上一版夹具用 `DirectoryMaster.Create<GameItem>` 造 `chem_scanner`，`GraphUtils.EmporiumTryAdd` 因此放不进去——该工厂不写 `IS_OWNED_TAG`、不分配 uniqueId，商店网格按生产规则拒绝。改用生产工厂 `DirectoryMaster.Item(...)`（与原版 DebugPanel 的用法一致）后：扫描仪进主库存 24×10，药片进前台 18×4，均为游戏自身的放置结果。
+- **已确认（右键扫描）：** 真实长按触点打开原生右键菜单，网格由 1×7 扩到 1×8，中文行「扫描」位于「固定」之前（`workshop-scan-menu-first.png`）。真实触点点击该行 → 原生 `ChemScannerUIManager` 打开并绑定被点的净水药片（`workshop-scan-result-first.png`，面板内为「净水药片 / 量：15.00 mL (100.00%)」）。
+- **已确认（独立开关）：** 关闭 `context_menu_scan` 后行隐藏，菜单像素高度 150→131（8 行→7 行，无空行留白）；重新开启后行恢复；开启 `double_click_scan` 后双击该药片直接打开扫描面板（`workshop-double-tap-scan-first.png`）。
+- **修正（测量方式，非产品代码）：** 原断言取 `window.handler` 的 RectTransform 高度，全是 0——右键菜单是 RenderHandler 像素网格，不是 UGUI 尺寸布局。改测 `GridPixelElement.heightPixels`，没有为通过而改菜单布局或生产逻辑。
+- **已确认（双冷启动）：** `workshop` / `workshop-restart` 两进程均 exit0、errorCount 0，存档对比、智能排列、23 项作者设置与鉴定入口继续全绿；夹具收尾后 `GetAllOwnedItems()` 数量与开始一致，没有物品被留在存档里。证据 `docs/evidence/workshop-scan-r12/`；`workshop-scan-r11/` 保留首版部分通过的截图与高度测量缺陷。
+- 复现：构建 Windows 自测包后 `& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`。
+- **未执行：** 机器/水/顾客提示的触屏回归、IL2CPP/Metal 运行表现、iPad 真机。
+- **本轮只有离线回归代码改动，没有产品代码改动**，因此不重跑云端；`workshop-0.46.0-6` 仍是当前工坊版 IPA。

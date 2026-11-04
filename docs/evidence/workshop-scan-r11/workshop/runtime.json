@@ -1,0 +1,24 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "workshop-production",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 2,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Offline workshop: Hidden scan row costs no menu height: shown=0 hidden=0\r\n  at ProbablyStolen.Port.OfflineWorkshopSmoke.Require (System.Boolean value, System.String message) [0x0000e] in <38fa292874804e2fbb66e5d69ec282a8>:0 \r\n  at ProbablyStolen.Port.OfflineWorkshopSmoke+<ScanMenu>d__10.MoveNext () [0x006d1] in <38fa292874804e2fbb66e5d69ec282a8>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <38fa292874804e2fbb66e5d69ec282a8>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}

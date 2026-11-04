@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -172,6 +173,181 @@ namespace ProbablyStolen.Port
             yield return null;
         }
 
+        private static PixelWindow ContextMenuWindow()
+            => typeof(ItemContextHandler)
+                .GetField("contextWindow", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.GetValue(ItemContextHandler.current) as PixelWindow;
+
+        // A packed store is a real game state, so a placement failure must say which
+        // container refused the fixture instead of only "the fixture was not stored".
+        private static string DescribePlacement(params GameItem[] fixtures)
+        {
+            var entry = EmporiumEntry.Instance;
+            string[] names = { "back", "front", "main", "showcase", "docs" };
+            GraphNodeStorage[] nodes =
+            {
+                entry.backInvinvElement, entry.frontInvinvElement, entry.invElement,
+                entry.showcaseElement, entry.docInvElement
+            };
+            var parts = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                var node = nodes[i];
+                var grid = node as GameGridInventory;
+                parts.Add(names[i] + "[" + (grid == null ? "slot" : grid.inventoryShape.width + "x" + grid.inventoryShape.height) +
+                    " items=" + (node == null ? -1 : GraphUtils.FindAllChildrenType<GameItem>(node).Count) + "]");
+            }
+            foreach (var fixture in fixtures)
+            {
+                if (fixture == null)
+                {
+                    parts.Add("null->none");
+                    continue;
+                }
+                var owner = fixture.parentInventory == null
+                    ? null
+                    : GraphUtils.FindParentType<GameItem>(fixture.parentInventory);
+                parts.Add(fixture.identifier + "->" + (fixture.parentInventory == null
+                    ? "none"
+                    : owner != null ? owner.identifier : fixture.parentInventory.GetType().Name));
+            }
+            return string.Join(" ", parts);
+        }
+
+        // The author scan row is the only Item Details feature that rebuilds a native grid
+        // (1x7 -> 1x8), so it needs its own production-path touch regression.
+        private static int MenuHeightPixels(PixelWindow window)
+            => window?.childElement is GridPixelElement grid ? grid.heightPixels : -1;
+
+        private static GameObject ScanRow(PixelWindow window)
+            => window == null
+                ? null
+                : window.handler.GetComponentsInChildren<Transform>(true)
+                    .Select(t => t.gameObject)
+                    .FirstOrDefault(g => g.name == "nodeButtonItemDetailsScan");
+
+        private static IEnumerator LongPress(Vector2 point, int finger)
+        {
+            yield return OfflineTouchSmoke.Frame(new PortContact(finger, point, TouchPhase.Began));
+            float until = Time.realtimeSinceStartup + .6f;
+            while (Time.realtimeSinceStartup < until)
+                yield return OfflineTouchSmoke.Frame(new PortContact(finger, point, TouchPhase.Stationary));
+            Require(PortInput.GetMouseButton(1), "Long press produced the right-button menu trigger");
+            yield return OfflineTouchSmoke.Frame(new PortContact(finger, point, TouchPhase.Ended));
+            yield return OfflineTouchSmoke.Frame();
+            yield return OfflineTouchSmoke.Frame();
+        }
+
+        private static IEnumerator ScanMenu(string output, bool restart)
+        {
+            var config = ModConfig.Find(ItemDetails.StaticPort.Id);
+            Require(PlayerStore.Instance != null, "Scan row requires the production store");
+            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale =
+                UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.GetLocale("zh");
+            yield return new WaitForSecondsRealtime(1);
+            ItemContextHandler.current.Stop();
+            yield return OfflineTouchSmoke.Frame();
+            // DirectoryMaster.Item is the production factory: it stamps IS_OWNED_TAG and a unique id,
+            // which Create<GameItem> skips. A raw Create item is never accepted by the store grids.
+            var scanner = (GameItemElement)DirectoryMaster.Item("chem_scanner");
+            var tablet = (GameItemElement)DirectoryMaster.Item("water_tablet");
+            Require(tablet.IsTag("CHEM_ITEM_TAG"), "Vanilla water tablet carries the chem tag");
+            int ownedBefore = EmporiumEntry.Instance.GetAllOwnedItems().Count;
+            // The store floor is packed on a loaded business day; use the game's own
+            // "put it wherever it fits" helper instead of assuming one container has room.
+            GraphUtils.EmporiumTryAdd(scanner);
+            bool scannerStored = scanner.parentInventory != null;
+            Require(scannerStored && GeneralHelper.IsItemOwned(scanner),
+                "Scanner fixture stored through the production emporium placement rules; " + DescribePlacement(scanner, tablet));
+            Require(GraphUtils.TryAcceptAll(EmporiumEntry.Instance.frontInvinvElement, tablet) == 0,
+                "Chem fixture placed through production inventory rules; " + DescribePlacement(scanner, tablet));
+            config.Get("context_menu_scan").ApplyBoxed(true);
+            config.Get("double_click_scan").ApplyBoxed(false);
+            ItemDetails.ScannerInventory.Stop();
+            yield return new WaitForSecondsRealtime(.3f);
+            Vector2 point = OfflineTouchSmoke.Center(tablet.rotator.rectTransform);
+            Require(RenderHandler.RaycastElement<GameItem>(point) == tablet, "Chem fixture is actually hit at " + point);
+            yield return LongPress(point, 74);
+            var window = ContextMenuWindow();
+            Require(window != null && window.IsVisible(), "Long press opens the native item context menu");
+            var grid = window.childElement as GridPixelElement;
+            Require(grid != null && grid.gridHeight == 8,
+                "Author scan row extends the native menu to 1x8; grid=" + (grid == null ? "null" : grid.gridWidth + "x" + grid.gridHeight));
+            var row = ScanRow(window);
+            Require(row != null && row.activeInHierarchy, "Scan row is shown while the matching device is owned");
+            Vector2 rowPoint = OfflineTouchSmoke.Center((RectTransform)row.transform);
+            var label = ItemContextHandler.current.FindRichTextNode(rowPoint, ItemContextHandler.current.overlayCanvas);
+            Require(label != null && label.GetText().text.text == "扫描",
+                "Scan row renders the Chinese author label: " + (label == null ? "no node" : label.GetText().text.text));
+            // The context menu is a RenderHandler pixel grid, not a sized RectTransform:
+            // handler.rect is (0,0), while heightPixels is the real menu height.
+            int heightShown = MenuHeightPixels(window);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-scan-menu-" + (restart ? "restart" : "first") + ".png"));
+            yield return new WaitForEndOfFrame();
+            yield return OfflineTouchSmoke.Frame(new PortContact(75, rowPoint, TouchPhase.Began));
+            yield return OfflineTouchSmoke.Frame(new PortContact(75, rowPoint, TouchPhase.Ended));
+            yield return OfflineTouchSmoke.Frame();
+            yield return new WaitForSecondsRealtime(.4f);
+            var ui = ChemScannerUIManager.Instance;
+            Require(ui != null && ui.panel.activeSelf && ReferenceEquals(ui.currentScannedItem, tablet),
+                "Touching Scan opens the production chem scanner for the tapped item");
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-scan-result-" + (restart ? "restart" : "first") + ".png"));
+            yield return new WaitForEndOfFrame();
+            ui.Close();
+            yield return new WaitForSecondsRealtime(.2f);
+            // Each author option is independent: the row must disappear without touching the rest.
+            config.Get("context_menu_scan").ApplyBoxed(false);
+            ItemDetails.ScannerInventory.Stop();
+            ItemContextHandler.current.Stop();
+            yield return new WaitForSecondsRealtime(.3f);
+            yield return LongPress(point, 76);
+            window = ContextMenuWindow();
+            Require(window != null && window.IsVisible(), "Menu still opens with the scan option off");
+            row = ScanRow(window);
+            Require(row == null || !row.activeInHierarchy, "Turning the option off hides the scan row");
+            int heightHidden = MenuHeightPixels(window);
+            Require(heightShown > 0 && heightHidden > 0 && heightHidden < heightShown,
+                "Hidden scan row costs no menu height: shown=" + heightShown + " hidden=" + heightHidden);
+            ItemContextHandler.current.Stop();
+            config.Get("context_menu_scan").ApplyBoxed(true);
+            ItemDetails.ScannerInventory.Stop();
+            yield return new WaitForSecondsRealtime(.3f);
+            yield return LongPress(point, 77);
+            window = ContextMenuWindow();
+            row = ScanRow(window);
+            Require(row != null && row.activeInHierarchy, "Re-enabling the option restores the scan row");
+            ItemContextHandler.current.Stop();
+            yield return new WaitForSecondsRealtime(.2f);
+            // Double-click scan is a separate switch that shares the same scanner lookup.
+            config.Get("double_click_scan").ApplyBoxed(true);
+            ItemDetails.ScannerInventory.Stop();
+            yield return new WaitForSecondsRealtime(.4f);
+            yield return OfflineTouchSmoke.Frame(new PortContact(78, point, TouchPhase.Began));
+            yield return OfflineTouchSmoke.Frame(new PortContact(78, point, TouchPhase.Ended));
+            yield return OfflineTouchSmoke.Frame(new PortContact(78, point, TouchPhase.Began));
+            yield return OfflineTouchSmoke.Frame(new PortContact(78, point, TouchPhase.Ended));
+            yield return OfflineTouchSmoke.Frame();
+            yield return new WaitForSecondsRealtime(.4f);
+            Require(ui.panel.activeSelf && ReferenceEquals(ui.currentScannedItem, tablet),
+                "Touch double-tap opens the scanner when double-click scan is enabled");
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-double-tap-scan-" + (restart ? "restart" : "first") + ".png"));
+            yield return new WaitForEndOfFrame();
+            ui.Close();
+            config.Get("double_click_scan").ApplyBoxed(false);
+            yield return new WaitForSecondsRealtime(.2f);
+            if (scanner.parentInventory != null) scanner.parentInventory.Expel(scanner);
+            if (tablet.parentInventory != null) tablet.parentInventory.Expel(tablet);
+            scanner.Destroy();
+            tablet.Destroy();
+            ItemContextHandler.current.Stop();
+            yield return new WaitForSecondsRealtime(.2f);
+            Require(EmporiumEntry.Instance.GetAllOwnedItems().Count == ownedBefore,
+                "Scan fixtures leave no item behind in the production inventories");
+            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale =
+                UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.GetLocale("en");
+            yield return new WaitForSecondsRealtime(1);
+        }
+
         internal static IEnumerator Game(string output, bool restart)
         {
             yield return Ready();
@@ -256,6 +432,7 @@ namespace ProbablyStolen.Port
             yield return new WaitForEndOfFrame();
             InspectionUIManager.Instance.CloseUI();
             yield return new WaitForSecondsRealtime(.2f);
+            yield return ScanMenu(output, restart);
             stamp.parentInventory.Expel(stamp); // Confrontation uses the original unowned-item contract.
             config.Get("show_result_prefill").ApplyBoxed(true);
             InspectionUIManager.Instance.OnInspectItem(stamp);
