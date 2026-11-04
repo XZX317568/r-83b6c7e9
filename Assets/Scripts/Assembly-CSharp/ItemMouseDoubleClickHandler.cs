@@ -124,14 +124,25 @@ public class ItemMouseDoubleClickHandler : EmptyActionHandler
 	}
 
 	private void DoubleClickAction(GameItem newItem, Vector2 mousePosition)
-	{
-		if (newItem != null)
-		{
-			bool interact = !EmporiumOption.SingleClickInteract;
-			bool activate = !EmporiumOption.SingleClickActivate || newItem.activateDefault;
-			ClickAction(newItem, mousePosition, interact, activate);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    if (portActive)
+    {
+        if (!ItemDetails.DoubleClickInspect.NativeDoubleClickPrefix(newItem, mousePosition))
+            return;
+    }
+
+    PortOriginal();
+    void PortOriginal()
+    {
+        if (newItem != null)
+        {
+            bool interact = !EmporiumOption.SingleClickInteract;
+            bool activate = !EmporiumOption.SingleClickActivate || newItem.activateDefault;
+            ClickAction(newItem, mousePosition, interact, activate);
+        }
+    }
+}
 
 	private void ClickAction(GameItem newItem, Vector2 mousePosition, bool interact, bool activate)
 	{

@@ -554,3 +554,22 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 原 watcher 会话 `67970`，输出 `D:/Documents/深空当铺/work/ci-xcode-r1-watch.txt`。查询命令：`gh run view 41740582360 --repo XZX317568/probably-stolen-ios --json status,conclusion,jobs`。下载产物时及时保存，artifact 保留一天。
 - 完整作者源码快照已经放入 `ThirdPartySources/ItemDetails/`（116 文件，含来源记录，作者固定提交 `ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7`）。保留 AGPL-3.0、原测试、语言表和资源，无嵌套 Git，位于 Unity 导入路径之外。它本身没有启用模组，不改变正在构建的基础候选。详细范围、十项榜单与获取依赖见 `WORKSHOP-PORT.md`。
 - 下一步：收取当前 Xcode 终态和产物；本地继续《物品详情》静态生命周期及全部生产入口适配，不能通过开启动态 Mod/Harmony 来接入 iOS。其他九项获取依赖、iPad 型号/系统/已有安装工具分别留给内容获取和真机阶段，不阻断本地适配。
+
+## 2026-11-04 基础 IPA 成功与《物品详情》静态接入检查点
+
+- **已确认：** run [41740582360](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41740582360) completed/success。真实启动图 ibtool 首次报 iOS 18.2 Platform Not Installed；官方 `xcodebuild -downloadPlatform iOS -buildVersion 18.2` 补齐 22C150 后预检及整个 Xcode job 成功。无需再次激活或重跑基础候选。
+- IPA：`D:/Documents/深空当铺/build-delivery/base-0.46.0-4/ProbablyStolen-unsigned.ipa`，247,512,350 字节，0.46.0/build4，游戏源码 `40f6fe864f8e839cb9dddbb80018dd4d4984185a`，打包源码 `c59d0c245416671a0b592ad635f063ec3a46816d`。`docs/evidence/ci-xcode-r1/` 保留 run、IPA 校验及 Xcode/平台日志。ARM64、Bundle ID、iOS12、iPad横屏、13 bundle/catalog、ad-hoc 签名及 Payload 结构均通过。**该包不含本轮工坊；iPad 安装/游玩未执行。**
+- 《物品详情》已有 75 个改写作者源码和 29 个明确生产方法/重载静态调用，保留全部功能算法及原 ModConfigWindow；无动态装载、Harmony Patch 或 IL 嗅探。生成器 `tools/StaticItemDetails` 可重复刷新包装并保留 PortOriginal 内原业务体，完整原始作者快照不改。
+- **未通过的历史尝试：** `../work/unity-item-details-import-r1.log` 报 ContextMenuScan 不存在 `_patched` 与 C#10 委托推断；r2 因生成器失败仍启动 Unity、实际编译旧生成物，同样失败。生成器已修复并以退出码阻止失败后继续。
+- **已确认：** 最新生成器成功（75文件/29契约），固定 Unity 的 `-buildTarget Win64 -executeMethod IOSProjectValidation.ValidateStructure` 真实导入及运行时/Editor 编译 exit0；日志 `../work/unity-item-details-import-r3.log`，结构报告 `Logs/structure-validation.json`。它不证明模组功能可用；UI、全量设置、生产 tooltip、禁用清理及持久化测试下一步执行。
+- 外部依赖不变：其余九项尚缺作者源码/官方订阅文件；真机需用户提供型号、iPadOS 及已有安装工具。仅暂停对应工作，不创建空开关，不购买额度或修改设备系统。
+
+## 2026-11-04 工坊 Windows 实际运行检查点（workshop-runtime-r6）
+
+- **已确认：** BuildWindowsSmoke r7 Unity exit0；两次冷进程 PID26440 / PID6540 均 exit0、errorCount0。生产主菜单触点打开离线工坊、主开关即时启停、原完整23项/4组配置、中英文、触点修改并Apply写入JSON、重启保持主开关/真伪子开关，均通过。实际 GameItemElement.GetTooltip 真伪、plasma原初始化后的估价、子开关和主开关恢复原版、原鉴定面板芯片问题预填通过。加载前后核对原营业日档11个物品，测试fixture未保存。
+- 实际中英文tooltip与中文设置截图已检查，文字可读、无缺字。英文截图保留运行中既有物品的原中文名称/描述，这是原对象创建时的语言；模组新增结论/按钮正确切英文，没有清除文字掩盖混排。
+- r1–r5失败记录保留：r1 plasma fixture未调用原初始化；r2粮票fixture缺原feature；r3真伪关闭断言与独立hidden-truth选项混淆；r4/r5对已结束营业日的隐藏前台做悬停。最后通过原ShowFrontWindow展示未保存fixture并以实际形状命中，未改生产射线或取消断言。r6真实截图显示生产tooltip，不再把空画面当视觉证据。
+- 源码适配生成器的29个原生产方法体已用Roslyn SyntaxFactory.AreEquivalent对cf1f6d7核对通过；报告item-details-original-bodies-r1.json。修正保留文件为真正被UnityLinker发现的Assets/iOSPort/ItemDetails/link.xml（同原meta一起移动）。
+- 证据：docs/evidence/workshop-runtime-r6、windows-workshop-build-r7.json、unity-project-validation-workshop-r7.json；Unity日志../work/unity-workshop-build-r7.log。复现：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`。
+- **未执行：** 23项窗口后半段真实触屏滚动/编辑、双击鉴定与扫描及长按扫描的完整输入入口、机器/水/顾客提示/浮层关闭回归、工坊IL2CPP/Metal、新工坊IPA及真机。29个静态接点和上述通过不等于全功能验收。
+- **智能排列源码已取得：** ThirdPartySources/SmartInventoryArrange，作者Nwflower公开固定35b69fde4670feb6c9c04de1de2dd3a9e37fc34f/1.0.1，FSL-1.1-MIT及上游MIT完整保留；Assets外未执行。其余八项仍缺源码/官方订阅文件。下一步在现有原生菜单/静态生命周期串行接入智能排列，保留后台纯托管求解、提交前复核和失败回滚；不可覆盖ItemDetails的ItemContextHandler接点。

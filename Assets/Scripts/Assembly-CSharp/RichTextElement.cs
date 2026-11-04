@@ -147,33 +147,47 @@ public class RichTextElement : PixelElement
 	}
 
 	public RichTextElement SetRichText(RichText richText, int maxWidth = 10000)
-	{
-		if (richText == null)
-		{
-			return this;
-		}
-		if (fixedWidth >= 0)
-		{
-			maxWidth = Math.Min(maxWidth, fixedWidth / UISettings.current.effectiveFontWidth);
-		}
-		textBackgroundNode.text.enabled = true;
-		textUnderlineNode.text.enabled = true;
-		textStrikethroughNode.text.enabled = true;
-		textNode.text.enabled = true;
-		textNode.text.overflowMode = TextOverflowModes.Overflow;
-		textNode.text.enableWordWrapping = false;
-		textNode.text.text = richText.richTextForeground;
-		textBackgroundNode.text.text = richText.richTextBackground;
-		textUnderlineNode.text.text = richText.richTextUnderline;
-		textStrikethroughNode.text.text = richText.richTextStrikethrough;
-		maxCharWidth = richText.recommendedWidth;
-		if (maxCharWidth > maxWidth)
-		{
-			maxCharWidth = maxWidth;
-		}
-		ResizePixels(widthPixels, heightPixels);
-		return this;
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    var portResult = PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.ManufacturerInline.AfterSetRichText(this, richText);
+    }
+
+    return portResult;
+    RichTextElement PortOriginal()
+    {
+        if (richText == null)
+        {
+            return this;
+        }
+
+        if (fixedWidth >= 0)
+        {
+            maxWidth = Math.Min(maxWidth, fixedWidth / UISettings.current.effectiveFontWidth);
+        }
+
+        textBackgroundNode.text.enabled = true;
+        textUnderlineNode.text.enabled = true;
+        textStrikethroughNode.text.enabled = true;
+        textNode.text.enabled = true;
+        textNode.text.overflowMode = TextOverflowModes.Overflow;
+        textNode.text.enableWordWrapping = false;
+        textNode.text.text = richText.richTextForeground;
+        textBackgroundNode.text.text = richText.richTextBackground;
+        textUnderlineNode.text.text = richText.richTextUnderline;
+        textStrikethroughNode.text.text = richText.richTextStrikethrough;
+        maxCharWidth = richText.recommendedWidth;
+        if (maxCharWidth > maxWidth)
+        {
+            maxCharWidth = maxWidth;
+        }
+
+        ResizePixels(widthPixels, heightPixels);
+        return this;
+    }
+}
 
 	public RichTextElement ClearText()
 	{

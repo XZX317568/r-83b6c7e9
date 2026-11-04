@@ -19,68 +19,90 @@ public static class ModConfigWindow
 	private const string TOOLTIP_LINK_PREFIX = "modcfg:";
 
 	public static CustomUIWindow Open(LoadedMod mod)
-	{
-		if (mod == null)
-		{
-			return null;
-		}
-		ModConfig config = ModConfig.Find(mod.Manifest.ID);
-		if (config == null || !config.HasEntries)
-		{
-			UnityEngine.Debug.Log("[ModConfig] '" + mod.Manifest.ID + "' has no configuration entries");
-			return null;
-		}
-		CustomUIManager instance = CustomUIManager.Instance;
-		if (instance == null)
-		{
-			Debug.LogError("[ModConfig] No CustomUIManager in the scene, cannot open the configuration panel");
-			return null;
-		}
-		bool flag = StoreUIManager.Instance != null;
-		string layerId = (flag ? "meta" : "menu");
-		CustomUIWindow window = null;
-		CustomUIBuilder customUIBuilder = instance.CreateWindow("mod_config:" + mod.Manifest.ID, mod.Manifest.Name, layerId, instance.optionUIPrefab).SetCloseOnEscape(!flag);
-		customUIBuilder.BeginScrollFlexible();
-		foreach (string section in config.Sections)
-		{
-			customUIBuilder.BeginRow(4f, TextAnchor.MiddleLeft);
-			customUIBuilder.AddHeader(section, "section_" + section);
-			customUIBuilder.End();
-			customUIBuilder.AddSeparator(null, 2);
-			foreach (ConfigEntry entry in config.Entries)
-			{
-				if (entry.Section == section)
-				{
-					BuildEntry(customUIBuilder, config, entry);
-				}
-			}
-			customUIBuilder.AddSpace(12f);
-		}
-		customUIBuilder.End();
-		customUIBuilder.AddSeparator(null, 2);
-		customUIBuilder.BeginRow(12f, TextAnchor.MiddleCenter);
-		customUIBuilder.AddFlexibleSpace();
-		customUIBuilder.AddButton(LocHelper.GetLocalizedUI("ui_modcfg_reset"), () =>
-		{
-			ResetWidgets(window, config);
-		}, "reset");
-		customUIBuilder.Last.SetFixedWidth(220f);
-		customUIBuilder.AddButton(LocHelper.GetLocalizedMainMenu("option_apply"), () =>
-		{
-			Apply(window, config);
-		}, "apply");
-		customUIBuilder.Last.SetFixedWidth(220f);
-		customUIBuilder.AddFlexibleSpace();
-		customUIBuilder.End();
-		customUIBuilder.BeginRow(0f, TextAnchor.MiddleCenter);
-		customUIBuilder.AddFlexibleSpace();
-		customUIBuilder.AddWarning(LocHelper.GetLocalizedUI("ui_mods_restart_note"), "restart_note");
-		customUIBuilder.AddFlexibleSpace();
-		customUIBuilder.End();
-		window = customUIBuilder.Show();
-		window.Get("restart_note")?.SetVisible(visible: false);
-		return window;
-	}
+{
+    bool portActive = ItemDetails.StaticPort.Mod != null;
+    if (portActive)
+    {
+        ItemDetails.ModSettings.RefreshSections();
+        ItemDetails.ModSettings.LocalizeChoices();
+    }
+
+    var portResult = PortOriginal();
+    if (portActive)
+    {
+        ProbablyStolen.Port.OfflineModMenu.AdaptSettings(portResult);
+    }
+
+    return portResult;
+    CustomUIWindow PortOriginal()
+    {
+        if (mod == null)
+        {
+            return null;
+        }
+
+        ModConfig config = ModConfig.Find(mod.Manifest.ID);
+        if (config == null || !config.HasEntries)
+        {
+            UnityEngine.Debug.Log("[ModConfig] '" + mod.Manifest.ID + "' has no configuration entries");
+            return null;
+        }
+
+        CustomUIManager instance = CustomUIManager.Instance;
+        if (instance == null)
+        {
+            Debug.LogError("[ModConfig] No CustomUIManager in the scene, cannot open the configuration panel");
+            return null;
+        }
+
+        bool flag = StoreUIManager.Instance != null;
+        string layerId = (flag ? "meta" : "menu");
+        CustomUIWindow window = null;
+        CustomUIBuilder customUIBuilder = instance.CreateWindow("mod_config:" + mod.Manifest.ID, mod.Manifest.Name, layerId, instance.optionUIPrefab).SetCloseOnEscape(!flag);
+        customUIBuilder.BeginScrollFlexible();
+        foreach (string section in config.Sections)
+        {
+            customUIBuilder.BeginRow(4f, TextAnchor.MiddleLeft);
+            customUIBuilder.AddHeader(section, "section_" + section);
+            customUIBuilder.End();
+            customUIBuilder.AddSeparator(null, 2);
+            foreach (ConfigEntry entry in config.Entries)
+            {
+                if (entry.Section == section)
+                {
+                    BuildEntry(customUIBuilder, config, entry);
+                }
+            }
+
+            customUIBuilder.AddSpace(12f);
+        }
+
+        customUIBuilder.End();
+        customUIBuilder.AddSeparator(null, 2);
+        customUIBuilder.BeginRow(12f, TextAnchor.MiddleCenter);
+        customUIBuilder.AddFlexibleSpace();
+        customUIBuilder.AddButton(LocHelper.GetLocalizedUI("ui_modcfg_reset"), () =>
+        {
+            ResetWidgets(window, config);
+        }, "reset");
+        customUIBuilder.Last.SetFixedWidth(220f);
+        customUIBuilder.AddButton(LocHelper.GetLocalizedMainMenu("option_apply"), () =>
+        {
+            Apply(window, config);
+        }, "apply");
+        customUIBuilder.Last.SetFixedWidth(220f);
+        customUIBuilder.AddFlexibleSpace();
+        customUIBuilder.End();
+        customUIBuilder.BeginRow(0f, TextAnchor.MiddleCenter);
+        customUIBuilder.AddFlexibleSpace();
+        customUIBuilder.AddWarning(LocHelper.GetLocalizedUI("ui_mods_restart_note"), "restart_note");
+        customUIBuilder.AddFlexibleSpace();
+        customUIBuilder.End();
+        window = customUIBuilder.Show();
+        window.Get("restart_note")?.SetVisible(visible: false);
+        return window;
+    }
+}
 
 	private static void BuildEntry(CustomUIBuilder b, ModConfig config, ConfigEntry entry)
 	{

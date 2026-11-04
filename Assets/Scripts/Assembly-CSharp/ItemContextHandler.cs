@@ -209,32 +209,52 @@ public class ItemContextHandler : EmptyActionHandler
 	}
 
 	private void UpdateConditions()
-	{
-		if (currentItem != null)
-		{
-			GameItem gameItem = currentItem;
-			canOpen = currentItem.contentWindow != null && !currentItem.contentWindow.isLocked && GeneralHelper.IsItemOwned(currentItem);
-			canUnload = canOpen && !currentItem.IsTag("IS_UNLOAD_DISABLED_TAG");
-			canUse = gameItem.MaySelectSlotItem() && gameItem.CanSelectSlotItem();
-			canActivate = gameItem.MayActivateSlotItem() && gameItem.CanActivateSlotItem();
-			canToggle = gameItem.MayToggleSlotItem() && gameItem.CanToggleSlotItem();
-			canPin = ItemPinHelper.MayPin(currentItem);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.ContextMenuScan.AfterUpdateConditions(this);
+    }
+
+    void PortOriginal()
+    {
+        if (currentItem != null)
+        {
+            GameItem gameItem = currentItem;
+            canOpen = currentItem.contentWindow != null && !currentItem.contentWindow.isLocked && GeneralHelper.IsItemOwned(currentItem);
+            canUnload = canOpen && !currentItem.IsTag("IS_UNLOAD_DISABLED_TAG");
+            canUse = gameItem.MaySelectSlotItem() && gameItem.CanSelectSlotItem();
+            canActivate = gameItem.MayActivateSlotItem() && gameItem.CanActivateSlotItem();
+            canToggle = gameItem.MayToggleSlotItem() && gameItem.CanToggleSlotItem();
+            canPin = ItemPinHelper.MayPin(currentItem);
+        }
+    }
+}
 
 	private void UpdateSelectButtonColor(RichTextElement selectedButton)
-	{
-		if (currentItem != null)
-		{
-			SetButtonColor(buttonOpen, selectedButton, canOpen);
-			SetButtonColor(buttonUse, selectedButton, canUse);
-			SetButtonColor(buttonEquip, selectedButton, canUse);
-			SetButtonColor(buttonActivate, selectedButton, canActivate);
-			SetButtonColor(buttonToggle, selectedButton, canToggle);
-			SetButtonColor(buttonUnload, selectedButton, canUnload);
-			SetButtonColor(buttonPin, selectedButton, canPin);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.ContextMenuScan.AfterUpdateSelectButtonColor(this, selectedButton);
+    }
+
+    void PortOriginal()
+    {
+        if (currentItem != null)
+        {
+            SetButtonColor(buttonOpen, selectedButton, canOpen);
+            SetButtonColor(buttonUse, selectedButton, canUse);
+            SetButtonColor(buttonEquip, selectedButton, canUse);
+            SetButtonColor(buttonActivate, selectedButton, canActivate);
+            SetButtonColor(buttonToggle, selectedButton, canToggle);
+            SetButtonColor(buttonUnload, selectedButton, canUnload);
+            SetButtonColor(buttonPin, selectedButton, canPin);
+        }
+    }
+}
 
 	private void UpdateSortSelectButtonColor(RichTextElement selectedButton)
 	{
@@ -302,28 +322,49 @@ public class ItemContextHandler : EmptyActionHandler
 	}
 
 	private void EqualizeButtonWidths()
-	{
-		RichTextElement[] array = new RichTextElement[7] { buttonOpen, buttonUse, buttonEquip, buttonActivate, buttonToggle, buttonUnload, buttonPin };
-		RichTextElement[] array2 = array;
-		for (int i = 0; i < array2.Length; i++)
-		{
-			array2[i].SetFixedSize(-1, -1);
-		}
-		int num = 0;
-		array2 = array;
-		foreach (RichTextElement richTextElement in array2)
-		{
-			if (richTextElement.widthPixels > num)
-			{
-				num = richTextElement.widthPixels;
-			}
-		}
-		array2 = array;
-		for (int i = 0; i < array2.Length; i++)
-		{
-			array2[i].SetFixedSize(num, -1);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.ContextMenuScan.AfterEqualizeButtonWidths();
+    }
+
+    void PortOriginal()
+    {
+        RichTextElement[] array = new RichTextElement[7]
+        {
+            buttonOpen,
+            buttonUse,
+            buttonEquip,
+            buttonActivate,
+            buttonToggle,
+            buttonUnload,
+            buttonPin
+        };
+        RichTextElement[] array2 = array;
+        for (int i = 0; i < array2.Length; i++)
+        {
+            array2[i].SetFixedSize(-1, -1);
+        }
+
+        int num = 0;
+        array2 = array;
+        foreach (RichTextElement richTextElement in array2)
+        {
+            if (richTextElement.widthPixels > num)
+            {
+                num = richTextElement.widthPixels;
+            }
+        }
+
+        array2 = array;
+        for (int i = 0; i < array2.Length; i++)
+        {
+            array2[i].SetFixedSize(num, -1);
+        }
+    }
+}
 
 	private void SetButtonColor(RichTextElement button, RichTextElement selectedButton = null, bool isEnabled = false)
 	{
@@ -401,69 +442,80 @@ public class ItemContextHandler : EmptyActionHandler
 	}
 
 	private void TriggerButton(RichTextElement button)
-	{
-		if (currentInventory != null)
-		{
-			GameGridInventory inventory = currentInventory;
-			if (canSort && (button == buttonSortBigStart || button == buttonSortSmallStart || button == buttonSortBigEnd || button == buttonSortSmallEnd))
-			{
-				bool bigFirst = button == buttonSortBigStart || button == buttonSortBigEnd;
-				bool fromEnd = button == buttonSortBigEnd || button == buttonSortSmallEnd;
-				OnEventReset();
-				InventorySortHelper.Sort(inventory, bigFirst, fromEnd);
-				if (TutorialUIManager.Instance != null)
-				{
-					TutorialUIManager.Instance.OnInventorySorted();
-				}
-			}
-			else if (canUndoSort && button == buttonSortUndo)
-			{
-				OnEventReset();
-				InventorySortHelper.Undo(inventory);
-			}
-		}
-		else if (currentItem != null)
-		{
-			GameItem gameItem = currentItem;
-			GameItem gameItem2 = currentItem;
-			Vector2 mousePosition = Input.mousePosition;
-			if (button == buttonOpen && canOpen)
-			{
-				OnEventReset();
-				ItemMouseDoubleClickHandler.current.OpenContentAction(gameItem, mousePosition);
-			}
-			else if (button == buttonUse && canUse)
-			{
-				OnEventReset();
-				ItemSelectHandler.current.TrySelectItem(gameItem);
-			}
-			else if (button == buttonEquip && canUse)
-			{
-				OnEventReset();
-				ItemSelectHandler.current.TryEquipItem(gameItem);
-			}
-			else if (button == buttonActivate && canActivate)
-			{
-				OnEventReset();
-				gameItem2.ActivateSlotItem();
-			}
-			else if (button == buttonToggle && canToggle)
-			{
-				OnEventReset();
-				gameItem2.ToggleSlotItem();
-			}
-			else if (button == buttonUnload && canUnload)
-			{
-				OnEventReset();
-				gameItem2.TryUnloadAll(skipPinned: true);
-			}
-			else if (button == buttonPin && canPin)
-			{
-				OnEventReset();
-				ItemPinHelper.TogglePinned(gameItem);
-			}
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    if (portActive)
+    {
+        if (!ItemDetails.ContextMenuScan.BeforeTriggerButton(this, button))
+            return;
+    }
+
+    PortOriginal();
+    void PortOriginal()
+    {
+        if (currentInventory != null)
+        {
+            GameGridInventory inventory = currentInventory;
+            if (canSort && (button == buttonSortBigStart || button == buttonSortSmallStart || button == buttonSortBigEnd || button == buttonSortSmallEnd))
+            {
+                bool bigFirst = button == buttonSortBigStart || button == buttonSortBigEnd;
+                bool fromEnd = button == buttonSortBigEnd || button == buttonSortSmallEnd;
+                OnEventReset();
+                InventorySortHelper.Sort(inventory, bigFirst, fromEnd);
+                if (TutorialUIManager.Instance != null)
+                {
+                    TutorialUIManager.Instance.OnInventorySorted();
+                }
+            }
+            else if (canUndoSort && button == buttonSortUndo)
+            {
+                OnEventReset();
+                InventorySortHelper.Undo(inventory);
+            }
+        }
+        else if (currentItem != null)
+        {
+            GameItem gameItem = currentItem;
+            GameItem gameItem2 = currentItem;
+            Vector2 mousePosition = Input.mousePosition;
+            if (button == buttonOpen && canOpen)
+            {
+                OnEventReset();
+                ItemMouseDoubleClickHandler.current.OpenContentAction(gameItem, mousePosition);
+            }
+            else if (button == buttonUse && canUse)
+            {
+                OnEventReset();
+                ItemSelectHandler.current.TrySelectItem(gameItem);
+            }
+            else if (button == buttonEquip && canUse)
+            {
+                OnEventReset();
+                ItemSelectHandler.current.TryEquipItem(gameItem);
+            }
+            else if (button == buttonActivate && canActivate)
+            {
+                OnEventReset();
+                gameItem2.ActivateSlotItem();
+            }
+            else if (button == buttonToggle && canToggle)
+            {
+                OnEventReset();
+                gameItem2.ToggleSlotItem();
+            }
+            else if (button == buttonUnload && canUnload)
+            {
+                OnEventReset();
+                gameItem2.TryUnloadAll(skipPinned: true);
+            }
+            else if (button == buttonPin && canPin)
+            {
+                OnEventReset();
+                ItemPinHelper.TogglePinned(gameItem);
+            }
+        }
+    }
+}
 
 	protected override void OnEventPress(ISet<KeyCode> keysPressed)
 	{

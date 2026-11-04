@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/Nwflower/smart-inventory-arrange",
+  "commit": "35b69fde4670feb6c9c04de1de2dd3a9e37fc34f",
+  "version": "1.0.1",
+  "author": "Nwflower（千川白浪）",
+  "license": "FSL-1.1-MIT; upstream algorithm MIT",
+  "obtainedVia": "GitHub official source archive at fixed commit",
+  "workshopCandidateId": "3829206666",
+  "identityBasis": "Same author account as Item Details; repository manifest smart_inventory_arrange; author README describes the same game, native sort-menu integration and MIT upstream algorithm. This is the author public-source version, not a downloaded Steam package.",
+  "runtimeStatus": "not imported, not enabled, not validated",
+  "localArchive": "D:/Documents/深空当铺/work/workshop-sources/smart-inventory-arrange-35b69fd.zip"
+}

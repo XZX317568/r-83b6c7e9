@@ -142,11 +142,21 @@ public class InspectionUIManager : MonoBehaviour
 	}
 
 	public void CloseUI()
-	{
-		currentInspectingItem = null;
-		panel.SetActive(value: false);
-		EmporiumAudioPlayer.Instance.audioButton1.Play();
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    if (portActive)
+    {
+        ItemDetails.AppraisalTitlePatch.RestorePrefix();
+    }
+
+    PortOriginal();
+    void PortOriginal()
+    {
+        currentInspectingItem = null;
+        panel.SetActive(value: false);
+        EmporiumAudioPlayer.Instance.audioButton1.Play();
+    }
+}
 
 	public void CloseConfrontPanel()
 	{
@@ -157,65 +167,93 @@ public class InspectionUIManager : MonoBehaviour
 	}
 
 	public void OnInspectItem(GameItem gameItem)
-	{
-		EmporiumEntry.Instance.frontInvinvElement.ClearHighlight();
-		ResetUI();
-		currentInspectingItem = gameItem;
-		OpenUI();
-		if (gameItem.IsTag("CIGARETTE_TAG"))
-		{
-			HandleCigarette(gameItem);
-		}
-		if (gameItem.IsTag("PLASMA_CELL_TAG"))
-		{
-			HandlePlasma(gameItem);
-		}
-		if (gameItem.IsTag("FOOD_STAMP_TAG"))
-		{
-			HandleStamp(gameItem);
-		}
-		if (gameItem.IsTag("INS_INJECTOR_TAG"))
-		{
-			HandleInjector(gameItem);
-		}
-		if (gameItem.IsTag("RIBWICH_TAG"))
-		{
-			HandleRibwich(gameItem);
-		}
-		if (gameItem.IsTag("HAND_TAG"))
-		{
-			HandleAppHand(gameItem);
-		}
-		if (gameItem.IsTag("BERRY_TAG"))
-		{
-			HandleInsBerry(gameItem);
-		}
-		if (gameItem.IsTag("APPRAISAL_ITEM"))
-		{
-			appraisalPanel.SetActive(value: true);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.AppraisalTitlePatch.InspectPostfix(gameItem);
+        ItemDetails.ResultPrefill.AfterInspect(gameItem);
+    }
+
+    void PortOriginal()
+    {
+        EmporiumEntry.Instance.frontInvinvElement.ClearHighlight();
+        ResetUI();
+        currentInspectingItem = gameItem;
+        OpenUI();
+        if (gameItem.IsTag("CIGARETTE_TAG"))
+        {
+            HandleCigarette(gameItem);
+        }
+
+        if (gameItem.IsTag("PLASMA_CELL_TAG"))
+        {
+            HandlePlasma(gameItem);
+        }
+
+        if (gameItem.IsTag("FOOD_STAMP_TAG"))
+        {
+            HandleStamp(gameItem);
+        }
+
+        if (gameItem.IsTag("INS_INJECTOR_TAG"))
+        {
+            HandleInjector(gameItem);
+        }
+
+        if (gameItem.IsTag("RIBWICH_TAG"))
+        {
+            HandleRibwich(gameItem);
+        }
+
+        if (gameItem.IsTag("HAND_TAG"))
+        {
+            HandleAppHand(gameItem);
+        }
+
+        if (gameItem.IsTag("BERRY_TAG"))
+        {
+            HandleInsBerry(gameItem);
+        }
+
+        if (gameItem.IsTag("APPRAISAL_ITEM"))
+        {
+            appraisalPanel.SetActive(value: true);
+        }
+    }
+}
 
 	public void ResetUI()
-	{
-		cigaretteUISmall.gameObject.SetActive(value: false);
-		cigaretteUILarge.gameObject.SetActive(value: false);
-		fuelUISmall.gameObject.SetActive(value: false);
-		fuelUILarge.gameObject.SetActive(value: false);
-		stampUISmall.gameObject.SetActive(value: false);
-		stampUILarge.gameObject.SetActive(value: false);
-		injectorUISmall.gameObject.SetActive(value: false);
-		injectorUILarge.gameObject.SetActive(value: false);
-		ribwichUISmall.gameObject.SetActive(value: false);
-		ribwichUILarge.gameObject.SetActive(value: false);
-		appHandUISmall.gameObject.SetActive(value: false);
-		appHandUILarge.gameObject.SetActive(value: false);
-		insBerryUISmall.gameObject.SetActive(value: false);
-		insBerryUILarge.gameObject.SetActive(value: false);
-		confrontPanel.SetActive(value: false);
-		appraisalPanel.SetActive(value: false);
-		ResetAllConfrontToggle();
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    if (portActive)
+    {
+        ItemDetails.AppraisalTitlePatch.RestorePrefix();
+    }
+
+    PortOriginal();
+    void PortOriginal()
+    {
+        cigaretteUISmall.gameObject.SetActive(value: false);
+        cigaretteUILarge.gameObject.SetActive(value: false);
+        fuelUISmall.gameObject.SetActive(value: false);
+        fuelUILarge.gameObject.SetActive(value: false);
+        stampUISmall.gameObject.SetActive(value: false);
+        stampUILarge.gameObject.SetActive(value: false);
+        injectorUISmall.gameObject.SetActive(value: false);
+        injectorUILarge.gameObject.SetActive(value: false);
+        ribwichUISmall.gameObject.SetActive(value: false);
+        ribwichUILarge.gameObject.SetActive(value: false);
+        appHandUISmall.gameObject.SetActive(value: false);
+        appHandUILarge.gameObject.SetActive(value: false);
+        insBerryUISmall.gameObject.SetActive(value: false);
+        insBerryUILarge.gameObject.SetActive(value: false);
+        confrontPanel.SetActive(value: false);
+        appraisalPanel.SetActive(value: false);
+        ResetAllConfrontToggle();
+    }
+}
 
 	public void HandleCigarette(GameItem gameItem)
 	{

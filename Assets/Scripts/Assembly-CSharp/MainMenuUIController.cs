@@ -175,7 +175,7 @@ public class MainMenuUIController : MonoBehaviour
 		{
 			logoImage.sprite = logolessSprite;
 		}
-		moddingButton.SetActive(ProbablyStolen.Port.PortPlatform.DynamicMods);
+		moddingButton.SetActive(ProbablyStolen.Port.PortPlatform.DynamicMods || ItemDetails.StaticPort.Mod != null);
 		if (creatorButton != null && string.IsNullOrEmpty(null))
 		{
 			creatorButton.SetActive(value: false);

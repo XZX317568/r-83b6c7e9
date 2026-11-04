@@ -71,14 +71,25 @@ public class AppraisalHelper
 	}
 
 	public static void CreateAppraisalTooltip(RichTextBuilder builder, GameItem item)
-	{
-		if (item.IsTag("APPRAISAL_ITEM") && PlayerStore.Instance.devMode)
-		{
-			builder.AddLine("TRUE VALUE  : " + GetCorrectBaseValue(item), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
-		}
-		if (item.IsTag("APPRAISAL_ITEM"))
-		{
-			builder.AddLine(LocHelper.GetLocalizedUI("mech_appraisal_item_tip"), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.DoubleClickInspect.AfterHintSource(builder, item);
+    }
+
+    void PortOriginal()
+    {
+        if (item.IsTag("APPRAISAL_ITEM") && PlayerStore.Instance.devMode)
+        {
+            builder.AddLine("TRUE VALUE  : " + GetCorrectBaseValue(item), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
+        }
+
+        if (item.IsTag("APPRAISAL_ITEM"))
+        {
+            builder.AddLine(LocHelper.GetLocalizedUI("mech_appraisal_item_tip"), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
+        }
+    }
+}
 }

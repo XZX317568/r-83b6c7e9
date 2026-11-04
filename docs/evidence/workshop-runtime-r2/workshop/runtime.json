@@ -1,0 +1,24 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "workshop-production",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 1,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.NullReferenceException: Object reference not set to an instance of an object\r\n  at InspectionUIManager.OpenStampConfrontPanel (GameItem gameItem) [0x0001d] in <03978621997f4b91839e52160598fa48>:0 \r\n  at InspectionUIManager.HandleStamp (GameItem gameItem) [0x0004f] in <03978621997f4b91839e52160598fa48>:0 \r\n  at InspectionUIManager.<OnInspectItem>g__PortOriginal|52_0 (InspectionUIManager+<>c__DisplayClass52_0& ) [0x00075] in <03978621997f4b91839e52160598fa48>:0 \r\n  at InspectionUIManager.OnInspectItem (GameItem gameItem) [0x00015] in <03978621997f4b91839e52160598fa48>:0 \r\n  at ProbablyStolen.Port.OfflineWorkshopSmoke+<Game>d__5.MoveNext () [0x0055a] in <03978621997f4b91839e52160598fa48>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <03978621997f4b91839e52160598fa48>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}

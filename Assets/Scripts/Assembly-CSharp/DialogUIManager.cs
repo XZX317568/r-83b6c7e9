@@ -186,17 +186,28 @@ public class DialogUIManager : MonoBehaviour
 	}
 
 	public void UpdateDialogHistory(string text)
-	{
-		PlayerStore.Instance.dialogHistory.Enqueue(RemoveTag(text));
-		if (PlayerStore.Instance.dialogHistory.Count > 100)
-		{
-			PlayerStore.Instance.dialogHistory.Dequeue();
-		}
-		if (RecorderUIManager.Instance != null)
-		{
-			RecorderUIManager.Instance.RefreshUI();
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.CustomerHistory.AfterDialogLine(text);
+    }
+
+    void PortOriginal()
+    {
+        PlayerStore.Instance.dialogHistory.Enqueue(RemoveTag(text));
+        if (PlayerStore.Instance.dialogHistory.Count > 100)
+        {
+            PlayerStore.Instance.dialogHistory.Dequeue();
+        }
+
+        if (RecorderUIManager.Instance != null)
+        {
+            RecorderUIManager.Instance.RefreshUI();
+        }
+    }
+}
 
 	public static string RemoveTag(string text)
 	{

@@ -1,0 +1,23 @@
+<linker>
+  <!-- UnityLinker discovers files named link.xml. Exact private reflection contracts for the static author source. -->
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="AppraisalServiceHelper" preserve="nothing"><method name="GetEstimatePrecision" /></type>
+    <type fullname="ModConfig" preserve="nothing"><field name="rawValues" /></type>
+    <type fullname="ConfigEntry" preserve="nothing">
+      <property name="Section" /><property name="Choices" /><method name="ApplyBoxed" />
+    </type>
+    <type fullname="RichTextElement" preserve="nothing">
+      <field name="textNode" /><field name="leftPadding" /><field name="rightPadding" />
+    </type>
+    <type fullname="TreeNodeRender" preserve="nothing"><property name="text" /></type>
+    <type fullname="GridPixelElement" preserve="nothing"><field name="_xSpacing" /><field name="_ySpacing" /></type>
+    <type fullname="ItemContextHandler" preserve="nothing">
+      <field name="contextWindow" /><field name="currentItem" /><field name="textColor" /><field name="textSelectColor" />
+      <field name="buttonOpen" /><field name="buttonUse" /><field name="buttonEquip" /><field name="buttonActivate" />
+      <field name="buttonToggle" /><field name="buttonUnload" /><field name="buttonPin" />
+    </type>
+    <type fullname="MachinePurifier" preserve="nothing"><method name="PurifyContainer" /></type>
+    <type fullname="WaterHelper" preserve="nothing"><method name="PurifyToBaseWater" /></type>
+    <type fullname="ChemicalHelper" preserve="nothing"><method name="DissolveInto" /></type>
+  </assembly>
+</linker>

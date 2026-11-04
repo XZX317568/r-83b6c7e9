@@ -25,11 +25,13 @@
 
 **已确认：** 官方榜单及详情取得成功，Actions run [41735631867](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41735631867)。它只采集公开资料，没有下载或安装模组。
 
-《物品详情》的工坊说明直接提供作者仓库 [Nwflower/item-details](https://github.com/Nwflower/item-details)。固定提交 `ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7`、版本 0.7.5 的完整作者快照已纳入 `ThirdPartySources/ItemDetails/`，来源记录在该目录的 `PORT-SOURCE.json`。源码、AGPL-3.0 许可、原测试及 11 语言文本完整存在，已有简体中文无需重译。该目录不在 Unity 导入路径，保存真实来源但尚未在游戏启用；初始克隆保留于 `D:/Documents/深空当铺/work/workshop-sources/item-details` 作只读参考。
+《物品详情》的工坊说明直接提供作者仓库 [Nwflower/item-details](https://github.com/Nwflower/item-details)。固定提交 `ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7`、版本 0.7.5 的完整作者快照已纳入 `ThirdPartySources/ItemDetails/`，来源记录在该目录的 `PORT-SOURCE.json`。源码、AGPL-3.0 许可、原测试及 11 语言文本完整存在，已有简体中文无需重译。原始快照不在 Unity 导入路径；改写后的 75 份源码在 `Assets/iOSPort/ItemDetails/Generated`，通过 29 个明确生产方法/重载静态接入，没有运行时 Harmony。真实 Unity 编译和 Windows 构建已通过，菜单主开关、中英文 23 项完整配置窗口和应用/保存已实际触点运行；整体功能回归仍在进行，尚未纳入新 IPA。初始克隆保留于 `D:/Documents/深空当铺/work/workshop-sources/item-details` 作只读参考。
 
 该版本包括真伪与价值拆解、液体/机器/模组信息、顾客提醒与对话回看、双击检视/扫描、右键扫描及独立功能设置。不能只移植其中一个提示函数就把整个模组标为完成。源码使用 C# 10 语法和 Harmony；iOS 需要静态编译并把补丁改接真实生产入口，保留原算法、配置含义及语言文本，不在运行时载入 DLL 或热补丁。
 
-其余九项尚未取得代码或内容。公开 `GetPublishedFileDetails` 返回的 `file_url`/`filename` 为空，不能拼接或猜测下载 URL。Valve 官方 SteamCMD 首次匿名登录在用户资料阶段超时；定点改为 TCP 后匿名登录成功，但鉴定助手条目的实际下载返回 `Failure`，没有文件，日志未说明具体原因。证据为 `evidence/workshop-content-r1/`、`workshop-content-r2/`。后续使用作者公开发行包/源码，或由用户经官方 Steam 登录取得订阅内容，不在聊天或脚本提供密码。源文件可用前，不制造空开关，也不将自主仿制功能冒充原模组。
+另已取得作者公开的 [Nwflower/smart-inventory-arrange](https://github.com/Nwflower/smart-inventory-arrange) 固定提交 `35b69fde4670feb6c9c04de1de2dd3a9e37fc34f`，manifest 版本 **1.0.1**，完整快照在 `ThirdPartySources/SmartInventoryArrange/`。这是作者公开源码版，不等同于已下载当前 Steam 工坊包。Git 传输重置后，经 GitHub 官方固定提交 archive API 成功取得；未执行或导入。源码采用 **FSL-1.1-MIT**、算法上游 MIT，完整许可随快照保留；当前个人内部使用路线不改变，不将其宣称为无限制开源许可。其菜单、快照/回滚与布局算法、JSON 模型、开关及触屏操作均待静态适配和测试。
+
+其余八项尚未取得代码或内容。公开 `GetPublishedFileDetails` 返回的 `file_url`/`filename` 为空，不能拼接或猜测下载 URL。Valve 官方 SteamCMD 首次匿名登录在用户资料阶段超时；定点改为 TCP 后匿名登录成功，但鉴定助手条目的实际下载返回 `Failure`，没有文件，日志未说明具体原因。证据为 `evidence/workshop-content-r1/`、`workshop-content-r2/`。后续使用作者公开发行包/源码，或由用户经官方 Steam 登录取得订阅内容，不在聊天或脚本提供密码。源文件可用前，不制造空开关，也不将自主仿制功能冒充原模组。
 
 ## 每项完成必须有的证据
 
@@ -40,4 +42,4 @@
 5. 冷启动后保留选择；有新增物品/进度的内容，先实现停用时的安全提示及存档保留策略，不删除数据来“恢复原版”。
 6. 中英文界面、触屏入口、组合冲突和实际 IL2CPP 构建通过，再纳入包含工坊内容的 IPA。
 
-当前十项均为**未安装／未验收**。正在构建的 `40f6fe8` 基础移植候选不含这些内容，不能作为完整工坊版交付。
+当前《物品详情》已通过 **Windows 两次冷进程的菜单/配置/双语 tooltip/估价/鉴定预填/主子开关持久化回归**（`evidence/workshop-runtime-r6`）；原营业日档的11物品核对未变。双击与长按扫描完整输入、机器/水/顾客等功能及 IL2CPP 仍待验收。《智能排列》为**源码已取得、未接入**，其余八项为**内容未取得**。已成功生成的 `40f6fe8` 基础版 IPA 不含这些内容，不能作为完整工坊版交付。

@@ -10,12 +10,22 @@ public class InspectableHelper
 	}
 
 	public static void CreateInspectableTooltip(RichTextBuilder builder, GameItem item)
-	{
-		if (item.IsTag("INSPECTABLE_TAG") && PlayerStore.Instance.isVisualInspectionIntroduced)
-		{
-			builder.AddLine(LocHelper.GetLocalizedMechanic("mech_inspectable_tooltip"), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange, bold: false, italic: true);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.DoubleClickInspect.AfterHintSource(builder, item);
+    }
+
+    void PortOriginal()
+    {
+        if (item.IsTag("INSPECTABLE_TAG") && PlayerStore.Instance.isVisualInspectionIntroduced)
+        {
+            builder.AddLine(LocHelper.GetLocalizedMechanic("mech_inspectable_tooltip"), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange, bold: false, italic: true);
+        }
+    }
+}
 
 	public static void OnConfrontSuccess(GameItem gameItem)
 	{

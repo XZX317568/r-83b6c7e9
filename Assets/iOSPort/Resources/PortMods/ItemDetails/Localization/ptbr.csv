@@ -1,0 +1,276 @@
+# Item Details Português (Brasil) (ptbr)
+auth.amount,Defeito no valor nominal
+auth.body,Corpo danificado
+auth.box,Defeito na caixa
+auth.chip,Defeito no chip
+auth.color,Defeito na cor
+auth.indicator,Defeito no indicador
+auth.label,Defeito no rótulo
+auth.lettering,Defeito na impressão
+auth.logo,Defeito no logotipo
+auth.seal,Defeito no selo
+auth.serial,Defeito no número de série
+# key,value
+alert.aug_kill_reward,Recompensa por abate-lo: {0}
+alert.aug_presence,Ameaça ciberaumentada: {0}/100
+alert.bounty," (recompensa {0})"
+alert.real_name,Nome real: {0}
+alert.title_augmented,Cliente ciberaumentado
+alert.title_both,Procurado · Cliente ciberaumentado
+alert.title_wanted,Procurado
+appraisal.armor,Blindagem
+appraisal.base,Base
+appraisal.blade,Lâmina
+appraisal.build_deluxe,Bônus de conjunto de luxo
+appraisal.build_tactical,Bônus de conjunto tático
+appraisal.carbon,Compósito de carbono
+appraisal.casing_crack,Rachado
+appraisal.casing_reinforced,Reforçado
+appraisal.casing_screws,Parafusos expostos
+appraisal.casing_wear,Desgaste leve
+appraisal.casing_wear_heavy,Desgaste pesado
+appraisal.damaged,Danos
+appraisal.emgplus,Interface EMG+
+appraisal.finish_cheap,Cor de baixa qualidade
+appraisal.finish_premium,Cor de alta qualidade
+appraisal.gold,Banhado a ouro
+appraisal.iface_unknown,Interface não especificada
+appraisal.neural,Interface neural
+appraisal.ribwich_deluxe,Edição Deluxe
+appraisal.ribwich_double_meat,Carne dupla
+appraisal.ribwich_first_batch,Primeiro lote
+appraisal.ribwich_month_edge,Primeiro ou último mês
+appraisal.ribwich_opened,Aberto ou falsificado (fixo 40)
+appraisal.ribwich_plant_grade_a,Fábrica de alta qualidade {0:D2}
+appraisal.ribwich_plant_grade_c,Fábrica de baixa qualidade {0:D2}
+appraisal.seal_ignition,Bônus Ignition Lab
+appraisal.seal_ll,Bônus Wild's Rides
+appraisal.seal_republic,Bônus Requisição Naval da República
+appraisal.seal_zhonghua,Bônus Estaleiro ZhongHua
+appraisal.worn,Desgaste
+auth.counterfeit,× Falsificação ({0})
+auth.genuine,√ Autêntico
+berry.dried,Seca
+berry.line,Qualidade de {0}: {1}
+berry.wine, (valor do vinho {0})
+berry.moldy,Mofada
+berry.normal,Normal
+berry.small,Pequena
+berry.unripe,Verde
+calorie.line,Energia: {0} {1}
+calorie.per_cell," ({0} {1}/célula)"
+calorie.unit,kcal
+condition.line,Estado: {0} {1}
+contraband.markup,Mercado negro: +{0}%
+generic.line,Origem: {0}
+hidden.chem_purity,Pureza química: {0}%
+hidden.durability,Durabilidade: {0}/{1}
+hidden.durability_faked,Durabilidade real: {0}/{1} (mostra {2}/{3})
+hidden.purity,Pureza: {0}
+hidden.purity_faked,Pureza real: {0} (mostra {1})
+hidden.purity_level,Pureza: {0}/10
+hidden.purity_level_faked,Pureza real: {0}/10 (mostra {1}/10)
+hint.double_click,Clique duplo para inspecionar
+menu.scan,Escanear
+list.sep,", "
+lottery.matched_none,Acertos {0}/6 -> sem prêmio
+lottery.matched_prize,Acertos {0}/6 -> prêmio {1}
+lottery.not_drawn,Sorteio {0}: pendente (sábado de manhã)
+lottery.winning,Números sorteados: {0}
+market.line,Mercado: {0}
+module.power,{0} energia/dia
+module.speed,{0} velocidade
+price.buy,"Compra: "
+price.cost_close,)
+price.cost_open," (Custo "
+price.list," Preço pedido: {0}"
+price.sell,Venda: {0}
+reveal.modifier,Modificador real: {0}% (mostra {1}%)
+reveal.real,Real: {0} (disfarçado como {1})
+reveal.real_with_mod,Real: {0} {1} (disfarçado como {2})
+ribwich.header,Por que é falsificado:
+ribwich.more,... e mais {0}
+ribwich.reason_bun_no_pickles,Pão com gergelim sem picles extra
+ribwich.reason_date_missing,Sem data de produção
+ribwich.reason_davre_missing,Logo Davre ausente
+ribwich.reason_davre_wrong,Logo Davre incorreto
+ribwich.reason_first_sticker,1º lote: sem adesivo Ribwich
+ribwich.reason_month_range,Mês {0} fora de 1-12
+ribwich.reason_pickles_no_bun,Picles extra sem pão com gergelim
+ribwich.reason_plant_missing,Sem número da fábrica
+ribwich.reason_plant_range,Fábrica nº {0} fora de 01-35
+ribwich.reason_second_sticker_missing,2º lote: falta o adesivo Ribwich
+ribwich.reason_second_sticker_wrong,2º lote: adesivo Ribwich errado
+ribwich.reason_unknown,{0}
+ribwich.reason_year_range,Ano {0} fora de 425-429 / 432-438
+scratcher.no_prize,Raspadinha: sem prêmio
+scratcher.progress_part,", raspado {0}/3"
+scratcher.win,Raspadinha: ganha {0} ({1} iguais)
+seed.line,Características (não analisadas): {0}
+seed.more,... e mais {0}
+seed.trait_rank,{0} (nível {1})
+storage.contains,"Contém: "
+storage.more_kinds," ... {0} {0|tipo|tipos} no total"
+storage.ratio,Compressão: {0} ({1}/{2} {2|célula|células})
+grid.title,Conteúdo {0}
+grid.title_sealed,Conteúdo {0}
+grid.title_sealed_value,Conteúdo {0} (estim. {1})
+title.appraisal_suffix,"{0} Preço pedido {1}, melhor oferta {2}"
+value.from,"Origem: "
+value.cost_perf,Valor por célula: {0}
+value.cost_perf_detail," ({0}/{1} {1|célula|células})"
+value.perfect_range," | perfeito {0}-{1}"
+value.total_line,Total: {0}
+water.actives,"Princípios ativos: "
+water.other,"Outros: "
+water.head,Água: {0}% {1}
+water.impurities,"Impurezas: "
+water.mismatch," (rótulo não confere)"
+water.trace,traço (abaixo do limite de exibição)
+water.composition,Composição: 
+chem.effects,Efeitos: {0}
+chem.lethal,letal ({0}x a dose letal)
+chem.toxic,tóxico
+chem.euphoria_weak,euforia leve
+chem.euphoria_mild,euforia moderada
+chem.euphoria_strong,euforia forte
+chem.euphoria_extreme,euforia extrema
+chem.synaprest,antivício
+chem.contraceptive,anticoncepcional
+wine.aging,Bônus de idade: +{0}/dia (total +{1})
+wine.composition,"Teor: extrato {0}‰, contaminantes {1}‰"
+wine.counterfeit,Falsificado: levedura ilegal
+wine.empty,Vazio
+wine.fermenting,Fermentando
+wine.finished,Pronto
+wine.score_part,", pontuação {0}"
+wine.state,Vinho: {0}
+wine.preview,Pontuação após fermentar: {0}
+wine.tier,", faixa {0}"
+wine.unknown_state,Desconhecido ({0})
+wine.yeast_power,Força da levedura: {0}/ciclo
+wine.yeast_effect,"Vinho +{0} (não acumula), fermenta {1} {1|ciclo|ciclos}"
+wine.yeast_illegal,O vinho será falsificado
+machine.energy_label,"Consumo: "
+machine.energy_unit,/dia
+machine.energy_battery," (restam {0}, para {1} {1|dia|dias})"
+config.section.display,Exibição
+config.authenticity,Verificação de autenticidade
+config.authenticity.tip,"Distingue original de falsificado, aponta defeitos e motivos da falsificação e mostra a qualidade da baga e as características não analisadas das sementes."
+config.valuation,Cálculo da avaliação
+config.valuation.tip,"Mostra o detalhamento do valor real e a faixa de preço perfeita dos itens de avaliação, além do preço pedido e da melhor oferta no título do serviço de avaliação."
+config.cost_performance,Valor por célula
+config.cost_performance.tip,Mostra o valor por célula do inventário e a compressão dos contêineres.
+config.container_contents,Conteúdo do contêiner
+config.container_contents.tip,Mostra o conteúdo de contêineres desbloqueados na janela de ícones separada.
+config.section.info,Informações de itens
+config.info_enhance,Informações extras
+config.info_enhance.tip,Interruptor principal desta seção. Desative para desligar todos os recursos de informação de itens.
+config.tooltip_formatting,Formatação do texto das dicas
+config.tooltip_formatting.tip,Rótulos de preço mais claros, quebra de descrições, unidades de volume, notas de calorias e espaçamento do bloco de preço. Desative para manter o layout original.
+config.water_warmup,Preparação de sondas de água
+config.water_warmup.tip,Cria sondas de cálculo de água ao carregar um save para evitar travamento na primeira dica. Não mostra informações adicionais.
+config.water_localization_fix,Correção de localização da água
+config.water_localization_fix.tip,Corrige textos de qualidade da água congelados no idioma errado por patches antecipados de outros mods. Aplicado ao ativar o mod ou reiniciar o jogo.
+config.type_badge,Selos de categoria
+config.type_badge.tip,"Mostra as categorias do item acima da dica."
+config.type_badge_muted,Cores de selos suavizadas
+config.type_badge_muted.tip,Etiquetas fora do contrabando usam o fundo escuro da dica e uma cor de categoria clareada; o contrabando mantém o texto vermelho de alerta.
+config.container_name,Nomes de contêineres e máquinas
+config.container_name.tip,Mostra o nome na parte inferior do ícone de contêineres e máquinas.
+config.container_name_bg,Fundo dos nomes
+config.container_name_bg.tip,"Opacidade do fundo preto atrás do nome (0–100%); em 0, sem fundo."
+config.customer_alert,Alerta de chegada de cliente
+config.customer_alert.tip,Avisa quando chega um cliente procurado ou ciberaumentado e mostra a recompensa real, o nome verdadeiro, e a recompensa por abate-lo e a ameaça ciberaumentada.
+config.customer_history,Histórico ao passar o mouse
+config.customer_history.tip,Ao passar o mouse sobre um cliente da loja mostra a conversa desta visita.
+config.section.interaction,Controles
+config.double_click_inspect,Clique duplo para inspecionar
+config.double_click_inspect.tip,"Clique duas vezes em um item de avaliação ou de verificação de autenticidade (injetores, cigarros, vales-alimentação etc.) para abrir o painel de inspeção sem a lupa. Com o painel aberto, um clique duplo em outro item troca direto para ele. A dica da lupa passa a ser ""Clique duplo para inspecionar"". Desative para voltar ao fluxo original."
+config.double_click_scan,Clique duplo para escanear
+config.double_click_scan.tip,"Se você tiver o dispositivo correspondente, clique duas vezes em um item para abrir o painel de escaneamento: scanner de água ou químico para líquidos e produtos químicos, scanner de raios X para caixas de suprimentos trancadas e analisador de plantas para sementes. Sem o dispositivo, o clique duplo original continua valendo."
+config.context_menu_scan,Adicionar escaneamento ao menu de contexto
+config.context_menu_scan.tip,"Se você tiver o dispositivo correspondente, o menu do clique direito do item ganha a opção ""Escanear"", que abre o painel de escaneamento: scanner de água ou químico para líquidos e produtos químicos, scanner de raios X para caixas de suprimentos trancadas e analisador de plantas para sementes."
+config.section.reveal,Revelação
+config.hidden_truth,Revelar disfarces e valores reais
+config.hidden_truth.tip,"Mostra o que as características disfarçadas escondem, a durabilidade real e a pureza real de lingotes e produtos químicos. Expõe falsificações na hora e facilita muito a avaliação."
+config.liquid_analysis,Análise de componentes líquidos
+config.liquid_analysis.tip,"Mostra a pureza e as impurezas da água, além da composição e dos efeitos de medicamentos e produtos químicos. «Com scanner» só mostra enquanto você tiver um scanner de água ou químico."
+config.liquid_analysis.off,Desativado
+config.liquid_analysis.scanner,Com scanner
+config.liquid_analysis.always,Sempre
+config.scratcher,Prévia da raspadinha
+config.scratcher.tip,"Antes de raspar, mostra se a raspadinha é premiada, quanto paga e quanto já foi raspado. Somente leitura com as regras do jogo; nunca raspa por você."
+config.sealed_box,Raio-X de contêineres trancados
+config.sealed_box.tip,"Lista o conteúdo e o valor total de contêineres trancados (cofres, armários de armas) antes de destrancar. Isso pula a fechadura, por isso vem desativado por padrão."
+config.result_prefill,Preencher resultado da inspeção
+config.result_prefill.tip,Ao abrir o painel de inspeção, marca os defeitos reais de falsificação e preenche o preço de avaliação com o valor real ou a melhor oferta, conforme a escolha abaixo. Apenas preenche os campos, nunca envia nem confirma. Desativado por padrão.
+config.result_prefill_source,Preço preenchido
+config.result_prefill_source.tip,Valor real = o valor real do jogo; melhor oferta = o limite superior da faixa perfeita mostrada na dica.
+config.result_prefill_source.true,Valor real
+config.result_prefill_source.best,Melhor oferta
+machine.eta,{0|Falta|Faltam} cerca de {0} {0|dia|dias} para terminar
+machine.eta_battery," (bateria para {0} {0|dia|dias})"
+machine.eta_battery_short," (bateria insuficiente)"
+machine.eta_water," (água para {0} {0|dia|dias})"
+machine.paused,Pausado: {0}
+hydro.water,"Água {0}{3}, para {1} {1|dia|dias} ({2} ml/dia)"
+purifier.estimate,"Remoção estimada esta noite: {0} ml"
+purifier.tier," ({0} → {1})"
+fridge.summary,{0}: {1}; {2}: {3}
+fridge.no_effect,", {0} sem efeito"
+wine.rack,"{0} {0|garrafa|garrafas} envelhecendo, +{1} {1|dia|dias}/dia"
+wine.rack_idle,", {0} não envelhecem"
+inner.line,{0}: {1}
+inner.input_slot,Compartimento de entrada
+inner.output_slot,Compartimento de saída
+inner.printer_material_slot,Compartimento de materiais
+inner.printer_product_slot,Compartimento de produtos
+inner.durability,{0}: durabilidade {1}/{2}
+inner.faked," (indica {0})"
+inner.filter_spent," (esgotado, não filtra mais)"
+inner.filters,Filtros ×{0}: menor durabilidade {1}/{2}
+inner.spent_count,", {0} esgotados"
+inner.liquid,{0}/{1}{2}
+inner.liquid_empty,vazio
+inner.liquid_purity,", {0}% {1}"
+unit.ml," ml"
+unit.liter," L"
+inner.uses,{0}: usos restantes {1}/{2}
+inner.tools,"Ferramentas ×{0}, menos usos: {1} ({2}/{3})"
+inner.energy,{0}: energia {1}/{2}
+learning.progress,Aprendizado: {0}
+learning.stat,{0} {1}/{2}
+learning.stat_full,{0} no máximo
+learning.machine,Aprendizado: {0}/{1} {1|módulo|módulos}
+learning.bar_left,{0}: {1|falta|faltam} {1} {1|ponto|pontos}
+learning.bar_full,no máximo
+module.days_faster,", cerca de {0} {0|dia|dias} mais rápido"
+module.output,{0} ml por dia
+module.attract,{0}% de atratividade
+module.bargain,{0}% de sucesso na barganha
+module.theft,{0}% de prevenção de roubo
+module.aging_next,+{0}% para +1 vel. de envelhecimento
+module.print_quality,{0} de qualidade de impressão
+module.success,{0}% de chance de sucesso
+module.harvest,{0}% de colheita
+module.water_next,+{0}% para produzir {1}
+module.water_top,produz {0}
+module.purifier_next,+{0}% para purificar até {1}
+module.purifier_top,purifica até {0}
+module.furnace_gain,pureza {0} níveis
+module.furnace_result,lingote ×{0}: {1}/10
+module.furnace_next,+{0}% para o próximo nível
+module.furnace_cap,pureza máxima
+module.furnace_basic,fundente comum será consumido
+module.furnace_junk,sem efeito na reciclagem
+history.empty,Ainda não há diálogo.
+history.earlier,…{0} {0|fala anterior|falas anteriores}
+history.unknown,Cliente
+appraisal.minimum_adjustment,Ajuste ao valor mínimo
+meat.source,Origem da carne: {0}
+meat.unknown,Desconhecida
+meat.fish,Peixe
+meat.prion,Príons: {0}
+meat.prion.present,Presentes
+meat.prion.unmarked,Sem marcação

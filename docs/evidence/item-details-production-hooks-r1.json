@@ -1,0 +1,205 @@
+[
+  {
+    "type": "InspectionUIManager",
+    "signature": "OnInspectItem(GameItem gameItem)",
+    "before": "",
+    "after": "ItemDetails.AppraisalTitlePatch.InspectPostfix(gameItem); ItemDetails.ResultPrefill.AfterInspect(gameItem);",
+    "finalizer": ""
+  },
+  {
+    "type": "InspectionUIManager",
+    "signature": "ResetUI()",
+    "before": "ItemDetails.AppraisalTitlePatch.RestorePrefix();",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "InspectionUIManager",
+    "signature": "CloseUI()",
+    "before": "ItemDetails.AppraisalTitlePatch.RestorePrefix();",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "AppraisalHelper",
+    "signature": "CreateAppraisalTooltip(RichTextBuilder builder, GameItem item)",
+    "before": "",
+    "after": "ItemDetails.DoubleClickInspect.AfterHintSource(builder, item);",
+    "finalizer": ""
+  },
+  {
+    "type": "InspectableHelper",
+    "signature": "CreateInspectableTooltip(RichTextBuilder builder, GameItem item)",
+    "before": "",
+    "after": "ItemDetails.DoubleClickInspect.AfterHintSource(builder, item);",
+    "finalizer": ""
+  },
+  {
+    "type": "ItemMouseDoubleClickHandler",
+    "signature": "DoubleClickAction(GameItem newItem, Vector2 mousePosition)",
+    "before": "if (!ItemDetails.DoubleClickInspect.NativeDoubleClickPrefix(newItem, mousePosition)) return;",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "DialogUIManager",
+    "signature": "UpdateDialogHistory(string text)",
+    "before": "",
+    "after": "ItemDetails.CustomerHistory.AfterDialogLine(text);",
+    "finalizer": ""
+  },
+  {
+    "type": "MachineryHelper",
+    "signature": "CreateMachineryTooltip(RichTextBuilder builder, GameItem item)",
+    "before": "ItemDetails.MachineBatteryInfo.BeforeMachineTooltip(builder, item);",
+    "after": "",
+    "finalizer": "ItemDetails.MachineBatteryInfo.AfterMachineTooltip();"
+  },
+  {
+    "type": "RichTextBuilder",
+    "signature": "Add(string text, RenderHandler.ColorPalette color = RenderHandler.ColorPalette.None, string end = \u0022\u0022, bool bold = false, bool italic = false, bool underline = false, bool strikethrough = false, RenderHandler.ColorPalette backgroundColor = RenderHandler.ColorPalette.None, RenderHandler.ColorPalette underlineColor = RenderHandler.ColorPalette.None, RenderHandler.ColorPalette strikethroughColor = RenderHandler.ColorPalette.None)",
+    "before": "if (!ItemDetails.TypeBadge.SuppressAdd(text) || !ItemDetails.MachineBatteryInfo.AddPrefix(text)) return this; ItemDetails.ProgressBarStyle.AddPrefix(ref text);",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "RichTextBuilder",
+    "signature": "AddLine(string text = null, bool ignoreEmpty = true, RenderHandler.ColorPalette color = RenderHandler.ColorPalette.None, bool bold = false, bool italic = false, bool underline = false, bool strikethrough = false, RenderHandler.ColorPalette backgroundColor = RenderHandler.ColorPalette.None, RenderHandler.ColorPalette underlineColor = RenderHandler.ColorPalette.None, RenderHandler.ColorPalette strikethroughColor = RenderHandler.ColorPalette.None)",
+    "before": "if (!ItemDetails.TooltipPipeline.AddLinePrefix(ref text, ref color, ref italic, this) || !ItemDetails.MachineBatteryInfo.AddLinePrefix(this, text)) return this;",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "RichTextBuilder",
+    "signature": "AddEmptyLine(int heightPixels)",
+    "before": "if (!ItemDetails.TooltipPipeline.AddEmptyLinePrefix(heightPixels)) return this;",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "RichTextBuilder",
+    "signature": "AddProgressBar(float ratio, int length, RenderHandler.ColorPalette color = RenderHandler.ColorPalette.None, RenderHandler.ColorPalette backgroundColor = RenderHandler.ColorPalette.None, char[] style = null, string end = \u0022\u0022, bool addFullLength = true, bool bold = false)",
+    "before": "ItemDetails.ProgressBarStyle.BeforeBar(ratio, length, backgroundColor, addFullLength);",
+    "after": "",
+    "finalizer": "ItemDetails.ProgressBarStyle.AfterBar();"
+  },
+  {
+    "type": "RichTextBuilder",
+    "signature": "Build(int truncateLength = -1)",
+    "before": "",
+    "after": "ItemDetails.ManufacturerInline.AfterBuild(this, ref portResult);",
+    "finalizer": ""
+  },
+  {
+    "type": "GameItemElement",
+    "signature": "GetTooltipBasic()",
+    "before": "ItemDetails.TooltipPipeline.BasicPrefix(this);",
+    "after": "",
+    "finalizer": "ItemDetails.TooltipPipeline.BasicFinalizer(null);"
+  },
+  {
+    "type": "GameItemElement",
+    "signature": "Destroy()",
+    "before": "if (!ItemDetails.ProbeDestroyGuard.Prefix(this)) return;",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "GameItemElement",
+    "signature": "ValidateSelect(bool updateBackground = true)",
+    "before": "",
+    "after": "ItemDetails.ItemNameLabel.AfterValidateSelect(this);",
+    "finalizer": ""
+  },
+  {
+    "type": "GameItem",
+    "signature": "DisplayManufacturer(RichTextBuilder builder, string manufacturer)",
+    "before": "",
+    "after": "ItemDetails.ManufacturerInline.AfterDisplay(builder, manufacturer);",
+    "finalizer": ""
+  },
+  {
+    "type": "RichTextElement",
+    "signature": "SetRichText(RichText richText, int maxWidth = 10000)",
+    "before": "",
+    "after": "ItemDetails.ManufacturerInline.AfterSetRichText(this, richText);",
+    "finalizer": ""
+  },
+  {
+    "type": "ItemContextHandler",
+    "signature": "UpdateConditions()",
+    "before": "",
+    "after": "ItemDetails.ContextMenuScan.AfterUpdateConditions(this);",
+    "finalizer": ""
+  },
+  {
+    "type": "ItemContextHandler",
+    "signature": "UpdateSelectButtonColor(RichTextElement selectedButton)",
+    "before": "",
+    "after": "ItemDetails.ContextMenuScan.AfterUpdateSelectButtonColor(this, selectedButton);",
+    "finalizer": ""
+  },
+  {
+    "type": "ItemContextHandler",
+    "signature": "EqualizeButtonWidths()",
+    "before": "",
+    "after": "ItemDetails.ContextMenuScan.AfterEqualizeButtonWidths();",
+    "finalizer": ""
+  },
+  {
+    "type": "ItemContextHandler",
+    "signature": "TriggerButton(RichTextElement button)",
+    "before": "if (!ItemDetails.ContextMenuScan.BeforeTriggerButton(this, button)) return;",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "EmporiumEntry",
+    "signature": "Start()",
+    "before": "",
+    "after": "ItemDetails.WaterWarmupPatch.AfterStart();",
+    "finalizer": ""
+  },
+  {
+    "type": "ModConfigWindow",
+    "signature": "Open(LoadedMod mod)",
+    "before": "ItemDetails.ModSettings.RefreshSections(); ItemDetails.ModSettings.LocalizeChoices();",
+    "after": "ProbablyStolen.Port.OfflineModMenu.AdaptSettings(portResult);",
+    "finalizer": ""
+  },
+  {
+    "type": "ModConfig",
+    "signature": "Save()",
+    "before": "ItemDetails.ModSettings.RestoreChoices(this);",
+    "after": "",
+    "finalizer": ""
+  },
+  {
+    "type": "LabelerHelper",
+    "signature": "HandleLine(RichTextBuilder builder, ItemFeature itemFeature)",
+    "before": "ItemDetails.LabelImpact.Enter(itemFeature);",
+    "after": "",
+    "finalizer": "ItemDetails.LabelImpact.Exit();"
+  },
+  {
+    "type": "OverlayHandler",
+    "signature": "ShowTooltip(Vector2 position, RichText richText, int maxCharWidth = 60)",
+    "before": "",
+    "after": "ItemDetails.TypeBadge.AfterShow(this); ItemDetails.ContentsGrid.AfterShow(this, richText);",
+    "finalizer": ""
+  },
+  {
+    "type": "OverlayHandler",
+    "signature": "ShowTooltip(Vector2 position, Vector2 localTranslation, RichText richText, int maxCharWidth = 60)",
+    "before": "",
+    "after": "ItemDetails.TypeBadge.AfterShow(this); ItemDetails.ContentsGrid.AfterShow(this, richText);",
+    "finalizer": ""
+  },
+  {
+    "type": "OverlayHandler",
+    "signature": "HideTooltip()",
+    "before": "",
+    "after": "ItemDetails.TypeBadge.AfterHide(); ItemDetails.ContentsGrid.AfterHide();",
+    "finalizer": ""
+  }
+]

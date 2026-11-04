@@ -121,7 +121,11 @@ public class ModUIManager : MonoBehaviour
 
 	public void OpenPanel()
 	{
-		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return;
+		if (!ProbablyStolen.Port.PortPlatform.DynamicMods)
+		{
+			ProbablyStolen.Port.OfflineModMenu.Open(panel, content);
+			return;
+		}
 		EnsureBuilt();
 		RefreshNotes();
 		filter = "";

@@ -179,6 +179,11 @@ namespace ProbablyStolen.Port
             int slot = (int)expected["slot"];
             var menu = MainMenuUIController.Instance;
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-workshop"))
+            {
+                stage = "workshop-menu";
+                yield return OfflineWorkshopSmoke.Menu(output, Environment.GetCommandLineArgs().Contains("-port-smoke-workshop-restart"));
+            }
             var slots = SaveUIManager.GetOrderedSlotIds();
             if (!slots.Contains(slot))
                 throw new Exception("Expected smoke slot is missing; refusing to load a different save");
@@ -254,6 +259,12 @@ namespace ProbablyStolen.Port
                 stage = "bargain-layout";
                 yield return OfflineBargainSmoke.Run(output);
                 stage = "bargain-layout-verified";
+            }
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-workshop"))
+            {
+                stage = "workshop-production";
+                yield return OfflineWorkshopSmoke.Game(output, Environment.GetCommandLineArgs().Contains("-port-smoke-workshop-restart"));
+                stage = "workshop-production-verified";
             }
         }
 

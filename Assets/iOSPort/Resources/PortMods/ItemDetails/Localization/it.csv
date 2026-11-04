@@ -1,0 +1,276 @@
+# Item Details Italiano (it)
+auth.amount,Difetto del valore nominale
+auth.body,Corpo danneggiato
+auth.box,Difetto della confezione
+auth.chip,Difetto del chip
+auth.color,Difetto di colore
+auth.indicator,Difetto dell'indicatore
+auth.label,Difetto dell'etichetta
+auth.lettering,Difetto della scritta
+auth.logo,Difetto del logo
+auth.seal,Difetto del sigillo
+auth.serial,Difetto del numero di serie
+# key,value
+alert.aug_kill_reward,Ricompensa per l'uccisione: {0}
+alert.aug_presence,Minaccia potenziata: {0}/100
+alert.bounty," (taglia {0})"
+alert.real_name,Vero nome: {0}
+alert.title_augmented,Cliente potenziato
+alert.title_both,Ricercato · Cliente potenziato
+alert.title_wanted,Ricercato
+appraisal.armor,Corazza
+appraisal.base,Base
+appraisal.blade,Lama
+appraisal.build_deluxe,Bonus set di lusso
+appraisal.build_tactical,Bonus set tattico
+appraisal.carbon,Composito di carbonio
+appraisal.casing_crack,Crepato
+appraisal.casing_reinforced,Rinforzato
+appraisal.casing_screws,Viti a vista
+appraisal.casing_wear,Usura leggera
+appraisal.casing_wear_heavy,Usura pesante
+appraisal.damaged,Danni
+appraisal.emgplus,Interfaccia EMG+
+appraisal.finish_cheap,Colore di bassa qualità
+appraisal.finish_premium,Colore di alta qualità
+appraisal.gold,Placcato oro
+appraisal.iface_unknown,Interfaccia non specificata
+appraisal.neural,Interfaccia neurale
+appraisal.ribwich_deluxe,Edizione Deluxe
+appraisal.ribwich_double_meat,Doppia carne
+appraisal.ribwich_first_batch,Primo ciclo di produzione
+appraisal.ribwich_month_edge,Primo o ultimo mese
+appraisal.ribwich_opened,Aperto o falso (40 fisso)
+appraisal.ribwich_plant_grade_a,Stabilimento di alta qualità {0:D2}
+appraisal.ribwich_plant_grade_c,Stabilimento di bassa qualità {0:D2}
+appraisal.seal_ignition,Bonus Ignition Lab
+appraisal.seal_ll,Bonus Wild's Rides
+appraisal.seal_republic,Bonus Requisizione Navale della Repubblica
+appraisal.seal_zhonghua,Bonus Cantieri ZhongHua
+appraisal.worn,Usura
+auth.counterfeit,× Falso ({0})
+auth.genuine,√ Autentico
+berry.dried,Secca
+berry.line,Qualità di {0}: {1}
+berry.wine, (valore del vino {0})
+berry.moldy,Ammuffita
+berry.normal,Normale
+berry.small,Piccola
+berry.unripe,Acerba
+calorie.line,Energia: {0} {1}
+calorie.per_cell," ({0} {1}/cella)"
+calorie.unit,kcal
+condition.line,Condizione: {0} {1}
+contraband.markup,Mercato nero: +{0}%
+generic.line,Origine: {0}
+hidden.chem_purity,Purezza chimica: {0}%
+hidden.durability,Durabilità: {0}/{1}
+hidden.durability_faked,Durabilità reale: {0}/{1} (mostra {2}/{3})
+hidden.purity,Purezza: {0}
+hidden.purity_faked,Purezza reale: {0} (mostra {1})
+hidden.purity_level,Purezza: {0}/10
+hidden.purity_level_faked,Purezza reale: {0}/10 (mostra {1}/10)
+hint.double_click,Doppio clic per ispezionare
+menu.scan,Scansiona
+list.sep,", "
+lottery.matched_none,Azzeccati {0}/6 -> nessun premio
+lottery.matched_prize,Azzeccati {0}/6 -> premio {1}
+lottery.not_drawn,Estrazione {0}: in attesa (sab. mattina)
+lottery.winning,Numeri vincenti: {0}
+market.line,Mercato: {0}
+module.power,{0} energia/giorno
+module.speed,{0} velocità
+price.buy,"Acquisto: "
+price.cost_close,)
+price.cost_open," (Costo "
+price.list," Prezzo: {0}"
+price.sell,Vendita: {0}
+reveal.modifier,Modificatore reale: {0}% (mostra {1}%)
+reveal.real,Reale: {0} (mascherato da {1})
+reveal.real_with_mod,Reale: {0} {1} (mascherato da {2})
+ribwich.header,Motivi del falso:
+ribwich.more,... e altri {0}
+ribwich.reason_bun_no_pickles,Pane al sesamo senza cetriolini extra
+ribwich.reason_date_missing,Data di produzione assente
+ribwich.reason_davre_missing,Logo Davre assente
+ribwich.reason_davre_wrong,Logo Davre errato
+ribwich.reason_first_sticker,1° ciclo: niente adesivo Ribwich
+ribwich.reason_month_range,Mese {0} fuori da 1-12
+ribwich.reason_pickles_no_bun,Cetriolini extra senza pane al sesamo
+ribwich.reason_plant_missing,Numero di stabilimento assente
+ribwich.reason_plant_range,Stabilimento n. {0} fuori da 01-35
+ribwich.reason_second_sticker_missing,2° ciclo: manca l'adesivo Ribwich
+ribwich.reason_second_sticker_wrong,2° ciclo: adesivo Ribwich errato
+ribwich.reason_unknown,{0}
+ribwich.reason_year_range,Anno {0} fuori da 425-429 / 432-438
+scratcher.no_prize,Gratta e vinci: nessun premio
+scratcher.progress_part,", grattato {0}/3"
+scratcher.win,Gratta e vinci: vince {0} ({1} uguali)
+seed.line,Tratti (non analizzati): {0}
+seed.more,... e altri {0}
+seed.trait_rank,{0} (rango {1})
+storage.contains,"Contiene: "
+storage.more_kinds," ... {0} {0|tipo|tipi} in totale"
+storage.ratio,Compressione: {0} ({1}/{2} {2|cella|celle})
+grid.title,Contenuto {0}
+grid.title_sealed,Contenuto {0}
+grid.title_sealed_value,Contenuto {0} (stima {1})
+title.appraisal_suffix,"{0} Prezzo {1}, offerta migliore {2}"
+value.from,"Origine: "
+value.cost_perf,Valore per cella: {0}
+value.cost_perf_detail," ({0}/{1} {1|cella|celle})"
+value.perfect_range," | perfetto {0}-{1}"
+value.total_line,Totale: {0}
+water.actives,"Principi attivi: "
+water.other,"Altri: "
+water.head,Acqua: {0}% {1}
+water.impurities,"Impurità: "
+water.mismatch," (etichetta non corrispondente)"
+water.trace,tracce (sotto soglia)
+water.composition,Composizione: 
+chem.effects,Effetti: {0}
+chem.lethal,letale ({0}x dose letale)
+chem.toxic,tossico
+chem.euphoria_weak,euforia lieve
+chem.euphoria_mild,euforia moderata
+chem.euphoria_strong,euforia forte
+chem.euphoria_extreme,euforia estrema
+chem.synaprest,anti-dipendenza
+chem.contraceptive,contraccettivo
+wine.aging,Bonus affinamento: +{0}/giorno (tot. +{1})
+wine.composition,"Contenuto: estratto {0}‰, impurità {1}‰"
+wine.counterfeit,Falso: lievito illegale
+wine.empty,Vuoto
+wine.fermenting,In fermentazione
+wine.finished,Finito
+wine.score_part,", punteggio {0}"
+wine.state,Vino: {0}
+wine.preview,Punteggio dopo la fermentazione: {0}
+wine.tier,", livello {0}"
+wine.unknown_state,Sconosciuto ({0})
+wine.yeast_power,Potenza del lievito: {0}/ciclo
+wine.yeast_effect,"Vino +{0} (non somma), fermenta in {1} {1|ciclo|cicli}"
+wine.yeast_illegal,Il vino sarà un falso
+machine.energy_label,"Consumo: "
+machine.energy_unit,/giorno
+machine.energy_battery," (restano {0}, per {1} {1|giorno|giorni})"
+config.section.display,Visualizzazione
+config.authenticity,Verifica di autenticità
+config.authenticity.tip,"Distingue l'originale dal falso, indica difetti e motivi del falso e mostra la qualità della bacca e i tratti non analizzati dei semi."
+config.valuation,Calcolo della perizia
+config.valuation.tip,"Mostra la ripartizione del valore reale e la fascia di prezzo perfetta degli oggetti da periziare, oltre al prezzo e alla migliore offerta nel titolo del servizio di perizia."
+config.cost_performance,Valore per cella
+config.cost_performance.tip,Mostra il valore per cella dell'inventario e la compressione dei contenitori.
+config.container_contents,Contenuto del contenitore
+config.container_contents.tip,Mostra il contenuto dei contenitori sbloccati nella finestra di icone separata.
+config.section.info,Informazioni sugli oggetti
+config.info_enhance,Informazioni extra
+config.info_enhance.tip,Interruttore principale di questa sezione. Disattiva tutte le funzioni informative sugli oggetti.
+config.tooltip_formatting,Formattazione del testo dei tooltip
+config.tooltip_formatting.tip,Etichette di prezzo più chiare, descrizioni a capo, unità di volume, note caloriche e spaziatura del blocco prezzo. Disattiva per mantenere il layout originale.
+config.water_warmup,Preparazione delle sonde d'acqua
+config.water_warmup.tip,Crea le sonde di calcolo dell'acqua al caricamento di un salvataggio per evitare un rallentamento al primo tooltip. Non mostra informazioni aggiuntive.
+config.water_localization_fix,Correzione localizzazione dell'acqua
+config.water_localization_fix.tip,Ripara i testi della qualità dell'acqua bloccati nella lingua errata dalle patch anticipate di altre mod. Si applica all'attivazione della mod o al riavvio.
+config.type_badge,Badge di categoria
+config.type_badge.tip,Mostra le categorie dell'oggetto sopra il riquadro informativo.
+config.type_badge_muted,Colori dei badge attenuati
+config.type_badge_muted.tip,I badge non di contrabbando usano lo sfondo scuro del tooltip e un colore di categoria schiarito; il contrabbando mantiene il testo rosso di avviso.
+config.container_name,Nomi di contenitori e macchine
+config.container_name.tip,Mostra il nome in basso sull'icona di contenitori e macchine.
+config.container_name_bg,Sfondo dei nomi
+config.container_name_bg.tip,Opacità dello sfondo nero dietro il nome (0–100%); a 0 nessuno sfondo.
+config.customer_alert,Avviso di arrivo clienti
+config.customer_alert.tip,Avvisa quando arriva un cliente ricercato o potenziato, con la taglia effettiva, il vero nome, e la ricompensa per l'uccisione e la minaccia dei potenziati.
+config.customer_history,Cronologia al passaggio del mouse
+config.customer_history.tip,Passando il mouse su un cliente del negozio mostra la conversazione della visita in corso.
+config.section.interaction,Controlli
+config.double_click_inspect,Doppio clic per ispezionare
+config.double_click_inspect.tip,"Fai doppio clic su un oggetto da periziare o da autenticare (iniettori, sigarette, buoni alimentari, ecc.) per aprire il pannello di ispezione senza lente. Con il pannello aperto, un doppio clic su un altro oggetto passa direttamente a quello. L'indicazione della lente diventa «Doppio clic per ispezionare». Disattivalo per ripristinare il funzionamento originale."
+config.double_click_scan,Doppio clic per analizzare
+config.double_click_scan.tip,"Se possiedi il dispositivo corrispondente, un doppio clic su un oggetto apre il pannello di scansione: scanner dell'acqua o chimico per liquidi e prodotti chimici, scanner a raggi X per le casse di rifornimento bloccate, analizzatore di piante per i semi. Senza il dispositivo resta il doppio clic originale."
+config.context_menu_scan,Aggiungi scansione al menu contestuale
+config.context_menu_scan.tip,"Se possiedi il dispositivo corrispondente, il menu del clic destro di un oggetto mostra «Scansiona», che apre il pannello di scansione: scanner dell'acqua o chimico per liquidi e prodotti chimici, scanner a raggi X per le casse di rifornimento bloccate, analizzatore di piante per i semi."
+config.section.reveal,Rivelazione
+config.hidden_truth,Rivela travestimenti e valori reali
+config.hidden_truth.tip,"Mostra cosa nascondono le caratteristiche mascherate, la durabilità reale e la purezza reale di lingotti e prodotti chimici. Smaschera subito i falsi e semplifica molto la perizia."
+config.liquid_analysis,Analisi dei componenti liquidi
+config.liquid_analysis.tip,"Mostra la purezza e le impurità dell'acqua, nonché la composizione e gli effetti di medicinali e prodotti chimici. «Con scanner» lo mostra solo se possiedi uno scanner dell'acqua o chimico."
+config.liquid_analysis.off,Disattivato
+config.liquid_analysis.scanner,Con scanner
+config.liquid_analysis.always,Sempre
+config.scratcher,Anteprima gratta e vinci
+config.scratcher.tip,"Prima di grattare, mostra se un gratta e vinci è vincente, quanto vale e quanto è già stato grattato. Sola lettura con le regole del gioco; non gratta mai al posto tuo."
+config.sealed_box,Raggi X per contenitori chiusi
+config.sealed_box.tip,"Elenca contenuto e valore totale dei contenitori chiusi a chiave (casseforti, armadietti per armi) prima di aprirli. Equivale a saltare la serratura, quindi è disattivato per impostazione predefinita."
+config.result_prefill,Precompila esito ispezione
+config.result_prefill.tip,All'apertura del pannello di ispezione spunta i difetti reali di contraffazione e compila il prezzo di perizia con il valore reale o l'offerta migliore, secondo la scelta qui sotto. Compila solo i campi, non invia né conferma. Disattivato per impostazione predefinita.
+config.result_prefill_source,Prezzo precompilato
+config.result_prefill_source.tip,Valore reale = il valore reale del gioco; offerta migliore = il limite superiore dell'intervallo perfetto mostrato nel tooltip.
+config.result_prefill_source.true,Valore reale
+config.result_prefill_source.best,Offerta migliore
+machine.eta,Circa {0} {0|giorno|giorni} al completamento
+machine.eta_battery," (batteria per {0} {0|giorno|giorni})"
+machine.eta_battery_short," (batteria insufficiente)"
+machine.eta_water," (acqua per {0} {0|giorno|giorni})"
+machine.paused,In pausa: {0}
+hydro.water,"Acqua {0}{3}, per {1} {1|giorno|giorni} ({2} ml/giorno)"
+purifier.estimate,"Rimozione stimata stanotte: {0} ml"
+purifier.tier," ({0} → {1})"
+fridge.summary,{0}: {1}; {2}: {3}
+fridge.no_effect,", {0} senza effetto"
+wine.rack,"{0} {0|bottiglia|bottiglie} in cantina, +{1} {1|giorno|giorni}/giorno"
+wine.rack_idle,", {0} non invecchiano"
+inner.line,{0}: {1}
+inner.input_slot,Slot di ingresso
+inner.output_slot,Slot di uscita
+inner.printer_material_slot,Vano materiali
+inner.printer_product_slot,Vano prodotti
+inner.durability,{0}: durabilità {1}/{2}
+inner.faked," (indicata {0})"
+inner.filter_spent," (esaurito, non filtra più)"
+inner.filters,Filtri ×{0}: durabilità minima {1}/{2}
+inner.spent_count,", {0} esauriti"
+inner.liquid,{0}/{1}{2}
+inner.liquid_empty,vuoto
+inner.liquid_purity,", {0}% {1}"
+unit.ml," ml"
+unit.liter," L"
+inner.uses,{0}: usi rimasti {1}/{2}
+inner.tools,"Attrezzi ×{0}, meno usi: {1} ({2}/{3})"
+inner.energy,{0}: energia {1}/{2}
+learning.progress,Apprendimento: {0}
+learning.stat,{0} {1}/{2}
+learning.stat_full,{0} al massimo
+learning.machine,Apprendimento: {0}/{1} {1|modulo|moduli}
+learning.bar_left,{0}: {1|manca|mancano} {1} {1|punto|punti}
+learning.bar_full,al massimo
+module.days_faster,", circa {0} {0|giorno|giorni} prima"
+module.output,{0} ml al giorno
+module.attract,{0}% di attrattiva
+module.bargain,{0}% di successo nella trattativa
+module.theft,{0}% di prevenzione furti
+module.aging_next,+{0}% per +1 velocità di invecchiamento
+module.print_quality,{0} qualità di stampa
+module.success,{0}% di probabilità di successo
+module.harvest,{0}% di raccolto
+module.water_next,+{0}% per produrre {1}
+module.water_top,produce {0}
+module.purifier_next,+{0}% per purificare fino a {1}
+module.purifier_top,purifica fino a {0}
+module.furnace_gain,purezza {0} livelli
+module.furnace_result,lingotto ×{0}: {1}/10
+module.furnace_next,+{0}% al livello successivo
+module.furnace_cap,purezza massima
+module.furnace_basic,si consuma fondente base
+module.furnace_junk,nessun effetto sui rifiuti
+history.empty,Ancora nessuna battuta.
+history.earlier,…{0} {0|battuta precedente|battute precedenti}
+history.unknown,Cliente
+appraisal.minimum_adjustment,Adeguamento al valore minimo
+meat.source,Origine della carne: {0}
+meat.unknown,Sconosciuta
+meat.fish,Pesce
+meat.prion,Prioni: {0}
+meat.prion.present,Presenti
+meat.prion.unmarked,Non segnalati

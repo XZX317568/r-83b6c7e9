@@ -1,0 +1,117 @@
+[
+  {
+    "key": "show_customer_history",
+    "label": "悬停顾客查看本次对话",
+    "section": "显示优化"
+  },
+  {
+    "key": "double_click_inspect",
+    "label": "双击鉴定",
+    "section": "操作优化"
+  },
+  {
+    "key": "double_click_scan",
+    "label": "双击扫描",
+    "section": "操作优化"
+  },
+  {
+    "key": "context_menu_scan",
+    "label": "右键菜单添加扫描",
+    "section": "操作优化"
+  },
+  {
+    "key": "show_authenticity",
+    "label": "真伪鉴定",
+    "section": "透视"
+  },
+  {
+    "key": "show_valuation",
+    "label": "估价计算",
+    "section": "透视"
+  },
+  {
+    "key": "show_customer_alert",
+    "label": "顾客到店提示",
+    "section": "透视"
+  },
+  {
+    "key": "show_hidden_truth",
+    "label": "揭示伪装与真实属性",
+    "section": "透视"
+  },
+  {
+    "key": "liquid_analysis",
+    "label": "液体组分分析",
+    "section": "透视"
+  },
+  {
+    "key": "show_scratcher",
+    "label": "刮刮乐预知",
+    "section": "透视"
+  },
+  {
+    "key": "show_sealed_box",
+    "label": "带锁容器透视",
+    "section": "透视"
+  },
+  {
+    "key": "show_result_prefill",
+    "label": "鉴定结果预填",
+    "section": "透视"
+  },
+  {
+    "key": "result_prefill_price",
+    "label": "预填价格",
+    "section": "透视"
+  },
+  {
+    "key": "show_info_enhance",
+    "label": "信息增强",
+    "section": "信息增强"
+  },
+  {
+    "key": "show_cost_performance",
+    "label": "性价比",
+    "section": "信息增强"
+  },
+  {
+    "key": "show_container_contents",
+    "label": "容器内容物",
+    "section": "信息增强"
+  },
+  {
+    "key": "tooltip_text_formatting",
+    "label": "提示框文字优化",
+    "section": "信息增强"
+  },
+  {
+    "key": "show_type_badge",
+    "label": "物品分类标签",
+    "section": "信息增强"
+  },
+  {
+    "key": "mute_type_badge_colors",
+    "label": "淡化标签颜色",
+    "section": "信息增强"
+  },
+  {
+    "key": "show_container_name_display",
+    "label": "容器和机器名称标签",
+    "section": "信息增强"
+  },
+  {
+    "key": "container_name_bg_opacity",
+    "label": "名称标签底色",
+    "section": "信息增强"
+  },
+  {
+    "key": "water_probe_prewarm",
+    "label": "水质探针预热",
+    "section": "信息增强"
+  },
+  {
+    "key": "water_localization_fix",
+    "label": "水质本地化兼容修复",
+    "section": "信息增强"
+  }
+]

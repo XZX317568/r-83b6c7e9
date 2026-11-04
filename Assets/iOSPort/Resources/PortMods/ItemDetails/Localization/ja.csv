@@ -1,0 +1,276 @@
+# Item Details 日本語 (ja)
+auth.amount,スタンプの価格
+auth.body,本体の問題
+auth.box,箱の問題
+auth.chip,チップ
+auth.color,色の問題
+auth.indicator,表示の問題
+auth.label,ラベルの問題
+auth.lettering,文字の問題
+auth.logo,ロゴの問題
+auth.seal,セキュリティシールの問題
+auth.serial,シリアル番号
+# key,value
+alert.aug_kill_reward,撃破報酬：{0}
+alert.aug_presence,改造体の脅威：{0}/100
+alert.bounty,（懸賞金 {0}）
+alert.real_name,本名：{0}
+alert.title_augmented,AI人間の客
+alert.title_both,指名手配犯 · AI人間の客
+alert.title_wanted,指名手配犯
+appraisal.armor,装甲
+appraisal.base,基本
+appraisal.blade,ブレード
+appraisal.build_deluxe,デラックス（セットボーナス）
+appraisal.build_tactical,タクティカル（セットボーナス）
+appraisal.carbon,カーボンコンジット
+appraisal.casing_crack,ひび割れ
+appraisal.casing_reinforced,補強済み
+appraisal.casing_screws,ネジの露出
+appraisal.casing_wear,軽度の摩耗
+appraisal.casing_wear_heavy,重度の摩耗
+appraisal.damaged,損傷
+appraisal.emgplus,EMG+インターフェース
+appraisal.finish_cheap,低グレードのプラズマ色
+appraisal.finish_premium,高グレードのプラズマ色
+appraisal.gold,金メッキ
+appraisal.iface_unknown,不特定の制御
+appraisal.neural,神経インターフェース
+appraisal.ribwich_deluxe,デラックス版
+appraisal.ribwich_double_meat,パティ2枚
+appraisal.ribwich_first_batch,第1次製造分
+appraisal.ribwich_month_edge,初月または最終月
+appraisal.ribwich_opened,開封済みまたは偽造品（固定40）
+appraisal.ribwich_plant_grade_a,高品質の包装施設 {0:D2}
+appraisal.ribwich_plant_grade_c,低品質の包装施設 {0:D2}
+appraisal.seal_ignition,イグニッション・ラボボーナス
+appraisal.seal_ll,ワイルド・ライドボーナス
+appraisal.seal_republic,共和国海軍徴発ボーナス
+appraisal.seal_zhonghua,Zhonghua造船ボーナス
+appraisal.worn,摩耗
+auth.counterfeit,× 偽造品（{0}）
+auth.genuine,✓ 正規品
+berry.dried,乾燥
+berry.line,{0}の品質：{1}
+berry.wine,（ワイン評価 {0}）
+berry.moldy,カビあり
+berry.normal,通常
+berry.small,小さい
+berry.unripe,熟していない
+calorie.line,エネルギー：{0} {1}
+calorie.per_cell,（{0} {1}/マス）
+calorie.unit,kcal
+condition.line,状態：{0} {1}
+contraband.markup,闇市場：+{0}%
+generic.line,出所：{0}
+hidden.chem_purity,化学純度：{0}%
+hidden.durability,耐久性：{0}/{1}
+hidden.durability_faked,実耐久度：{0}/{1}（表示 {2}/{3}）
+hidden.purity,純度：{0}
+hidden.purity_faked,実純度：{0}（表示 {1}）
+hidden.purity_level,純度：{0}/10
+hidden.purity_level_faked,実純度：{0}/10（表示 {1}/10）
+hint.double_click,ダブルクリックで鑑定
+menu.scan,スキャン
+list.sep,、
+lottery.matched_none,一致 {0}/6 -> はずれ
+lottery.matched_prize,一致 {0}/6 -> 賞金 {1}
+lottery.not_drawn,第{0}回：未抽選（毎週土曜の朝に発表）
+lottery.winning,当選番号：{0}
+market.line,市場：{0}
+module.power,{0}電力/日
+module.speed,{0}速度
+price.buy,買値：
+price.cost_close,）
+price.cost_open,"（仕入 "
+price.list," 定価：{0}"
+price.sell,売値：{0}
+reveal.modifier,真の補正：{0}%（偽装 {1}%）
+reveal.real,真の値：{0}（偽装 {1}）
+reveal.real_with_mod,真の値：{0} {1}（偽装 {2}）
+ribwich.header,偽物の理由：
+ribwich.more,…ほか {0} 件
+ribwich.reason_bun_no_pickles,ゴマのパンなのに追加ピクルス無し
+ribwich.reason_date_missing,製造日の記載が無い
+ribwich.reason_davre_missing,Davre社のロゴが無い
+ribwich.reason_davre_wrong,Davre社のロゴが間違っている
+ribwich.reason_first_sticker,第1次製造分にリブイッチのステッカーは無いはず
+ribwich.reason_month_range,製造月 {0} が 1–12 の範囲外
+ribwich.reason_pickles_no_bun,追加ピクルスなのにゴマのパン無し
+ribwich.reason_plant_missing,包装施設の番号が無い
+ribwich.reason_plant_range,包装施設番号 {0} が 01–35 の範囲外
+ribwich.reason_second_sticker_missing,第2次製造分なのにリブイッチのステッカーが無い
+ribwich.reason_second_sticker_wrong,第2次製造分のリブイッチのステッカーが間違っている
+ribwich.reason_unknown,{0}
+ribwich.reason_year_range,製造年 {0} は 425-429/432-438 外
+scratcher.no_prize,スクラッチカード：はずれ
+scratcher.progress_part,、削り済み {0}/3
+scratcher.win,スクラッチカード：当たり {0}（{1}個一致）
+seed.line,形質（未分析）：{0}
+seed.more,…ほか {0} 件
+seed.trait_rank,{0}（ランク {1}）
+storage.contains,中身：
+storage.more_kinds," など計{0}種"
+storage.ratio,圧縮率：{0}（{1}/{2} マス）
+grid.title,中身 {0}
+grid.title_sealed,中身 {0}
+grid.title_sealed_value,中身 {0}（推定価値 {1}）
+title.appraisal_suffix,{0} 定価{1}、最良提示{2}
+value.from,出所：
+value.cost_perf,コスパ：{0}
+value.cost_perf_detail,（{0}/{1} マス）
+value.perfect_range," ｜ 完璧 {0}–{1}"
+value.total_line,総額：{0}
+water.actives,有効成分：
+water.other,その他：
+water.head,水質：{0}% {1}
+water.impurities,不純物：
+water.mismatch,（ラベルと不一致）
+water.trace,微量（表示閾値未満）
+water.composition,成分：
+chem.effects,効果：{0}
+chem.lethal,致死（致死量の {0} 倍）
+chem.toxic,有毒
+chem.euphoria_weak,弱い多幸感
+chem.euphoria_mild,中程度の多幸感
+chem.euphoria_strong,強い多幸感
+chem.euphoria_extreme,極度の多幸感
+chem.synaprest,依存抑制
+chem.contraceptive,避妊
+wine.aging,熟成ボーナス：+{0}/日（計 +{1}）
+wine.composition,成分：糖度 {0}‰、汚染物質 {1}‰
+wine.counterfeit,偽造品：違法酵母
+wine.empty,空
+wine.fermenting,発酵中
+wine.finished,醸成済み
+wine.score_part,、点数 {0}
+wine.state,ワイン：{0}
+wine.preview,発酵後の点数 {0}
+wine.tier,、第 {0} 段階
+wine.unknown_state,不明（{0}）
+wine.yeast_power,酵母の力：{0}/回
+wine.yeast_effect,果実酒 +{0}（重複なし）、{1} 回で発酵
+wine.yeast_illegal,偽造品になる
+machine.energy_label,消費電力：
+machine.energy_unit,/日
+machine.energy_battery,（残り{0}、{1}日分）
+config.section.display,表示
+config.authenticity,真偽鑑定
+config.authenticity.tip,本物か偽物かを判定し、欠陥と偽物の理由、ブルームベリーの品質、未分析の種の形質を表示します。
+config.valuation,査定計算
+config.valuation.tip,鑑定アイテムの真の価値の内訳と完璧な価格帯を表示し、鑑定サービスのタイトルに定価と最良の提示額を表示します。
+config.cost_performance,マス単価
+config.cost_performance.tip,1マスあたりの価値とコンテナの圧縮率を表示します。
+config.container_contents,コンテナ内容
+config.container_contents.tip,ロックされていないコンテナの中身を別ウィンドウのアイコンで表示します。
+config.section.info,アイテム情報強化
+config.info_enhance,追加アイテム情報
+config.info_enhance.tip,このセクションの総合スイッチです。オフにすると、アイテム情報強化の全機能が無効になります。
+config.tooltip_formatting,ツールチップ文章の整形
+config.tooltip_formatting.tip,価格表記、説明文の折り返し、液量単位、カロリー注記、価格ブロックの間隔を最適化します。オフで原版のレイアウトを維持します。
+config.water_warmup,水質プローブの事前準備
+config.water_warmup.tip,セーブデータ読み込み時に水質計算プローブを事前作成し、初回ホバー時の遅延を防ぎます。追加情報は表示しません。
+config.water_localization_fix,水質ローカライズ修正
+config.water_localization_fix.tip,他Modの早期パッチによって誤った言語で固定された水質ランク文字列を修復します。Mod有効化時またはゲーム再起動時に適用されます。
+config.type_badge,アイテム分類バッジ
+config.type_badge.tip,"ツールチップ上部にアイテム分類を表示します。"
+config.type_badge_muted,バッジの色を控えめに
+config.type_badge_muted.tip,違法・制限品以外はツールチップの暗い背景と明るくした分類色を使います。違法・制限品は赤い警告文字のままです。
+config.container_name,コンテナ/機械の名前ラベル
+config.container_name.tip,コンテナと機械のアイコン下部に名前を表示します。
+config.container_name_bg,名前ラベルの背景
+config.container_name_bg.tip,名前ラベルの後ろの黒い背景の不透明度（0–100%）。0 で背景なし。
+config.customer_alert,来客アラート
+config.customer_alert.tip,指名手配犯やAI人間の客が来店すると通知し、実際の懸賞金・本名・撃破報酬・改造体の脅威を表示します。
+config.customer_history,顧客にカーソルで今回の会話
+config.customer_history.tip,店内の顧客にマウスを合わせると、今回の接客で交わした会話を表示します。
+config.section.interaction,操作
+config.double_click_inspect,ダブルクリックで鑑定
+config.double_click_inspect.tip,鑑定品や真偽確認が必要な品（注射器・タバコ・フードスタンプなど）をダブルクリックすると、虫眼鏡なしで検査パネルを開きます。パネル表示中に別の品をダブルクリックすると切り替わります。虫眼鏡のヒントは「ダブルクリックで鑑定」に変わります。オフにすると元の操作に戻ります。
+config.double_click_scan,ダブルクリックでスキャン
+config.double_click_scan.tip,対応する装置を持っていると、アイテムをダブルクリックしてスキャン結果パネルを開けます。液体と化学品は水質／ケミカルスキャナー、施錠された補給箱はX線スキャナー、種子は植物分析器に対応します。装置がない場合は元のダブルクリック動作になります。
+config.context_menu_scan,右クリックメニューにスキャンを追加
+config.context_menu_scan.tip,対応する装置を持っていると、アイテムの右クリックメニューに「スキャン」が追加され、スキャン結果パネルを開けます。液体と化学品は水質／ケミカルスキャナー、施錠された補給箱はX線スキャナー、種子は植物分析器に対応します。
+config.section.reveal,透視
+config.hidden_truth,偽装と真の値を暴く
+config.hidden_truth.tip,偽装された特性の正体、真の耐久性、インゴット/化学製品の真の純度を表示します。偽物がすぐ分かり、鑑定がかなり易しくなります。
+config.liquid_analysis,液体成分分析
+config.liquid_analysis.tip,水の純度と不純物、薬品・化学品の成分と効果を表示します。「スキャナー所持時」では、水質スキャナーかケミカルスキャナーを持っている間だけ表示します。
+config.liquid_analysis.off,オフ
+config.liquid_analysis.scanner,スキャナー所持時
+config.liquid_analysis.always,常に表示
+config.scratcher,スクラッチカードの事前確認
+config.scratcher.tip,削る前に、スクラッチカードの当たり外れ・賞金・削った進み具合を表示します。ゲームと同じルールで読み取るだけで、代わりに削ることはありません。
+config.sealed_box,施錠コンテナ透視
+config.sealed_box.tip,施錠されたコンテナ（金庫、銃保管庫など）の中身と合計価値を、開錠前に一覧表示します。開錠の手間を飛ばすことになるため、既定ではオフです。
+config.result_prefill,鑑定結果の事前入力
+config.result_prefill.tip,検査パネルを開いたとき、実際の偽造不具合にチェックを入れ、査定価格を下の選択に従って実価値か最高提示額で埋めます。入力のみで、送信や確定はしません。既定はオフ。
+config.result_prefill_source,埋める価格
+config.result_prefill_source.tip,実価値＝ゲームが算出する真の価値、最高提示額＝ツールチップに出る完璧範囲の上限。
+config.result_prefill_source.true,実価値
+config.result_prefill_source.best,最高提示額
+machine.eta,完了まで約 {0} 日
+machine.eta_battery,（電池は {0} 日分）
+machine.eta_battery_short,（電池が足りない）
+machine.eta_water,（水は {0} 日分）
+machine.paused,停止中：{0}
+hydro.water,水：{0}{3}、{1} 日分（1日 {2}ml）
+purifier.estimate,今夜の浄化予定量：{0}ml
+purifier.tier,（{0} → {1}）
+fridge.summary,{0}：{1} 個／{2}：{3} 個
+fridge.no_effect,、効果なし {0} 個
+wine.rack,{0} 本熟成中、1日ごとに {1} 日分熟成
+wine.rack_idle,、{0} 本は熟成しない
+inner.line,{0}：{1}
+inner.input_slot,入力スロット内
+inner.output_slot,出力スロット内
+inner.printer_material_slot,材料スロット内
+inner.printer_product_slot,製品スロット内
+inner.durability,{0}：耐久性 {1}/{2}
+inner.faked,（表示は {0}）
+inner.filter_spent,（使い切り、ろ過しない）
+inner.filters,ろ過器 ×{0}：最低耐久性 {1}/{2}
+inner.spent_count,、{0} 個使い切り
+inner.liquid,{0}/{1}{2}
+inner.liquid_empty,空
+inner.liquid_purity,、{0}% {1}
+unit.ml,ml
+unit.liter,L
+inner.uses,{0}：残り使用回数 {1}/{2}
+inner.tools,道具 ×{0}：残り最少 {1}（{2}/{3}）
+inner.energy,{0}：エネルギー {1}/{2}
+learning.progress,学習進度：{0}
+learning.stat,{0} {1}/{2}
+learning.stat_full,{0}は上限
+learning.machine,自己学習：{0}/{1} 個のモジュールが学習中
+learning.bar_left,{0}：あと {1}
+learning.bar_full,上限
+module.days_faster,、約 {0} 日短縮
+module.output,{0}ml/日
+module.attract,{0}%魅力
+module.bargain,{0}%交渉成功率
+module.theft,{0}%盗難防止率
+module.aging_next,あと+{0}%で熟成速度+1
+module.print_quality,{0}印刷品質
+module.success,{0}%成功率
+module.harvest,{0}%収穫量
+module.water_next,あと+{0}%で{1}を生産
+module.water_top,{0}を生産中
+module.purifier_next,あと+{0}%で{1}まで浄化可能
+module.purifier_top,{0}まで浄化可能
+module.furnace_gain,純度{0}段階
+module.furnace_result,インゴット×{0}：{1}/10
+module.furnace_next,あと+{0}%で昇格
+module.furnace_cap,最高純度
+module.furnace_basic,通常融剤を消費
+module.furnace_junk,廃物変換に品質効果なし
+history.empty,まだ会話がありません。
+history.earlier,…さらに前の {0} 件
+history.unknown,顧客
+appraisal.minimum_adjustment,最低価値の補正
+meat.source,肉の由来：{0}
+meat.unknown,不明
+meat.fish,魚
+meat.prion,プリオン：{0}
+meat.prion.present,あり
+meat.prion.unmarked,未記録

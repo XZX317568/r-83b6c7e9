@@ -1,0 +1,14 @@
+{
+    "unity": "2021.3.45f2",
+    "target": "StandaloneWindows64",
+    "result": "Succeeded",
+    "output": "build/windows-smoke/ProbablyStolenSmoke.exe",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "scriptingBackend": "Mono2x",
+    "bundleVersion": "0.46D",
+    "buildNumber": "",
+    "bytes": 808633375,
+    "seconds": 27.163166699999999,
+    "offline": true
+}

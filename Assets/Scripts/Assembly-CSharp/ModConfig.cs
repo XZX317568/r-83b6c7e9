@@ -184,41 +184,46 @@ public class ModConfig
 	}
 
 	public void Save()
-	{
-		try
-		{
-			foreach (ConfigEntry entry in entries)
-			{
-				rawValues[entry.Key] = entry.Serialize();
-			}
-			ConfigFile configFile = new ConfigFile();
-			foreach (ConfigEntry entry2 in entries)
-			{
-				configFile.entries.Add(new ConfigFileEntry
-				{
-					key = entry2.Key,
-					value = rawValues[entry2.Key]
-				});
-			}
-			foreach (KeyValuePair<string, string> rawValue in rawValues)
-			{
-				if (Get(rawValue.Key) == null)
-				{
-					configFile.entries.Add(new ConfigFileEntry
-					{
-						key = rawValue.Key,
-						value = rawValue.Value
-					});
-				}
-			}
-			System.IO.Directory.CreateDirectory(RootFolder);
-			File.WriteAllText(FilePath, JsonUtility.ToJson(configFile, prettyPrint: true));
-		}
-		catch (Exception ex)
-		{
-			Debug.LogError("[ModConfig] " + ModId + ": could not write " + FilePath + ": " + ex.Message);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.Mod != null;
+    if (portActive)
+    {
+        ItemDetails.ModSettings.RestoreChoices(this);
+    }
+
+    PortOriginal();
+    void PortOriginal()
+    {
+        try
+        {
+            foreach (ConfigEntry entry in entries)
+            {
+                rawValues[entry.Key] = entry.Serialize();
+            }
+
+            ConfigFile configFile = new ConfigFile();
+            foreach (ConfigEntry entry2 in entries)
+            {
+                configFile.entries.Add(new ConfigFileEntry { key = entry2.Key, value = rawValues[entry2.Key] });
+            }
+
+            foreach (KeyValuePair<string, string> rawValue in rawValues)
+            {
+                if (Get(rawValue.Key) == null)
+                {
+                    configFile.entries.Add(new ConfigFileEntry { key = rawValue.Key, value = rawValue.Value });
+                }
+            }
+
+            System.IO.Directory.CreateDirectory(RootFolder);
+            File.WriteAllText(FilePath, JsonUtility.ToJson(configFile, prettyPrint: true));
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("[ModConfig] " + ModId + ": could not write " + FilePath + ": " + ex.Message);
+        }
+    }
+}
 
 	public void ResetToDefaults()
 	{

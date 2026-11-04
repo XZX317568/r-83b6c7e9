@@ -1026,9 +1026,20 @@ public class OverlayHandler : MonoBehaviour, Cancelable
 	}
 
 	public void ShowTooltip(Vector2 position, RichText richText, int maxCharWidth = 60)
-	{
-		ShowTooltip(position, Vector2.zero, richText, maxCharWidth);
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.TypeBadge.AfterShow(this);
+        ItemDetails.ContentsGrid.AfterShow(this, richText);
+    }
+
+    void PortOriginal()
+    {
+        ShowTooltip(position, Vector2.zero, richText, maxCharWidth);
+    }
+}
 
 	public void ShowTooltip2(Vector2 position, Vector2 localTranslation, RichText richText, int maxCharWidth = 60)
 	{
@@ -1039,24 +1050,47 @@ public class OverlayHandler : MonoBehaviour, Cancelable
 	}
 
 	public void ShowTooltip(Vector2 position, Vector2 localTranslation, RichText richText, int maxCharWidth = 60)
-	{
-		if (richText != null)
-		{
-			if (!richText.QuickEquals(previousRichTextCache))
-			{
-				tooltipElement.SetRichText(richText, maxCharWidth);
-				tooltipWindow.Validate();
-			}
-			previousRichTextCache = richText;
-			tooltipWindow.Show(position, localTranslation, fixTooltipBounds: true);
-			tooltipWindow.ToFront(force: true);
-		}
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.TypeBadge.AfterShow(this);
+        ItemDetails.ContentsGrid.AfterShow(this, richText);
+    }
+
+    void PortOriginal()
+    {
+        if (richText != null)
+        {
+            if (!richText.QuickEquals(previousRichTextCache))
+            {
+                tooltipElement.SetRichText(richText, maxCharWidth);
+                tooltipWindow.Validate();
+            }
+
+            previousRichTextCache = richText;
+            tooltipWindow.Show(position, localTranslation, fixTooltipBounds: true);
+            tooltipWindow.ToFront(force: true);
+        }
+    }
+}
 
 	public void HideTooltip()
-	{
-		tooltipWindow.Hide();
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    PortOriginal();
+    if (portActive)
+    {
+        ItemDetails.TypeBadge.AfterHide();
+        ItemDetails.ContentsGrid.AfterHide();
+    }
+
+    void PortOriginal()
+    {
+        tooltipWindow.Hide();
+    }
+}
 
 	public void AppendLog(string text, bool scrollDown = true)
 	{

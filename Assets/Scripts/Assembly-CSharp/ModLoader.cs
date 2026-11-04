@@ -140,6 +140,7 @@ public class ModLoader : MonoBehaviour
 		if (!ProbablyStolen.Port.PortPlatform.DynamicMods)
 		{
 			LoadModOrder();
+			ItemDetails.StaticPort.Initialize();
 			return;
 		}
 		gameAssemblyNames = CollectGameAssemblyNames();
@@ -239,9 +240,14 @@ public class ModLoader : MonoBehaviour
 		{
 			EnabledMods.Remove(id);
 			_modOrder.Remove(id);
-			ModTrust.Revoke(id);
+			if (!ItemDetails.StaticPort.IsBundled(id)) ModTrust.Revoke(id);
 		}
 		ES3.Save("modOrder", _modOrder);
+		if (ItemDetails.StaticPort.IsBundled(id))
+		{
+			ItemDetails.StaticPort.SetEnabled(enabled);
+			return;
+		}
 		RestartRequired = true;
 		UnityEngine.Debug.Log($"[ModLoader] '{id}' enabled={enabled} (restart required)");
 	}

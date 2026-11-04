@@ -32,15 +32,37 @@ public class LabelerHelper
 	}
 
 	public static void HandleLine(RichTextBuilder builder, ItemFeature itemFeature)
-	{
-		RenderHandler.ColorPalette color = RenderHandler.ColorPalette.White;
-		if (itemFeature.IsFeatureDiscovered())
-		{
-			color = ((!itemFeature.IsFeatureMatch()) ? RenderHandler.ColorPalette.LightRed : RenderHandler.ColorPalette.LightGreen);
-		}
-		builder.Add(LocHelper.GetLocalizedMechanic("mech_label_tooltip_prefix") + " ", color);
-		builder.AddLine(itemFeature.GetBaseCurrentDisplay());
-	}
+{
+    bool portActive = ItemDetails.StaticPort.HooksReady;
+    if (portActive)
+    {
+        ItemDetails.LabelImpact.Enter(itemFeature);
+    }
+
+    try
+    {
+        PortOriginal();
+    }
+    finally
+    {
+        if (portActive)
+        {
+            ItemDetails.LabelImpact.Exit();
+        }
+    }
+
+    void PortOriginal()
+    {
+        RenderHandler.ColorPalette color = RenderHandler.ColorPalette.White;
+        if (itemFeature.IsFeatureDiscovered())
+        {
+            color = ((!itemFeature.IsFeatureMatch()) ? RenderHandler.ColorPalette.LightRed : RenderHandler.ColorPalette.LightGreen);
+        }
+
+        builder.Add(LocHelper.GetLocalizedMechanic("mech_label_tooltip_prefix") + " ", color);
+        builder.AddLine(itemFeature.GetBaseCurrentDisplay());
+    }
+}
 
 	public static bool CanEditLabel(ItemFeature itemFeature)
 	{
