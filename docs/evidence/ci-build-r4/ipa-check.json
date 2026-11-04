@@ -2,7 +2,7 @@
   "artifact": "ProbablyStolen-unsigned-6",
   "runId": "41762783713",
   "sourceCommit": "caf4f7082961f67dd89f6b75000bc7580167b5fa",
-  "bytes": 249582506,
+  "bytes": 249581558,
   "zipEntries": 78,
   "topLevel": [
     "Payload"

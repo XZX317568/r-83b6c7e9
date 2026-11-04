@@ -1,5 +1,7 @@
 # 离线工坊内容：选品与移植状态
 
+> 2026-11-04 用户最新范围：装不了的内容跳过。当前交付候选保留已接入的《物品详情》和《智能排列》及其独立开关，其余八项未取得真实内容，本轮不再作为交付阻断项。以下十项榜单作为历史选品依据保留，不代表都已移植。安装目标更新为 iPad Air 5 / 用户提供的 iPadOS 27 / LiveContainer＋SideStore，见 `IPAD-INSTALL.md`。
+
 ## 首批选这十项，不使用联网或运行时 DLL 注入
 
 2026-11-03 23:00 UTC 取得官方 90 日热门和全时期好评榜各前 30 项，合并 36 项。原始 HTML、公开条目详情和逐项评分保存在 `evidence/workshop-inventory-r1/`；`verified-rankings.json` 从官方页面内 `valve-ssr-data` 的准确 `workshop_browse` 查询提取，已与采集清单的全部 ID 和顺序核对。

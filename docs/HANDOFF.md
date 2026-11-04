@@ -611,3 +611,13 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 复现：构建 Windows 自测包后 `& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`。
 - **未执行：** 机器/水/顾客提示的触屏回归、IL2CPP/Metal 运行表现、iPad 真机。
 - **本轮只有离线回归代码改动，没有产品代码改动**，因此不重跑云端；`workshop-0.46.0-6` 仍是当前工坊版 IPA。
+
+## 2026-11-04 用户确定设备和安装路线：LiveContainer＋SideStore
+
+- 用户原话「装不了的就不装了，ipadair5，ipad os 27，用的是livecontainer+sidestore」。设备记为 iPad Air 5，系统版本27是用户提供值，未读取设备核实。以现有 LiveContainer＋SideStore 为安装路线，替代旧计划仅允许 TrollStore/AppSync 的约束；不改系统，不购买账号。
+- 本轮范围：已接入的《物品详情》《智能排列》随 build6 交付候选，各有开关；其余八项未取得内容，跳过，不再阻塞安装。不要继续要求用户获取全部模组，也不伪造替代品。
+- 已查询 LiveContainer 官方 README、app-crashes、app-settings、jit-less-mode-setup 及最新 release。官方对 iOS26.4+ 要求3.6.65+，当前稳定版3.8.0。游戏IL2CPP本身无需JIT；LiveContainer需要已有的无JIT签名配置正常。上述通用说明不证明本包在iPadOS27兼容。
+- `docs/IPAD-INSTALL.md` 已给出私有 Actions artifact 下载、ZIP解压、LiveContainer＋号导入、横屏设置和失败分流；本机包仍为 `../build-delivery/workshop-0.46.0-6/ProbablyStolen-workshop-unsigned.ipa`。当前 artifact13293526356 未过期，仓库仍 private。没有为文档修改重跑云端构建。
+- 本次重读IPA：0.46.0/build6、Bundle ID、ARM64头、仅iPad、左右横屏、UnityFramework、13 bundle、无profile均符合候选；实际249,581,558字节与随包ipa-validation.json一致。此前人工记录249,582,506字节有误，已修正ci-build-r4/ipa-check.json；历史段落保留并由本条更正。
+- 设备工具返回devices=[]，**未执行**iPad导入、启动、存档与稳定性验证。下一步由用户在已有LiveContainer导入该IPA；若失败，收取实际错误和LiveContainer版本再定位，可在SideStore有空余名额时试同IPA直接侧载。
+- 中断恢复：scratch-r3 Windows构建日志记录 `Build Finished, Result: Success` / exit0；随后运行被用户中断，证据目录只有期望存档和部分player.log，无PASS或终态报告，不能标通过。当前无Unity/ProbablyStolenSmoke进程。`OfflineWorkshopSmoke.cs` 的74行未提交改动保留，scratch-r1/r2/r3和scan-r9/r10目录保留；本次文档提交不混入这些改动。r2已有通过证据；r3只为截图移开指针而重跑，未完成，不应触发另一轮全量云端构建。

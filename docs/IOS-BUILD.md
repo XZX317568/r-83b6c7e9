@@ -2,6 +2,8 @@
 
 ## 当前能做什么
 
+**当前安装候选为工坊版 0.46.0 / build 6**，已包含可独立开关的《物品详情》《智能排列》。用户的实际设备是 iPad Air 5，系统自述 iPadOS 27，使用 LiveContainer＋SideStore；按 [iPad 安装说明](IPAD-INSTALL.md) 试运行。其余八项未取得内容，本轮跳过。LiveContainer / SideStore 真机安装及运行仍未执行。下文 build 4 是不含工坊的基础归档。
+
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
 **基础 IPA 已生成并下载：** [成功构建 41740582360](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41740582360)，安装包版本 **0.46.0 / build 4**，位置 `D:/Documents/深空当铺/build-delivery/base-0.46.0-4/ProbablyStolen-unsigned.ipa`（247,512,350 字节）。它复用 run 41732164008 的 Unity 导出（游戏源码 `40f6fe8`），打包源码 `c59d0c2`。Xcode 16.2 的设备 ARM64 Release、iPad/双向横屏/iOS 12.0、主程序和 UnityFramework ad-hoc 签名、13 个本地 Addressables bundle、catalog 与 Payload 结构检查均通过。证据在 `docs/evidence/ci-xcode-r1/`。该包无 Apple 开发者签名，供已有 TrollStore 或越狱/AppSync 环境使用；**不包含正在适配的工坊内容，尚未在 iPad 安装和游玩验收**。Windows 已有完整触点营业日、鉴定师对话选择及存档冷重启证据，不能代替 iPad 硬件触屏、软键盘或 Metal 画面验收。最新进度见 `docs/HANDOFF.md`。
 
@@ -195,9 +197,9 @@ IPA/Xcode中间产物保留1天，诊断3天；及时下载需要保留的包，
 
 ## 安装与完成条件
 
-先记录目标 iPad 型号、iPadOS 版本及现有安装工具。
-仅使用设备已有的 TrollStore，或已有越狱/AppSync 环境；两者都没有时暂停安装，
-不为此项目安装越狱、升级/降级系统或购买开发者账号。
+目标已由用户提供：iPad Air 5、iPadOS 27、LiveContainer＋SideStore。优先按 [安装说明](IPAD-INSTALL.md) 导入现有工坊 IPA，由 LiveContainer 处理签名；游戏为 IL2CPP，无游戏 JIT 需求。
+如出现容器兼容错误且 SideStore 有可用名额，可用同包直接侧载作区分。此前仅允许 TrollStore / AppSync 的安装范围已被用户提供的新路线取代。
+不为此项目安装越狱、升级/降级系统或购买开发者账号。无法兼容的工坊内容按用户要求跳过。
 
 “无 Apple 开发者签名”不是通用可安装保证。IPA 须按目标安装环境处理，
 检查 Payload、单个目标 app、ARM64 可执行文件、UnityFramework、数据、最低版本与签名结果。
