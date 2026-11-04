@@ -2,7 +2,7 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5已有成功出包记录：`base-0.46.0-4`（0.46.0/build4，游戏源码40f6fe8）通过Ubuntu导出与macOS/Xcode16.2编译，IPA保存在`D:/Documents/深空当铺/build-delivery/base-0.46.0-4/ProbablyStolen-unsigned.ipa`。工坊静态内容中《物品详情》《智能排列》已在Windows生产入口回归通过，但尚未进入任何IPA；真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5 已有两次成功出包：基础版`base-0.46.0-4`（0.46.0/build4，游戏源码40f6fe8）与工坊版`workshop-0.46.0-6`（0.46.0/build6，源码caf4f70，含《物品详情》《智能排列》），均经Ubuntu iOS导出＋macOS/Xcode16.2编译，位于`D:/Documents/深空当铺/build-delivery/`。两项工坊内容已在Windows生产入口回归通过并确认进入IPA资源；真机安装与游玩未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
 最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
@@ -25,7 +25,7 @@
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 云端激活、iOS工程校验、导出、Xcode16.2编译与IPA结构检查已成功（`base-0.46.0-4`） | 含工坊内容的候选IPA；真机安装另有P6 |
+| P5 CI / IPA | 两次成功出包（`base-0.46.0-4`、含工坊内容的`workshop-0.46.0-6`），结构与资源入包已核对 | 真机安装与运行另有P6 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
 ## 外部条件（相互独立）
@@ -582,3 +582,12 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - **修复：** 英文标签在原生行宽内几乎贴边（161.12 对 166）。改为按 TMP 实际字体/内边距测量后预留6像素整行余量，窗口在英文下从166加宽到172，中文仍用原生131；不放宽裁剪断言，也没有改原表或调小字号。
 - 复现：先 `& 'D:\Documents\深空当铺\work\tools\dotnet\dotnet.exe' run --project tools\StaticItemDetails -- '<repo>'` 重新生成，再构建 Windows 自测包，然后 `& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`（智能排列检查随工坊流程串行执行，覆盖菜单、配置与两进程重启）。
 - **未通过 / 未执行：** 智能排列的 IL2CPP/Metal 与 iPad 真机触屏（属于工坊版 IPA 与 P6）；真实大库存、多分类、旋转物品的求解质量与耗时；与《物品详情》之外的其余八项联动。当前通过只证明该模组在 Windows 生产入口可用，不证明已进入 IPA。工坊版 IPA 尚未构建，`base-0.46.0-4` 不含这两项内容。
+
+## 2026-11-04 工坊版候选 IPA（0.46.0/build6，run 41762783713）
+
+- **已确认（云端）：** 提交 `caf4f7082961f67dd89f6b75000bc7580167b5fa` 手动运行 build，[run 41762783713](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41762783713) 全绿：preflight、Ubuntu iOS 导出（IL2CPP，1089064181字节、585秒，0.46.0/build6）、Xcode16.2 设备 ARM64 Release、ad-hoc 签名与 IPA 打包均 success。Unity 侧工程校验 8607脚本引用/67prefab/2场景、输入状态机、本地化与 Addressables 构建全部通过；`0.46.0` 版本作用域与数字 build number 正常。
+- **已确认（产物）：** `D:/Documents/深空当铺/build-delivery/workshop-0.46.0-6/ProbablyStolen-workshop-unsigned.ipa`，249,582,506字节，与云端 artifact 字节数一致。`docs/evidence/ci-build-r4/ipa-check.json` 记录：78个zip条目、顶层仅`Payload`、单`ProbablyStolen.app`、Bundle ID `com.qqg.probablystolen`、0.46.0/build6、最低iOS12.0、UIDeviceFamily=[2]、横屏左右、UIRequiresFullScreen=true、无`embedded.mobileprovision`。`Data/Raw/aa` 有 catalog 与 13 个 iOS bundle；`resources.assets` 内含智能排列 `directional21` JSON TextAsset 与《物品详情》简体中文语言表，说明两项工坊内容确实进入包体，而不只是工程里有源码。
+- **证据留存：** `docs/evidence/ci-build-r4/run.json`、`diagnostics/`（Unity 校验、输入、本地化、AOT清单；完整shader worker日志按.gitignore不提交）、`xcode/`（build-settings、ipa-validation、xcodebuild.log、xcresult摘要、iOS18.2平台补齐日志）、`ipa-check.json`。云端诊断artifact下载曾在本机因TCP读超时中断一次，改用带重试的curl按artifact ID重下成功后校验字节数；这不是构建失败。
+- **未通过 / 未执行：** iPad 安装与游玩、离线启动、20分钟稳定性（真机仍缺型号/iPadOS/现有安装工具）。语音以外的 IL2CPP/Metal 运行表现未验证：本次只证明编译、打包与资源入包。
+- **已知遗留（非本轮阻断）：** `Data/Managed/Resources/0Harmony.dll-resources.dat` 仍在包内。静态适配后的作者代码仍用 `HarmonyLib.AccessTools` 做反射查成员（约25处），因此暂不能移除该DLL；没有任何运行时补丁调用。后续可把 AccessTools 换成普通反射并排除该DLL，减少包体与iOS风险，需另做回归。
+- 下一步（用户未提供设备信息时）：继续本地可做的剩余入口验证，或按用户提供的安装条件进入 P6；其余八项工坊内容仍缺作者源码/官方订阅文件，不能凭空实现。

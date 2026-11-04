@@ -42,4 +42,6 @@
 5. 冷启动后保留选择；有新增物品/进度的内容，先实现停用时的安全提示及存档保留策略，不删除数据来“恢复原版”。
 6. 中英文界面、触屏入口、组合冲突和实际 IL2CPP 构建通过，再纳入包含工坊内容的 IPA。
 
-当前《物品详情》已通过 **Windows 两次冷进程的菜单/配置/双语 tooltip/估价/鉴定预填/主子开关持久化回归**（`evidence/workshop-runtime-r6`）；原营业日档的11物品核对未变。双击与长按扫描完整输入、机器/水/顾客等功能及 IL2CPP 仍待验收。《智能排列》已通过 **原生菜单两行、真实触点求解、固定物品保留、停用恢复五行、求解中取消不提交、两进程重启持久化**（`evidence/workshop-smart-r7`），IL2CPP/Metal 与真机仍待验收；其余八项为**内容未取得**。已成功生成的 `40f6fe8` 基础版 IPA 不含这些内容，两项工坊内容尚未进入任何 IPA，不能作为完整工坊版交付。
+当前《物品详情》已通过 **Windows 两次冷进程的菜单/配置/双语 tooltip/估价/鉴定预填/主子开关持久化回归**（`evidence/workshop-runtime-r6`）；原营业日档的11物品核对未变。双击与长按扫描完整输入、机器/水/顾客等功能及 IL2CPP 运行表现仍待验收。《智能排列》已通过 **原生菜单两行、真实触点求解、固定物品保留、停用恢复五行、求解中取消不提交、两进程重启持久化**（`evidence/workshop-smart-r7`），IL2CPP/Metal 运行表现与真机仍待验收；其余八项为**内容未取得**。
+
+两项内容已随工坊版候选包进入 IPA：`build-delivery/workshop-0.46.0-6/ProbablyStolen-workshop-unsigned.ipa`（0.46.0/build6，源码 `caf4f70`，run 41762783713）。包内 `resources.assets` 已核对含智能排列 `directional21` 与《物品详情》中文语言表，Addressables 13 个 iOS bundle 与 catalog 齐全；设备安装与运行尚无证据。基础版 `base-0.46.0-4` 不含这些内容。

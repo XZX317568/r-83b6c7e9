@@ -1,0 +1,32 @@
+{
+  "artifact": "ProbablyStolen-unsigned-6",
+  "runId": "41762783713",
+  "sourceCommit": "caf4f7082961f67dd89f6b75000bc7580167b5fa",
+  "bytes": 249582506,
+  "zipEntries": 78,
+  "topLevel": [
+    "Payload"
+  ],
+  "bundleId": "com.qqg.probablystolen",
+  "version": "0.46.0",
+  "buildNumber": "6",
+  "minimumOS": "12.0",
+  "deviceFamily": [
+    2
+  ],
+  "orientations": [
+    "UIInterfaceOrientationLandscapeRight",
+    "UIInterfaceOrientationLandscapeLeft"
+  ],
+  "requiresFullScreen": true,
+  "embeddedMobileProvision": false,
+  "addressableBundles": 13,
+  "addressableCatalog": "Data/Raw/aa/catalog.json",
+  "workshopResources": {
+    "itemDetailsLocalization": "resources.assets TextAsset Item Details 简体中文 (zh)",
+    "smartArrangeModel": "resources.assets TextAsset directional21 (JSON schemaVersion 1)"
+  },
+  "harmonyAssemblyPresent": "Data/Managed/Resources/0Harmony.dll-resources.dat",
+  "deviceAcceptance": "not executed",
+  "verifiedWith": "python zipfile/plistlib; no Apple developer signature"
+}

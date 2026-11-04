@@ -1,0 +1,5 @@
+12G	/usr/local/lib/android
+5.8G	/usr/share/dotnet
+3.5G	/usr/share/swift
+3.7G	/usr/local/.ghcup
+1.4G	/opt/hostedtoolcache/CodeQL
