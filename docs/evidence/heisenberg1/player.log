@@ -12,9 +12,12 @@ Direct3D:
     Driver:   32.0.16.1714
 Begin MonoManager ReloadAssembly
 - Completed reload, in  0.118 seconds
-<RI> Initializing input.
-<RI> Input initialized.
-<RI> Initialized touch support.
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+<RI> Initialized touch support.
+
 UnloadTime: 0.864000 ms
 [iOSPort] 20261104-heisenberg1 Offline build: Steam, dynamic DLL mods, analytics and external links disabled. Save domain: ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke
 [ModLoader] 2 mod(s) enabled
@@ -59,7 +62,7 @@ Total: 8.153600 ms (FindLiveObjects: 0.861700 ms CreateObjectMapping: 0.346700 m
 [智能排列 / Smart Arrange]: Smart arrange context reset observed
 Memory Statistics:
 [ALLOC_TEMP_TLS] TLS Allocator
-  StackAllocators : 
+  StackAllocators :
     [ALLOC_TEMP_MAIN]
       Peak usage frame count: [0-1.0 KB]: 10550 frames, [1.0 KB-2.0 KB]: 1 frames, [4.0 KB-8.0 KB]: 2 frames, [8.0 KB-16.0 KB]: 5 frames, [16.0 KB-32.0 KB]: 1 frames, [32.0 KB-64.0 KB]: 3 frames, [2.0 MB-4.0 MB]: 1 frames, [4.0 MB-8.0 MB]: 1 frames
       Initial Block Size 4.0 MB

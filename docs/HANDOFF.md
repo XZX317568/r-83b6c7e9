@@ -642,3 +642,5 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 用户要求移植署名“海森堡”。主菜单已有版本标签下新增“iPad 移植：海森堡”，仅iOS/离线自测构建启用，保留原制作人员名单、版本和语言字体切换；不接收射线，使用原标签布局。BUILD_MARK=20261104-heisenberg1。
 - Windows BuildWindowsSmoke真实构建成功，双语菜单截图已查看，署名完整、无缺字、不覆盖按钮；新游戏进入InventoryScene，runtime.json errorCount=0。证据docs/evidence/heisenberg1，Unity日志../work/unity-heisenberg1.log。复用现有OfflinePlayerSmoke -port-smoke-report -port-smoke-new-game -port-touch-preview，不另建测试框架。
 - 新署名IPA待正式build（Assets已改变，不能复用旧Xcode导出）。11月GitHub usage查询actions当前Linux102分钟、macOS68分钟，netAmount均0，沿用已授权的额度内构建，不购买额度。
+
+- 署名源码已推送 `f6c2a51`，正式build run https://github.com/XZX317568/probably-stolen-ios/actions/runs/41797316932 已启动，预检通过，Unity执行中。新包未产出前继续使用已验收build6。

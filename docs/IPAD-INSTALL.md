@@ -34,6 +34,8 @@
 
 **已确认（用户真机反馈）：** 2026-11-04 用户在收到关闭 LiveContainer 自动多任务、使用普通启动的操作后回复“可以玩了”。当前 build6 在其 iPad Air 5 上已能启动并游玩，原 `main function with code 0` 启动阻断已解除。期间未改动或重建 IPA。
 
-**未执行（专项验收）：** 完整营业日与全部触屏动作、Metal效果检查、软键盘、保存冷重启、后台恢复及连续20分钟稳定性；用户随后对保存退出重进及日期/资金/背包核对回复“都正常”，此项已按用户反馈通过；其余专项仍待逐项结果。SideStore直接侧载未执行，现有路线已可启动，无需为排查再切换安装方式。下一项优先确认保存后退出进程、重新打开继续游戏，核对日期、资金和背包。
+**已确认（用户存档反馈）：** 用户对保存退出重进及日期、资金、背包核对回复“都正常”。
+
+**未执行（专项验收）：** 完整营业日与全部触屏动作、Metal效果检查、软键盘、后台恢复及连续20分钟稳定性，尚待逐项结果。SideStore直接侧载未执行，现有路线已可启动，无需为排查再切换安装方式。
 
 官方依据：[导入方式](https://github.com/LiveContainer/LiveContainer#installing-apps)、[版本与崩溃说明](https://livecontainer.github.io/docs/faq/app-crashes)、[无 JIT 模式](https://livecontainer.github.io/docs/faq/jit-less-mode-setup)、[方向设置](https://livecontainer.github.io/docs/guides/app-settings)。
