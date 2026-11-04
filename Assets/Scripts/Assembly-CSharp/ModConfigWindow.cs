@@ -21,6 +21,7 @@ public static class ModConfigWindow
 	public static CustomUIWindow Open(LoadedMod mod)
 {
     bool portActive = ItemDetails.StaticPort.Mod != null;
+    SmartInventoryArrange.StaticPort.RefreshConfig();
     if (portActive)
     {
         ItemDetails.ModSettings.RefreshSections();

@@ -1,0 +1,14 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="ItemContextHandler" preserve="nothing">
+      <field name="currentInventory" /><field name="sortWindow" /><field name="textColor" />
+      <field name="buttonSortBigStart" /><field name="buttonSortSmallStart" />
+      <field name="buttonSortBigEnd" /><field name="buttonSortSmallEnd" /><field name="buttonSortUndo" />
+    </type>
+    <type fullname="RichTextElement" preserve="nothing">
+      <field name="leftPadding" /><field name="rightPadding" /><field name="topPadding" /><field name="bottomPadding" />
+    </type>
+    <type fullname="GridPixelElement" preserve="nothing"><field name="_xSpacing" /><field name="_ySpacing" /></type>
+    <type fullname="TagState" preserve="nothing"><field name="internalValueString" /></type>
+  </assembly>
+</linker>

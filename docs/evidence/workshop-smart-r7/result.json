@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "workshop",
+    "pid": 23160,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "workshop-production-verified",
+    "evidence": "D:\\Documents\\深空当铺\\work\\evidence\\workshop-smart-r7\\workshop"
+  },
+  {
+    "stage": "workshop-restart",
+    "pid": 19136,
+    "exitCode": 0,
+    "completed": true,
+    "passed": true,
+    "runtimeStage": "workshop-production-verified",
+    "evidence": "D:\\Documents\\深空当铺\\work\\evidence\\workshop-smart-r7\\workshop-restart"
+  }
+]

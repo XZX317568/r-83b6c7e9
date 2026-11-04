@@ -140,7 +140,7 @@ public class ModLoader : MonoBehaviour
 		if (!ProbablyStolen.Port.PortPlatform.DynamicMods)
 		{
 			LoadModOrder();
-			ItemDetails.StaticPort.Initialize();
+			ProbablyStolen.Port.BundledWorkshop.Initialize();
 			return;
 		}
 		gameAssemblyNames = CollectGameAssemblyNames();
@@ -240,12 +240,12 @@ public class ModLoader : MonoBehaviour
 		{
 			EnabledMods.Remove(id);
 			_modOrder.Remove(id);
-			if (!ItemDetails.StaticPort.IsBundled(id)) ModTrust.Revoke(id);
+			if (!ProbablyStolen.Port.BundledWorkshop.IsBundled(id)) ModTrust.Revoke(id);
 		}
 		ES3.Save("modOrder", _modOrder);
-		if (ItemDetails.StaticPort.IsBundled(id))
+		if (ProbablyStolen.Port.BundledWorkshop.IsBundled(id))
 		{
-			ItemDetails.StaticPort.SetEnabled(enabled);
+			ProbablyStolen.Port.BundledWorkshop.SetEnabled(id, enabled);
 			return;
 		}
 		RestartRequired = true;

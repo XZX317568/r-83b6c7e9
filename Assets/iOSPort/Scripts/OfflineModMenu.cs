@@ -17,17 +17,30 @@ namespace ProbablyStolen.Port
             CustomUIBuilder.ClearContainer(rect);
             var builder = CustomUIManager.Instance.BuildInto(rect, useMetaPrefabs: true, "offline_mods");
             bool zh = LocHelper.GetCurrentLocaleCode().StartsWith("zh");
+            builder.BeginScrollFlexible();
             builder.BeginColumn(16f);
             builder.AddHeader(zh ? "离线工坊" : "Offline Workshop", "title");
-            builder.AddLabel(mod.Manifest.Name + "  0.7.5 · Nwflower", "item_details_name");
-            builder.AddToggle(zh ? "启用物品详情" : "Enable Item Details", mod.IsEnabled,
-                enabled => ModLoader.SetModEnabled(ItemDetails.StaticPort.Id, enabled), "item_details_enabled");
-            builder.AddLabel(zh ? "真伪与价值、机器和液体详情、顾客提示、鉴定与扫描。" :
-                "Authenticity, values, machine and liquid details, customer alerts, inspection and scanning.", "description");
-            builder.AddButton(zh ? "功能设置" : "Feature settings", () => ModConfigWindow.Open(mod), "item_details_settings");
+            foreach (var bundled in new[] { mod, SmartInventoryArrange.StaticPort.Mod })
+            {
+                if (bundled == null) throw new System.InvalidOperationException("Bundled author source did not initialize");
+                string id = bundled.Manifest.ID;
+                bool details = id == ItemDetails.StaticPort.Id;
+                builder.AddLabel(bundled.Manifest.Name + "  " + bundled.Manifest.ModVersion + " · Nwflower", id + "_name");
+                builder.AddToggle(zh ? (details ? "启用物品详情" : "启用智能排列") :
+                    (details ? "Enable Item Details" : "Enable Smart Arrange"), bundled.IsEnabled,
+                    enabled => ModLoader.SetModEnabled(id, enabled), id + "_enabled");
+                builder.AddLabel(details ? (zh ? "真伪与价值、机器和液体详情、顾客提示、鉴定与扫描。" :
+                    "Authenticity, values, machine and liquid details, customer alerts, inspection and scanning.") :
+                    (zh ? "长按容器空格打开整理菜单。保留原生校验、图钉固定和失败回滚。" :
+                    "Hold an empty container cell to open sorting. Native checks, pinned items and rollback retained."), id + "_description");
+                builder.AddButton(zh ? "功能设置" : "Feature settings", () => ModConfigWindow.Open(bundled), id + "_settings");
+                builder.AddLabel(details ? "AGPL-3.0 · github.com/Nwflower/item-details" :
+                    "FSL-1.1-MIT · github.com/Nwflower/smart-inventory-arrange · algorithm MIT", id + "_license");
+                builder.AddSpace(12f);
+            }
             builder.AddLabel(zh ? "开关即时生效并自动保存。功能设置内点击“应用”保存。" :
                 "Enable/disable applies and saves immediately. Use Apply inside feature settings.", "save_note");
-            builder.AddLabel("AGPL-3.0 · github.com/Nwflower/item-details · 0.7.5", "license");
+            builder.End();
             builder.End();
             Handle = builder.Handle;
             MakeTouchUsable(content);
@@ -37,7 +50,7 @@ namespace ProbablyStolen.Port
 
         internal static void AdaptSettings(CustomUIWindow window)
         {
-            if (window == null || window.id != "mod_config:item_details") return;
+            if (window == null || (window.id != "mod_config:item_details" && window.id != "mod_config:smart_inventory_arrange")) return;
             MakeTouchUsable(window.root);
             CustomUIBuilder.RebuildLayout(window.ContentRoot);
         }

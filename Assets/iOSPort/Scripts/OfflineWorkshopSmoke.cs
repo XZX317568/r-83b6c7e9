@@ -33,8 +33,8 @@ namespace ProbablyStolen.Port
             var menu = MainMenuUIController.Instance;
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
             var mod = ItemDetails.StaticPort.Mod;
-            Require(mod != null && ModLoader.Mods.Count == 1 && mod.LoadError == null,
-                "One real bundled author mod registered, no external assemblies");
+            Require(mod != null && ModLoader.Mods.Count == 2 && ModLoader.Mods.All(m => m.LoadError == null),
+                "Two real bundled author mods registered, no external assemblies");
             var config = ModConfig.Find(ItemDetails.StaticPort.Id);
             Require(config != null && config.Entries.Count == 23, "All 23 original settings registered");
             if (restart)
@@ -42,6 +42,8 @@ namespace ProbablyStolen.Port
                 Require(!mod.IsEnabled && !ItemDetails.StaticPort.HooksReady &&
                     !ModLoader.EnabledMods.Contains(ItemDetails.StaticPort.Id), "Disabled choice survives cold startup");
                 Require(!(bool)config.Get("show_authenticity").BoxedValue, "Feature choice survives cold startup");
+                Require(!SmartInventoryArrange.StaticPort.Enabled && !ModLoader.EnabledMods.Contains(SmartInventoryArrange.StaticPort.Id),
+                    "Smart Arrange disabled choice survives cold startup");
             }
             else Require(mod.IsEnabled, "First-install default is enabled");
 
@@ -98,6 +100,7 @@ namespace ProbablyStolen.Port
             menu.OnLocaleChanged(1);
             yield return new WaitForSecondsRealtime(2);
             if (!mod.IsEnabled) ModLoader.SetModEnabled(ItemDetails.StaticPort.Id, true);
+            if (!SmartInventoryArrange.StaticPort.Enabled) ModLoader.SetModEnabled(SmartInventoryArrange.StaticPort.Id, true);
             yield return Ready();
         }
 
@@ -119,6 +122,7 @@ namespace ProbablyStolen.Port
             // End-of-day load hides the front counter. Present the unsaved fixture
             // through its normal window API before testing real pointer hit/hover.
             EmporiumEntry.Instance.ShowFrontWindow();
+            yield return OfflineSmartArrangeSmoke.Run(output, restart);
             var stamp = (GameItemElement)DirectoryMaster.Create<GameItem>("food_stamp");
             stamp.AddItemFeature(ItemFeatureList.StampFakeAuthenticity());
             InsStampHelper.SetGenuine(stamp, 160);

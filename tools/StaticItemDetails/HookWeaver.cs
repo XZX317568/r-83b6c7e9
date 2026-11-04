@@ -5,7 +5,8 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 static class HookWeaver
 {
     // These are ordinary static calls, not Harmony registrations. Exact overloads are checked at generation time.
-    record Hook(string Type, string Method, string Before = "", string After = "", string Finally = "", string? FirstType = null, int Count = 1);
+    record Hook(string Type, string Method, string Before = "", string After = "", string Finally = "", string? FirstType = null, int Count = 1,
+        string? Gate = null, string IndependentBefore = "");
     static readonly Hook[] Hooks = {
         new("InspectionUIManager", "OnInspectItem", After: "ItemDetails.AppraisalTitlePatch.InspectPostfix(gameItem); ItemDetails.ResultPrefill.AfterInspect(gameItem);"),
         new("InspectionUIManager", "ResetUI", "ItemDetails.AppraisalTitlePatch.RestorePrefix();"),
@@ -28,9 +29,15 @@ static class HookWeaver
         new("ItemContextHandler", "UpdateConditions", After: "ItemDetails.ContextMenuScan.AfterUpdateConditions(this);"),
         new("ItemContextHandler", "UpdateSelectButtonColor", After: "ItemDetails.ContextMenuScan.AfterUpdateSelectButtonColor(this, selectedButton);"),
         new("ItemContextHandler", "EqualizeButtonWidths", After: "ItemDetails.ContextMenuScan.AfterEqualizeButtonWidths();"),
-        new("ItemContextHandler", "TriggerButton", "if (!ItemDetails.ContextMenuScan.BeforeTriggerButton(this, button)) return;"),
+        new("ItemContextHandler", "TriggerButton", "if (!ItemDetails.ContextMenuScan.BeforeTriggerButton(this, button)) return;",
+            IndependentBefore: "if (SmartInventoryArrange.StaticPort.Enabled && !SmartInventoryArrange.ContextTriggerPatch.Prefix(this, button)) return;"),
+        // Sort menu is built once but opened many times: inject on each real open so a
+        // disabled/re-enabled mod attaches again without a scene reload.
+        new("ItemContextHandler", "TryOpenSortMenu", After: "SmartInventoryArrange.ContextInitPatch.Postfix(this, portResult);", Gate: "SmartInventoryArrange.StaticPort.Enabled"),
+        new("ItemContextHandler", "OnEventReset", After: "SmartInventoryArrange.ContextResetPatch.Postfix();", Gate: "SmartInventoryArrange.StaticPort.Enabled"),
         new("EmporiumEntry", "Start", After: "ItemDetails.WaterWarmupPatch.AfterStart();"),
-        new("ModConfigWindow", "Open", "ItemDetails.ModSettings.RefreshSections(); ItemDetails.ModSettings.LocalizeChoices();", After: "ProbablyStolen.Port.OfflineModMenu.AdaptSettings(portResult);"),
+        new("ModConfigWindow", "Open", "ItemDetails.ModSettings.RefreshSections(); ItemDetails.ModSettings.LocalizeChoices();", After: "ProbablyStolen.Port.OfflineModMenu.AdaptSettings(portResult);",
+            IndependentBefore: "SmartInventoryArrange.StaticPort.RefreshConfig();"),
         new("ModConfig", "Save", "ItemDetails.ModSettings.RestoreChoices(this);"),
         new("LabelerHelper", "HandleLine", "ItemDetails.LabelImpact.Enter(itemFeature);", Finally: "ItemDetails.LabelImpact.Exit();"),
         new("OverlayHandler", "ShowTooltip", After: "ItemDetails.TypeBadge.AfterShow(this); ItemDetails.ContentsGrid.AfterShow(this, richText);", Count: 2),
@@ -66,8 +73,8 @@ static class HookWeaver
                     if (hook.Finally.Length > 0)
                         call = "try {" + call + "} finally { if (portActive) {" + hook.Finally + "} }";
                     // Configuration stays localizable/serializable even with all gameplay features disabled.
-                    string active = hook.Type is "ModConfigWindow" or "ModConfig" ? "ItemDetails.StaticPort.Mod != null" : "ItemDetails.StaticPort.HooksReady";
-                    string body = "{ bool portActive = " + active + ";" + pre + call +
+                    string active = hook.Gate ?? (hook.Type is "ModConfigWindow" or "ModConfig" ? "ItemDetails.StaticPort.Mod != null" : "ItemDetails.StaticPort.HooksReady");
+                    string body = "{ bool portActive = " + active + ";" + hook.IndependentBefore + pre + call +
                                   method.ReturnType + " PortOriginal() " + originalBody.ToFullString() + "}";
                     var wrapped = method.WithBody((BlockSyntax)SyntaxFactory.ParseStatement(body))
                         .NormalizeWhitespace().WithLeadingTrivia(method.GetLeadingTrivia()).WithTrailingTrivia(method.GetTrailingTrivia());

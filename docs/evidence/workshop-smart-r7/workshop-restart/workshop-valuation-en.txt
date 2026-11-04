@@ -1,0 +1,7 @@
+<color=#c07d7d>(<b>Not Owned</b>) </color><color=#c4c4b0><b>等离子燃料匣</b></color>
+<color=#429cbd> Double-Click To Inspect</color>
+<color=#548100>Total: 360 | perfect 342-378</color>
+<color=#c4c4b0>From: </color><color=#c4c4b0>Base300</color><color=#c4c4b0>+Wild's Rides bonus60</color>
+<color=#88948a>一种紧凑型固态燃料匣，专供星际航行的脉冲等离子引擎使用。其价值因燃料匣的质量不同</color>
+<color=#88948a>而差异巨大。</color>
+<color=#429cbd><i>Item Details / 物品详情</i></color>

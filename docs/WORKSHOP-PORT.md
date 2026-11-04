@@ -29,7 +29,7 @@
 
 该版本包括真伪与价值拆解、液体/机器/模组信息、顾客提醒与对话回看、双击检视/扫描、右键扫描及独立功能设置。不能只移植其中一个提示函数就把整个模组标为完成。源码使用 C# 10 语法和 Harmony；iOS 需要静态编译并把补丁改接真实生产入口，保留原算法、配置含义及语言文本，不在运行时载入 DLL 或热补丁。
 
-另已取得作者公开的 [Nwflower/smart-inventory-arrange](https://github.com/Nwflower/smart-inventory-arrange) 固定提交 `35b69fde4670feb6c9c04de1de2dd3a9e37fc34f`，manifest 版本 **1.0.1**，完整快照在 `ThirdPartySources/SmartInventoryArrange/`。这是作者公开源码版，不等同于已下载当前 Steam 工坊包。Git 传输重置后，经 GitHub 官方固定提交 archive API 成功取得；未执行或导入。源码采用 **FSL-1.1-MIT**、算法上游 MIT，完整许可随快照保留；当前个人内部使用路线不改变，不将其宣称为无限制开源许可。其菜单、快照/回滚与布局算法、JSON 模型、开关及触屏操作均待静态适配和测试。
+另已取得作者公开的 [Nwflower/smart-inventory-arrange](https://github.com/Nwflower/smart-inventory-arrange) 固定提交 `35b69fde4670feb6c9c04de1de2dd3a9e37fc34f`，manifest 版本 **1.0.1**，完整快照在 `ThirdPartySources/SmartInventoryArrange/`。这是作者公开源码版，不等同于已下载当前 Steam 工坊包。Git 传输重置后，经 GitHub 官方固定提交 archive API 成功取得；未执行或导入。源码采用 **FSL-1.1-MIT**、算法上游 MIT，完整许可随快照保留；当前个人内部使用路线不改变，不将其宣称为无限制开源许可。《智能排列》已完成静态接入：原生五行排序菜单扩展两行（智能排列／不动固定物品），后台纯托管求解、提交前快照复核与失败回滚沿用作者实现，无 Harmony 与运行时 DLL；Windows 生产入口回归见 `evidence/workshop-smart-r7`。
 
 其余八项尚未取得代码或内容。公开 `GetPublishedFileDetails` 返回的 `file_url`/`filename` 为空，不能拼接或猜测下载 URL。Valve 官方 SteamCMD 首次匿名登录在用户资料阶段超时；定点改为 TCP 后匿名登录成功，但鉴定助手条目的实际下载返回 `Failure`，没有文件，日志未说明具体原因。证据为 `evidence/workshop-content-r1/`、`workshop-content-r2/`。后续使用作者公开发行包/源码，或由用户经官方 Steam 登录取得订阅内容，不在聊天或脚本提供密码。源文件可用前，不制造空开关，也不将自主仿制功能冒充原模组。
 
@@ -42,4 +42,4 @@
 5. 冷启动后保留选择；有新增物品/进度的内容，先实现停用时的安全提示及存档保留策略，不删除数据来“恢复原版”。
 6. 中英文界面、触屏入口、组合冲突和实际 IL2CPP 构建通过，再纳入包含工坊内容的 IPA。
 
-当前《物品详情》已通过 **Windows 两次冷进程的菜单/配置/双语 tooltip/估价/鉴定预填/主子开关持久化回归**（`evidence/workshop-runtime-r6`）；原营业日档的11物品核对未变。双击与长按扫描完整输入、机器/水/顾客等功能及 IL2CPP 仍待验收。《智能排列》为**源码已取得、未接入**，其余八项为**内容未取得**。已成功生成的 `40f6fe8` 基础版 IPA 不含这些内容，不能作为完整工坊版交付。
+当前《物品详情》已通过 **Windows 两次冷进程的菜单/配置/双语 tooltip/估价/鉴定预填/主子开关持久化回归**（`evidence/workshop-runtime-r6`）；原营业日档的11物品核对未变。双击与长按扫描完整输入、机器/水/顾客等功能及 IL2CPP 仍待验收。《智能排列》已通过 **原生菜单两行、真实触点求解、固定物品保留、停用恢复五行、求解中取消不提交、两进程重启持久化**（`evidence/workshop-smart-r7`），IL2CPP/Metal 与真机仍待验收；其余八项为**内容未取得**。已成功生成的 `40f6fe8` 基础版 IPA 不含这些内容，两项工坊内容尚未进入任何 IPA，不能作为完整工坊版交付。

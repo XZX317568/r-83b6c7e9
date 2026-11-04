@@ -37,6 +37,7 @@ File.WriteAllText(Path.Combine(root, "Logs", "item-details-source-adaptation.jso
     System.Text.Json.JsonSerializer.Serialize(new { upstreamCommit = "ec5ec68dbbb006e9135cf05e1db9fc1c0184e4a7", language = "C# 9", files = generated },
         new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine($"Adapted {generated.Count} source files. Runtime registration and production hooks are separate explicit code.");
+SmartArrangeAdapter.Apply(root);
 HookWeaver.Apply(root);
 var localizationOutput = Path.Combine(root, "Assets", "iOSPort", "Resources", "PortMods", "ItemDetails", "Localization");
 Directory.CreateDirectory(localizationOutput);

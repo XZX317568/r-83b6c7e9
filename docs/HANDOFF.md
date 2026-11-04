@@ -2,10 +2,10 @@
 
 ## 当前进度（2026-11-04）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5第二次build已通过云端激活、iOS导入/校验与内容构建，但Xcode导出后处理拒绝原版本号0.46D；已修为独立iOS数字包版本，等待下一候选导出。尚无成功IPA，真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
+本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5已有成功出包记录：`base-0.46.0-4`（0.46.0/build4，游戏源码40f6fe8）通过Ubuntu导出与macOS/Xcode16.2编译，IPA保存在`D:/Documents/深空当铺/build-delivery/base-0.46.0-4/ProbablyStolen-unsigned.ipa`。工坊静态内容中《物品详情》《智能排列》已在Windows生产入口回归通过，但尚未进入任何IPA；真机未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
-新增最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
+最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
 工坊选品、来源/分发条件、依赖、IL2CPP 兼容性及存档开关语义需要逐项验证；尚未选定或下载任何模组。
 不恢复 iOS 上的外部 DLL 动态加载。数据型内容离线打包；必要的代码型内容评估静态集成，不以一个空“模组管理”界面代替实际内容。
 
@@ -25,7 +25,7 @@
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 云端激活、iOS工程校验/输入测试/内容构建通过；导出后处理的版本号错误已修，待新候选构建 | 完整Xcode导出、Xcode编译与IPA检查实际成功 |
+| P5 CI / IPA | 云端激活、iOS工程校验、导出、Xcode16.2编译与IPA结构检查已成功（`base-0.46.0-4`） | 含工坊内容的候选IPA；真机安装另有P6 |
 | P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
 
 ## 外部条件（相互独立）
@@ -573,3 +573,12 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 证据：docs/evidence/workshop-runtime-r6、windows-workshop-build-r7.json、unity-project-validation-workshop-r7.json；Unity日志../work/unity-workshop-build-r7.log。复现：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`。
 - **未执行：** 23项窗口后半段真实触屏滚动/编辑、双击鉴定与扫描及长按扫描的完整输入入口、机器/水/顾客提示/浮层关闭回归、工坊IL2CPP/Metal、新工坊IPA及真机。29个静态接点和上述通过不等于全功能验收。
 - **智能排列源码已取得：** ThirdPartySources/SmartInventoryArrange，作者Nwflower公开固定35b69fde4670feb6c9c04de1de2dd3a9e37fc34f/1.0.1，FSL-1.1-MIT及上游MIT完整保留；Assets外未执行。其余八项仍缺源码/官方订阅文件。下一步在现有原生菜单/静态生命周期串行接入智能排列，保留后台纯托管求解、提交前复核和失败回滚；不可覆盖ItemDetails的ItemContextHandler接点。
+
+## 2026-11-04 智能排列静态接入与 Windows 生产回归（workshop-smart-r7）
+
+- **已确认（静态接入）：** 作者快照 `ThirdPartySources/SmartInventoryArrange`（Nwflower，固定提交 `35b69fde4670feb6c9c04de1de2dd3a9e37fc34f`，版本1.0.1，FSL-1.1-MIT＋上游MIT）经 `tools/StaticItemDetails/SmartArrangeAdapter.cs` 生成 21 个 `Assets/iOSPort/SmartArrange/Generated` 源文件，`directional21.json` 与两份许可放进 `Resources/PortMods/SmartArrange`。求解、快照守卫、事务提交/回滚与布局校验保留作者实现；无 Harmony、无运行时DLL、无IL嗅探。生成器本次报告 75 项物品详情源文件、21 项智能排列源文件、31 条显式生产 hook 契约。
+- **已确认（编译与构建）：** 重新生成后固定 Unity 2021.3.45f2 真实导入与编译 exit0；`BuildWindowsSmoke` exit0，`windows-smart-build-r8.json` 记录 809,009,414字节、29.845秒，Mono2x、离线、独立存档域`ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke`，构建后已恢复 company/product/API 设置（`ProjectSettings.asset` 无差异）。
+- **已确认（生产回归）：** `docs/evidence/workshop-smart-r7`：两个冷进程 PID 23160 / 19136 均 exit0、errorCount 0，loadedMods=2，touchMode=true。流程走实际长按→原生排序窗口→真实射线点击新增行：五行原生菜单扩为七行；触点选中后后台求解器完成并改变fixture布局，物品实例/数量/ID/state/tag保持；结果通过原生掩码布局校验；固定物品模式下图钉物品姿态与标签不变；取消边界（求解中停用再启用）旧worker不得提交，停用即恢复原生五行并释放扩展，再次打开只附加一次。中文行 `preferred=120.01 row=131`、英文行 `preferred=161.12 row=172`，标签不裁剪；`smart-arrange-menu-zh.png`、`smart-arrange-menu-en.png`、`smart-arrange-result.png` 已实际查看。重启进程复核持久化开关，上一进程写入的禁用状态在冷启动被正确读取。
+- **修复：** 英文标签在原生行宽内几乎贴边（161.12 对 166）。改为按 TMP 实际字体/内边距测量后预留6像素整行余量，窗口在英文下从166加宽到172，中文仍用原生131；不放宽裁剪断言，也没有改原表或调小字号。
+- 复现：先 `& 'D:\Documents\深空当铺\work\tools\dotnet\dotnet.exe' run --project tools\StaticItemDetails -- '<repo>'` 重新生成，再构建 Windows 自测包，然后 `& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`（智能排列检查随工坊流程串行执行，覆盖菜单、配置与两进程重启）。
+- **未通过 / 未执行：** 智能排列的 IL2CPP/Metal 与 iPad 真机触屏（属于工坊版 IPA 与 P6）；真实大库存、多分类、旋转物品的求解质量与耗时；与《物品详情》之外的其余八项联动。当前通过只证明该模组在 Windows 生产入口可用，不证明已进入 IPA。工坊版 IPA 尚未构建，`base-0.46.0-4` 不含这两项内容。
