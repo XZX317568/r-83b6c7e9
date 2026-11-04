@@ -93,6 +93,7 @@ namespace ProbablyStolen.Port
                 yield return TapToggle(history);
                 yield return OfflineTouchSmoke.Tap(window.Get("apply").button);
                 Require((bool)config.Get("show_customer_history").BoxedValue == wasHistory, "Production Apply restores original setting");
+                yield return ScrollSettings(window, config, output);
                 yield return OfflineTouchSmoke.Tap(window.frame.closeButton);
                 yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("CloseModPanel"));
             }
@@ -112,6 +113,63 @@ namespace ProbablyStolen.Port
             yield return OfflineTouchSmoke.Frame(new PortContact(71, point, TouchPhase.Ended));
             yield return OfflineTouchSmoke.Frame();
             yield return OfflineTouchSmoke.Frame();
+        }
+
+        // The 23 author settings are taller than one screen. Scroll to the last row with
+        // real touch drags, then edit that row through the same production widgets.
+        private static IEnumerator ScrollSettings(CustomUIWindow window, ModConfig config, string output)
+        {
+            var scroll = window.root.GetComponentsInChildren<ScrollRect>(true)
+                .FirstOrDefault(s => s.vertical && s.content != null);
+            Require(scroll != null, "Production settings window exposes a vertical scroll view");
+            var viewport = scroll.viewport != null ? scroll.viewport : scroll.transform as RectTransform;
+            Require(viewport != null, "Scroll view has a usable viewport");
+            Require(scroll.content.rect.height > viewport.rect.height + 1f,
+                "Author settings exceed the viewport; content=" + scroll.content.rect.height + " viewport=" + viewport.rect.height);
+            Require(scroll.verticalNormalizedPosition > .95f, "Settings start scrolled to the top");
+            float originY = scroll.content.anchoredPosition.y;
+            Vector2 center = OfflineTouchSmoke.Center(viewport);
+            Vector2 origin = new Vector2(center.x - viewport.rect.width * .3f, center.y + viewport.rect.height * .2f);
+            for (int attempt = 0; attempt < 8 && scroll.verticalNormalizedPosition > .02f; attempt++)
+            {
+                float step = viewport.rect.height * .1f;
+                yield return OfflineTouchSmoke.Frame(new PortContact(72, origin, TouchPhase.Began));
+                for (int i = 1; i <= 8; i++)
+                    yield return OfflineTouchSmoke.Frame(new PortContact(72, origin + new Vector2(0, step * i), TouchPhase.Moved));
+                yield return OfflineTouchSmoke.Frame(new PortContact(72, origin + new Vector2(0, step * 8), TouchPhase.Stationary));
+                yield return OfflineTouchSmoke.Frame(new PortContact(72, origin + new Vector2(0, step * 8), TouchPhase.Ended));
+                yield return OfflineTouchSmoke.Frame();
+                yield return new WaitForSecondsRealtime(.25f);
+            }
+            Require(scroll.content.anchoredPosition.y > originY + 10f,
+                "Touch drag scrolls the author settings (" + originY + " -> " + scroll.content.anchoredPosition.y + ")");
+            Require(scroll.verticalNormalizedPosition <= .05f,
+                "Repeated touch drags reach the end of the settings list; position=" + scroll.verticalNormalizedPosition);
+            var last = config.Entries[config.Entries.Count - 1];
+            Require(last.ValueType == typeof(bool), "Last author setting is a toggle: " + last.Key);
+            var widget = window.Get(last.Key);
+            Require(widget != null && widget.toggle != null, "Last author toggle exists: " + last.Key);
+            Vector2 togglePoint = OfflineTouchSmoke.Center(widget.Rect);
+            var canvas = widget.Rect.GetComponentInParent<Canvas>().rootCanvas;
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Require(RectTransformUtility.RectangleContainsScreenPoint(viewport, togglePoint, camera),
+                "Last author toggle scrolled into the viewport: " + last.Key + " at " + togglePoint);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-settings-bottom.png"));
+            yield return new WaitForEndOfFrame();
+            bool previous = (bool)config.Get(last.Key).BoxedValue;
+            yield return TapToggle(widget.toggle);
+            yield return OfflineTouchSmoke.Tap(window.Get("apply").button);
+            Require((bool)config.Get(last.Key).BoxedValue != previous,
+                "Touch-edited last author setting applies: " + last.Key);
+            var stored = JObject.Parse(File.ReadAllText(config.FilePath));
+            Require((string)stored["entries"].Single(e => (string)e["key"] == last.Key)["value"] == ConfigEntry.Format(!previous),
+                "Last author setting persists to the author config file: " + last.Key);
+            yield return TapToggle(widget.toggle);
+            yield return OfflineTouchSmoke.Tap(window.Get("apply").button);
+            Require((bool)config.Get(last.Key).BoxedValue == previous, "Last author setting restored: " + last.Key);
+            // Return the view to the top so the screenshots and later checks stay comparable.
+            scroll.verticalNormalizedPosition = 1f;
+            yield return null;
         }
 
         internal static IEnumerator Game(string output, bool restart)
@@ -182,6 +240,22 @@ namespace ProbablyStolen.Port
                     ["modDisabled"] = off, ["valuation"] = valuation.nakedText });
             }
             // Exercise the actual production inspection method, including statically wired result prefill.
+            config.Get("double_click_inspect").ApplyBoxed(true);
+            yield return new WaitForSecondsRealtime(.3f);
+            Vector2 tapPoint = OfflineTouchSmoke.Center(stamp.rotator.rectTransform);
+            Require(RenderHandler.RaycastElement<GameItem>(tapPoint) == stamp, "Double-tap fixture is actually hit");
+            yield return OfflineTouchSmoke.Frame(new PortContact(76, tapPoint, TouchPhase.Began));
+            yield return OfflineTouchSmoke.Frame(new PortContact(76, tapPoint, TouchPhase.Ended));
+            yield return OfflineTouchSmoke.Frame(new PortContact(76, tapPoint, TouchPhase.Began));
+            yield return OfflineTouchSmoke.Frame(new PortContact(76, tapPoint, TouchPhase.Ended));
+            yield return OfflineTouchSmoke.Frame();
+            yield return new WaitForSecondsRealtime(.5f);
+            Require(ReferenceEquals(InspectionUIManager.Instance.currentInspectingItem, stamp),
+                "Touch double-tap opens the production inspection panel for the tapped item");
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-double-tap-" + (restart ? "restart" : "first") + ".png"));
+            yield return new WaitForEndOfFrame();
+            InspectionUIManager.Instance.CloseUI();
+            yield return new WaitForSecondsRealtime(.2f);
             stamp.parentInventory.Expel(stamp); // Confrontation uses the original unowned-item contract.
             config.Get("show_result_prefill").ApplyBoxed(true);
             InspectionUIManager.Instance.OnInspectItem(stamp);

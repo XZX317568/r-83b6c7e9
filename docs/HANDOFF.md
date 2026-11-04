@@ -591,3 +591,12 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - **未通过 / 未执行：** iPad 安装与游玩、离线启动、20分钟稳定性（真机仍缺型号/iPadOS/现有安装工具）。语音以外的 IL2CPP/Metal 运行表现未验证：本次只证明编译、打包与资源入包。
 - **已知遗留（非本轮阻断）：** `Data/Managed/Resources/0Harmony.dll-resources.dat` 仍在包内。静态适配后的作者代码仍用 `HarmonyLib.AccessTools` 做反射查成员（约25处），因此暂不能移除该DLL；没有任何运行时补丁调用。后续可把 AccessTools 换成普通反射并排除该DLL，减少包体与iOS风险，需另做回归。
 - 下一步（用户未提供设备信息时）：继续本地可做的剩余入口验证，或按用户提供的安装条件进入 P6；其余八项工坊内容仍缺作者源码/官方订阅文件，不能凭空实现。
+
+## 2026-11-04 工坊触屏剩余入口（workshop-scroll-r8）
+
+- **已确认（设置窗口滚动）：** 23 项作者设置的内容高度 1773px，视口 741px；用真实触点从列表上部拖到底部（`0 -> 1031.69`），末项 `water_localization_fix` 滚入视口后点中并 `应用`，作者 JSON 写入正确，再点一次恢复原值。没有用 `verticalNormalizedPosition` 直接翻页来伪造滚动。
+- **已确认（双击鉴定）：** 真实触点在同一件未拥有食品券上产生两次按下/抬起，原版 `ItemMouseDoubleClickHandler` 判为双击，走静态接点打开原生 `InspectionUIManager` 面板，`currentInspectingItem` 就是被点物品，芯片问题预填仍在。截图 `workshop-double-tap-*.png`。
+- **已确认（双冷启动）：** `workshop` 与 `workshop-restart` 两进程均 exit0、errorCount 0，工坊主/子开关、智能排列与存档对比继续全绿。证据 `docs/evidence/workshop-scroll-r8/`；复现：`& ./tools/Test-OfflinePlayer.ps1 -TouchBusinessDay -ResumeLoad -Workshop -EvidenceDirectory '<新绝对目录>'`。
+- **未执行：** 长按右键菜单里的「扫描」行（需要持有 `chem_scanner`/`xray_scanner` 等真实设备夹具）、双击扫描、机器/水/顾客提示的触屏回归、IL2CPP/Metal 运行表现、iPad 真机。
+- **本轮无产品代码改动**（只扩展离线回归），因此没有重跑云端出包；`workshop-0.46.0-6` 仍是当前工坊版 IPA。下一版 IPA 会等到出现真实产品改动时再触发，避免空耗构建额度。
+- **工坊内容阻断不变：** 本机 Steam 库没有 `4348910`（`librarycache`/`appmanifest` 均无），`steamapps/workshop/content` 也没有对应目录；订阅页面本身不会产生文件，必须先拥有并安装游戏才会下载订阅内容。其余八项仍需真实文件或作者公开源码。
