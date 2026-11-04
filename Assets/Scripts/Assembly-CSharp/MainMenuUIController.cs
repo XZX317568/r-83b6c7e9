@@ -156,6 +156,13 @@ public class MainMenuUIController : MonoBehaviour
 		hardToggle.isOn = false;
 		endlessToggle.isOn = false;
 		versionTMP.text = PlayerStore.VERSION;
+		if (ProbablyStolen.Port.PortPlatform.Offline)
+		{
+			// Use the existing bottom-left version label and its localized font/fallback.
+			// The original credits panel and game version remain intact.
+			versionTMP.text += "\niPad 移植：海森堡";
+			versionTMP.raycastTarget = false;
+		}
 		if (EmporiumOption.Instance != null)
 		{
 			EmporiumOption.Instance.ApplyMusicVolume();

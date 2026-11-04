@@ -5,6 +5,7 @@ namespace ProbablyStolen.Port
     /// <summary>Explicit offline build policy. Ordinary desktop and Editor retain their original behaviour.</summary>
     public static class PortPlatform
     {
+        public const string BUILD_MARK = "20261104-heisenberg1";
         public static bool Offline
         {
             get
@@ -32,7 +33,7 @@ namespace ProbablyStolen.Port
         private static void ReportMode()
         {
             if (Offline)
-                UnityEngine.Debug.Log("[iOSPort] Offline build: Steam, dynamic DLL mods, analytics and external links disabled. Save domain: " +
+                UnityEngine.Debug.Log("[iOSPort] " + BUILD_MARK + " Offline build: Steam, dynamic DLL mods, analytics and external links disabled. Save domain: " +
                     Application.companyName + "/" + Application.productName);
         }
     }

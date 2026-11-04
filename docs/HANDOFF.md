@@ -621,3 +621,24 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 本次重读IPA：0.46.0/build6、Bundle ID、ARM64头、仅iPad、左右横屏、UnityFramework、13 bundle、无profile均符合候选；实际249,581,558字节与随包ipa-validation.json一致。此前人工记录249,582,506字节有误，已修正ci-build-r4/ipa-check.json；历史段落保留并由本条更正。
 - 设备工具返回devices=[]，**未执行**iPad导入、启动、存档与稳定性验证。下一步由用户在已有LiveContainer导入该IPA；若失败，收取实际错误和LiveContainer版本再定位，可在SideStore有空余名额时试同IPA直接侧载。
 - 中断恢复：scratch-r3 Windows构建日志记录 `Build Finished, Result: Success` / exit0；随后运行被用户中断，证据目录只有期望存档和部分player.log，无PASS或终态报告，不能标通过。当前无Unity/ProbablyStolenSmoke进程。`OfflineWorkshopSmoke.cs` 的74行未提交改动保留，scratch-r1/r2/r3和scan-r9/r10目录保留；本次文档提交不混入这些改动。r2已有通过证据；r3只为截图移开指针而重跑，未完成，不应触发另一轮全量云端构建。
+- 文档本地提交 `e1a966b` 已完成；推送固定IP和默认解析两条HTTPS路径均返回 `Recv failure: Connection was reset`。远端仍为 `395dbf5`，后续网络恢复后执行 `git push origin master` 即可；现有 build6 artifact 不受影响。
+
+## 2026-11-04 真机首启失败：main returned 0
+
+- 用户截图 `D:/tmp/codex-clipboard-a83a539e-54c5-4109-b630-480726853822.jpg`：LiveContainer 显示“App 已被终止 / App returned from its main function with code 0”。安装导入已尝试，首启**未通过**；不再写成“完全未执行安装”。
+- 读取本机build6 IPA：主程序69,744字节，UnityFramework128,765,104字节，均ARM64；framework Info.plist主类为UnityFramework，主程序rpath为`@executable_path/Frameworks`，未发现主程序/框架/plist缺失。旧成功导出的MainApp/main.mm通过NSBundle加载框架并调用runUIApplicationMain；如果获取的实例为nil，原入口可静默return0，但尚无设备日志证明发生在此处。不能凭截图硬改路径或删工坊。
+- 官方仓库issue1171有完全相同错误，报告者于2026-02-21明确说明关闭“以多任务模式启动”后恢复。官方docs/guides/multitask确认入口为Settings→Multitask→Auto Launch in Multitask Mode。优先验证这个可逆设置，`IPAD-INSTALL.md`已加入准确操作。
+- 下一步：用户在LiveContainer设置关闭自动多任务，以普通Run启动；如仍失败提供LiveContainer版本及复制的错误，必要时同IPA在有空位的SideStore直接侧载区分。设备工具仍devices=[]，本地不能代点。没有证据支持代码修复前不花额度重建IPA；未改生产代码。
+
+## 2026-11-04 用户确认真机已可游玩
+
+- 在提供关闭LiveContainer自动多任务、普通Run启动步骤后，用户明确回复“可以玩了”。记为**已确认（用户反馈）**：现有build6在iPad Air 5 / 用户提供的iPadOS27 / LiveContainer＋SideStore环境已能启动并游玩。未独立读取具体设置，不能把推测的加载失败写成已证实根因。
+- 原main returned0启动阻断已解除，期间没有代码改动或新IPA，不再要求重复导入、切换SideStore或重建。
+- **未执行专项验收：** 保存后结束进程再继续并核对日期/资金/背包、完整营业日和全部触屏操作、软键盘、离线冷启动、后台恢复、连续20分钟稳定性。优先让用户正常游玩后确认保存冷重启；“可以玩了”不替代上述逐项证据。
+
+## 2026-11-04 海森堡移植署名
+
+- 用户在保存/重启/日期资金背包核对步骤后回复“都正常”，build6记录为用户反馈的游玩和存档冷重启通过；专项20分钟、软键盘等不由此推定。
+- 用户要求移植署名“海森堡”。主菜单已有版本标签下新增“iPad 移植：海森堡”，仅iOS/离线自测构建启用，保留原制作人员名单、版本和语言字体切换；不接收射线，使用原标签布局。BUILD_MARK=20261104-heisenberg1。
+- Windows BuildWindowsSmoke真实构建成功，双语菜单截图已查看，署名完整、无缺字、不覆盖按钮；新游戏进入InventoryScene，runtime.json errorCount=0。证据docs/evidence/heisenberg1，Unity日志../work/unity-heisenberg1.log。复用现有OfflinePlayerSmoke -port-smoke-report -port-smoke-new-game -port-touch-preview，不另建测试框架。
+- 新署名IPA待正式build（Assets已改变，不能复用旧Xcode导出）。11月GitHub usage查询actions当前Linux102分钟、macOS68分钟，netAmount均0，沿用已授权的额度内构建，不购买额度。

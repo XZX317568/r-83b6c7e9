@@ -22,6 +22,8 @@
 
 ## 如果没有成功
 
+- **启动显示 `App returned from its main function with code 0`：** 用户已在本包遇到该错误。先点“关闭”，进入 **LiveContainer 自己的设置 → 多任务（Multitask）**，关闭 **以多任务模式自动启动（Auto Launch in Multitask Mode）**，返回列表用普通“运行”启动游戏，不选长按菜单里的“多任务”。这不是 iPad 系统的台前调度开关。官方仓库 [issue1171](https://github.com/LiveContainer/LiveContainer/issues/1171) 有同错误且关闭该选项后恢复的案例；给出该操作后，用户于2026-11-04反馈“可以玩了”；启动阻断已解除，具体开关状态未独立读取。
+- 若普通启动仍报同样错误，提供 LiveContainer 版本和报错页“复制”的内容；若无新增详情，再按下述 SideStore 路线区分。无需先删除游戏或存档。
 - 导入或签名失败：保留完整错误和 LiveContainer 版本，先区分签名配置问题与包格式问题。
 - 导入成功但启动闪退：保留错误或崩溃日志。若 SideStore 有可用 App 名额，可用同一 IPA 直接侧载，以区分 LiveContainer 容器兼容问题与游戏自身问题；不要为腾名额删除其他 App。
 - 不兼容的工坊内容按用户要求跳过；会影响存档的内容不能直接删数据。不要把首启失败直接归因于所有 Unity 游戏不兼容。
@@ -30,6 +32,8 @@
 
 **已确认：** 云端 IL2CPP / ARM64 / Xcode 构建成功；本次重新读取 IPA 确认 0.46.0/build6、iPad、左右横屏、UnityFramework、13 个本地 Addressables bundle、无 provisioning profile。Windows 核心流程与存档已有验证记录。
 
-**未执行：** 本包通过 LiveContainer 或 SideStore 在该 iPad 安装、启动、触屏、Metal、软键盘、保存冷重启、后台恢复及连续20分钟运行。当前设备工具未发现可连接设备，无法代替用户在 iPad 点选导入。
+**已确认（用户真机反馈）：** 2026-11-04 用户在收到关闭 LiveContainer 自动多任务、使用普通启动的操作后回复“可以玩了”。当前 build6 在其 iPad Air 5 上已能启动并游玩，原 `main function with code 0` 启动阻断已解除。期间未改动或重建 IPA。
+
+**未执行（专项验收）：** 完整营业日与全部触屏动作、Metal效果检查、软键盘、保存冷重启、后台恢复及连续20分钟稳定性；用户随后对保存退出重进及日期/资金/背包核对回复“都正常”，此项已按用户反馈通过；其余专项仍待逐项结果。SideStore直接侧载未执行，现有路线已可启动，无需为排查再切换安装方式。下一项优先确认保存后退出进程、重新打开继续游戏，核对日期、资金和背包。
 
 官方依据：[导入方式](https://github.com/LiveContainer/LiveContainer#installing-apps)、[版本与崩溃说明](https://livecontainer.github.io/docs/faq/app-crashes)、[无 JIT 模式](https://livecontainer.github.io/docs/faq/jit-less-mode-setup)、[方向设置](https://livecontainer.github.io/docs/guides/app-settings)。
