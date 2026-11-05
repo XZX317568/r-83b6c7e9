@@ -4,7 +4,9 @@
 
 ## 当前能做什么
 
-**当前安装候选为工坊版 0.46.0 / build 6**，已包含可独立开关的《物品详情》《智能排列》。用户的实际设备是 iPad Air 5，系统自述 iPadOS 27，使用 LiveContainer＋SideStore；按 [iPad 安装说明](IPAD-INSTALL.md) 试运行。其余八项未取得内容，本轮跳过。用户已确认LiveContainer普通启动可玩、保存退出重进和日期/资金/背包核对正常。下文 build 4 是不含工坊的基础归档。
+**当前安装候选为 0.46.0 / build 8**，新增首次启动移植说明：海森堡署名、免费学习交流用途、支持正版、侵删及邮箱`l3123109756@gmail.com`，确认后不再自动出现，原制作人员名单保持原样。继续包含可独立开关的《物品详情》《智能排列》。[run41998620852](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41998620852)的Unity导出、Xcode16.2设备ARM64编译与打包均已成功，源提交`9e5a299afefcd3e63018b34c3cd31e99f40545dc`。新包已下载至`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-8/ProbablyStolen-unsigned.ipa`，249,589,359字节；ZIP/CRC、plist、双ARM64头、13个本地bundle及IL2CPP元数据中的说明标题/邮箱/确认键均已核验。证据在`docs/evidence/ci-build-r5/`。
+
+用户的实际设备是 iPad Air 5，系统自述 iPadOS 27，使用 LiveContainer＋SideStore；按 [iPad 安装说明](IPAD-INSTALL.md) 保留数据并更新。**build8真机待确认**。此前build6已由用户确认普通启动可玩、保存退出重进和日期/资金/背包核对正常，旧包保留恢复。其余八项未取得内容，本轮跳过。下文build4是基础归档。
 
 工程已建立本地 Git 恢复基线，核心包版本已固定，第一批 DLL 脚本引用已迁移。
 **基础 IPA 已生成并下载：** [成功构建 41740582360](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41740582360)，安装包版本 **0.46.0 / build 4**，位置 `D:/Documents/深空当铺/build-delivery/base-0.46.0-4/ProbablyStolen-unsigned.ipa`（247,512,350 字节）。它复用 run 41732164008 的 Unity 导出（游戏源码 `40f6fe8`），打包源码 `c59d0c2`。Xcode 16.2 的设备 ARM64 Release、iPad/双向横屏/iOS 12.0、主程序和 UnityFramework ad-hoc 签名、13 个本地 Addressables bundle、catalog 与 Payload 结构检查均通过。证据在 `docs/evidence/ci-xcode-r1/`。该包无 Apple 开发者签名，供已有 TrollStore 或越狱/AppSync 环境使用；**不包含正在适配的工坊内容，尚未在 iPad 安装和游玩验收**。Windows 已有完整触点营业日、鉴定师对话选择及存档冷重启证据，不能代替 iPad 硬件触屏、软键盘或 Metal 画面验收。最新进度见 `docs/HANDOFF.md`。

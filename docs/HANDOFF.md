@@ -9,7 +9,7 @@
 
 最终目标：在用户 iPad 上完整游玩、可靠保存，保留已接入并可独立开关的《物品详情》《智能排列》与中文内容。其余八项未取得内容按用户“装不了的就不装了”跳过，不再阻塞交付。
 公开分享研究目前只处理原游戏本体：完整 IPA 和还原工程的改编、复制及再分发授权尚未确认。结论与文案见 [公开分享说明](PUBLIC-SHARING.md)。当前仓库继续保持私有。
-按用户最新决定，免费、学习用途、侵删、支持正版及联系邮箱放在首次启动独立弹窗，确认后不再自动出现；原制作人员名单保持原样，主菜单保留海森堡署名。BUILD_MARK=20261105-portnotice5。Windows双语4:3画面、真实触点确认、原制作人员入口及新游戏、冷进程不重复弹窗已通过；本批次准备私有Actions出包，不在现有build6包内。
+按用户最新决定，免费、学习用途、侵删、支持正版及联系邮箱放在首次启动独立弹窗，确认后不再自动出现；原制作人员名单保持原样，主菜单保留海森堡署名。BUILD_MARK=20261105-portnotice5。Windows双语4:3画面、真实触点确认、原制作人员入口及新游戏、冷进程不重复弹窗已通过。源码`9e5a299`已私有推送，[run41998620852/build8](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41998620852)的Unity iOS导出、Xcode16.2设备ARM64编译与IPA打包全部成功。新候选已下载核验：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-8/ProbablyStolen-unsigned.ipa`，249,589,359字节；build8真机待确认，旧build6保留恢复。
 不恢复 iOS 上的外部 DLL 动态加载。数据型内容离线打包；必要的代码型内容评估静态集成，不以一个空“模组管理”界面代替实际内容。
 
 - 工作工程：`D:\Documents\深空当铺\ios-port`
@@ -28,7 +28,7 @@
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
 | P3 平台与存档 | Windows 离线/存档回归、AOT保留、IL2CPP编译已确认；build6真机存档冷重启由用户确认 | 真机完全离线、后台恢复专项 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 两次成功出包（`base-0.46.0-4`、含工坊内容的`workshop-0.46.0-6`），结构与资源入包已核对 | 真机安装与运行另有P6 |
+| P5 CI / IPA | 三次成功出包（build4、build6、首次启动说明build8）；结构、架构及资源入包已核对 | 真机安装与运行另有P6 |
 | P6 iPad 验收 | 已确认（用户反馈）：build6启动、游玩与存档冷重启正常 | 完整营业日全部触屏动作、软键盘、离线/后台与20分钟专项未逐项执行 |
 
 ## 外部条件（相互独立）
@@ -37,9 +37,9 @@
 | --- | --- | --- |
 | 本地 Unity 许可 | 已确认：实际导入、编译和 Addressables 构建成功 | 不为许可探测启动编译 |
 | GameCI iOS 镜像 | 已确认：正式云端拉取与导出成功 | 固定 `unityci/editor:ubuntu-2021.3.45f2-ios-3` |
-| 私有 GitHub 仓库、推送授权 | 已授权推送，最近已推送b3a9dcc；构建改为等明确指令 | `XZX317568/probably-stolen-ios`，公开发布未授权 |
+| 私有 GitHub 仓库、推送授权 | 已授权推送，本批产品源码已推送9e5a299；本批已获构建指令 | `XZX317568/probably-stolen-ios`，公开发布未授权 |
 | CI 凭据 | 三项Secrets已配置，正式Unity job成功 | 不重复配置，不在聊天索取密码 |
-| Actions 额度 | 最近一次查询Linux102分钟/macOS68分钟、netAmount为0；这是历史快照 | 下次用户要求构建时复核，不购买额度 |
+| Actions 额度 | 本批构建前快照Linux120分钟/macOS68分钟、netAmount为0，不代表构建后余额 | 下次用户要求构建时复核，不购买额度 |
 | iPad 型号 / iPadOS / 安装工具 | iPad Air 5 / 用户提供iPadOS 27 / LiveContainer＋SideStore | 已能游玩，不修改系统；其他安装方式未测试 |
 
 ## 构建路线与边界
@@ -674,3 +674,14 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 本批尚未生成新IPA，旧可玩包仍build6。原始游戏及AssetRipper基线只读；既有`OfflineWorkshopSmoke.cs`74行改动和工坊中间证据不混入提交。
 - 复现首启：构建后运行`build/windows-smoke/ProbablyStolenSmoke.exe -screen-fullscreen 0 -screen-width 1440 -screen-height 1080 -port-smoke-report -port-smoke-new-game -port-smoke-notice -port-touch-preview -logFile <新的日志绝对路径>`；进程退出后复制独立存档域`PortSmoke`本次新文件。再以`-port-smoke-notice-restart`替换`-port-smoke-notice`启动第二个冷进程。首启夹具仅删除独立Windows自测域的说明确认键。
 - 下一步：提交本批文件，push私有master，手动运行`gh workflow run ios.yml --repo XZX317568/probably-stolen-ios --ref master -f mode=build -f budget_confirmed=true`。11月额度实时查询Linux120分钟、macOS68分钟，netAmount均0；无运行中任务，不购买额度。Assets已变，不复用旧Xcode导出。
+
+## 2026-11-05 首次启动说明 IPA 已交付（0.46.0/build8）
+
+- **已确认（云端）：** 产品源码`9e5a299afefcd3e63018b34c3cd31e99f40545dc`私有推送后运行[run41998620852](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41998620852)，2026-11-05 10:04:40 UTC终态`completed/success`。preflight、Unity与Xcode均success；Unity job28分51秒，Xcode job36分44秒（其中编译19分30秒）。没有为文档更新再次构建。
+- **已确认（Unity）：** iOS/IL2CPP/离线、0.46.0/build8，导出1,089,065,021字节，BuildPipeline636.794秒；结构8607脚本引用/67prefab/2场景、errors=[]；本地化14集合/11Locale/154表；8项输入状态机断言通过。状态机报告`productionPlayerVerified=false`仅说明它是单元入口，Windows真实触点证据另在`portnotice5`。
+- **已确认（产物）：** `D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-8/ProbablyStolen-unsigned.ipa`，249,589,359字节，与云端`ipa-validation.json`一致。私有[artifact13405746422](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41998620852/artifacts/13405746422)仅保留1天，过期后使用本机副本。ZIP共78条目、顶层仅Payload、单ProbablyStolen.app；Bundle ID`com.qqg.probablystolen`，仅iPad、最低iOS12、左右横屏、两个ARM64 Mach-O、无profile、13个iOS Addressables bundle。云端完成ad-hoc签名与严格校验，无Apple开发者签名。
+- **已确认（内容入包）：** 本地CRC与plist/程序头检查通过；`global-metadata.dat`内确有`iPad 移植说明`、`l3123109756@gmail.com`、`20261105-portnotice5`与`portNoticeAcceptedVersion`。首次弹窗、主菜单海森堡署名与原制作人员名单保留对应此源码，不再拿旧build6冒充新说明已交付。
+- **证据：** `docs/evidence/ci-build-r5/run.json`、`artifacts.json`、`ipa-check.json`、`diagnostics/`、`xcode/`（build-settings、ipa-validation、xcodebuild.log及xcresult）。普通`gh run download`下载诊断成功，大IPA下载无进展后停止本地下载器，改用官方artifact重定向与8路HTTP Range继续取同一文件，按完整ZIP/CRC核验；云端未重跑。一次性下载及核验脚本在`../work/download-portnotice-artifact.py`和`../work/verify-portnotice-ipa.py`，不含硬编码凭据。
+- **未通过：** 本批没有尚未解决的编译或打包失败。portnotice4的Windows一次点击计数0仍保留历史失败记录，根因未确认；portnotice5同位置真实触点已通过，不据此宣称硬件问题已修复。
+- **未执行：** build8在iPad上的更新安装、首次弹窗硬件点击、确认后重启与原存档核对；20分钟、软键盘、离线和后台专项仍待真机。build6的用户游玩/存档反馈不扩展到build8。
+- **下一步（用户）：** 先保存并退出，按`IPAD-INSTALL.md`备份现有容器数据，导入build8并选择替换现有游戏、沿用原容器；确认弹窗后继续原存档，再退出重开确认不重复弹窗。旧build6 IPA保留恢复，不先卸载或清理数据。后续新批次仍等用户明确要求构建；仓库保持私有，未对外发包或发送邮件。

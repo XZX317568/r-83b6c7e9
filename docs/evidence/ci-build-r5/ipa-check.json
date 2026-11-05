@@ -1,0 +1,36 @@
+{
+  "artifact": "ProbablyStolen-unsigned-8",
+  "runId": "41998620852",
+  "sourceCommit": "9e5a299afefcd3e63018b34c3cd31e99f40545dc",
+  "bytes": 249589359,
+  "zipEntries": 78,
+  "topLevel": [
+    "Payload"
+  ],
+  "bundleId": "com.qqg.probablystolen",
+  "version": "0.46.0",
+  "buildNumber": "8",
+  "minimumOS": "12.0",
+  "deviceFamily": [
+    2
+  ],
+  "orientations": [
+    "UIInterfaceOrientationLandscapeRight",
+    "UIInterfaceOrientationLandscapeLeft"
+  ],
+  "requiresFullScreen": true,
+  "nativeBinaries": {
+    "ProbablyStolen": "arm64",
+    "Frameworks/UnityFramework.framework/UnityFramework": "arm64"
+  },
+  "embeddedMobileProvision": false,
+  "addressableBundles": 13,
+  "noticeStringsInMetadata": {
+    "l3123109756@gmail.com": true,
+    "iPad 移植说明": true,
+    "20261105-portnotice5": true,
+    "portNoticeAcceptedVersion": true
+  },
+  "deviceAcceptance": "not executed for build8; user tested build6 separately",
+  "verifiedWith": "python zipfile CRC, plistlib, Mach-O header and IL2CPP metadata literal checks"
+}
