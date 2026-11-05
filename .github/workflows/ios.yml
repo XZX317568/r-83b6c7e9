@@ -210,7 +210,7 @@ jobs:
           retention-days: 1
       - name: Describe installation boundary
         run: |
-          echo 'IPA has ad-hoc signatures, no Apple developer signature or provisioning profile. For existing supported TrollStore / jailbreak installation environments; device acceptance is pending.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'IPA has ad-hoc signatures, no Apple developer signature or provisioning profile. Use an existing compatible LiveContainer + SideStore, TrollStore, or jailbreak installation setup. Build 6 was user-tested on iPad Air 5 through LiveContainer; each new build still needs device acceptance.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

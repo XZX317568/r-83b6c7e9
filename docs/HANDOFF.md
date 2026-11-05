@@ -1,12 +1,15 @@
 # iPad 移植交接记录
 
-## 当前进度（2026-11-04）
+## 当前进度（2026-11-05）
 
-本文件记录实际执行状态。用户已批准 P0–P6 移植计划；本机许可已恢复，真实 Unity 导入和 C# 编译已通过。P4 的 Windows真实Player触点营业日、保存冷重启、平板手势、列表/库存滚动、文本编辑及鉴定师对话选择分支已取得证据。P5 已有两次成功出包：基础版`base-0.46.0-4`（0.46.0/build4，游戏源码40f6fe8）与工坊版`workshop-0.46.0-6`（0.46.0/build6，源码caf4f70，含《物品详情》《智能排列》），均经Ubuntu iOS导出＋macOS/Xcode16.2编译，位于`D:/Documents/深空当铺/build-delivery/`。两项工坊内容已在Windows生产入口回归通过并确认进入IPA资源；真机安装与游玩未执行。下方早期记录属于历史状态，以本节和最新检查点为准。
+**当前批次已获授权：2026-11-05用户明确“构建，联系方式是l3123109756@gmail.com”。本次执行邮箱与移植说明更新、Windows构建/画面验证、私有推送及Actions出包。以后新批次仍须等用户明确要求构建，不自动出包。**
+
+本文件记录实际执行状态。P5 已有基础版`base-0.46.0-4`（0.46.0/build4，游戏源码40f6fe8）与工坊版`workshop-0.46.0-6`（0.46.0/build6，源码caf4f70，含《物品详情》《智能排列》），位于`D:/Documents/深空当铺/build-delivery/`。当前使用 build6；用户已确认在 iPad Air 5 / 自述 iPadOS 27 / LiveContainer＋SideStore 上启动游玩、保存后退出重进及日期/资金/背包核对正常。Windows 完整触点营业日、手势、列表/库存滚动、文本编辑和鉴定师分支有独立证据；真机专项20分钟、软键盘、离线和后台恢复等仍未逐项验收。署名“iPad 移植：海森堡”源码及 Windows 画面已完成，署名版 run41797316932 已取消，没有 build7 IPA。下方早期记录属于历史状态，以本节和最新检查点为准。
 固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
 
-最终目标：继续做到完整 IPA，加入热门、高好评创意工坊的离线内容，英文内容汉化，并可逐项自由开关。
-工坊选品、来源/分发条件、依赖、IL2CPP 兼容性及存档开关语义需要逐项验证；尚未选定或下载任何模组。
+最终目标：在用户 iPad 上完整游玩、可靠保存，保留已接入并可独立开关的《物品详情》《智能排列》与中文内容。其余八项未取得内容按用户“装不了的就不装了”跳过，不再阻塞交付。
+公开分享研究目前只处理原游戏本体：完整 IPA 和还原工程的改编、复制及再分发授权尚未确认。结论与文案见 [公开分享说明](PUBLIC-SHARING.md)。当前仓库继续保持私有。
+按用户最新决定，免费、学习用途、侵删、支持正版及联系邮箱放在首次启动独立弹窗，确认后不再自动出现；原制作人员名单保持原样，主菜单保留海森堡署名。BUILD_MARK=20261105-portnotice5。Windows双语4:3画面、真实触点确认、原制作人员入口及新游戏、冷进程不重复弹窗已通过；本批次准备私有Actions出包，不在现有build6包内。
 不恢复 iOS 上的外部 DLL 动态加载。数据型内容离线打包；必要的代码型内容评估静态集成，不以一个空“模组管理”界面代替实际内容。
 
 - 工作工程：`D:\Documents\深空当铺\ios-port`
@@ -20,29 +23,29 @@
 
 | 阶段 | 状态 | 通过所需证据 |
 | --- | --- | --- |
-| P0 可恢复基线 | 本地基线、本机许可、私有推送、镜像manifest及首次额度检查已确认 | 容器实际激活随P5验证 |
-| P1 Unity 工程恢复 | 导入、真实 C# 编译、结构校验已确认；Burst 启动崩溃已修复 | iOS 平台编译仍随 P3/P5 验证 |
+| P0 可恢复基线 | 本地基线、本机许可、私有推送、镜像拉取及云端激活已确认 | 后续构建先取得用户明确指令并复核额度 |
+| P1 Unity 工程恢复 | Windows/iOS 导入、C# 编译、结构校验已确认；Burst 启动崩溃已修复 | 新源码按后续构建指令复验 |
 | P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
-| P3 平台与存档 | 离线运行门禁、独立Player、新/历史存档及营业日自动保存冷重启、针对性AOT保留已确认 | IL2CPP/iOS平台编译、真机离线及存档复验 |
+| P3 平台与存档 | Windows 离线/存档回归、AOT保留、IL2CPP编译已确认；build6真机存档冷重启由用户确认 | 真机完全离线、后台恢复专项 |
 | P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
 | P5 CI / IPA | 两次成功出包（`base-0.46.0-4`、含工坊内容的`workshop-0.46.0-6`），结构与资源入包已核对 | 真机安装与运行另有P6 |
-| P6 iPad 验收 | 未执行 | 目标设备与核心循环、存档和 20 分钟测试 |
+| P6 iPad 验收 | 已确认（用户反馈）：build6启动、游玩与存档冷重启正常 | 完整营业日全部触屏动作、软键盘、离线/后台与20分钟专项未逐项执行 |
 
 ## 外部条件（相互独立）
 
 | 条件 | 状态 | 恢复条件 / 负责人 |
 | --- | --- | --- |
-| 本地 Unity 许可 | 已确认：登录后实际完成导入、编译和 Addressables 构建 | 无需再次登录；不代表 CI 容器许可已可用 |
-| GameCI iOS 镜像 | 已确认：GitHub Ubuntu成功取得固定标签manifest | `unityci/editor:ubuntu-2021.3.45f2-ios-3`；完整镜像拉取随正式构建验证 |
-| 私有 GitHub 仓库、推送授权 | 已授权，c3f5ebb已推送，workflow已登记 | `XZX317568/probably-stolen-ios`，禁止公开资源 |
-| CI 凭据 | 三项Secrets已配置，第二次build已实际运行Unity工程校验与BuildPlayer | 不再要求用户重复登录/配置；不在聊天索取密码 |
-| Actions 额度 | 已查询本月用量，无构建分钟条目 | 首次限额运行；不购买额度 |
-| iPad 型号 / iPadOS / 安装工具 | 待用户提供 | 只用现有 TrollStore 或越狱/AppSync，不修改系统 |
+| 本地 Unity 许可 | 已确认：实际导入、编译和 Addressables 构建成功 | 不为许可探测启动编译 |
+| GameCI iOS 镜像 | 已确认：正式云端拉取与导出成功 | 固定 `unityci/editor:ubuntu-2021.3.45f2-ios-3` |
+| 私有 GitHub 仓库、推送授权 | 已授权推送，最近已推送b3a9dcc；构建改为等明确指令 | `XZX317568/probably-stolen-ios`，公开发布未授权 |
+| CI 凭据 | 三项Secrets已配置，正式Unity job成功 | 不重复配置，不在聊天索取密码 |
+| Actions 额度 | 最近一次查询Linux102分钟/macOS68分钟、netAmount为0；这是历史快照 | 下次用户要求构建时复核，不购买额度 |
+| iPad 型号 / iPadOS / 安装工具 | iPad Air 5 / 用户提供iPadOS 27 / LiveContainer＋SideStore | 已能游玩，不修改系统；其他安装方式未测试 |
 
 ## 构建路线与边界
 
 Windows 恢复/自测 → Ubuntu 22.04 + GameCI v4 导出 Xcode → macOS 15 Intel + Xcode 16.2 编译打包。
-云端正式构建仅手动触发。凭据只进 GitHub Secrets，不写进工程，不关闭 2FA。
+本地及云端编译均等用户明确要求构建；云端仅手动触发。凭据只进 GitHub Secrets，不写进工程，不关闭 2FA。
 只迁移核心包替代的程序集；DLL GUID/fileID 与资源脚本引用一起迁移。
 触屏采用 `ProbablyStolen.Port.PortInput` 显式别名，不新增全局 Input 类型。
 
@@ -641,6 +644,33 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - 用户在保存/重启/日期资金背包核对步骤后回复“都正常”，build6记录为用户反馈的游玩和存档冷重启通过；专项20分钟、软键盘等不由此推定。
 - 用户要求移植署名“海森堡”。主菜单已有版本标签下新增“iPad 移植：海森堡”，仅iOS/离线自测构建启用，保留原制作人员名单、版本和语言字体切换；不接收射线，使用原标签布局。BUILD_MARK=20261104-heisenberg1。
 - Windows BuildWindowsSmoke真实构建成功，双语菜单截图已查看，署名完整、无缺字、不覆盖按钮；新游戏进入InventoryScene，runtime.json errorCount=0。证据docs/evidence/heisenberg1，Unity日志../work/unity-heisenberg1.log。复用现有OfflinePlayerSmoke -port-smoke-report -port-smoke-new-game -port-touch-preview，不另建测试框架。
-- 新署名IPA待正式build（Assets已改变，不能复用旧Xcode导出）。11月GitHub usage查询actions当前Linux102分钟、macOS68分钟，netAmount均0，沿用已授权的额度内构建，不购买额度。
+- 新署名IPA待用户下一次明确要求构建（Assets已改变，不能复用旧Xcode导出）。构建前的11月GitHub usage快照为Linux102分钟、macOS68分钟、netAmount均0；下次需复核，不购买额度。
 
-- 署名源码已推送 `f6c2a51`，正式build run https://github.com/XZX317568/probably-stolen-ios/actions/runs/41797316932 已启动，预检通过，Unity执行中。新包未产出前继续使用已验收build6。
+- 署名源码已推送 `f6c2a51`，随后文档提交为`b3a9dcc`。run [41797316932](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41797316932) 因用户要求停止自动构建而取消，最新查询为`completed/cancelled`；没有build7 IPA。继续使用已取得用户真机反馈的build6，该IPA尚不含海森堡署名。
+
+## 2026-11-05 暂停编译与原游戏公开分享研究
+
+- 用户明确要求只在其说“构建”后再编译。此前已只读查询run7取消终态；本次核对官方条款并修改文档，没有启动Unity或任何本地/云端编译。
+- 用户最新要求“模组那些不用管，就管游戏的就行”，本次仅收窄发布授权研究和说明；现有包、源码及模组开关保持原状。
+- 已确认Steam商店开发者Questing Goose Studio、发行商tinyBuild；已读取tinyBuild官方使用条款与视频政策。视频政策附带署名等条件，不是游戏包再分发许可。完整IPA/还原源码尚无已核实的公开发布授权。
+- `PUBLIC-SHARING.md`现在只记录原游戏本体的分享边界、非官方署名、可复制的进度展示文案、取得许可后的发包模板和授权询问信草稿。只写草稿，未向第三方发送、未公开仓库或安装包。
+- 下一步：用户可选择先展示进度，或确认后发出授权请求；收到明确许可后按其范围准备公开材料。后续构建另等用户指令。现有`OfflineWorkshopSmoke.cs`与scratch/scan证据的未提交修改继续保留，不混入此项研究。
+
+## 2026-11-05 免费学习用途、侵删与支持正版说明（portnotice1）
+
+- 用户要求“加个免费、学习用途、侵删，然后呼吁他们支持正版，做出来”。沿用此前明确的暂停编译要求，本次只实施源码和文案，不将“做出来”视为启动构建指令。
+- **已确认（源码）：** `CreditsUI.BuildSections` 在离线移植构建下先调用 `BuildPortNotice`，在现有制作人员滚动窗口顶部展示海森堡非官方移植署名、原作开发与发行、免费个人学习交流用途、支持正版及Steam商店地址、侵删联系原发布平台的说明。中文与其他语言分别使用中文和英文文案，复用原字体、滚动布局、关闭入口；原制作人员名单保留。普通桌面模式不显示该新增区块。
+- **已确认（文案）：** `PUBLIC-SHARING.md` 同步上述说明；`RELEASE-NOTE.zh-CN.md` 提供独立可复制的发布正文，保留原作归属、正版链接与海森堡署名。文案没有宣称已获官方授权。
+- 源码标记更新为 `20261105-portnotice1`。文档及代码差异执行 `git diff --check`；未修改既有 `OfflineWorkshopSmoke.cs` 和前轮测试证据。
+- **未执行：** Unity导入、C#编译、Windows/iOS构建、中英文及iPad画面检查、公开上传或向第三方发送消息。现有可玩包仍是0.46.0/build6，既不含海森堡新署名，也不含本次说明。
+- 下一步：仅在用户明确要求构建后，验证制作人员入口、中英文换行与滚动、原名单和关闭返回，再按构建路线出包；当前不启动这些检查。
+
+## 2026-11-05 首次启动移植说明（portnotice5，本批已授权构建）
+
+- 用户明确要求“构建，联系方式是l3123109756@gmail.com”，随后纠正说明位置并选择“第一次打开游戏时弹窗”。本批继续Windows验证、私有推送和Actions；以后新批次仍等明确构建指令。
+- **已确认（产品）：** 新增`PortNoticeUI`，在原欢迎界面关闭后显示独立模态说明，包含海森堡署名、原作开发/发行、免费个人学习交流用途、支持正版及Steam地址、侵删和邮箱。确认写入ES3独立设置键`portNoticeAcceptedVersion=1`，不改存档槽位；中英文随现有语言设置切换。主菜单旧署名保留，`CreditsUI`与HEAD无语义差异，原制作人员名单未添加说明。
+- **已确认（Windows）：** Unity2021.3.45f2真实构建成功，`../work/unity-portnotice5.log`末尾exit0；`docs/evidence/portnotice5/windows-build.json`记录809,034,174字节、29.96秒。PID31388首启与PID30812冷重启均exit0、errorCount0、errors=[]，分别到达`new-game-initialized`与`notice-restart-verified`。首启1440×1080（4:3）中英文文字不裁剪，截图均实际查看；注入触点走生产输入桥/UGUI，确认、原制作人员打开关闭通过；确认后同进程与冷进程均不再弹窗。
+- **诊断与限制：** portnotice3在实际1920×1080通过，portnotice4首次4:3运行的按钮点击计数为0；保留失败证据。portnotice5只加射线/焦点诊断后相同4:3位置通过，首命中`button_continue`、`LetterboxUICamera`、focused=true，未据一次失败修改全局输入或坐标。此前失败根因未确认，iPad新弹窗硬件触点待实测；不能声称已修复失焦或证明全部设备行为。
+- 本批尚未生成新IPA，旧可玩包仍build6。原始游戏及AssetRipper基线只读；既有`OfflineWorkshopSmoke.cs`74行改动和工坊中间证据不混入提交。
+- 复现首启：构建后运行`build/windows-smoke/ProbablyStolenSmoke.exe -screen-fullscreen 0 -screen-width 1440 -screen-height 1080 -port-smoke-report -port-smoke-new-game -port-smoke-notice -port-touch-preview -logFile <新的日志绝对路径>`；进程退出后复制独立存档域`PortSmoke`本次新文件。再以`-port-smoke-notice-restart`替换`-port-smoke-notice`启动第二个冷进程。首启夹具仅删除独立Windows自测域的说明确认键。
+- 下一步：提交本批文件，push私有master，手动运行`gh workflow run ios.yml --repo XZX317568/probably-stolen-ios --ref master -f mode=build -f budget_confirmed=true`。11月额度实时查询Linux120分钟、macOS68分钟，netAmount均0；无运行中任务，不购买额度。Assets已变，不复用旧Xcode导出。

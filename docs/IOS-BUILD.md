@@ -1,5 +1,7 @@
 # iPad 移植构建指南
 
+**执行前提：只有用户明确要求“构建”后，才运行本指南中会编译、导入Unity、构建资源或出包的命令。2026-11-05用户已授权本批次构建，并提供联系邮箱l3123109756@gmail.com；20261105-portnotice5首次启动弹窗已通过Windows双语4:3及冷重启验证，原制作人员名单保持原样。此前署名版run41797316932已取消，没有build7 IPA。以后新批次仍等明确指令。**
+
 ## 当前能做什么
 
 **当前安装候选为工坊版 0.46.0 / build 6**，已包含可独立开关的《物品详情》《智能排列》。用户的实际设备是 iPad Air 5，系统自述 iPadOS 27，使用 LiveContainer＋SideStore；按 [iPad 安装说明](IPAD-INSTALL.md) 试运行。其余八项未取得内容，本轮跳过。用户已确认LiveContainer普通启动可玩、保存退出重进和日期/资金/背包核对正常。下文 build 4 是不含工坊的基础归档。
@@ -163,7 +165,7 @@ Unity -batchmode -quit -nographics -projectPath <工程> -buildTarget iOS
 Addressables 采用包的默认 `Local.BuildPath` / `Local.LoadPath` 模板，构建失败中止。
 必须先恢复本地化集合、Addressables 分组与本地内容；把表放入 Resources 并不能自动完成运行时本地化配置。
 
-## 云端路线：预检通过，正式出包待验
+## 云端路线：已有成功出包，下一次等用户指令
 
 目标为 **Ubuntu 22.04 + GameCI v4 导出 → macos-15-intel + Xcode 16.2 编译打包**。
 Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS runner 进行。
@@ -172,7 +174,7 @@ Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS r
 仅手动触发。`mode=preflight`只检查固定镜像和Secrets是否存在；`mode=build`才尝试激活/导出。
 两种模式均需`budget_confirmed=true`，先检查当前额度；不购买额度。
 
-私有仓库：https://github.com/XZX317568/probably-stolen-ios 。用户已授权推送和编译。
+私有仓库：https://github.com/XZX317568/probably-stolen-ios 。用户已授权推送；编译授权已更新为“等明确要求构建”。基础版build4与工坊版build6均成功，最新状态见HANDOFF。
 固定Unity镜像：`unityci/editor:ubuntu-2021.3.45f2-ios-3`；GitHub Ubuntu已成功读取其manifest，本地连接超时不代表标签不存在。
 固定Xcode路径：`/Applications/Xcode_16.2.app/Contents/Developer`，runner为`macos-15-intel`。
 

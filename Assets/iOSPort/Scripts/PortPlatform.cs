@@ -5,7 +5,7 @@ namespace ProbablyStolen.Port
     /// <summary>Explicit offline build policy. Ordinary desktop and Editor retain their original behaviour.</summary>
     public static class PortPlatform
     {
-        public const string BUILD_MARK = "20261104-heisenberg1";
+        public const string BUILD_MARK = "20261105-portnotice5";
         public static bool Offline
         {
             get

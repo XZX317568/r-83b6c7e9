@@ -191,6 +191,11 @@ public class MainMenuUIController : MonoBehaviour
 		{
 			playtestNotice.SetActive(value: false);
 		}
+		if (ProbablyStolen.Port.PortPlatform.Offline)
+		{
+			while (welcomePanel.activeSelf) yield return null;
+			ProbablyStolen.Port.PortNoticeUI.ShowIfNeeded(welcomePanel.transform.parent);
+		}
 	}
 
 	private void Update()

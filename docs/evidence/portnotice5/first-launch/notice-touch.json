@@ -1,0 +1,54 @@
+{
+  "focused": true,
+  "point": "(720.00, 359.83)",
+  "module": "ProbablyStolen.Port.PortStandaloneInputModule",
+  "hits": [
+    {
+      "name": "button_continue",
+      "module": "Canvas",
+      "depth": 37,
+      "distance": 499.699219,
+      "camera": "LetterboxUICamera"
+    },
+    {
+      "name": "panel_frame",
+      "module": "Canvas",
+      "depth": 23,
+      "distance": 499.699219,
+      "camera": "LetterboxUICamera"
+    },
+    {
+      "name": "PortNotice",
+      "module": "Canvas",
+      "depth": 22,
+      "distance": 499.699219,
+      "camera": "LetterboxUICamera"
+    }
+  ],
+  "canvases": [
+    {
+      "name": "Touch tools",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxDockCamera",
+      "order": 32000
+    },
+    {
+      "name": "LetterboxDockCanvas",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxDockCamera",
+      "order": -100
+    },
+    {
+      "name": "CustomUIOverlayCanvas",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 900
+    },
+    {
+      "name": "Canvas",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 0
+    }
+  ]
+}

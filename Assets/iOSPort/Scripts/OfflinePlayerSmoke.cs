@@ -38,6 +38,11 @@ namespace ProbablyStolen.Port
 
         private void Awake()
         {
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-notice"))
+            {
+                OfflineSaveSmoke.RequireDomain();
+                ES3.DeleteKey(PortNoticeUI.AcceptedKey);
+            }
             output = Path.Combine(Application.persistentDataPath, "PortSmoke");
             System.IO.Directory.CreateDirectory(output);
             Application.logMessageReceived += OnLog;
@@ -94,6 +99,14 @@ namespace ProbablyStolen.Port
             var menu = MainMenuUIController.Instance;
             if (menu == null) throw new Exception("Menu controller did not initialize");
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
+            yield return null;
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-notice-restart"))
+            {
+                if (!PortNoticeUI.IsAccepted || PortNoticeUI.IsOpen) throw new Exception("Accepted port notice repeated after restart");
+                stage = "notice-restart-verified";
+                yield break;
+            }
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-notice")) yield return NoticeFlow(menu);
             menu.OnLocaleChanged(0);
             yield return new WaitForSecondsRealtime(3);
             ScreenCapture.CaptureScreenshot(Path.Combine(output, "menu-en.png"));
@@ -168,6 +181,74 @@ namespace ProbablyStolen.Port
                 stage = "saved-awaiting-fresh-process";
             }
             yield return new WaitForSecondsRealtime(2);
+        }
+
+        private IEnumerator NoticeFlow(MainMenuUIController menu)
+        {
+            Screen.SetResolution(1440, 1080, false);
+            yield return new WaitForSecondsRealtime(2);
+            yield return new WaitForSecondsRealtime(1);
+            if (!PortNoticeUI.IsOpen || PortNoticeUI.IsAccepted) throw new Exception("First-launch notice did not appear");
+            foreach (int locale in new[] { 0, 1 })
+            {
+                menu.OnLocaleChanged(locale);
+                yield return new WaitForSecondsRealtime(2);
+                var root = GameObject.Find("PortNotice");
+                var texts = root.GetComponentsInChildren<TMPro.TextMeshProUGUI>();
+                if (!texts.Any(t => t.text.Contains("l3123109756@gmail.com")) || !texts.Any(t => t.text.Contains("海森堡")))
+                    throw new Exception("Notice contact/credit is missing");
+                var corners = new Vector3[4];
+                foreach (var text in texts)
+                {
+                    if (text.rectTransform.rect.height + 1 < text.preferredHeight) throw new Exception("Notice text is clipped: " + text.name);
+                    text.rectTransform.GetWorldCorners(corners);
+                    var canvas = text.GetComponentInParent<Canvas>().rootCanvas;
+                    foreach (var corner in corners)
+                    {
+                        var point = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, corner);
+                        if (point.y < 0 || point.y > Screen.height || point.x < 0 || point.x > Screen.width)
+                            throw new Exception("Notice text is outside screen: " + text.name);
+                    }
+                }
+                string language = locale == 0 ? "en" : "zh";
+                ScreenCapture.CaptureScreenshot(Path.Combine(output, "notice-" + language + ".png"));
+                File.WriteAllText(Path.Combine(output, "notice-" + language + ".json"), new JObject {
+                    ["locale"] = language, ["firstLaunch"] = true,
+                    ["text"] = string.Join("\n", texts.Select(t => t.text)), ["screen"] = Screen.width + "x" + Screen.height
+                }.ToString());
+                yield return new WaitForSecondsRealtime(1);
+            }
+            var noticeButton = GameObject.Find("PortNotice").GetComponentInChildren<Button>();
+            var noticePoint = OfflineTouchSmoke.Center((RectTransform)noticeButton.transform);
+            var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+            var events = UnityEngine.EventSystems.EventSystem.current;
+            events.RaycastAll(new UnityEngine.EventSystems.PointerEventData(events) { position = noticePoint }, hits);
+            File.WriteAllText(Path.Combine(output, "notice-touch.json"), new JObject {
+                ["focused"] = Application.isFocused, ["point"] = noticePoint.ToString(),
+                ["module"] = events.currentInputModule?.GetType().FullName,
+                ["hits"] = new JArray(hits.Select(h => new JObject {
+                    ["name"] = h.gameObject.name, ["module"] = h.module.name,
+                    ["depth"] = h.depth, ["distance"] = h.distance,
+                    ["camera"] = h.module.eventCamera?.name
+                })),
+                ["canvases"] = new JArray(FindObjectsOfType<Canvas>().Select(c => new JObject {
+                    ["name"] = c.name, ["mode"] = c.renderMode.ToString(),
+                    ["camera"] = c.worldCamera?.name, ["order"] = c.sortingOrder
+                }))
+            }.ToString());
+            yield return OfflineTouchSmoke.Tap(noticeButton);
+            if (PortNoticeUI.IsOpen || !PortNoticeUI.IsAccepted) throw new Exception("Touch did not acknowledge and persist notice");
+            PortNoticeUI.ShowIfNeeded(menu.welcomePanel.transform.parent);
+            if (PortNoticeUI.IsOpen) throw new Exception("Acknowledged notice repeated");
+            yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("OpenCreditPanel"));
+            yield return new WaitForSecondsRealtime(.5f);
+            var credits = FindObjectOfType<CreditsFrame>();
+            if (!CreditsUI.IsOpen || !credits.content.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Any(t => t.text.Contains("Bei Ning Pan")) ||
+                credits.content.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Any(t => t.name.StartsWith("Port", StringComparison.Ordinal)))
+                throw new Exception("Original credits were altered");
+            yield return OfflineTouchSmoke.Tap(credits.backButton);
+            if (CreditsUI.IsOpen) throw new Exception("Original credits failed to close");
+            yield return new WaitForSecondsRealtime(.5f);
         }
 
         private IEnumerator LoadFlow(bool history)
