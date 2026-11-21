@@ -4,6 +4,7 @@
 
 - 版本：`100-Rev16 / 0.46.0 build13`，`BUILD_MARK=20261122-iphone-1`。
 - 包：`build-delivery/heisenberg-0.46.0-iphone-1/ProbablyStolen-iPhone-build13-unsigned.ipa`，250,693,840 字节。
+- 源码提交：`661aefb`（手机移植与通用构建支持；Devin 报告里的 `504263f7` 是 Mac 仓库旧 HEAD）。
 - 设备族：`UIDeviceFamily=[1,2]`，iPhone 与 iPad 通用；仅左右横屏；最低 iOS 12.0；ARM64/Metal/IL2CPP；ad-hoc 签名，无 Apple 开发者签名。
 - 保留：`com.qqg.probablystolen`、0.46.0、海森堡署名、首次移植说明与 `portNoticeAcceptedVersion`、原存档身份、7 个可独立开关的静态模组。
 
