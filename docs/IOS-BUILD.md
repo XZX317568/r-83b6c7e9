@@ -1,16 +1,20 @@
-# iPad 移植构建指南
+# iOS 移植构建指南
 
-**执行前提：构建、导入 Unity、构建资源和出包按用户明确授权执行。2026-11-21 本批已获授权交付 Rev16 IPA，并使用指定 Devin macOS 云端的 Free 模型。后续新批次仍等明确构建指令。**
+**执行前提：构建、导入 Unity、构建资源和出包按用户明确授权执行。2026-11-22 本批已获授权交付 iPhone+iPad 通用 build13 IPA，并使用指定 Devin macOS 云端的 Free 模型。后续新批次仍等明确构建指令。**
 
 ## 当前能做什么
 
-**当前安装包为 100-Rev16 / 0.46.0 build12**，产品提交 `504263f7472ed50c7f61d34ae95d3013a3bd7c53`，标记 `20261121-rev16-1`。包含七项可独立开关的实际模组，保留海森堡署名、首次移植说明、原制作人员名单和存档身份。更新内容见 [REV16-UPDATE.md](REV16-UPDATE.md)。
+**当前安装包为 100-Rev16 / 0.46.0 build13（iPhone+iPad 通用）**，`BUILD_MARK=20261122-iphone-1`。包含七项可独立开关的实际模组，保留海森堡署名、首次移植说明、原制作人员名单和存档身份。更新内容见 [REV16-UPDATE.md](REV16-UPDATE.md)，小屏布局见 [IPHONE-PORT.md](IPHONE-PORT.md)。
 
-本次使用本机 Unity 2021.3.45f2 导出，再由指定 Devin Mac Free 会话使用 Xcode 26.6 / iOS SDK 26.5 编译设备版。`Release/iphoneos/arm64` 构建、ad-hoc 严格签名校验与打包均通过，无需兼容补丁；未运行旧 `prepare-xcode.sh` 的 Xcode 16.2 平台准备步骤。`tools/ci/build-xcode.sh` 的相同参数加 `-jobs 4`，使用现有 `ios_artifact.py` 打包。
+本次使用本机 Unity 2021.3.45f2 导出，再由指定 Devin Mac Free 会话使用 Xcode 26.6 / iOS SDK 26.5 编译设备版。`Release/iphoneos/arm64`、`TARGETED_DEVICE_FAMILY="1,2"`、两套 LaunchScreen、ad-hoc 严格签名校验与打包均通过，无需兼容补丁。`tools/ci/build-xcode.sh` 使用 `-jobs 4`，通用版 `ios_artifact.py` 接受 `UIDeviceFamily=[1,2]` 并分别校验 iPhone/iPad 方向。
 
-本机交付：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-rev16-1/ProbablyStolen-Rev16-build12-unsigned.ipa`，250,659,636 字节。ZIP/CRC、plist、两个 ARM64 程序、13 个本地 bundle 和 Rev16/模组/署名/说明元数据核验通过。证据在 `docs/evidence/rev16-ios-build/` 与 `docs/evidence/rev16-ipa/`。
+本机交付：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-iphone-1/ProbablyStolen-iPhone-build13-unsigned.ipa`，250,693,840 字节。ZIP/CRC、plist、`[1,2]`、两族横屏、两个 ARM64 程序、13 个本地 bundle 和 `BUILD_MARK=20261122-iphone-1` 核验通过。证据在 `docs/evidence/iphone-ipa/` 与 `docs/evidence/iphone-phone-r14/`。
 
-用户历史设备信息为 iPad Air 5 / 自述 iPadOS 27 / LiveContainer＋SideStore；按 [iPad 安装说明](IPAD-INSTALL.md) 备份数据并替换现有游戏。**build12 真机尚未验证**。旧 build6 的普通启动、游玩和存档反馈只对应当时版本；build6、build8、build11 IPA 均保留。基础 build4 与早期 Actions 路线的完整记录见 `docs/HANDOFF.md` 历史部分。
+手机小屏采用「全景 + 局部工作区」：默认全景；背包/柜台/交易进入安全区工作区；Duo 内屏按 iPhone idiom 判定；工具栏 44pt。Windows smoke 四个视口（含 Duo 内屏代理 1335×939@1.5）全部通过，证据为 `docs/evidence/iphone-phone-r14/phone-layout/`。
+
+用户历史设备信息为 iPad Air 5 / 自述 iPadOS 27 / LiveContainer＋SideStore；按 [iPad 安装说明](IPAD-INSTALL.md) 备份数据并替换现有游戏。**build13 的 iPhone、iPhone Duo 和 iPad 真机均尚未验证**。旧 build6 的普通启动、游玩和存档反馈只对应当时版本；build6、build8、build11、build12 IPA 均保留。基础 build4 与早期 Actions 路线的完整记录见 `docs/HANDOFF.md` 历史部分。
+
+上一版 iPad-only build12 仍保留：`build-delivery/heisenberg-0.46.0-rev16-1/ProbablyStolen-Rev16-build12-unsigned.ipa`，250,659,636 字节，产品提交 `504263f7472ed50c7f61d34ae95d3013a3bd7c53`。
 
 本机使用 Unity **2021.3.45f2 (88f88f591b2e)**：
 
@@ -98,10 +102,29 @@ $process.ExitCode
 
 输出为 `build/windows-smoke/ProbablyStolenSmoke.exe`。
 构建期间使用 `ProbablyStolenPortTests / ProbablyStolen-WindowsSmoke` 独立存档域，
-随后在 `finally` 中恢复原 company/product/API 设置。不得拿原 Windows 游戏存档做破坏性测试。
+随后在 `finally` 中恢复原 company/product 设置；Standalone API 兼容级别不再切换，避免 Unity 2021.3 的 Bee 崩溃。不得拿原 Windows 游戏存档做破坏性测试。
 已有输出目录非空时入口会停止；先归档上次构建，不自动递归删除。
 报告写入 `Logs/build-StandaloneWindows64.json`；已核对成品 `ProbablyStolenSmoke_Data/app.info` 的独立存档域。
 构建后再次验证字体资产，防止 TMP 预构建清理造成图集/字形表不一致；恢复图集已关闭这一自动清理选项。
+
+### iPhone / Duo 布局 smoke
+
+用新的输出 round 构建，避免覆盖上一轮：
+
+```powershell
+& 'D:\Documents\深空当铺\work\iphone-20261121\Start-Build.ps1' -Round r17
+```
+
+然后运行手机布局阶段（需要已有 `touch-day-expected.json` 夹具）：
+
+```powershell
+& tools/Test-OfflinePlayer.ps1 `
+  -PlayerDirectory build/windows-phone-r17 `
+  -TouchBusinessDay -ResumeLoad -PhoneLayout -TimeoutSeconds 600 `
+  -EvidenceDirectory docs/evidence/iphone-phone-r14
+```
+
+矩阵为 1704×786@2、1334×750@2、1356×932@2、Duo 内屏代理 1335×939@1.5；逐项检查紧凑布局、44pt 工具栏、安全区、真实背包物品 raycast、柜台、交易自动聚焦与商品行、展开后 iPad 布局恢复。手机阶段直接调用加载按钮，避开已知的间歇性注入点击计数问题；完整 `-TouchBusinessDay` 仍覆盖真实触摸加载按钮。
 
 ### 独立进程存档回归
 
@@ -170,7 +193,14 @@ Unity -batchmode -quit -nographics -projectPath <工程> -buildTarget iOS
 Addressables 采用包的默认 `Local.BuildPath` / `Local.LoadPath` 模板，构建失败中止。
 必须先恢复本地化集合、Addressables 分组与本地内容；把表放入 Resources 并不能自动完成运行时本地化配置。
 
-## 云端路线：已有成功出包，下一次等用户指令
+## 2026-11-22 通用 build13（Devin Mac Free）
+
+- 本机用 `D:/Documents/ps-ios-rev16` 英文联接执行 `IOSBuildSetup.BuildIOS -portBuildNumber 13`，导出 `build/ios/UnityProject`；`Logs/build-iOS.json` 记录 `Succeeded`、IL2CPP、0.46.0/build13、13 bundles。
+- 导出包含 `LaunchScreen-iPhone.storyboard` 与 `LaunchScreen-iPad.storyboard`，`TARGETED_DEVICE_FAMILY="1,2"`。中文项目路径会在 IL2CPP 复制阶段报 `UNITYC~1.CPP already exists`，必须用英文联接。
+- Xcode 工程打成 15 个 32MB 分块（合计 485,861,740 字节）上传到指定 Devin TaskSpace 1，Free 模型；Mac 用通用版 `ios_artifact.py` 覆盖旧 iPad-only 校验脚本，Xcode 26.6 / SDK 26.5、Release/iphoneos/arm64、`-jobs 4`、无开发者签名，`BUILD SUCCEEDED`。
+- 打包 `ProbablyStolen-iPhone-build13-unsigned.ipa`，250,693,840 字节；`UIDeviceFamily=[1,2]`、两族横屏、build13、13 bundles、ad-hoc、无 provisioning profile。构建证据：`docs/evidence/iphone-ipa/iphone-build13-build-evidence.zip`。
+
+## 旧 GitHub Actions 路线（历史）
 
 目标为 **Ubuntu 22.04 + GameCI v4 导出 → macos-15-intel + Xcode 16.2 编译打包**。
 Unity 的 Xcode 工程导出不要求自备 Mac；最终 Xcode 编译在 macOS runner 进行。

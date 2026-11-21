@@ -1,0 +1,24 @@
+{
+  "ipa": "D:\\Documents\\\u6df1\u7a7a\u5f53\u94fa\\build-delivery\\heisenberg-0.46.0-iphone-1\\ProbablyStolen-iPhone-build13-unsigned.ipa",
+  "bytes": 250693840,
+  "bundleId": "com.qqg.probablystolen",
+  "version": "0.46.0",
+  "buildNumber": "13",
+  "minimumOS": "12.0",
+  "deviceFamilies": [
+    1,
+    2
+  ],
+  "orientations": [
+    "UIInterfaceOrientationLandscapeRight",
+    "UIInterfaceOrientationLandscapeLeft"
+  ],
+  "bundleCount": 13,
+  "machO": [
+    "ProbablyStolen",
+    "Frameworks/UnityFramework.framework/UnityFramework"
+  ],
+  "buildMark": "20261122-iphone-1",
+  "signature": "ad-hoc, no Apple developer signature (Devin ipa-validation.json)",
+  "deviceAcceptance": "not executed"
+}

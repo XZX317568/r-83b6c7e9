@@ -22,7 +22,7 @@ public sealed class TouchInputBridge : MonoBehaviour
     private bool mousePreview, previousSimulation;
     private EventSystem installedSystem;
     private readonly List<RaycastResult> holdHits = new List<RaycastResult>();
-    public float PixelsPerPoint => Screen.dpi > 0 ? Mathf.Max(1, Screen.dpi / 163f) : 1f;
+    public float PixelsPerPoint => PortScreen.PixelsPerPoint;
 #if PORT_OFFLINE_DESKTOP
     // Test seam replaces raw contacts only; the production state machine, facade,
     // action manager and UGUI processing remain active in the real player.
@@ -45,6 +45,7 @@ public sealed class TouchInputBridge : MonoBehaviour
         PortInput.TouchMode = true;
         gestures.RequiresLeftHold = RequiresLeftHold;
         gameObject.AddComponent<PortTouchToolbar>();
+        gameObject.AddComponent<PortPhoneFocus>();
         SceneManager.sceneLoaded += SceneLoaded;
     }
     private void SceneLoaded(Scene scene, LoadSceneMode mode) { ResetState(); InstallUI(); }

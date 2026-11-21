@@ -666,7 +666,7 @@ public class EmporiumOption : MonoBehaviour
 		{
 			ApplyFpsCap();
 		}
-		if (hasFocus && !Application.isEditor)
+		if (hasFocus && !Application.isEditor && Application.platform != RuntimePlatform.IPhonePlayer)
 		{
 			StartCoroutine(RecoverDisplayAfterFocus());
 		}
@@ -769,7 +769,7 @@ public class EmporiumOption : MonoBehaviour
 
 	public void ApplySetting(bool applyResolution = true)
 	{
-		if (applyResolution)
+		if (applyResolution && Application.platform != RuntimePlatform.IPhonePlayer)
 		{
 			FullScreenMode fullScreenMode = ConfiguredFullScreenMode();
 			ResolveTargetDisplay(out var targetW, out var targetH, out var pixelPerfect);

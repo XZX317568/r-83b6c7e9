@@ -1,6 +1,20 @@
-# iPad 移植交接记录
+# iOS 移植交接记录
 
-## 当前进度（2026-11-21）
+## 当前进度（2026-11-22）：iPhone + iPad 通用 build13
+
+**当前产品为 100-Rev16 / 0.46.0 build13（iPhone+iPad 通用）**，`BUILD_MARK=20261122-iphone-1`。用户要求把最新 Rev16 移植版适配苹果手机和 iPhone Duo，并交付 IPA；本批已完成手机小屏布局、通用导出和 Devin Mac Free 编译。
+
+- 交付：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-iphone-1/ProbablyStolen-iPhone-build13-unsigned.ipa`，**250,693,840 字节**。`UIDeviceFamily=[1,2]`，两族左右横屏，minOS 12.0，13 个本地 Addressables bundle，ARM64/Metal/IL2CPP，ad-hoc 签名，无 Apple 开发者签名。
+- 小屏方案：默认全景；「背包 / 柜台 / 交易」进入安全区工作区。背包优先完整可见，柜台进入时临时不透明，交易由真实谈判自动聚焦并保留商品行、合计、确认按钮。底部工具栏 44pt，Duo 内屏按 iPhone idiom 判定，折叠/展开轮询视口并还原。
+- 手机 smoke：1704×786@2、1334×750@2、1356×932@2、Duo 内屏代理 1335×939@1.5 四个视口全部通过；真实触摸打开背包/柜台/交易，真实物品 raycast、44pt 安全区、交易行和展开还原均通过。证据：`docs/evidence/iphone-phone-r14/phone-layout/`（截图、`phone-layout.json`、`runtime.json`）。
+- 通用导出：本机 Unity 2021.3.45f2 用英文联接 `D:/Documents/ps-ios-rev16` 导出；13 bundles，iPhone/iPad 两套 LaunchScreen。中文项目路径会在 IL2CPP 阶段触发 `UNITYC~1.CPP already exists`，已改为英文联接。
+- Devin Mac：Free 模型，Xcode 26.6 / SDK 26.5，Release/iphoneos/arm64、`-jobs 4`、无开发者签名，`BUILD SUCCEEDED`，无需兼容补丁；打包校验由通用版 `ios_artifact.py` 完成。
+- IPA 本机复核：ZIP/plist、`UIDeviceFamily=[1,2]`、两族横屏、两个 ARM64 Mach-O、13 bundles、无 provisioning profile/Windows bundle、`BUILD_MARK=20261122-iphone-1`。证据：`docs/evidence/iphone-ipa/ipa-check.json`、`ipa-validation.json`、`iphone-build13-build-evidence.zip`。
+- 7 个静态模组、海森堡署名、首次说明、`portNoticeAcceptedVersion` 和存档身份保持不变；另外 179 个模组 ID 仍未移植，不计入本次交付。
+- **未执行**：真实 iPhone / iPhone Duo / iPad 的 build13 安装、硬件触屏、折叠展开、后台恢复和连续 20 分钟游玩；Windows smoke 不能替代 iOS Metal 和真实安全区验收。
+- 下一步（用户）：备份现有 LiveContainer 数据，导入 build13 IPA 替换现有游戏，先核对启动、原存档、背包/柜台/交易和 7 个模组开关；再在 Duo 上折叠/展开测试一次。
+
+## 上一版：iPad-only build12（2026-11-21）
 
 **当前批次已获授权：用户要求用项目里的最新更新升级移植版，明确交付 IPA，并允许必要编译及指定 Devin macOS 云端。云端保持 Free，辅助代理使用 SWE-2 的最低可用 medium 档；不购买额度，不公开发布。**
 

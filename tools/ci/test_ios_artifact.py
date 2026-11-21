@@ -23,12 +23,35 @@ class ArtifactTests(unittest.TestCase):
         info = {"CFBundleIdentifier": artifact.BUNDLE, "MinimumOSVersion": "12.0", "UIDeviceFamily": [2],
                 "CFBundleExecutable": "Game", "CFBundleShortVersionString": "0.46.0", "CFBundleVersion": "4", "UISupportedInterfaceOrientations": [
                     "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]}
-        self.assertEqual(artifact.plist_check(info), "Game")
-        for key, wrong in (("MinimumOSVersion", "13.0"), ("UIDeviceFamily", [1, 2]),
+        self.assertEqual(artifact.plist_check(info), ("Game", [2]))
+        for key, wrong in (("MinimumOSVersion", "13.0"), ("UIDeviceFamily", [1]), ("UIDeviceFamily", [1, 3]),
                            ("CFBundleShortVersionString", "0.46D"), ("CFBundleVersion", "dev"), ("CFBundleVersion", "0"),
                            ("CFBundleExecutable", "../outside"), ("UISupportedInterfaceOrientations", ["UIInterfaceOrientationPortrait"])):
             with self.subTest(key=key), self.assertRaises(RuntimeError):
                 artifact.plist_check({**info, key: wrong})
+
+    def test_universal_device_configuration(self):
+        base = {"CFBundleIdentifier": artifact.BUNDLE, "MinimumOSVersion": "12.0", "UIDeviceFamily": [1, 2],
+                "CFBundleExecutable": "Game", "CFBundleShortVersionString": "0.46.0", "CFBundleVersion": "12",
+                "UISupportedInterfaceOrientations": ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
+                "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
+                "UISupportedInterfaceOrientations~iphone": ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]}
+        self.assertEqual(artifact.plist_check(dict(base)), ("Game", [1, 2]))
+        # Shared declaration alone covers both families.
+        shared = {k: v for k, v in base.items() if not k.endswith("~ipad") and not k.endswith("~iphone")}
+        self.assertEqual(artifact.plist_check(shared), ("Game", [1, 2]))
+        # Each family is validated on its own declaration.
+        for key in ("UISupportedInterfaceOrientations~ipad", "UISupportedInterfaceOrientations~iphone"):
+            wrong = {**base, key: ["UIInterfaceOrientationPortrait"]}
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                artifact.plist_check(wrong)
+        # Empty shared declaration cannot silently cover a family.
+        with self.assertRaises(RuntimeError):
+            artifact.plist_check({k: v for k, v in base.items() if k != "UISupportedInterfaceOrientations" and not k.endswith("~iphone")})
+        # iPad-specific override still wins over the shared key on legacy packages.
+        legacy = {**base, "UIDeviceFamily": [2]}
+        del legacy["UISupportedInterfaceOrientations~iphone"]
+        self.assertEqual(artifact.plist_check(legacy), ("Game", [2]))
 
     def test_content_requires_local_bundles_and_rejects_windows(self):
         with tempfile.TemporaryDirectory() as tmp:

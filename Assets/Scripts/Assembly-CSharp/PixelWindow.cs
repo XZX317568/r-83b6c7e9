@@ -42,6 +42,8 @@ public class PixelWindow : PixelElement, GraphNodeWindow, GraphNodeStorage, Mach
 
 	public bool forceRaycast;
 
+	public float transparencyAmount => transparency;
+
 	private bool hideBorder;
 
 	private Transform preDockParent;

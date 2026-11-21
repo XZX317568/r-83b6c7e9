@@ -1,0 +1,46 @@
+[
+  {
+    "case": "iphone-15-pro-max",
+    "width": 1704,
+    "height": 786,
+    "scale": 2.0,
+    "phoneIdiom": false,
+    "safeArea": "(x:88.00, y:42.00, width:1528.00, height:744.00)",
+    "compact": true,
+    "inventoryRaycast": true,
+    "toolbar44pt": true
+  },
+  {
+    "case": "iphone-se",
+    "width": 1334,
+    "height": 750,
+    "scale": 2.0,
+    "phoneIdiom": false,
+    "safeArea": "(x:66.00, y:34.00, width:1202.00, height:716.00)",
+    "compact": true,
+    "inventoryRaycast": true,
+    "toolbar44pt": true
+  },
+  {
+    "case": "duo-outer",
+    "width": 1356,
+    "height": 932,
+    "scale": 2.0,
+    "phoneIdiom": false,
+    "safeArea": "(x:70.00, y:36.00, width:1216.00, height:896.00)",
+    "compact": true,
+    "inventoryRaycast": true,
+    "toolbar44pt": true
+  },
+  {
+    "case": "duo-inner",
+    "width": 1335,
+    "height": 939,
+    "scale": 1.5,
+    "phoneIdiom": true,
+    "safeArea": "(x:80.00, y:40.00, width:1175.00, height:899.00)",
+    "compact": true,
+    "inventoryRaycast": true,
+    "toolbar44pt": true
+  }
+]

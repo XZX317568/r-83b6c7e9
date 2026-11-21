@@ -35,6 +35,8 @@ namespace ProbablyStolen.Port
         private Rect safe;
         private float scale;
         private bool dirty = true;
+        private bool compact;
+        private bool choice;
 
         private void Update()
         {
@@ -52,14 +54,21 @@ namespace ProbablyStolen.Port
             bool held = ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.IsDraggingItem;
             bool canAdjust = ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.CanAdjustTouchAmount;
             bool editing = StoreUIManager.IsAnyTyping();
+            bool choosing = ChoiceOpen;
             if (editing && transferKey != KeyCode.None)
             { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; releaseTransferFrame = -1; dirty = true; }
             string language = LocHelper.GetCurrentLocaleCode();
             float logicalScale = TouchInputBridge.Instance.PixelsPerPoint;
-            if (held != dragging || canAdjust != quantity || editing != typing || language != locale || safe != Screen.safeArea || scale != logicalScale)
-            { dragging = held; quantity = canAdjust; typing = editing; locale = language; safe = Screen.safeArea; scale = logicalScale; dirty = true; }
+            if (held != dragging || canAdjust != quantity || editing != typing || choosing != choice || language != locale || safe != PortScreen.SafeArea ||
+                scale != logicalScale || compact != PortScreen.Compact)
+            { dragging = held; quantity = canAdjust; typing = editing; choice = choosing; locale = language; safe = PortScreen.SafeArea; scale = logicalScale; compact = PortScreen.Compact; dirty = true; }
             if (dirty) Layout();
         }
+        // A compact tab row must not cover dialogue choices, matching the tooltip guard.
+        private static bool ChoiceOpen =>
+            (DialogUIManager.Instance != null && DialogUIManager.Instance.IsChoice()) ||
+            (DialoguePhoneUIManager.Instance != null && DialoguePhoneUIManager.Instance.currentDialog != null &&
+             DialoguePhoneUIManager.Instance.IsChoice());
         private void Build()
         {
             var go = new GameObject("Touch tools", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(PortTouchCanvas));
@@ -70,6 +79,10 @@ namespace ProbablyStolen.Port
             Add("返回", "Back", 0, Back);
             Add("继续", "Continue", 0, Continue);
             Add("操作", "Actions", 0, () => { expanded = !expanded; dirty = true; });
+            Add("全景", "Overview", 4, () => PortPhoneFocus.Instance?.Close());
+            Add("背包", "Bag", 4, () => PortPhoneFocus.Instance?.Show(PortPhoneFocus.View.Inventory));
+            Add("柜台", "Counter", 4, () => PortPhoneFocus.Instance?.Show(PortPhoneFocus.View.Counter));
+            Add("交易", "Trade", 4, () => PortPhoneFocus.Instance?.Show(PortPhoneFocus.View.Trade));
             AddAction("顺时针", "Rotate CW", 1, KeyBindHelper.ROTATE_CW);
             AddAction("逆时针", "Rotate CCW", 1, KeyBindHelper.ROTATE_CCW);
             AddAction("翻转", "Flip", 1, KeyBindHelper.FLIP_ITEM);
@@ -126,18 +139,27 @@ namespace ProbablyStolen.Port
         }
         private bool Visible(Entry entry) => entry.Group < 0 || (entry.Group == 0 && (!collapsed || typing)) ||
             (entry.Group == 1 && dragging) || (entry.Group == 2 && expanded && !collapsed) ||
-            (entry.Group == 3 && quantity);
+            (entry.Group == 3 && quantity) ||
+            (entry.Group == 4 && compact && EmporiumEntry.Instance != null && !typing && !dragging && !ChoiceOpen);
         private void Layout()
         {
             dirty = false;
             bool zh = locale != null && locale.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
             float width = Mathf.Max(112, 112 * scale), height = 48 * scale, gap = 6 * scale;
+            if (compact)
+            {
+                width = 80 * scale;
+                height = 44 * scale;
+                // Four persistent workspace tabs plus the menu handle fit a phone.
+                width = Mathf.Min(width, (safe.width - 7 * gap) / 6);
+            }
             int columns = Mathf.Max(3, Mathf.FloorToInt((safe.width - gap * 2) / (width + gap)));
             int total = entries.FindAll(Visible).Count;
             int index = 0;
             foreach (var entry in entries)
             {
                 bool visible = Visible(entry);
+                if (compact && !collapsed && entry.Group == 4) visible = false;
                 entry.Control.gameObject.SetActive(visible);
                 if (!visible) continue;
                 entry.Text.font = FontLoader.Instance.GetFontByRole(FontLoader.FontRole.Noto_Sans, LocalizationSettings.SelectedLocale);
@@ -147,7 +169,7 @@ namespace ProbablyStolen.Port
                 if ((entry.En == "×10" && multiplier == 10) || (entry.En == "×100" && multiplier == 100)) entry.Text.text = "[" + entry.Text.text + "]";
                 if (entry.En == "Actions" && transferKey != KeyCode.None) entry.Text.text = zh ? "轻点转移" : "Tap to move";
                 if (entry.En == "Menu" && !collapsed) entry.Text.text = zh ? "收起" : "Hide";
-                entry.Text.enableAutoSizing = false; entry.Text.fontSize = 18 * scale;
+                entry.Text.enableAutoSizing = false; entry.Text.fontSize = (compact ? 15 : 18) * scale;
                 var rect = entry.Control.transform as RectTransform;
                 rect.anchorMin = rect.anchorMax = Vector2.zero; rect.pivot = Vector2.zero;
                 rect.sizeDelta = new Vector2(width, height);
@@ -155,8 +177,11 @@ namespace ProbablyStolen.Port
                 int row = index / columns;
                 int rowCount = Mathf.Min(columns, total - row * columns);
                 float rowInset = row == 0 ? 0 : (columns - rowCount) * (width + gap);
-                rect.anchoredPosition = new Vector2(safe.xMin + gap + rowInset + index % columns * (width + gap),
-                    safe.yMax - gap - height - index / columns * (height + gap));
+                rect.anchoredPosition = compact
+                    ? new Vector2(safe.xMax - gap - width - index % columns * (width + gap),
+                        safe.yMin + gap + index / columns * (height + gap))
+                    : new Vector2(safe.xMin + gap + rowInset + index % columns * (width + gap),
+                        safe.yMax - gap - height - index / columns * (height + gap));
                 index++;
             }
         }
@@ -167,6 +192,8 @@ namespace ProbablyStolen.Port
             if (transferKey != KeyCode.None) { PortInput.HoldKey(transferKey, false); transferKey = KeyCode.None; dirty = true; return; }
             if (StoreUIManager.Instance != null && StoreUIManager.Instance.controlHintOverlay.activeSelf)
             { StoreUIManager.Instance.ToggleControlHintOverlay(); return; }
+            if (PortPhoneFocus.Instance != null && PortPhoneFocus.Instance.Current != PortPhoneFocus.View.Overview)
+            { PortPhoneFocus.Instance.Close(); return; }
             // Escape is the original reserved back contract; optional alternate binding remains unchanged.
             PortInput.PulseKey(KeyCode.Escape);
         }

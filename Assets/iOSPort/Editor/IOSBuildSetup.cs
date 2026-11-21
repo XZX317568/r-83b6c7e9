@@ -38,7 +38,8 @@ public static class IOSBuildSetup
         PlayerSettings.stripEngineCode = false;
         PlayerSettings.iOS.targetOSVersionString = MinIOSVersion;
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
-        PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPadOnly;
+        // Universal build: iPhone + iPad share the same package.
+        PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
         PlayerSettings.iOS.requiresFullScreen = true;
         PlayerSettings.iOS.appleEnableAutomaticSigning = false;
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.iOS, false);
@@ -140,22 +141,23 @@ public static class IOSBuildSetup
         {
             RequireTarget(BuildTarget.StandaloneWindows64);
             string company = PlayerSettings.companyName, product = PlayerSettings.productName;
-            var api = PlayerSettings.GetApiCompatibilityLevel(BuildTargetGroup.Standalone);
             try
             {
                 // Persistent data is isolated from the original game; always restore editor settings.
                 PlayerSettings.companyName = "ProbablyStolenPortTests";
                 PlayerSettings.productName = "ProbablyStolen-WindowsSmoke";
-                PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.Standalone, ApiCompatibilityLevel.NET_Standard);
                 ValidateProject();
                 IOSAddressablesConfig.BuildContent();
-                Build("build/windows-smoke/ProbablyStolenSmoke.exe", BuildTarget.StandaloneWindows64);
+                string output = "build/windows-smoke/ProbablyStolenSmoke.exe";
+                var args = Environment.GetCommandLineArgs();
+                int outputIndex = Array.IndexOf(args, "-portSmokeOutput");
+                if (outputIndex >= 0) output = args[outputIndex + 1];
+                Build(output, BuildTarget.StandaloneWindows64);
             }
             finally
             {
                 PlayerSettings.companyName = company;
                 PlayerSettings.productName = product;
-                PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.Standalone, api);
                 AssetDatabase.SaveAssets();
             }
         });

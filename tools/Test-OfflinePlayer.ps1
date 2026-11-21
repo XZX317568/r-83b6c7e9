@@ -1,5 +1,6 @@
 param(
     [string]$Project = (Split-Path -Parent $PSScriptRoot),
+    [string]$PlayerDirectory = 'build/windows-smoke',
     [Parameter(Mandatory=$true)][string]$EvidenceDirectory,
     [int]$TimeoutSeconds = 180,
     [switch]$ResumeLoad,
@@ -13,13 +14,14 @@ param(
     [switch]$ControlHints,
     [switch]$TouchChoices,
     [switch]$Workshop,
-    [switch]$WorkshopRestartOnly
+    [switch]$WorkshopRestartOnly,
+    [switch]$PhoneLayout
 )
 $ErrorActionPreference = 'Stop'
 if ($WorkshopRestartOnly -and !$Workshop) { throw 'WorkshopRestartOnly requires Workshop.' }
 $Project = (Resolve-Path -LiteralPath $Project).Path
-$exe = Join-Path $Project 'build/windows-smoke/ProbablyStolenSmoke.exe'
-$info = Join-Path $Project 'build/windows-smoke/ProbablyStolenSmoke_Data/app.info'
+$exe = Join-Path $Project "$PlayerDirectory/ProbablyStolenSmoke.exe"
+$info = Join-Path $Project "$PlayerDirectory/ProbablyStolenSmoke_Data/app.info"
 if (!(Test-Path -LiteralPath $exe) -or
     ((Get-Content -LiteralPath $info) -join '/') -ne 'ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke') {
     throw 'A verified isolated Windows smoke player is required.'
@@ -95,6 +97,10 @@ if ($Workshop) {
         @{ name='workshop-restart'; args=$args + @('-port-smoke-workshop-restart'); expected='workshop-production-verified' }
     )
     if (!$WorkshopRestartOnly) { $stages = @(@{ name='workshop'; args=$args; expected='workshop-production-verified' }) + $stages }
+}
+if ($PhoneLayout) {
+    if (!$ResumeLoad -or !$TouchBusinessDay) { throw 'PhoneLayout requires TouchBusinessDay and ResumeLoad.' }
+    $stages = @(@{ name='phone-layout'; args=@('-port-smoke-load','-port-smoke-touch-day','-port-smoke-phone','-port-touch-preview'); expected='phone-layout-verified' })
 }
 foreach ($stage in $stages) {
     $dest = (New-Item -ItemType Directory -Path (Join-Path $evidence $stage.name)).FullName

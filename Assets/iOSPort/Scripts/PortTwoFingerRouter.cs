@@ -9,7 +9,7 @@ namespace ProbablyStolen.Port
     // and adding a second finger to a held item never changes its stack/rotation.
     public sealed class PortTwoFingerRouter
     {
-        private enum Route { None, Scroll, Grid, Panel }
+        private enum Route { None, Scroll, Grid, Panel, Workspace }
         private Route route;
         private StoreUI zoom;
         private UIDragHandler panel;
@@ -23,6 +23,10 @@ namespace ProbablyStolen.Port
                 route = Route.None; zoom = null; panel = null; scrollTravel = pinchTravel = 0;
                 if (ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.IsDraggingItem) return;
                 if (ItemMultiSelectHandler.current != null && ItemMultiSelectHandler.current.IsGroupDragging) return;
+                var focus = PortPhoneFocus.Instance;
+                if (focus != null && focus.Current != PortPhoneFocus.View.Overview &&
+                    focus.Current != PortPhoneFocus.View.Trade && focus.Workspace.Contains(frame.Position))
+                { route = Route.Workspace; return; }
                 var system = EventSystem.current;
                 if (system == null) return;
                 hits.Clear(); system.RaycastAll(new PointerEventData(system) { position = frame.Position }, hits);
@@ -39,6 +43,7 @@ namespace ProbablyStolen.Port
                 return;
             }
             if (route == Route.Scroll) PortInput.Scroll = -frame.Pan / 24f;
+            else if (route == Route.Workspace) PortPhoneFocus.Instance?.Gesture(frame.Pan * pixelsPerPoint, frame.Pinch);
             else if (route == Route.Grid)
             {
                 scrollTravel -= frame.Pan.y;

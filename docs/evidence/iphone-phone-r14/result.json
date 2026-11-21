@@ -1,0 +1,9 @@
+{
+  "stage": "phone-layout",
+  "pid": 9036,
+  "exitCode": 0,
+  "completed": true,
+  "passed": true,
+  "runtimeStage": "phone-layout-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\iphone-phone-r14\\phone-layout"
+}

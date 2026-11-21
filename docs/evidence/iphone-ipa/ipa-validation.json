@@ -1,0 +1,29 @@
+{
+  "bundleId": "com.qqg.probablystolen",
+  "minimumOS": "12.0",
+  "architecture": "arm64",
+  "deviceFamily": "iPhone+iPad",
+  "deviceFamilies": [
+    1,
+    2
+  ],
+  "signature": "ad-hoc, no Apple developer signature",
+  "deviceAcceptance": "not executed",
+  "sourceCommit": "504263f7472ed50c7f61d34ae95d3013a3bd7c53",
+  "packagingCommit": null,
+  "runId": null,
+  "app": "ProbablyStolen.app",
+  "version": "0.46.0",
+  "buildNumber": "13",
+  "machO": [
+    "Frameworks/UnityFramework.framework/UnityFramework",
+    "ProbablyStolen"
+  ],
+  "resources": {
+    "catalogs": [
+      "catalog.json"
+    ],
+    "bundleCount": 13
+  },
+  "bytes": 250693840
+}

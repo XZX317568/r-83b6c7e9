@@ -255,6 +255,10 @@ namespace ProbablyStolen.Port
         {
             bool touchDay = Environment.GetCommandLineArgs().Contains("-port-smoke-touch-day");
             bool businessDay = Environment.GetCommandLineArgs().Contains("-port-smoke-day");
+            // The phone-layout stage owns in-game touch, not the menu rail. The full
+            // touch-day stage keeps the real load-button path; this avoids the known
+            // intermittent injected-click race masking phone layout results.
+            bool phone = Environment.GetCommandLineArgs().Contains("-port-smoke-phone");
             string name = touchDay ? "touch-day-expected" : businessDay ? "business-day-expected" : history ? "save-history-expected" : "save-latest-expected";
             var expected = JObject.Parse(File.ReadAllText(Path.Combine(output, name + ".json")));
             int slot = (int)expected["slot"];
@@ -269,7 +273,7 @@ namespace ProbablyStolen.Port
             if (!slots.Contains(slot))
                 throw new Exception("Expected smoke slot is missing; refusing to load a different save");
             stage = "load-ui";
-            if (touchDay) yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("OnLoadGameClick"));
+            if (touchDay && !phone) yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("OnLoadGameClick"));
             else menu.OnLoadGameClick();
             yield return new WaitForSecondsRealtime(2);
             var frame = FindObjectOfType<LoadGameFrame>();
@@ -299,7 +303,7 @@ namespace ProbablyStolen.Port
             var button = buttons.Where(b => b.name == (history ? "Load" : "LoadLatest") && b.IsActive() && b.IsInteractable())
                 .OrderByDescending(b => b.transform.position.y).FirstOrDefault();
             if (button == null) throw new Exception("No interactable production load button");
-            if (touchDay) yield return OfflineTouchSmoke.Tap(button);
+            if (touchDay && !phone) yield return OfflineTouchSmoke.Tap(button);
             else button.onClick.Invoke();
             float deadline = Time.realtimeSinceStartup + 45;
             while (SceneManager.GetActiveScene().name != "InventoryScene" && Time.realtimeSinceStartup < deadline) yield return null;
@@ -346,6 +350,12 @@ namespace ProbablyStolen.Port
                 stage = "workshop-production";
                 yield return OfflineWorkshopSmoke.Game(output, Environment.GetCommandLineArgs().Contains("-port-smoke-workshop-restart"));
                 stage = "workshop-production-verified";
+            }
+            if (Environment.GetCommandLineArgs().Contains("-port-smoke-phone"))
+            {
+                stage = "phone-layout";
+                yield return OfflinePhoneSmoke.Run(output);
+                stage = "phone-layout-verified";
             }
         }
 

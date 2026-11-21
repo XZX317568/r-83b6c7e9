@@ -1,0 +1,7 @@
+{
+  "export": "build/ios/UnityProject",
+  "catalogs": ["catalog.json"],
+  "bundleCount": 13,
+  "launchScreens": ["LaunchScreen-iPhone.storyboard", "LaunchScreen-iPad.storyboard"],
+  "targetedDeviceFamily": "1,2"
+}

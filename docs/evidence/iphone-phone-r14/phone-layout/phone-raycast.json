@@ -1,0 +1,653 @@
+{
+  "case": "duo-inner",
+  "screen": "1335x939",
+  "ppi": 1.5,
+  "panel": "388x164",
+  "workspace": "(x:92.00, y:130.00, width:1151.00, height:797.00)",
+  "item": "代糖果汁",
+  "point": "(287.79, 694.62)",
+  "canvas": "Phone workspace",
+  "hits": [
+    {
+      "name": "Node",
+      "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+      "canvas": "Phone workspace",
+      "order": -101,
+      "element": null
+    },
+    {
+      "name": "Node",
+      "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+      "canvas": "Phone workspace",
+      "order": -101,
+      "element": null
+    },
+    {
+      "name": "Workspace viewport",
+      "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+      "canvas": "Phone workspace",
+      "order": -101,
+      "element": null
+    },
+    {
+      "name": "_AdvCalendar",
+      "path": "CanvasPaperUI/_AdvCalendar",
+      "canvas": "CanvasPaperUI",
+      "order": 2,
+      "element": null
+    }
+  ],
+  "canvases": [
+    {
+      "name": "Phone workspace",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxDockCamera",
+      "order": -101,
+      "root": true
+    },
+    {
+      "name": "Touch tools",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxDockCamera",
+      "order": 32000,
+      "root": true
+    },
+    {
+      "name": "LetterboxDockCanvas",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxDockCamera",
+      "order": -100,
+      "root": true
+    },
+    {
+      "name": "CustomUIOverlayCanvas",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 900,
+      "root": true
+    },
+    {
+      "name": "CanvasPaperUI",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 2,
+      "root": true
+    },
+    {
+      "name": "CanvasScreen",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 3,
+      "root": true
+    },
+    {
+      "name": "WindowUICanvas",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 0,
+      "root": true
+    },
+    {
+      "name": "CanvasBack",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 1,
+      "root": true
+    },
+    {
+      "name": "WindowUICanvas2(Overlay)",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxDockCamera",
+      "order": 5,
+      "root": true
+    },
+    {
+      "name": "CanvasWorldStoreInteract",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": -1,
+      "root": true
+    },
+    {
+      "name": "CanvasScreenLayer2",
+      "mode": "ScreenSpaceCamera",
+      "camera": "LetterboxUICamera",
+      "order": 4,
+      "root": true
+    }
+  ],
+  "items": [
+    {
+      "name": "代糖果汁",
+      "point": "(287.79, 694.62)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "一支牙膏",
+      "point": "(596.30, 742.09)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "Blocker",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask/Blocker",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        },
+        {
+          "name": "BlockerMask",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "一支牙膏",
+      "point": "(738.70, 742.09)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "Blocker",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask/Blocker",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        },
+        {
+          "name": "BlockerMask",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "一卷厕纸",
+      "point": "(857.36, 718.36)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Text (TMP)",
+          "path": "CanvasPaperUI/_AdvCalendar/TopToggleGroup/StatusButton/Text (TMP)",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "StatusButton",
+          "path": "CanvasPaperUI/_AdvCalendar/TopToggleGroup/StatusButton",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "Blocker",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask/Blocker",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        },
+        {
+          "name": "BlockerMask",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "一卷厕纸",
+      "point": "(952.28, 718.36)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "汽水",
+      "point": "(1023.48, 718.36)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "汽水",
+      "point": "(1070.94, 718.36)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "猫咪巧克力棒",
+      "point": "(1142.14, 718.36)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "NutruifruitPoster",
+          "path": "--Physical Store--/NutruifruitPoster",
+          "canvas": null,
+          "order": 0,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "繁星果糊",
+      "point": "(572.57, 670.89)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "Blocker",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask/Blocker",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        },
+        {
+          "name": "BlockerMask",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "繁星果糊",
+      "point": "(667.50, 670.89)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        },
+        {
+          "name": "Blocker",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask/Blocker",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        },
+        {
+          "name": "BlockerMask",
+          "path": "WindowUICanvas/WindowRootObject/Node/BlockerMask",
+          "canvas": "WindowUICanvas",
+          "order": 0,
+          "element": null
+        }
+      ]
+    },
+    {
+      "name": "储藏区",
+      "point": "(169.13, 694.62)",
+      "inside": true,
+      "hits": [
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node/Item unknown Node/Node/Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Node",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport/Workspace content/ Node/Node/Element Node/Node",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "Workspace viewport",
+          "path": "[iOSPort] TouchInputBridge/Phone workspace/Workspace viewport",
+          "canvas": "Phone workspace",
+          "order": -101,
+          "element": null
+        },
+        {
+          "name": "_AdvCalendar",
+          "path": "CanvasPaperUI/_AdvCalendar",
+          "canvas": "CanvasPaperUI",
+          "order": 2,
+          "element": null
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Item unknown Node",
+      "raycast": false,
+      "enabled": false,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": false,
+      "enabled": false,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": false,
+      "enabled": false,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": true,
+      "enabled": true,
+      "alpha": 1E-05
+    },
+    {
+      "name": "Node",
+      "raycast": false,
+      "enabled": true,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": false,
+      "enabled": false,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": false,
+      "enabled": false,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": true,
+      "enabled": false,
+      "alpha": 0.0
+    },
+    {
+      "name": "Node",
+      "raycast": false,
+      "enabled": false,
+      "alpha": 0.0
+    }
+  ]
+}

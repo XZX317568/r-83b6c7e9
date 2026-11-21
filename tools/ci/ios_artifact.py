@@ -11,6 +11,8 @@ import tempfile
 import zipfile
 
 BUNDLE = "com.qqg.probablystolen"
+SUPPORTED_FAMILIES = {1: "iPhone", 2: "iPad"}
+LANDSCAPES = {"UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"}
 
 
 def require(condition, message):
@@ -60,12 +62,17 @@ def plist_check(info):
     require(re.fullmatch(r"[0-9]+", info.get("CFBundleVersion", "")) and int(info["CFBundleVersion"]) > 0, "Invalid iOS build number")
     require(info["CFBundleIdentifier"] == BUNDLE, "App bundle ID mismatch")
     require(info["MinimumOSVersion"] == "12.0", "App minimum system mismatch")
-    require(info["UIDeviceFamily"] == [2], "Not iPad-only")
-    orientations = info.get("UISupportedInterfaceOrientations~ipad", info.get("UISupportedInterfaceOrientations", []))
-    require(set(orientations) == {"UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"}, "Orientation mismatch")
+    families = info["UIDeviceFamily"]
+    require(families in ([2], [1, 2]), "Unsupported UIDeviceFamily; expected [2] (iPad-only) or [1,2] (universal)")
+    base = set(info.get("UISupportedInterfaceOrientations", []))
+    for family in families:
+        key = "UISupportedInterfaceOrientations~" + ("ipad" if family == 2 else "iphone")
+        # Device-specific key wins; fall back to the shared declaration.
+        orientations = set(info.get(key, base))
+        require(orientations == LANDSCAPES, "Orientation mismatch for " + SUPPORTED_FAMILIES[family])
     executable = info["CFBundleExecutable"]
     require(Path(executable).name == executable and executable not in (".", ".."), "Unsafe executable name")
-    return executable
+    return executable, families
 
 
 def zip_check(path, app_name):
@@ -83,14 +90,14 @@ def package(products, output):
     app = app_from_settings(products, settings)
     require(app.is_dir(), "Target app not produced")
     info = plistlib.loads((app / "Info.plist").read_bytes())
-    exe = plist_check(info)
+    exe, families = plist_check(info)
     require((app / exe).is_file(), "Missing executable")
     require((app / "Frameworks/UnityFramework.framework/UnityFramework").is_file(), "Missing UnityFramework")
     require(not list(app.rglob("embedded.mobileprovision")), "Unexpected provisioning profile")
     resources = content(app)
     require(not output.exists(), "Refuse to overwrite previous IPA")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="ipad-package-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ios-package-") as tmp:
         payload = Path(tmp) / "Payload"
         payload.mkdir()
         copied = payload / app.name
@@ -116,7 +123,8 @@ def package(products, output):
         require("Signature=adhoc" in signature, "Unexpected signing identity")
         subprocess.run(["ditto", "-c", "-k", "--keepParent", str(payload), str(output.resolve())], check=True)
     zip_check(output, app.name)
-    report = {"bundleId": BUNDLE, "minimumOS": "12.0", "architecture": "arm64", "deviceFamily": "iPad",
+    report = {"bundleId": BUNDLE, "minimumOS": "12.0", "architecture": "arm64",
+              "deviceFamily": "+".join(SUPPORTED_FAMILIES[f] for f in families), "deviceFamilies": families,
               "signature": "ad-hoc, no Apple developer signature", "deviceAcceptance": "not executed",
               "sourceCommit": os.environ.get("PORT_SOURCE_COMMIT") or os.environ.get("GITHUB_SHA"),
               "packagingCommit": os.environ.get("GITHUB_SHA"), "runId": os.environ.get("GITHUB_RUN_ID"),
