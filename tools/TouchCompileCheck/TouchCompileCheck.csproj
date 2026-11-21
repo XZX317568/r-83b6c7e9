@@ -7,8 +7,11 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Assets/iOSPort/Scripts/**/*.cs" />
+    <Compile Include="../../Assets/**/*.cs" Exclude="../../Assets/**/AssemblyInfo.cs;../../Assets/Plugins/Assembly-CSharp-firstpass/**/*.cs" />
     <Reference Include="$(UnityManaged)/UnityEngine/*.dll"><Private>false</Private></Reference>
+    <Reference Include="../../Library/ScriptAssemblies/*.dll" Exclude="../../Library/ScriptAssemblies/Assembly-CSharp.dll;../../Library/ScriptAssemblies/Assembly-CSharp-Editor.dll"><Private>false</Private></Reference>
+    <Reference Include="../../Assets/Plugins/**/*.dll"><Private>false</Private></Reference>
+    <Reference Include="../../Library/PackageCache/com.unity.nuget.newtonsoft-json@3.0.2/Runtime/Newtonsoft.Json.dll"><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="RequireUnity" BeforeTargets="ResolveReferences">
     <Error Condition="!Exists('$(UnityManaged)/UnityEngine/UnityEngine.CoreModule.dll')" Text="Pass -p:UnityManaged=path/to/Unity/Editor/Data/Managed" />

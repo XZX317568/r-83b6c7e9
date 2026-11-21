@@ -21,6 +21,7 @@ namespace ProbablyStolen.Port
         private readonly List<Entry> entries = new List<Entry>();
         private Canvas canvas;
         private RectTransform root;
+        private bool collapsed = true;
         private bool expanded;
         private int multiplier = 1;
         private KeyCode transferKey;
@@ -65,6 +66,7 @@ namespace ProbablyStolen.Port
             go.transform.SetParent(transform, false);
             canvas = go.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 32000;
             root = go.transform as RectTransform;
+            Add("菜单", "Menu", -1, () => { collapsed = !collapsed; if (collapsed) expanded = false; dirty = true; });
             Add("返回", "Back", 0, Back);
             Add("继续", "Continue", 0, Continue);
             Add("操作", "Actions", 0, () => { expanded = !expanded; dirty = true; });
@@ -122,8 +124,9 @@ namespace ProbablyStolen.Port
             var control = go.AddComponent<PortTouchControl>(); control.Clicked = action;
             entries.Add(new Entry { Control = control, Text = element.text, Zh = zh, En = en, Group = group });
         }
-        private bool Visible(Entry entry) => entry.Group == 0 || (entry.Group == 1 && dragging) ||
-            (entry.Group == 2 && expanded) || (entry.Group == 3 && quantity);
+        private bool Visible(Entry entry) => entry.Group < 0 || (entry.Group == 0 && (!collapsed || typing)) ||
+            (entry.Group == 1 && dragging) || (entry.Group == 2 && expanded && !collapsed) ||
+            (entry.Group == 3 && quantity);
         private void Layout()
         {
             dirty = false;
@@ -143,6 +146,7 @@ namespace ProbablyStolen.Port
                 if (typing && entry.En == "Continue") entry.Text.text = zh ? "完成输入" : "Done";
                 if ((entry.En == "×10" && multiplier == 10) || (entry.En == "×100" && multiplier == 100)) entry.Text.text = "[" + entry.Text.text + "]";
                 if (entry.En == "Actions" && transferKey != KeyCode.None) entry.Text.text = zh ? "轻点转移" : "Tap to move";
+                if (entry.En == "Menu" && !collapsed) entry.Text.text = zh ? "收起" : "Hide";
                 entry.Text.enableAutoSizing = false; entry.Text.fontSize = 18 * scale;
                 var rect = entry.Control.transform as RectTransform;
                 rect.anchorMin = rect.anchorMax = Vector2.zero; rect.pivot = Vector2.zero;

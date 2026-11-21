@@ -67,7 +67,18 @@ namespace ProbablyStolen.Port
         }
         internal static IEnumerator Toolbar(string name)
         {
-            var control = PortTouchControl.Controls.Single(c => c.name == "Touch " + name);
+            var control = PortTouchControl.Controls.FirstOrDefault(c => c.name == "Touch " + name);
+            if (control == null || !control.isActiveAndEnabled)
+            {
+                // Collapsed toolbar: unfold through the always-visible Menu handle first.
+                var menu = PortTouchControl.Controls.Single(c => c.name == "Touch Menu");
+                var menuPoint = Center(menu.transform as RectTransform);
+                yield return Frame(C(menuPoint, TouchPhase.Began, 80));
+                Require(!PortInput.GetMouseButtonDown(0), "Menu press leaked to game");
+                yield return Frame(C(menuPoint, TouchPhase.Ended, 80));
+                yield return Frame();
+            }
+            control = PortTouchControl.Controls.Single(c => c.name == "Touch " + name);
             var point = Center(control.transform as RectTransform);
             yield return Frame(C(point, TouchPhase.Began, 80));
             Require(!PortInput.GetMouseButtonDown(0), "Toolbar press leaked to game");
@@ -624,6 +635,10 @@ namespace ProbablyStolen.Port
             Require(LetterboxManager.DockCanvas != null && toolbarCanvas.worldCamera == LetterboxManager.DockCanvas.worldCamera,
                 "Toolbar was routed behind letterbox bars instead of full-screen dock camera");
             checks.Add("toolbar-on-letterbox-full-viewport-camera");
+            Require(PortTouchControl.Controls.Count(c => c.name.StartsWith("Touch ")) == 1 &&
+                PortTouchControl.Controls.Any(c => c.name == "Touch Menu"),
+                "Toolbar did not start collapsed behind the menu handle");
+            checks.Add("toolbar-starts-collapsed");
             var entry = EmporiumEntry.Instance;
             var item = DirectoryMaster.Item("junk") as GameItemElement;
             Require(item != null && GraphUtils.TryAcceptOnce(entry.invElement, item) == 0 && item.parentInventory == entry.invElement,
