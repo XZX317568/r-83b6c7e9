@@ -163,15 +163,22 @@ namespace SmartInventoryArrange
     {
         internal static void Postfix(ItemContextHandler __instance, bool __result)
         {
-            if (!__result || ContextNative.SortWindow(__instance) == null || ContextNative.SmallEnd(__instance) == null)
-                return;
             try
             {
+                if (!__result || ContextNative.SortWindow(__instance) == null || ContextNative.SmallEnd(__instance) == null)
+                    return;
                 NativeSmartMenu.Open(__instance);
             }
             catch (Exception ex)
             {
-                NativeSmartMenu.Close();
+                try
+                {
+                    NativeSmartMenu.Close();
+                }
+                catch (Exception closeEx)
+                {
+                    ModRuntime.Error("Smart arrange menu cleanup failed: " + closeEx);
+                }
                 ModRuntime.Error("Smart arrange menu injection failed: " + ex);
             }
         }
@@ -259,6 +266,7 @@ namespace SmartInventoryArrange
                     throw new InvalidOperationException($"Failed to attach the expanded 1x{nativeButtons.Length + 2} sort grid.");
                 window.ResizePixels(width, oldHeight + 2 * (rowHeight + ContextNative.YSpacing(oldGrid)));
                 window.Validate();
+                window.FixBounds();
                 Button = smart;
                 PreserveButton = preserve;
                 Grid = grid;

@@ -38,6 +38,7 @@ namespace SmartInventoryArrange
             _host = new GameObject("SmartInventoryArrange_Runner");
             UnityEngine.Object.DontDestroyOnLoad(_host);
             _host.AddComponent<CoroutineRunner>();
+            Diag($"runtime start: {Application.platform} unity={Application.unityVersion} path={Application.persistentDataPath}");
         }
 
         internal static void Stop()
@@ -76,26 +77,49 @@ namespace SmartInventoryArrange
             FlushRepeat();
             _lastMessage = message;
             _log?.Log(message);
+            Diag(message);
         }
 
         private static void FlushRepeat()
         {
             if (_repeatCount > 0 && _log != null)
-                _log.Log($"（上一条日志重复 {_repeatCount} 次，已合并）");
+            {
+                string merged = $"（上一条日志重复 {_repeatCount} 次，已合并）";
+                _log.Log(merged);
+                Diag(merged);
+            }
             _repeatCount = 0;
             _lastMessage = null;
+        }
+
+        // IL2CPP 设备上拿不到 Unity 日志；把关键事件落到 ModData 目录，LiveContainer
+        // 容器数据在「文件」app 里可直接查看。任何 I/O 失败都必须静默，不能二次破坏游戏。
+        private static void Diag(string message)
+        {
+            try
+            {
+                WriteText("diag.log", $"[{DateTime.Now:HH:mm:ss}] {message}\n", append: true);
+            }
+            catch
+            {
+            }
         }
 
         internal static void Warning(string message)
         {
             FlushRepeat();
             _log?.Log("WARNING: " + message);
+            Diag("WARNING: " + message);
         }
+
+        internal static string? LastError { get; private set; }
 
         internal static void Error(string message)
         {
             FlushRepeat();
+            LastError = message;
             _log?.Log("ERROR: " + message);
+            Diag("ERROR: " + message);
         }
 
         private sealed class CoroutineRunner : MonoBehaviour

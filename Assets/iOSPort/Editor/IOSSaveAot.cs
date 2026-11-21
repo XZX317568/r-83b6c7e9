@@ -28,6 +28,7 @@ public static class IOSSaveAot
     {
         public readonly Dictionary<Type, SortedSet<string>> Fields = new Dictionary<Type, SortedSet<string>>();
         public readonly Dictionary<Type, SortedSet<string>> Properties = new Dictionary<Type, SortedSet<string>>();
+        public readonly Dictionary<Type, SortedSet<string>> Methods = new Dictionary<Type, SortedSet<string>>();
         public readonly HashSet<Type> Types = new HashSet<Type>();
         public readonly HashSet<Type> Collections = new HashSet<Type>();
         public readonly HashSet<Type> Serializers = new HashSet<Type>();
@@ -125,7 +126,7 @@ public static class IOSSaveAot
             }
         }
 
-        private void Add(Dictionary<Type, SortedSet<string>> map, Type owner, string name)
+        internal void Add(Dictionary<Type, SortedSet<string>> map, Type owner, string name)
         {
             Types.Add(owner);
             if (!map.TryGetValue(owner, out var members)) map[owner] = members = new SortedSet<string>(StringComparer.Ordinal);
@@ -157,7 +158,56 @@ public static class IOSSaveAot
         var inventory = new Inventory();
         foreach (var root in Roots) inventory.Es3(root);
         inventory.Json(typeof(SaveState));
+        PreserveModReflection(inventory);
         return inventory;
+    }
+
+    // Bundled workshop mods reach private game members through reflection, which is
+    // invisible to the linker's code-reachability pass. Keep the exact surface that
+    // the Smart Arrange and Item Details ports reflect on; names are pinned to the
+    // literal strings in Assets/iOSPort/**.
+    private static readonly (Type Type, string[] Fields, string[] Properties, string[] Methods)[] ModReflection = {
+        (typeof(ItemContextHandler), new[] { "contextWindow", "currentItem", "currentInventory", "sortWindow", "textColor", "textSelectColor", "buttonOpen", "buttonUse", "buttonEquip", "buttonActivate", "buttonToggle", "buttonUnload", "buttonPin", "buttonSortBigStart", "buttonSortSmallStart", "buttonSortBigEnd", "buttonSortSmallEnd", "buttonSortUndo" }, new string[0], new string[0]),
+        (typeof(RichTextElement), new[] { "leftPadding", "rightPadding", "topPadding", "bottomPadding", "textNode" }, new string[0], new string[0]),
+        (typeof(GridPixelElement), new[] { "_xSpacing", "_ySpacing" }, new string[0], new string[0]),
+        (typeof(TagState), new[] { "internalValueString" }, new string[0], new string[0]),
+        (typeof(ModConfig), new[] { "rawValues" }, new string[0], new string[0]),
+        (typeof(ConfigEntry), new string[0], new[] { "Section", "Choices" }, new[] { "ApplyBoxed" }),
+        (typeof(TreeNodeRender), new string[0], new[] { "text" }, new string[0]),
+        (typeof(AppraisalServiceHelper), new string[0], new string[0], new[] { "GetEstimatePrecision" }),
+        (typeof(MachinePurifier), new string[0], new string[0], new[] { "PurifyContainer" }),
+        (typeof(WaterHelper), new string[0], new string[0], new[] { "PurifyToBaseWater" }),
+        (typeof(ChemicalHelper), new string[0], new string[0], new[] { "DissolveInto" }),
+        (typeof(GameOptionUIManager), new[] { "window" }, new string[0], new string[0]),
+        (typeof(LoadGameUI), new string[0], new string[0], new[] { "BoundPlate" }),
+        (typeof(OverlayHandler), new[] { "tooltipWindow" }, new string[0], new string[0]),
+        (typeof(ScratchInput), new[] { "mask", "brushMaterialInstance" }, new string[0], new[] { "DrawPixel" }),
+    };
+
+    private static void PreserveModReflection(Inventory inventory)
+    {
+        foreach (var (type, fields, properties, methods) in ModReflection)
+        {
+            inventory.Types.Add(type);
+            foreach (var field in fields)
+            {
+                if (type.GetField(field, BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic) == null)
+                    throw new BuildFailedException($"Mod reflection field missing: {type.FullName}.{field}");
+                inventory.Add(inventory.Fields, type, field);
+            }
+            foreach (var property in properties)
+            {
+                if (type.GetProperty(property, BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic) == null)
+                    throw new BuildFailedException($"Mod reflection property missing: {type.FullName}.{property}");
+                inventory.Add(inventory.Properties, type, property);
+            }
+            foreach (var method in methods)
+            {
+                if (type.GetMethods(BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).All(m => m.Name != method))
+                    throw new BuildFailedException($"Mod reflection method missing: {type.FullName}.{method}");
+                inventory.Add(inventory.Methods, type, method);
+            }
+        }
     }
 
     private static string Link(Inventory inventory)
@@ -180,6 +230,8 @@ public static class IOSSaveAot
                     foreach (var field in fields) node.Add(new XElement("field", new XAttribute("name", field)));
                 if (inventory.Properties.TryGetValue(type, out var properties))
                     foreach (var property in properties) node.Add(new XElement("property", new XAttribute("name", property), new XAttribute("accessors", "all")));
+                if (inventory.Methods.TryGetValue(type, out var methods))
+                    foreach (var method in methods) node.Add(new XElement("method", new XAttribute("name", method)));
                 if (typeof(ISerializationCallbackReceiver).IsAssignableFrom(type))
                 {
                     node.Add(new XElement("method", new XAttribute("name", "OnBeforeSerialize")));

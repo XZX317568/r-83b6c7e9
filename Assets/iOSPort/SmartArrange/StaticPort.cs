@@ -59,7 +59,8 @@ namespace SmartInventoryArrange
         {
             // A worker owns immutable data, but its captured scene must never receive a late commit.
             Epoch++;
-            NativeSmartMenu.Close();
+            try { NativeSmartMenu.Close(); }
+            catch (Exception ex) { ModRuntime.Error("Smart Arrange menu restore on scene change failed: " + ex); }
         }
 
         internal static void RefreshConfig()

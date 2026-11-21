@@ -13,6 +13,14 @@
       <field name="lastVisitDay" />
       <field name="visits" />
     </type>
+    <type fullname="AppraisalServiceHelper" preserve="nothing">
+      <method name=".ctor" />
+      <method name="GetEstimatePrecision" />
+    </type>
+    <type fullname="ChemicalHelper" preserve="nothing">
+      <method name=".ctor" />
+      <method name="DissolveInto" />
+    </type>
     <type fullname="CommissaryData" preserve="nothing">
       <method name=".ctor" />
       <field name="commissaryItemDatas" />
@@ -26,6 +34,12 @@
       <field name="maxStock" />
       <field name="price" />
       <field name="restockPerDay" />
+    </type>
+    <type fullname="ConfigEntry" preserve="nothing">
+      <method name=".ctor" />
+      <property name="Choices" accessors="all" />
+      <property name="Section" accessors="all" />
+      <method name="ApplyBoxed" />
     </type>
     <type fullname="ExchangeManager" preserve="nothing">
       <method name=".ctor" />
@@ -76,6 +90,15 @@
       <field name="value" />
     </type>
     <type fullname="ExpeditionPoi/ExpeditionPoiType" preserve="all" />
+    <type fullname="GameOptionUIManager" preserve="nothing">
+      <method name=".ctor" />
+      <field name="window" />
+    </type>
+    <type fullname="GridPixelElement" preserve="nothing">
+      <method name=".ctor" />
+      <field name="_xSpacing" />
+      <field name="_ySpacing" />
+    </type>
     <type fullname="GridShapeBuilder" preserve="nothing">
       <method name=".ctor" />
       <field name="&lt;flipped&gt;k__BackingField" />
@@ -132,6 +155,27 @@
       <field name="modValueDisplay" />
       <field name="onActivateActionId" />
     </type>
+    <type fullname="ItemContextHandler" preserve="nothing">
+      <method name=".ctor" />
+      <field name="buttonActivate" />
+      <field name="buttonEquip" />
+      <field name="buttonOpen" />
+      <field name="buttonPin" />
+      <field name="buttonSortBigEnd" />
+      <field name="buttonSortBigStart" />
+      <field name="buttonSortSmallEnd" />
+      <field name="buttonSortSmallStart" />
+      <field name="buttonSortUndo" />
+      <field name="buttonToggle" />
+      <field name="buttonUnload" />
+      <field name="buttonUse" />
+      <field name="contextWindow" />
+      <field name="currentInventory" />
+      <field name="currentItem" />
+      <field name="sortWindow" />
+      <field name="textColor" />
+      <field name="textSelectColor" />
+    </type>
     <type fullname="ItemFeature" preserve="nothing">
       <method name=".ctor" />
       <field name="actualDisplay" />
@@ -160,6 +204,17 @@
     </type>
     <type fullname="ItemFeature/FeatureType" preserve="all" />
     <type fullname="ItemFeature/ValueStage" preserve="all" />
+    <type fullname="LoadGameUI" preserve="nothing">
+      <method name="BoundPlate" />
+    </type>
+    <type fullname="MachinePurifier" preserve="nothing">
+      <method name=".ctor" />
+      <method name="PurifyContainer" />
+    </type>
+    <type fullname="ModConfig" preserve="nothing">
+      <method name=".ctor" />
+      <field name="rawValues" />
+    </type>
     <type fullname="NegociationData" preserve="nothing">
       <method name=".ctor" />
       <field name="identifier" />
@@ -181,6 +236,10 @@
       <field name="subtitle" />
     </type>
     <type fullname="NewGameData/StartType" preserve="all" />
+    <type fullname="OverlayHandler" preserve="nothing">
+      <method name=".ctor" />
+      <field name="tooltipWindow" />
+    </type>
     <type fullname="PlayerStore" preserve="nothing">
       <method name=".ctor" />
       <field name="ActivePermits" />
@@ -363,6 +422,14 @@
     </type>
     <type fullname="PlayerStore/PlayerLocation" preserve="all" />
     <type fullname="PlayerStore/StoreState" preserve="all" />
+    <type fullname="RichTextElement" preserve="nothing">
+      <method name=".ctor" />
+      <field name="bottomPadding" />
+      <field name="leftPadding" />
+      <field name="rightPadding" />
+      <field name="textNode" />
+      <field name="topPadding" />
+    </type>
     <type fullname="RunStats" preserve="nothing">
       <method name=".ctor" />
       <field name="augsShot" />
@@ -484,6 +551,12 @@
     <type fullname="SaveState" preserve="nothing">
       <method name=".ctor" />
       <field name="saveItems" />
+    </type>
+    <type fullname="ScratchInput" preserve="nothing">
+      <method name=".ctor" />
+      <field name="brushMaterialInstance" />
+      <field name="mask" />
+      <method name="DrawPixel" />
     </type>
     <type fullname="SecData" preserve="nothing">
       <method name=".ctor" />
@@ -787,6 +860,14 @@
       <field name="valueFloat" />
       <field name="valueInt" />
       <field name="valueLong" />
+    </type>
+    <type fullname="TreeNodeRender" preserve="nothing">
+      <method name=".ctor" />
+      <property name="text" accessors="all" />
+    </type>
+    <type fullname="WaterHelper" preserve="nothing">
+      <method name=".ctor" />
+      <method name="PurifyToBaseWater" />
     </type>
   </assembly>
   <assembly fullname="Assembly-CSharp-firstpass">

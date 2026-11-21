@@ -34,6 +34,9 @@ namespace ProbablyStolen.Port
                     (zh ? "长按容器空格打开整理菜单。保留原生校验、图钉固定和失败回滚。" :
                     "Hold an empty container cell to open sorting. Native checks, pinned items and rollback retained."), id + "_description");
                 builder.AddButton(zh ? "功能设置" : "Feature settings", () => ModConfigWindow.Open(bundled), id + "_settings");
+                string lastError = bundled.LoadError ?? (id == SmartInventoryArrange.StaticPort.Id ? SmartInventoryArrange.ModRuntime.LastError : null);
+                if (!string.IsNullOrEmpty(lastError))
+                    builder.AddLabel((zh ? "最近错误：" : "Last error: ") + lastError, id + "_error");
                 builder.AddLabel(details ? "AGPL-3.0 · github.com/Nwflower/item-details" :
                     "FSL-1.1-MIT · github.com/Nwflower/smart-inventory-arrange · algorithm MIT", id + "_license");
                 builder.AddSpace(12f);
