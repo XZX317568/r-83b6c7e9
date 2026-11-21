@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-21",
+  "gameVersion": "100-Rev16",
+  "build": 12,
+  "buildMark": "20261121-rev16-1",
+  "productSourceCommit": "504263f7472ed50c7f61d34ae95d3013a3bd7c53",
+  "ipaBytes": 250659636,
+  "ipaVerification": "passed",
+  "workshop": {
+    "firstStage": {
+      "stage": "workshop",
+      "pid": 21312,
+      "exitCode": 0,
+      "completed": true,
+      "passed": true,
+      "runtimeStage": "workshop-production-verified",
+      "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\rev16-workshop-r8b\\workshop"
+    },
+    "restartStage": {
+      "stage": "workshop-restart",
+      "pid": 26320,
+      "exitCode": 0,
+      "completed": true,
+      "passed": true,
+      "runtimeStage": "workshop-production-verified",
+      "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\rev16-workshop-r8c\\workshop-restart"
+    },
+    "modCount": 7,
+    "testOnlyChangesAfterExport": [
+      "OfflineTouchSmoke diagnostic detail",
+      "OfflineWorkshopSmoke locale frame wait",
+      "Test-OfflinePlayer WorkshopRestartOnly"
+    ],
+    "historicalFailure": "Intermittent injected ButtonMod click count zero. Cause unconfirmed. Original centre and click-count assertion passed in final restart check."
+  },
+  "deviceAcceptance": "build12 not yet installed on an iPad",
+  "sourceArchiveMods": {
+    "uniqueIds": 186,
+    "integrated": 7,
+    "notIntegrated": 179
+  }
+}

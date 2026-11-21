@@ -12,9 +12,11 @@ param(
     [switch]$TouchGrid,
     [switch]$ControlHints,
     [switch]$TouchChoices,
-    [switch]$Workshop
+    [switch]$Workshop,
+    [switch]$WorkshopRestartOnly
 )
 $ErrorActionPreference = 'Stop'
+if ($WorkshopRestartOnly -and !$Workshop) { throw 'WorkshopRestartOnly requires Workshop.' }
 $Project = (Resolve-Path -LiteralPath $Project).Path
 $exe = Join-Path $Project 'build/windows-smoke/ProbablyStolenSmoke.exe'
 $info = Join-Path $Project 'build/windows-smoke/ProbablyStolenSmoke_Data/app.info'
@@ -90,9 +92,9 @@ if ($Workshop) {
     }
     $args = @('-port-smoke-load','-port-smoke-touch-day','-port-smoke-workshop','-port-touch-preview')
     $stages = @(
-        @{ name='workshop'; args=$args; expected='workshop-production-verified' },
         @{ name='workshop-restart'; args=$args + @('-port-smoke-workshop-restart'); expected='workshop-production-verified' }
     )
+    if (!$WorkshopRestartOnly) { $stages = @(@{ name='workshop'; args=$args; expected='workshop-production-verified' }) + $stages }
 }
 foreach ($stage in $stages) {
     $dest = (New-Item -ItemType Directory -Path (Join-Path $evidence $stage.name)).FullName

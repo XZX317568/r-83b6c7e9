@@ -1,16 +1,16 @@
 # iPad 移植交接记录
 
-## 当前进度（2026-11-05）
+## 当前进度（2026-11-21）
 
-**当前批次已获授权：2026-11-05用户明确“构建，联系方式是l3123109756@gmail.com”。本次执行邮箱与移植说明更新、Windows构建/画面验证、私有推送及Actions出包。以后新批次仍须等用户明确要求构建，不自动出包。**
+**当前批次已获授权：用户要求用项目里的最新更新升级移植版，明确交付 IPA，并允许必要编译及指定 Devin macOS 云端。云端保持 Free，辅助代理使用 SWE-2 的最低可用 medium 档；不购买额度，不公开发布。**
 
-本文件记录实际执行状态。P5 已有基础版`base-0.46.0-4`（0.46.0/build4，游戏源码40f6fe8）与工坊版`workshop-0.46.0-6`（0.46.0/build6，源码caf4f70，含《物品详情》《智能排列》），位于`D:/Documents/深空当铺/build-delivery/`。当前使用 build6；用户已确认在 iPad Air 5 / 自述 iPadOS 27 / LiveContainer＋SideStore 上启动游玩、保存后退出重进及日期/资金/背包核对正常。Windows 完整触点营业日、手势、列表/库存滚动、文本编辑和鉴定师分支有独立证据；真机专项20分钟、软键盘、离线和后台恢复等仍未逐项验收。署名“iPad 移植：海森堡”源码及 Windows 画面已完成，署名版 run41797316932 已取消，没有 build7 IPA。下方早期记录属于历史状态，以本节和最新检查点为准。
-固定 Unity 2021.3.45f2 (88f88f591b2e)，不升级，不重写游戏。
+当前产品为 **100-Rev16 / 0.46.0 build12**，`BUILD_MARK=20261121-rev16-1`，源码提交 `504263f7472ed50c7f61d34ae95d3013a3bd7c53` 已推送私有仓库。**IPA 已编译、下载并通过本机核验**：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-rev16-1/ProbablyStolen-Rev16-build12-unsigned.ipa`，250,659,636 字节。Unity iOS/IL2CPP 导出和 Xcode 26.6 设备版编译成功，13 个 Addressables bundle 齐全，无需 Xcode 兼容补丁。更新内容和逐项证据见 [Rev16 更新记录](REV16-UPDATE.md)。
 
-最终目标：在用户 iPad 上完整游玩、可靠保存，保留已接入并可独立开关的《物品详情》《智能排列》与中文内容。其余八项未取得内容按用户“装不了的就不装了”跳过，不再阻塞交付。
-公开分享研究目前只处理原游戏本体：完整 IPA 和还原工程的改编、复制及再分发授权尚未确认。结论与文案见 [公开分享说明](PUBLIC-SHARING.md)。当前仓库继续保持私有。
-按用户最新决定，免费、学习用途、侵删、支持正版及联系邮箱放在首次启动独立弹窗，确认后不再自动出现；原制作人员名单保持原样，主菜单保留海森堡署名。BUILD_MARK=20261105-portnotice5。Windows双语4:3画面、真实触点确认、原制作人员入口及新游戏、冷进程不重复弹窗已通过。源码`9e5a299`已私有推送，[run41998620852/build8](https://github.com/XZX317568/probably-stolen-ios/actions/runs/41998620852)的Unity iOS导出、Xcode16.2设备ARM64编译与IPA打包全部成功。新候选已下载核验：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-8/ProbablyStolen-unsigned.ipa`，249,589,359字节；build8真机待确认，旧build6保留恢复。
-不恢复 iOS 上的外部 DLL 动态加载。数据型内容离线打包；必要的代码型内容评估静态集成，不以一个空“模组管理”界面代替实际内容。
+工坊现有七项实际内容，分别开关并保存选择：物品详情、智能排列、对话框下移、议价面板移到左侧、声望增加显示、物品名称常显、交易显示增强。用户压缩包另有 179 个模组 ID 尚未移植；盘点在 `../work/update-v100/mod-inventory.md`。iOS 使用静态编译内容，不加载外部 DLL。
+
+保留海森堡署名、首次移植说明及确认键 `portNoticeAcceptedVersion`，存档身份仍是 `Questing Goose Studio / Probably Stolen`。旧 Rev6 存档在 Rev16 中读取、原字段保留及新增剧情字段默认值已核对；Rev16 触屏营业日保存和冷重启通过。build12 尚未在 iPad 上安装或游玩，旧 build6 的真机反馈仅对应当时版本。
+
+旧 IPA 位于 `D:/Documents/深空当铺/build-delivery/`：`workshop-0.46.0-6`、`heisenberg-0.46.0-8`、`modfix-0.46.0-11`。更新前按 [安装说明](IPAD-INSTALL.md) 备份现有容器数据；回退旧游戏时使用更新前备份，不把新剧情存档的向下兼容视为已验证。
 
 - 工作工程：`D:\Documents\深空当铺\ios-port`
 - 只读基线：`D:\Documents\深空当铺\work\rip-project\ExportedProject`
@@ -23,29 +23,28 @@
 
 | 阶段 | 状态 | 通过所需证据 |
 | --- | --- | --- |
-| P0 可恢复基线 | 本地基线、本机许可、私有推送、镜像拉取及云端激活已确认 | 后续构建先取得用户明确指令并复核额度 |
-| P1 Unity 工程恢复 | Windows/iOS 导入、C# 编译、结构校验已确认；Burst 启动崩溃已修复 | 新源码按后续构建指令复验 |
-| P2 资源恢复 | packed-bundle、Shader/字体GPU检查、1301个Resources Sprite路径、15张掉落表97条、菜单及营业日关键界面已确认 | 关键特效真机复验、Metal随P5/P6验证 |
-| P3 平台与存档 | Windows 离线/存档回归、AOT保留、IL2CPP编译已确认；build6真机存档冷重启由用户确认 | 真机完全离线、后台恢复专项 |
-| P4 触控 | 统一输入链、按住确认、物品操作、完整触点营业日、文本编辑、滚动/双指及鉴定师对话选择已确认（Windows注入触点） | 电话选择等剩余入口、高dpi、iPad键盘及硬件触屏 |
-| P5 CI / IPA | 三次成功出包（build4、build6、首次启动说明build8）；结构、架构及资源入包已核对 | 真机安装与运行另有P6 |
-| P6 iPad 验收 | 已确认（用户反馈）：build6启动、游玩与存档冷重启正常 | 完整营业日全部触屏动作、软键盘、离线/后台与20分钟专项未逐项执行 |
+| P0 可恢复基线 | 原始压缩包、旧 IPA 与私有产品提交保留 | 更新设备前备份当前存档 |
+| P1 Unity 工程恢复 | Rev16 Windows 构建与 iOS/IL2CPP 导出成功；Unity 固定 2021.3.45f2，Burst 1.6.6 | 无待解决导出错误 |
+| P2 资源恢复 | Rev16 本地资源已同步，13 个 iOS Addressables bundle 齐全 | build12 的 iPad Metal 渲染待验证 |
+| P3 平台与存档 | Rev6 存档升级、Rev16 营业日保存与冷进程重读通过 | build12 真机原存档和后台恢复 |
+| P4 触控与工坊 | 营业日、七项工坊完整功能（r8b）与冷重启持久化（r8c）通过；历史间歇注入计数失败原因未确认 | iPad 硬件触屏待实测；失败记录与复验均保留 |
+| P5 IPA | build12 Xcode 26.6 编译、ad-hoc 签名检查、打包及本机 CRC/plist/ARM64/内容核验全部通过 | IPA 已放入交付目录；真机运行另见 P6 |
+| P6 iPad 验收 | build6 历史反馈：启动、游玩与存档重启正常 | build12 安装、旧档、模组开关与硬件触屏尚未执行 |
 
 ## 外部条件（相互独立）
 
 | 条件 | 状态 | 恢复条件 / 负责人 |
 | --- | --- | --- |
-| 本地 Unity 许可 | 已确认：实际导入、编译和 Addressables 构建成功 | 不为许可探测启动编译 |
-| GameCI iOS 镜像 | 已确认：正式云端拉取与导出成功 | 固定 `unityci/editor:ubuntu-2021.3.45f2-ios-3` |
-| 私有 GitHub 仓库、推送授权 | 已授权推送，本批产品源码已推送9e5a299；本批已获构建指令 | `XZX317568/probably-stolen-ios`，公开发布未授权 |
-| CI 凭据 | 三项Secrets已配置，正式Unity job成功 | 不重复配置，不在聊天索取密码 |
-| Actions 额度 | 本批构建前快照Linux120分钟/macOS68分钟、netAmount为0，不代表构建后余额 | 下次用户要求构建时复核，不购买额度 |
-| iPad 型号 / iPadOS / 安装工具 | iPad Air 5 / 用户提供iPadOS 27 / LiveContainer＋SideStore | 已能游玩，不修改系统；其他安装方式未测试 |
+| 本地 Unity | 2021.3.45f2 与国际版 iOS Support，导出成功 | 用英文联接路径避免短文件名冲突 |
+| 私有 GitHub 仓库 | `XZX317568/probably-stolen-ios`，master 已推送 `504263f` | 不公开仓库或发布 Release |
+| Devin Mac | 指定会话 `a33fbd8dddcb4f95babe7da8adc3e244`，Free，Xcode 26.6 / iOS SDK 26.5；编译完成 | IPA 与构建日志已取回并核验 |
+| iPad / 安装工具 | 历史用户信息：iPad Air 5 / iPadOS 27 / LiveContainer＋SideStore | 本轮未独立读取设备；沿用已能启动的普通启动方式 |
 
 ## 构建路线与边界
 
-Windows 恢复/自测 → Ubuntu 22.04 + GameCI v4 导出 Xcode → macOS 15 Intel + Xcode 16.2 编译打包。
-本地及云端编译均等用户明确要求构建；云端仅手动触发。凭据只进 GitHub Secrets，不写进工程，不关闭 2FA。
+本批路线：本机固定 Unity 导出 → 指定 Devin Mac Free 会话编译 → `ios_artifact.py` 打包 → 本机核验 IPA。旧 GitHub Actions 路线属于历史记录。
+本机 Unity 使用 `D:/Documents/ps-ios-rev16` 联接到同一 `ios-port` 工程；这是规避中文路径短文件名冲突的构建入口。构建保持 BelowNormal、2 个 worker 与有限 CPU 亲和性。
+后续新批次仍按用户明确的构建授权执行。完整 IPA 与还原工程的公开再分发事项另见 [公开分享说明](PUBLIC-SHARING.md)。
 只迁移核心包替代的程序集；DLL GUID/fileID 与资源脚本引用一起迁移。
 触屏采用 `ProbablyStolen.Port.PortInput` 显式别名，不新增全局 Input 类型。
 
@@ -55,7 +54,7 @@ Unity：`D:\Documents\深空当铺\work\Unity2021\Editor\Unity.exe`
 
 ```powershell
 & 'D:\Documents\深空当铺\work\Unity2021\Editor\Unity.exe' -batchmode -quit -nographics `
-  -projectPath 'D:\Documents\深空当铺\ios-port' `
+  -projectPath 'D:\Documents\ps-ios-rev16' `
   -logFile 'D:\Documents\深空当铺\work\unity-license-check.log'
 ```
 
@@ -685,3 +684,13 @@ P3存档回归、P4触控、离线工坊内容、P5云端/IPA、P6真机均未�
 - **未通过：** 本批没有尚未解决的编译或打包失败。portnotice4的Windows一次点击计数0仍保留历史失败记录，根因未确认；portnotice5同位置真实触点已通过，不据此宣称硬件问题已修复。
 - **未执行：** build8在iPad上的更新安装、首次弹窗硬件点击、确认后重启与原存档核对；20分钟、软键盘、离线和后台专项仍待真机。build6的用户游玩/存档反馈不扩展到build8。
 - **下一步（用户）：** 先保存并退出，按`IPAD-INSTALL.md`备份现有容器数据，导入build8并选择替换现有游戏、沿用原容器；确认弹窗后继续原存档，再退出重开确认不重复弹窗。旧build6 IPA保留恢复，不先卸载或清理数据。后续新批次仍等用户明确要求构建；仓库保持私有，未对外发包或发送邮件。
+
+## 2026-11-21 Rev16 IPA 已交付（0.46.0/build12）
+
+- 用户提供 `Probably Stolen-v100-REV16.zip`，要求更新移植版、模组可独立开关并交付 IPA；本批必要编译和 Devin Mac Free 均已授权。产品提交 `504263f7472ed50c7f61d34ae95d3013a3bd7c53` 已推送私有 master。
+- 已同步 Rev16 游戏代码与资源，保留原存档身份、海森堡署名、首次说明和确认键。七项模组实际接入；另外 179 个模组 ID 尚未移植，见 `REV16-UPDATE.md`。
+- 本机 Unity 2021.3.45f2 / IL2CPP 导出成功。通过 `D:/Documents/ps-ios-rev16` 英文联接规避中文路径短文件名冲突；15 个分块传至指定 Devin Mac，Xcode 26.6 / SDK 26.5 的 Release/iphoneos/arm64 编译一次通过，未修改导出工程兼容代码。
+- IPA：`D:/Documents/深空当铺/build-delivery/heisenberg-0.46.0-rev16-1/ProbablyStolen-Rev16-build12-unsigned.ipa`，250,659,636 字节。Mac 严格 ad-hoc 签名检查和本机 ZIP CRC/plist/ARM64/13 bundles/Rev16 与模组元数据校验通过；无 Apple 开发者签名，沿用已有 LiveContainer 导入流程。
+- 七项工坊实际功能在 `rev16-workshop-r8b/workshop/` 通过，冷重启选择和设置持久化在 `rev16-workshop-r8c/workshop-restart/` 通过。历史注入触点计数 0 的间歇失败未确诊；最终保持原中心点、真实输入链及单次点击断言。测试诊断只影响 Windows 夹具，未改变已打包 iOS 产品。
+- 旧 Rev6 存档升级及 Rev16 营业日保存、冷进程重读已通过；build12 的 iPad 安装、原存档与硬件触屏尚未执行。统一交付核验记录：`docs/evidence/rev16-ipa/acceptance.json`。
+- 下一步为设备使用：保存退出、备份原容器、导入 IPA 替换现有游戏并沿用原容器，核对日期/资金/背包和重启后模组开关。旧 IPA 保留；回退使用更新前存档备份。

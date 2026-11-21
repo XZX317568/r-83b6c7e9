@@ -52,6 +52,8 @@ namespace ProbablyStolen.Port
             {
                 menu.OnLocaleChanged(language);
                 yield return new WaitForSecondsRealtime(2);
+                // Allow one frame after the locale wait before resolving the current button rect.
+                yield return null;
                 yield return OfflineTouchSmoke.Tap(OfflineTouchSmoke.ButtonForMethod("OpenModPanel"));
                 yield return new WaitForSecondsRealtime(1);
                 var handle = OfflineModMenu.Handle;

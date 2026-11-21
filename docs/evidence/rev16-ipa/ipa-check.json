@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "gameVersion": "100-Rev16",
+  "buildMark": "20261121-rev16-1",
+  "sourceCommit": "504263f7472ed50c7f61d34ae95d3013a3bd7c53",
+  "bytes": 250659636,
+  "zipEntries": 78,
+  "topLevel": [
+    "Payload"
+  ],
+  "bundleId": "com.qqg.probablystolen",
+  "version": "0.46.0",
+  "buildNumber": "12",
+  "minimumOS": "12.0",
+  "deviceFamily": [
+    2
+  ],
+  "orientations": [
+    "UIInterfaceOrientationLandscapeRight",
+    "UIInterfaceOrientationLandscapeLeft"
+  ],
+  "requiresFullScreen": true,
+  "nativeBinaries": {
+    "ProbablyStolen": "arm64",
+    "Frameworks/UnityFramework.framework/UnityFramework": "arm64"
+  },
+  "embeddedMobileProvision": false,
+  "addressableBundles": 13,
+  "requiredStringsInMetadata": {
+    "VERSION 100-Rev16": true,
+    "20261121-rev16-1": true,
+    "海森堡": true,
+    "l3123109756@gmail.com": true,
+    "iPad 移植说明": true,
+    "portNoticeAcceptedVersion": true,
+    "item_details": true,
+    "smart_inventory_arrange": true,
+    "lower_customer_dialogue": true,
+    "bargain_panel_left": true,
+    "reputation_pop": true,
+    "ShowItemNames": true,
+    "enhanced_trade_display": true
+  },
+  "deviceAcceptance": "not executed for build12",
+  "verifiedWith": "ZIP CRC, plist, ARM64 headers, IL2CPP metadata and cloud report"
+}

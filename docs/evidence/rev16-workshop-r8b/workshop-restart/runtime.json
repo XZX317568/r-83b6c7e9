@@ -1,0 +1,21 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "EmporiumMenu",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "workshop-menu",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 7,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Touch smoke: ButtonMod expected one UGUI click, got 0 at (907.50, 324.75); now=(907.50, 324.75); hits=PanelTitle,ButtonMod; destroyed=False\r\n  at ProbablyStolen.Port.OfflineTouchSmoke.Require (System.Boolean value, System.String message) [0x0000e] in <9daacd4653354b5dab358ea0f286fc32>:0 \r\n  at ProbablyStolen.Port.OfflineTouchSmoke+<Tap>d__9.MoveNext () [0x00263] in <9daacd4653354b5dab358ea0f286fc32>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <9daacd4653354b5dab358ea0f286fc32>:0 "
+    ],
+    "warnings": []
+}

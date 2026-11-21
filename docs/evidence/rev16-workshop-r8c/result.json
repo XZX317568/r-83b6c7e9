@@ -1,0 +1,9 @@
+{
+  "stage": "workshop-restart",
+  "pid": 26320,
+  "exitCode": 0,
+  "completed": true,
+  "passed": true,
+  "runtimeStage": "workshop-production-verified",
+  "evidence": "D:\\Documents\\深空当铺\\ios-port\\docs\\evidence\\rev16-workshop-r8c\\workshop-restart"
+}

@@ -52,18 +52,56 @@ namespace ProbablyStolen.Port
             Require(button != null && button.IsActive() && button.IsInteractable(), "Button not interactable");
             int clicks = 0;
             string name = button.name;
+            int instanceId = button.GetInstanceID();
             UnityEngine.Events.UnityAction count = () => clicks++;
             button.onClick.AddListener(count);
             Vector2 point = Center(button.transform as RectTransform);
+            string preHits = DescribeHits(point);
             yield return Frame(C(point, TouchPhase.Began));
             Require(!PortInput.GetMouseButtonDown(0), "Pending touch leaked Down");
             yield return Frame(C(point, TouchPhase.Ended));
             Require(PortInput.GetMouseButtonDown(0) && !PortInput.GetMouseButtonUp(0), "Tap Down not separated");
+            string press = DescribePress();
             yield return Frame();
-            Require(clicks == 1, name + " expected one UGUI click, got " + clicks + " at " + point);
+            string postPress = DescribePress();
+            Vector2 now = button != null ? Center(button.transform as RectTransform) : Vector2.zero;
+            Require(clicks == 1, name + " expected one UGUI click, got " + clicks + " at " + point +
+                "; now=" + now + "; hits=" + DescribeHits(point) +
+                "; pre=" + preHits + "; press=" + press + "; post=" + postPress +
+                "; destroyed=" + (button == null) + "; id=" + instanceId +
+                "; modPanel=" + (OfflineModMenu.Handle != null) +
+                "; modPanelVisible=" + (OfflineModMenu.Handle != null && OfflineModMenu.Handle.IsVisible));
             if (button != null) button.onClick.RemoveListener(count);
             checks.Add("production-UGUI-tap:" + name);
             yield return Frame();
+        }
+        private static string DescribePress()
+        {
+            var system = EventSystem.current;
+            var module = system != null ? system.GetComponent<PortStandaloneInputModule>() : null;
+            if (module == null) return "no-module";
+            var field = typeof(PointerInputModule).GetField("m_PointerData",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var data = field.GetValue(module) as System.Collections.IDictionary;
+            if (data == null || data.Count == 0) return "empty";
+            var parts = new List<string>();
+            foreach (System.Collections.DictionaryEntry pair in data)
+            {
+                var p = pair.Value as PointerEventData;
+                parts.Add("k=" + pair.Key + " press=" + (p.pointerPress == null ? "null" : p.pointerPress.name) +
+                    " click=" + (p.pointerClick == null ? "null" : p.pointerClick.name) +
+                    " eligible=" + p.eligibleForClick + " pos=" + p.position);
+            }
+            return string.Join("|", parts);
+        }
+        private static string DescribeHits(Vector2 point)
+        {
+            var hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
+            if (hits.Count == 0) return "none";
+            var names = new List<string>();
+            for (int i = 0; i < hits.Count && i < 4; i++) names.Add(hits[i].gameObject.name);
+            return string.Join(",", names);
         }
         internal static IEnumerator Toolbar(string name)
         {
