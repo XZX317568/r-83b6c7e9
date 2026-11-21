@@ -53,6 +53,10 @@ public static class KeyBindHelper
 
 	public const string MENU_BACK = "menu_back";
 
+	public const string SECONDARY_CLICK = "secondary_click";
+
+	public const string FLIP_ITEM_ALT = "flip_item_alt";
+
 	private const string TOOLBOX_SLOT_PREFIX = "toolbox_slot_";
 
 	private const string SAVE_KEY_PREFIX = "keybind_";
@@ -93,13 +97,19 @@ public static class KeyBindHelper
 	{
 		Bindings = new List<Binding>();
 		bound = new Dictionary<string, KeyCode>();
-		reservedKeys = new HashSet<KeyCode> { KeyCode.Escape };
+		reservedKeys = new HashSet<KeyCode>
+		{
+			KeyCode.Escape,
+			KeyCode.Mouse0
+		};
 		captureEndFrame = -1;
 		pascalCaseSplit = new Regex("(?<=[a-z])(?=[A-Z0-9])", RegexOptions.Compiled);
 		Define("rotate_cw", KeyCode.E, () => LocHelper.GetLocalizedMainMenu("option_key_rotate_cw"));
 		Define("rotate_ccw", KeyCode.Q, () => LocHelper.GetLocalizedMainMenu("option_key_rotate_ccw"));
 		Define("flip_item", KeyCode.F, () => LocHelper.GetLocalizedMainMenu("option_key_flip_item"));
+		Define("flip_item_alt", KeyCode.Mouse2, () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_key_flip_item_alt", "Flip item (alternate key)"));
 		Define("reset_orientation", KeyCode.R, () => LocHelper.GetLocalizedMainMenu("option_key_reset_orientation"));
+		Define("secondary_click", KeyCode.Mouse1, () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_key_secondary_click", "Item menu, cancel (right click)"));
 		Define("trash_item", KeyCode.Delete, () => LocHelper.GetLocalizedMainMenu("option_key_trash_item"));
 		Define("sort_menu", KeyCode.S, () => LocHelper.GetLocalizedMainMenu("option_key_sort_menu"));
 		Define("quick_move_inventory", KeyCode.LeftControl, () => LocHelper.GetLocalizedMainMenu("option_key_quick_move_inventory"));
@@ -257,7 +267,7 @@ public static class KeyBindHelper
 		{
 			return CaptureResult.Cancelled;
 		}
-		KeyCode[] array = KeyboardKeys();
+		KeyCode[] array = CaptureKeys();
 		foreach (KeyCode keyCode in array)
 		{
 			if (Input.GetKeyDown(keyCode))
@@ -274,14 +284,15 @@ public static class KeyBindHelper
 		return reservedKeys.Contains(key);
 	}
 
-	private static KeyCode[] KeyboardKeys()
+	private static KeyCode[] CaptureKeys()
 	{
 		if (keyboardKeys != null)
 		{
 			return keyboardKeys;
 		}
 		keyboardKeys = (from KeyCode k in Enum.GetValues(typeof(KeyCode))
-			where k != KeyCode.None && k < KeyCode.Mouse0
+			where k != 0 && (k < KeyCode.Mouse0 || (k > KeyCode.Mouse0 && k <= KeyCode.Mouse6))
+
 			select k).Distinct().ToArray();
 		return keyboardKeys;
 	}
@@ -308,21 +319,29 @@ public static class KeyBindHelper
 			{
 				return "Numpad " + (int)(key - 256);
 			}
+			if (key >= KeyCode.Mouse3 && key <= KeyCode.Mouse6)
+			{
+				return "Mouse " + (int)(key - 323 + 1);
+			}
 			return key switch
 			{
-				KeyCode.Return => "Enter", 
-				KeyCode.LeftControl => "Left Ctrl", 
-				KeyCode.RightControl => "Right Ctrl", 
-				KeyCode.LeftMeta => "Left Cmd", 
-				KeyCode.RightMeta => "Right Cmd", 
-				KeyCode.KeypadEnter => "Numpad Enter", 
-				KeyCode.KeypadPlus => "Numpad +", 
-				KeyCode.KeypadMinus => "Numpad -", 
-				KeyCode.KeypadMultiply => "Numpad *", 
-				KeyCode.KeypadDivide => "Numpad /", 
-				KeyCode.KeypadPeriod => "Numpad .", 
-				_ => pascalCaseSplit.Replace(key.ToString(), " "), 
+				KeyCode.Mouse0 => "Left Click",
+				KeyCode.Mouse1 => "Right Click",
+				KeyCode.Mouse2 => "Wheel Click",
+				KeyCode.Return => "Enter",
+				KeyCode.LeftControl => "Left Ctrl",
+				KeyCode.RightControl => "Right Ctrl",
+				KeyCode.LeftMeta => "Left Cmd",
+				KeyCode.RightMeta => "Right Cmd",
+				KeyCode.KeypadEnter => "Numpad Enter",
+				KeyCode.KeypadPlus => "Numpad +",
+				KeyCode.KeypadMinus => "Numpad -",
+				KeyCode.KeypadMultiply => "Numpad *",
+				KeyCode.KeypadDivide => "Numpad /",
+				KeyCode.KeypadPeriod => "Numpad .",
+				_ => pascalCaseSplit.Replace(key.ToString(), " "),
 			};
 		}
 	}
 }
+

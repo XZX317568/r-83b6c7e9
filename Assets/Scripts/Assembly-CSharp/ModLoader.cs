@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -12,6 +14,17 @@ using UnityEngine.Networking;
 
 public class ModLoader : MonoBehaviour
 {
+	private sealed class PrivilegedScope : IDisposable
+	{
+		public void Dispose()
+		{
+			if (privilegedDepth > 0)
+			{
+				privilegedDepth--;
+			}
+		}
+	}
+
 	private class TrustGate
 	{
 		public bool Load;
@@ -29,27 +42,83 @@ public class ModLoader : MonoBehaviour
 		public ModScanResult Scan;
 	}
 
+	private struct DiscoveredMod
+	{
+		public string Folder;
+
+		public ModSource Source;
+
+		public ulong WorkshopId;
+
+		public ModManifest Manifest;
+	}
+
+	private static readonly List<LoadedMod> mods = new List<LoadedMod>();
+
 	private static List<string> _modOrder = new List<string>();
 
 	private static int _rejectedLocalFolders;
+
+	public const double START_FETCH_IF_OLDER_THAN_HOURS = 6.0;
+
+	public const int START_FETCH_TIMEOUT_MS = 3000;
 
 	private static HashSet<string> gameAssemblyNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
 	private static (string folder, ModManifest manifest)? loadingMod;
 
+	private static ModFingerprint loadingFingerprint;
+
+	private static readonly Dictionary<string, Harmony> harmonies = new Dictionary<string, Harmony>();
+
+	private static readonly Dictionary<string, ModFingerprint> fingerprints = new Dictionary<string, ModFingerprint>();
+
 	private float nextGuardCheck;
+
+	[ThreadStatic]
+	private static int privilegedDepth;
+
+	private const long AUDIT_MAX_BYTES = 524288L;
 
 	private static readonly byte[] IModNameBytes = new byte[5] { 73, 77, 111, 100, 0 };
 
+	public const long COMPRESSED_SOUND_MIN_BYTES = 1048576L;
+
+	public const long MAX_SOUND_SAMPLE_VALUES = 67108864L;
+
+	private static readonly Dictionary<string, (string file, AudioType type)> soundFiles = new Dictionary<string, (string, AudioType)>();
+
 	public static ModLoader Instance { get; private set; }
 
-	public static List<LoadedMod> Mods { get; private set; } = new List<LoadedMod>();
+	public static List<LoadedMod> Mods => new List<LoadedMod>(mods);
+
+	/// <summary>
+	/// Registers a statically bundled offline mod into the live mod list.
+	/// Only usable when <see cref="ProbablyStolen.Port.PortPlatform.Offline"/>; DLL-loaded mods go through <see cref="LoadModDll"/>.
+	/// </summary>
+	/// <param name="mod">The loaded mod descriptor to register.</param>
+	/// <exception cref="PlatformNotSupportedException">Thrown when called on a non-offline platform.</exception>
+	internal static void RegisterBundledMod(LoadedMod mod)
+	{
+		if (!ProbablyStolen.Port.PortPlatform.Offline)
+			throw new PlatformNotSupportedException("Bundled mod registration requires the offline port platform");
+		if (mod == null)
+			throw new ArgumentNullException(nameof(mod));
+		if (mods.Exists(m => m != null && m.Manifest != null && m.Manifest.ID == mod.Manifest?.ID))
+			return; // already registered (e.g. double Initialize call)
+		mods.Add(mod);
+	}
 
 	public static HashSet<string> EnabledMods { get; private set; } = new HashSet<string>();
+
 
 	public static string ModsPath => Path.Combine(Application.dataPath, "..", "Mods");
 
 	public static bool RestartRequired { get; private set; }
+
+	internal static string[] GameAssemblyNames => gameAssemblyNames.ToArray();
+
+	public static string AuditPath => Path.Combine(Application.persistentDataPath, "mod-audit.log");
 
 	public static event Action OnTrustRefreshed;
 
@@ -61,6 +130,148 @@ public class ModLoader : MonoBehaviour
 	public static bool IsGameAssemblyName(string assemblyName)
 	{
 		return gameAssemblyNames.Contains(assemblyName);
+	}
+
+	public static string CallingModId()
+	{
+		List<(LoadedMod, string)> folders = ModFolders();
+		StackTrace stackTrace = new StackTrace(1, fNeedFileInfo: false);
+		for (int i = 0; i < stackTrace.FrameCount; i++)
+		{
+			StackFrame frame = stackTrace.GetFrame(i);
+			MethodBase methodBase = frame?.GetMethod();
+			if (methodBase == null)
+			{
+				continue;
+			}
+			Assembly assembly = methodBase.DeclaringType?.Assembly ?? methodBase.Module?.Assembly;
+			if (assembly == null || assembly.IsDynamic || methodBase.DeclaringType == null)
+			{
+				string text = TranspilingModOf(frame, methodBase, folders);
+				if (text != null)
+				{
+					return text;
+				}
+			}
+			else if (!(assembly == typeof(ModLoader).Assembly))
+			{
+				string text2 = ModIdOfAssembly(assembly, folders);
+				if (text2 != null)
+				{
+					return text2;
+				}
+			}
+		}
+		return null;
+	}
+
+	private static string TranspilingModOf(StackFrame frame, MethodBase replacement, List<(LoadedMod mod, string folder)> folders)
+	{
+		MethodBase methodBase = null;
+		try
+		{
+			methodBase = Harmony.GetOriginalMethodFromStackframe(frame);
+		}
+		catch
+		{
+		}
+		if (methodBase == null && replacement is MethodInfo replacement2)
+		{
+			try
+			{
+				methodBase = Harmony.GetOriginalMethod(replacement2);
+			}
+			catch
+			{
+			}
+		}
+		if (methodBase == null)
+		{
+			return null;
+		}
+		Patches patchInfo;
+		try
+		{
+			patchInfo = Harmony.GetPatchInfo(methodBase);
+		}
+		catch
+		{
+			return null;
+		}
+		if (patchInfo == null)
+		{
+			return null;
+		}
+		foreach (Patch transpiler in patchInfo.Transpilers)
+		{
+			Assembly assembly = transpiler.PatchMethod?.DeclaringType?.Assembly;
+			if (!(assembly == null))
+			{
+				string text = ModIdOfAssembly(assembly, folders);
+				if (text != null)
+				{
+					return text;
+				}
+			}
+		}
+		return null;
+	}
+
+	public static string ModIdOfAssembly(Assembly assembly)
+	{
+		if (assembly == null || assembly == typeof(ModLoader).Assembly)
+		{
+			return null;
+		}
+		return ModIdOfAssembly(assembly, ModFolders());
+	}
+
+	private static string ModIdOfAssembly(Assembly assembly, List<(LoadedMod mod, string folder)> folders)
+	{
+		string text = null;
+		try
+		{
+			if (!assembly.IsDynamic && !string.IsNullOrEmpty(assembly.Location))
+			{
+				text = Path.GetFullPath(assembly.Location);
+			}
+		}
+		catch
+		{
+		}
+		foreach (var (loadedMod, text2) in folders)
+		{
+			if (loadedMod.Assembly == assembly)
+			{
+				return loadedMod.Manifest.ID;
+			}
+			if (text != null && text2 != null && text.StartsWith(text2, StringComparison.OrdinalIgnoreCase))
+			{
+				return loadedMod.Manifest.ID;
+			}
+		}
+		return null;
+	}
+
+	private static List<(LoadedMod mod, string folder)> ModFolders()
+	{
+		List<(LoadedMod, string)> list = new List<(LoadedMod, string)>();
+		foreach (LoadedMod mod in mods)
+		{
+			string item = null;
+			try
+			{
+				if (!string.IsNullOrEmpty(mod.FolderPath))
+				{
+					item = Path.GetFullPath(mod.FolderPath).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+				}
+			}
+			catch
+			{
+			}
+			list.Add((mod, item));
+		}
+		return list;
 	}
 
 	public static bool IsValidModId(string id)
@@ -152,10 +363,14 @@ public class ModLoader : MonoBehaviour
 		ModTrustList.OnChanged += ReapplyListVerdicts;
 		ModWorkshop.OnDetailsUpdated -= ReapplyListVerdicts;
 		ModWorkshop.OnDetailsUpdated += ReapplyListVerdicts;
-		ModSteamGuard.Install();
 		LoadModOrder();
-		LoadAllMods();
-		LoadWorkshopMods();
+		if (EnabledMods.Count > 0 && ModTrustList.IsConfigured && (ModTrustList.CacheAgeHours ?? double.MaxValue) > 6.0)
+		{
+			Stopwatch stopwatch = Stopwatch.StartNew();
+			bool flag = ModTrustList.TryFetchBlocking(3000);
+			UnityEngine.Debug.Log(string.Format("[ModLoader] Trust list refreshed before loading mods: {0} ({1} ms)", flag ? "new list applied" : "no newer list", stopwatch.ElapsedMilliseconds));
+		}
+		LoadDiscoveredMods();
 		ApplySavedOrder();
 		ValidatePrerequisites();
 		LoadModAssets();
@@ -165,7 +380,7 @@ public class ModLoader : MonoBehaviour
 
 	private void Start()
 	{
-		if (!(Instance != this) && (_rejectedLocalFolders > 0 || Mods.Any((LoadedMod m) => m.LoadError != null && m.Source == ModSource.Local)) && QuantumConsole.Instance != null)
+		if (!(Instance != this) && (_rejectedLocalFolders > 0 || mods.Any((LoadedMod m) => m.LoadError != null && m.Source == ModSource.Local)) && QuantumConsole.Instance != null)
 		{
 			QuantumConsole.Instance.Activate();
 		}
@@ -177,6 +392,8 @@ public class ModLoader : MonoBehaviour
 		if (!(Instance != this))
 		{
 			ModSteamGuard.Drain();
+			ModSteamAuth.Update();
+			ModHelper.DrainMainThread();
 			if (Time.unscaledTime >= nextGuardCheck)
 			{
 				nextGuardCheck = Time.unscaledTime + 10f;
@@ -227,8 +444,29 @@ public class ModLoader : MonoBehaviour
 		}
 	}
 
+	internal static IDisposable Privileged()
+	{
+		privilegedDepth++;
+		return new PrivilegedScope();
+	}
+
+	internal static void RequireNoMod(string action)
+	{
+		if (privilegedDepth <= 0)
+		{
+			string text = CallingModId();
+			if (text != null)
+			{
+				Debug.LogError("[ModLoader] '" + text + "' tried to " + action + "; refused (the trust layer is the player's and the game's).");
+				throw new UnauthorizedAccessException("Mod '" + text + "' may not " + action);
+			}
+		}
+	}
+
+	[ModRestricted("loader-target", "enables or disables mods, which only the player does")]
 	public static void SetModEnabled(string id, bool enabled)
 	{
+		RequireNoMod("enable or disable a mod");
 		if (enabled)
 		{
 			if (EnabledMods.Add(id))
@@ -261,8 +499,10 @@ public class ModLoader : MonoBehaviour
 		}
 	}
 
+	[ModRestricted("loader-target", "reorders mods, which only the player does")]
 	public static void ReorderMods(List<string> orderedIDs)
 	{
+		RequireNoMod("reorder mods");
 		List<string> list = orderedIDs.Where((string id) => EnabledMods.Contains(id)).ToList();
 		foreach (string item in _modOrder)
 		{
@@ -272,7 +512,7 @@ public class ModLoader : MonoBehaviour
 			}
 		}
 		_modOrder = list;
-		Mods.Sort((LoadedMod a, LoadedMod b) =>
+		mods.Sort(delegate(LoadedMod a, LoadedMod b)
 		{
 			int num = _modOrder.IndexOf(a.Manifest.ID);
 			int num2 = _modOrder.IndexOf(b.Manifest.ID);
@@ -301,8 +541,8 @@ public class ModLoader : MonoBehaviour
 		TrustGate trustGate = new TrustGate();
 		string iD = manifest.ID;
 		string modLabel = GetModLabel(manifest);
-		trustGate.Fingerprint = ModFingerprint.Compute(folderPath, manifest);
-		trustGate.Verdict = ModTrustList.Check(iD, trustGate.Fingerprint, workshopId, WorkshopOwner(workshopId), out var reason);
+		trustGate.Fingerprint = ModFingerprint.Compute(folderPath, manifest, source == ModSource.Local);
+		trustGate.Verdict = ModTrustList.Check(iD, manifest.Author, trustGate.Fingerprint, workshopId, WorkshopOwner(workshopId), out var reason);
 		if (trustGate.Verdict == ModListVerdict.Blocked)
 		{
 			trustGate.State = ModTrustState.Blocked;
@@ -345,11 +585,12 @@ public class ModLoader : MonoBehaviour
 				trustGate.Note = LocHelper.GetLocalizedUIOrDefault("ui_mods_note_unlisted", "its folder contains DLLs the manifest does not list: {0}", string.Join(", ", unlisted));
 				return trustGate;
 			}
-			bool flag = modTrustState == ModTrustState.Match && trustGate.Record.scannerVersion != 2;
+			bool flag = modTrustState == ModTrustState.Match && trustGate.Record.scannerVersion != 4;
 			if (modTrustState == ModTrustState.Match && !flag)
 			{
 				trustGate.State = ModTrustState.Match;
 				trustGate.Load = true;
+				ModTrust.StoreFolderHash(trustGate.Record, trustGate.Fingerprint);
 				return trustGate;
 			}
 			trustGate.Scan = ModScanner.Scan(ListedAssemblyPaths(folderPath, manifest), ListedAssemblyNames(manifest), folderPath, source == ModSource.Local);
@@ -368,10 +609,11 @@ public class ModLoader : MonoBehaviour
 			{
 				trustGate.State = ModTrustState.Changed;
 				trustGate.Note = (flag ? LocHelper.GetLocalizedUIOrDefault("ui_mods_note_rescan_refused", "the game's updated mod scanner refuses it") : LocHelper.GetLocalizedUIOrDefault("ui_mods_note_scan_failed", "the new version was refused by the mod scanner"));
-				Debug.LogWarning("[" + modLabel + "] Changed: scan refused" + (flag ? (" (rescan under scanner " + 2 + ")") : "") + " (" + (trustGate.Scan.Error ?? trustGate.Scan.FormatFindings(6)) + ")");
+				Debug.LogWarning("[" + modLabel + "] Changed: scan refused" + (flag ? (" (rescan under scanner " + 4 + ")") : "") + " (" + (trustGate.Scan.Error ?? trustGate.Scan.FormatFindings(6)) + ")");
 				return trustGate;
 			}
-			List<string> list = ModCapability.Undeclared(trustGate.Scan.Capabilities, manifest.Capabilities);
+			List<string> detected = trustGate.Scan.Capabilities.ToList();
+			List<string> list = ModCapability.Undeclared(detected, manifest.Capabilities);
 			if (list.Count > 0)
 			{
 				trustGate.State = ModTrustState.Changed;
@@ -379,9 +621,9 @@ public class ModLoader : MonoBehaviour
 				Debug.LogWarning("[" + modLabel + "] Changed: undeclared " + string.Join(", ", list) + "\n" + trustGate.Scan.FormatFindings(10));
 				return trustGate;
 			}
-			if (!ModTrust.CapabilitiesWithin(trustGate.Record, trustGate.Scan.Capabilities))
+			if (!ModTrust.CapabilitiesWithin(trustGate.Record, detected))
 			{
-				List<string> list2 = ModCapability.Undeclared(trustGate.Scan.Capabilities, trustGate.Record.detected);
+				List<string> list2 = ModCapability.Undeclared(detected, trustGate.Record.detected);
 				trustGate.State = ModTrustState.Changed;
 				trustGate.Note = (flag ? LocHelper.GetLocalizedUIOrDefault("ui_mods_note_rescan_new_capabilities", "the game's updated mod scanner found capabilities you did not approve: {0}", string.Join(", ", list2.Select(ModCapability.DisplayName))) : LocHelper.GetLocalizedUIOrDefault("ui_mods_note_new_capabilities", "the new version asks for new capabilities: {0}", string.Join(", ", list2.Select(ModCapability.DisplayName))));
 				UnityEngine.Debug.Log("[" + modLabel + "] Changed: new capabilities " + string.Join(", ", list2));
@@ -397,7 +639,33 @@ public class ModLoader : MonoBehaviour
 
 	private static List<string> ListedAssemblyNames(ModManifest manifest)
 	{
-		return manifest.Assemblies.Select(Path.GetFileNameWithoutExtension).ToList();
+		return manifest.Assemblies.Select(Path.GetFileNameWithoutExtension).Concat(PrerequisiteAssemblyNames(manifest)).ToList();
+	}
+
+	public static List<string> PrerequisiteAssemblyNames(ModManifest manifest)
+	{
+		List<string> list = new List<string>();
+		foreach (string prerequisite in manifest.Prerequisites)
+		{
+			LoadedMod loadedMod = mods.Find((LoadedMod m) => m.Manifest.ID == prerequisite);
+			if (loadedMod != null && loadedMod.Manifest != manifest)
+			{
+				list.AddRange(loadedMod.Manifest.Assemblies.Select(Path.GetFileNameWithoutExtension));
+			}
+		}
+		return list;
+	}
+
+	private static IEnumerable<LoadedMod> RunningPrerequisites(ModManifest manifest)
+	{
+		foreach (string prerequisite in manifest.Prerequisites)
+		{
+			LoadedMod loadedMod = mods.Find((LoadedMod m) => m.Manifest.ID == prerequisite);
+			if (loadedMod != null && loadedMod.Manifest != manifest && loadedMod.Assembly != null)
+			{
+				yield return loadedMod;
+			}
+		}
 	}
 
 	public static ModEnableCheck CheckEnable(LoadedMod mod)
@@ -421,7 +689,7 @@ public class ModLoader : MonoBehaviour
 	private static ModEnableCheck CheckEnableCore(LoadedMod mod, ModEnableCheck check)
 	{
 		string modLabel = GetModLabel(mod.Manifest);
-		check.Fingerprint = ModFingerprint.Compute(mod.FolderPath, mod.Manifest);
+		check.Fingerprint = ModFingerprint.Compute(mod.FolderPath, mod.Manifest, mod.Source == ModSource.Local);
 		if (mod.WorkshopId != 0L && !ModWorkshop.TryGetOwner(mod.WorkshopId, out var _))
 		{
 			ModWorkshop.RequestDetails(new ulong[1] { mod.WorkshopId });
@@ -432,10 +700,16 @@ public class ModLoader : MonoBehaviour
 			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_unlisted", "{0} has DLLs in its folder that its manifest does not list, so it cannot be enabled: {1}", modLabel, string.Join(", ", list));
 			return check;
 		}
-		check.Verdict = ModTrustList.Check(mod.Manifest.ID, check.Fingerprint, mod.WorkshopId, WorkshopOwner(mod.WorkshopId), out var reason);
+		check.Verdict = ModTrustList.Check(mod.Manifest.ID, mod.Manifest.Author, check.Fingerprint, mod.WorkshopId, WorkshopOwner(mod.WorkshopId), out var reason);
 		if (check.Verdict == ModListVerdict.Blocked)
 		{
 			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_blocked", "{0} is blocked by the developers: {1}", modLabel, reason);
+			return check;
+		}
+		List<string> list2 = ModCapability.Order(mod.Manifest.Capabilities.Where(ModCapability.IsRefused)).ToList();
+		if (list2.Count > 0)
+		{
+			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_refused_capability", "{0} declares capabilities mods can no longer use:\n{1}\n\nThe mod author needs to update it. Details are in the console (mod-scan).", modLabel, ModCapability.FormatList(list2));
 			return check;
 		}
 		if (ModTrust.IsStopped(check.Fingerprint.Combined, out var entry))
@@ -448,9 +722,9 @@ public class ModLoader : MonoBehaviour
 			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_killswitch", "Mod loading is paused by the developers. {0}", ModTrustList.KillSwitchMessage);
 			return check;
 		}
-		List<string> list2 = ListedAssemblyPaths(mod.FolderPath, mod.Manifest);
-		List<string> list3 = new List<string>();
-		foreach (string item in list2)
+		List<string> list3 = ListedAssemblyPaths(mod.FolderPath, mod.Manifest);
+		List<string> list4 = new List<string>();
+		foreach (string item in list3)
 		{
 			if (!File.Exists(item))
 			{
@@ -462,7 +736,7 @@ public class ModLoader : MonoBehaviour
 				string text = AssemblyName.GetAssemblyName(item).Name;
 				if (IsGameAssemblyName(text))
 				{
-					list3.Add(Path.GetFileName(item) + " (" + text + ")");
+					list4.Add(Path.GetFileName(item) + " (" + text + ")");
 				}
 			}
 			catch (Exception ex)
@@ -471,12 +745,12 @@ public class ModLoader : MonoBehaviour
 				return check;
 			}
 		}
-		if (list3.Count > 0)
+		if (list4.Count > 0)
 		{
-			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_shadowing", "{0} ships assemblies with the same name as the game's own and cannot be enabled: {1}", modLabel, string.Join(", ", list3));
+			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_shadowing", "{0} ships assemblies with the same name as the game's own and cannot be enabled: {1}", modLabel, string.Join(", ", list4));
 			return check;
 		}
-		check.Scan = ModScanner.Scan(list2, ListedAssemblyNames(mod.Manifest), mod.FolderPath, mod.Source == ModSource.Local);
+		check.Scan = ModScanner.Scan(list3, ListedAssemblyNames(mod.Manifest), mod.FolderPath, mod.Source == ModSource.Local);
 		if (check.Scan.Error != null)
 		{
 			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_unreadable", "{0} could not be scanned: {1}", modLabel, check.Scan.Error);
@@ -493,12 +767,15 @@ public class ModLoader : MonoBehaviour
 			check.Refusal = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_refused_undeclared", "{0} uses capabilities its manifest does not declare:\n{1}\n\nThe mod author needs to update the manifest. Details are in the console (mod-scan).", modLabel, ModCapability.FormatList(check.Undeclared));
 			return check;
 		}
-		check.NeedsPrompt = mod.Manifest.Capabilities.Count > 0 && check.Verdict != ModListVerdict.Verified;
+		check.PromptCapabilities = ModCapability.Order(mod.Manifest.Capabilities.Concat(check.Scan.DeprecatedCapabilities)).ToList();
+		check.NeedsPrompt = check.PromptCapabilities.Count > 0 && check.Verdict != ModListVerdict.Verified;
 		return check;
 	}
 
+	[ModRestricted("loader-target", "approves a mod, which only the player does")]
 	public static void ApproveAndEnable(LoadedMod mod, ModEnableCheck check)
 	{
+		RequireNoMod("approve a mod");
 		if (check != null && check.Refusal == null && check.Mod == mod)
 		{
 			mod.TrustRecord = ModTrust.Approve(mod, check.Fingerprint, check.Scan.Capabilities);
@@ -512,9 +789,11 @@ public class ModLoader : MonoBehaviour
 		}
 	}
 
+	[ModRestricted("loader-target", "turns developer mode on, which only the player does")]
 	public static bool SetDeveloperMode(LoadedMod mod, bool on)
 	{
-		if (mod.Source != ModSource.Local)
+		RequireNoMod("change developer mode");
+		if (mod.Source != 0)
 		{
 			return false;
 		}
@@ -547,32 +826,43 @@ public class ModLoader : MonoBehaviour
 		{
 			list.Add(loadingMod.Value);
 		}
-		list.AddRange(from m in Mods
+		list.AddRange(from m in mods
 			where m.IsEnabled || m.Assembly != null
 			select (FolderPath: m.FolderPath, Manifest: m.Manifest));
 		if (args.RequestingAssembly != null && !args.RequestingAssembly.IsDynamic && !string.IsNullOrEmpty(args.RequestingAssembly.Location))
 		{
 			string location = Path.GetFullPath(args.RequestingAssembly.Location);
-			List<(string, ModManifest)> list2 = list.Where(((string folder, ModManifest manifest) c) => c.folder != null && location.StartsWith(Path.GetFullPath(c.folder), StringComparison.OrdinalIgnoreCase)).ToList();
+			List<(string, ModManifest)> list2 = list.Where<(string, ModManifest)>(((string folder, ModManifest manifest) c) => c.folder != null && location.StartsWith(Path.GetFullPath(c.folder), StringComparison.OrdinalIgnoreCase)).ToList();
 			if (list2.Count > 0)
 			{
+				foreach (var item2 in list2.ToList())
+				{
+					ModManifest item = item2.Item2;
+					list2.AddRange(from p in RunningPrerequisites(item)
+						select (FolderPath: p.FolderPath, Manifest: p.Manifest));
+				}
 				list = list2;
 			}
 		}
-		foreach (var (folderPath, modManifest) in list)
+		foreach (var item3 in list)
 		{
-			foreach (string item in ListedAssemblyPaths(folderPath, modManifest))
+			var (text2, manifest) = item3;
+			foreach (string item4 in ListedAssemblyPaths(text2, manifest))
 			{
-				if (string.Equals(Path.GetFileNameWithoutExtension(item), text, StringComparison.OrdinalIgnoreCase) && File.Exists(item))
+				if (!string.Equals(Path.GetFileNameWithoutExtension(item4), text, StringComparison.OrdinalIgnoreCase) || !File.Exists(item4))
 				{
-					try
-					{
-						return Assembly.LoadFrom(item);
-					}
-					catch (Exception ex)
-					{
-						Debug.LogWarning("[ModLoader] Could not resolve '" + text + "' for '" + modManifest.ID + "' from " + item + ": " + ex.Message);
-					}
+					continue;
+				}
+				try
+				{
+					ModFingerprint checkedFiles = ((loadingMod.HasValue && loadingMod.Value.manifest == manifest) ? loadingFingerprint : mods.Find((LoadedMod m) => m.Manifest == manifest)?.Fingerprint);
+					VerifyUnchanged(item4, text2, checkedFiles);
+					ModSteamGuard.Install();
+					return Assembly.LoadFrom(item4);
+				}
+				catch (Exception ex)
+				{
+					Debug.LogWarning("[ModLoader] Could not resolve '" + text + "' for '" + manifest.ID + "' from " + item4 + ": " + ex.Message);
 				}
 			}
 		}
@@ -596,16 +886,19 @@ public class ModLoader : MonoBehaviour
 	{
 		try
 		{
-			foreach (LoadedMod mod in Mods)
+			foreach (LoadedMod mod in mods)
 			{
-				if (mod.Fingerprint == null || mod.TrustState == ModTrustState.Blocked || mod.TrustState == ModTrustState.Stopped || !IsModEnabled(mod.Manifest.ID))
+				ModFingerprint value;
+				ModFingerprint modFingerprint = (fingerprints.TryGetValue(mod.Manifest.ID, out value) ? value : mod.Fingerprint);
+				if (modFingerprint == null || mod.TrustState == ModTrustState.Blocked || mod.TrustState == ModTrustState.Stopped || !IsModEnabled(mod.Manifest.ID))
 				{
 					continue;
 				}
-				ModListVerdict modListVerdict = (mod.ListVerdict = ModTrustList.Check(mod.Manifest.ID, mod.Fingerprint, mod.WorkshopId, WorkshopOwner(mod.WorkshopId), out var reason));
+				string reason;
+				ModListVerdict modListVerdict = (mod.ListVerdict = ModTrustList.Check(mod.Manifest.ID, mod.Manifest.Author, modFingerprint, mod.WorkshopId, WorkshopOwner(mod.WorkshopId), out reason));
 				if (modListVerdict == ModListVerdict.Blocked)
 				{
-					bool flag = mod.HarmonyInstance != null;
+					bool flag = harmonies.ContainsKey(mod.Manifest.ID) || mod.HarmonyInstance != null;
 					ModTrust.Revoke(mod.Manifest.ID);
 					DisableSilently(mod.Manifest.ID);
 					if (flag)
@@ -616,7 +909,7 @@ public class ModLoader : MonoBehaviour
 					mod.TrustNote = reason;
 					Debug.LogWarning("[" + GetModLabel(mod.Manifest) + "] Blocked by the trust list (" + reason + "); " + (flag ? "stopped now" : "it will not load again") + ".");
 				}
-				else if (ModTrustList.IsPaused(modListVerdict) && mod.HarmonyInstance != null)
+				else if (ModTrustList.IsPaused(modListVerdict) && (harmonies.ContainsKey(mod.Manifest.ID) || mod.HarmonyInstance != null))
 				{
 					StopRunningMod(mod, callOnDisable: true);
 					mod.TrustState = ModTrustState.Paused;
@@ -629,10 +922,10 @@ public class ModLoader : MonoBehaviour
 		{
 			Debug.LogError($"[ModLoader] Re-check against the trust list failed: {ex.Message}\n{ex}");
 		}
-		OnTrustRefreshed?.Invoke();
+		ModLoader.OnTrustRefreshed?.Invoke();
 	}
 
-	private static void StopRunningMod(LoadedMod mod, bool callOnDisable)
+	internal static void StopRunningMod(LoadedMod mod, bool callOnDisable)
 	{
 		string modLabel = GetModLabel(mod.Manifest);
 		if (callOnDisable && mod.Instance != null)
@@ -646,59 +939,163 @@ public class ModLoader : MonoBehaviour
 				Debug.LogWarning("[" + modLabel + "] OnDisable threw while stopping: " + ex.Message);
 			}
 		}
-		if (mod.HarmonyInstance != null)
+		Harmony value;
+		Harmony harmony = (harmonies.TryGetValue(mod.Manifest.ID, out value) ? value : mod.HarmonyInstance);
+		if (harmony != null)
 		{
 			try
 			{
-				mod.HarmonyInstance.UnpatchAll(mod.HarmonyInstance.Id);
+				harmony.UnpatchAll(harmony.Id);
 			}
 			catch (Exception ex2)
 			{
 				Debug.LogWarning("[" + modLabel + "] Could not remove its patches: " + ex2.Message);
 			}
-			mod.HarmonyInstance = null;
 		}
+		mod.HarmonyInstance = null;
+		harmonies.Remove(mod.Manifest.ID);
 		mod.IsEnabled = false;
 		RestartRequired = true;
+		ModSteamAuth.CancelFor(mod.Manifest.ID);
+		ModWindowControl.Release(mod.Manifest.ID);
+		ModHelper.ForgetModServices(mod.Manifest.ID);
+		ModHelper.StopBackgroundWork(mod.Manifest.ID);
+		List<Assembly> assemblies = AssembliesOf(mod);
+		try
+		{
+			int num = ModHook.RemoveHandlersOf(assemblies);
+			if (num > 0)
+			{
+				UnityEngine.Debug.Log($"[{modLabel}] {num} hook subscription(s) removed.");
+			}
+		}
+		catch (Exception ex3)
+		{
+			Debug.LogWarning("[" + modLabel + "] Could not remove its hook subscriptions: " + ex3.Message);
+		}
+		try
+		{
+			int num2 = DestroyBehavioursOf(assemblies);
+			if (num2 > 0)
+			{
+				UnityEngine.Debug.Log($"[{modLabel}] {num2} MonoBehaviour(s) of its own types destroyed.");
+			}
+		}
+		catch (Exception ex4)
+		{
+			Debug.LogWarning("[" + modLabel + "] Could not destroy its MonoBehaviours: " + ex4.Message);
+		}
 	}
 
-	internal static void OnSteamGuardTripped(string modId, string call, bool processLaunch)
+	public static List<Assembly> AssembliesOf(LoadedMod mod)
 	{
-		LoadedMod loadedMod = ((modId != null) ? Mods.Find((LoadedMod m) => m.Manifest.ID == modId) : null);
+		List<Assembly> list = new List<Assembly>();
+		Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+		foreach (Assembly assembly in assemblies)
+		{
+			if (!assembly.IsDynamic && (assembly == mod.Assembly || ModIdOfAssembly(assembly) == mod.Manifest.ID))
+			{
+				list.Add(assembly);
+			}
+		}
+		return list;
+	}
+
+	private static int DestroyBehavioursOf(ICollection<Assembly> assemblies)
+	{
+		if (assemblies.Count == 0)
+		{
+			return 0;
+		}
+		int num = 0;
+		MonoBehaviour[] array = Resources.FindObjectsOfTypeAll<MonoBehaviour>();
+		foreach (MonoBehaviour monoBehaviour in array)
+		{
+			if (!(monoBehaviour == null) && assemblies.Contains(monoBehaviour.GetType().Assembly) && monoBehaviour.gameObject.scene.IsValid())
+			{
+				UnityEngine.Object.Destroy(monoBehaviour);
+				num++;
+			}
+		}
+		return num;
+	}
+
+	internal static void OnSteamGuardTripped(string modId, string call, ModGuardHit kind)
+	{
+		LoadedMod loadedMod = ((modId != null) ? mods.Find((LoadedMod m) => m.Manifest.ID == modId) : null);
 		if (loadedMod == null)
 		{
 			Debug.LogError("[ModSteamGuard] Blocked " + call + " from code that belongs to no mod; no mod was stopped.");
 			return;
 		}
 		string modLabel = GetModLabel(loadedMod.Manifest);
-		string text = (processLaunch ? LocHelper.GetLocalizedUIOrDefault("ui_mods_note_stopped_process", "it tried to start another program, which mods are never allowed to do") : LocHelper.GetLocalizedUIOrDefault("ui_mods_note_stopped", "it tried to use your Steam account in a way mods are never allowed to ({0})", call));
+		string text = kind switch
+		{
+			ModGuardHit.ConsoleCommand => LocHelper.GetLocalizedUIOrDefault("ui_mods_note_stopped_console", "it tried to run developer console commands from its own code, which mods are never allowed to do"), 
+			ModGuardHit.ProcessStart => LocHelper.GetLocalizedUIOrDefault("ui_mods_note_stopped_process", "it tried to start another program, which mods are never allowed to do"), 
+			_ => LocHelper.GetLocalizedUIOrDefault("ui_mods_note_stopped", "it tried to use your Steam account in a way mods are never allowed to ({0})", call), 
+		};
 		if (loadedMod.TrustState != ModTrustState.Stopped)
 		{
-			ModFingerprint modFingerprint = loadedMod.Fingerprint ?? ModFingerprint.Compute(loadedMod.FolderPath, loadedMod.Manifest);
-			ModTrust.MarkStopped(loadedMod.Manifest.ID, modFingerprint.Combined, text);
-			SetModEnabled(loadedMod.Manifest.ID, enabled: false);
-			StopRunningMod(loadedMod, callOnDisable: false);
+			using (Privileged())
+			{
+				ModFingerprint value;
+				ModFingerprint modFingerprint = (fingerprints.TryGetValue(loadedMod.Manifest.ID, out value) ? value : (loadedMod.Fingerprint ?? ModFingerprint.Compute(loadedMod.FolderPath, loadedMod.Manifest)));
+				ModTrust.MarkStopped(loadedMod.Manifest.ID, modFingerprint.Combined, text);
+				SetModEnabled(loadedMod.Manifest.ID, enabled: false);
+				StopRunningMod(loadedMod, callOnDisable: false);
+			}
 			loadedMod.TrustState = ModTrustState.Stopped;
 			loadedMod.TrustNote = text;
-			OnTrustRefreshed?.Invoke();
+			ModLoader.OnTrustRefreshed?.Invoke();
 		}
 		Debug.LogError(string.Format("[{0}] Stopped by ModSteamGuard: blocked {1} (workshop={2}, owner={3}, hash={4}). Report this mod to the developers.", modLabel, call, loadedMod.WorkshopId, WorkshopOwner(loadedMod.WorkshopId), loadedMod.Fingerprint?.Combined ?? "-"));
 	}
 
 	private static void LogAudit()
 	{
-		UnityEngine.Debug.Log("[ModLoader] audit: game " + Application.version + ", trust list: " + ModTrustList.Describe());
-		foreach (LoadedMod mod in Mods)
+		List<string> list = new List<string>();
+		list.Add("[ModLoader] audit: game 1.0.0.16, trust list: " + ModTrustList.Describe());
+		foreach (LoadedMod mod in mods)
 		{
 			string text = mod.Fingerprint?.Combined ?? "-";
 			string text2 = ((mod.LastScan != null) ? ModCapability.FormatIds(mod.LastScan.Capabilities) : ((mod.TrustRecord != null) ? ModCapability.FormatIds(mod.TrustRecord.detected) : ("declared " + ModCapability.FormatIds(mod.Manifest.Capabilities))));
-			UnityEngine.Debug.Log(string.Format("[ModLoader] audit: {0} v{1} source={2} workshop={3} owner={4} running={5} trust={6}{7} caps={8} hash={9}{10}{11}", mod.Manifest.ID, mod.Manifest.ModVersion, mod.Source, mod.WorkshopId, WorkshopOwner(mod.WorkshopId), mod.IsEnabled, mod.TrustState, (mod.ListVerdict != ModListVerdict.None) ? ("/" + mod.ListVerdict) : "", text2, text, (mod.TrustNote != null) ? (" note=\"" + mod.TrustNote + "\"") : "", (mod.LoadError != null) ? (" error=\"" + mod.LoadError + "\"") : ""));
+			list.Add(string.Format("[ModLoader] audit: {0} v{1} source={2} workshop={3} owner={4} running={5} trust={6}{7} caps={8} hash={9}{10}{11}", mod.Manifest.ID, mod.Manifest.ModVersion, mod.Source, mod.WorkshopId, WorkshopOwner(mod.WorkshopId), mod.IsEnabled, mod.TrustState, (mod.ListVerdict != 0) ? ("/" + mod.ListVerdict) : "", text2, text, (mod.TrustNote != null) ? (" note=\"" + mod.TrustNote + "\"") : "", (mod.LoadError != null) ? (" error=\"" + mod.LoadError + "\"") : ""));
+		}
+		foreach (string item in list)
+		{
+			UnityEngine.Debug.Log(item);
+		}
+		try
+		{
+			string stamp = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture);
+			if (File.Exists(AuditPath) && new FileInfo(AuditPath).Length > 524288)
+			{
+				string[] array = File.ReadAllLines(AuditPath);
+				File.WriteAllLines(AuditPath, array.Skip(array.Length / 2));
+			}
+			File.AppendAllLines(AuditPath, list.Select((string l) => stamp + " " + l).Concat(new string[1] { stamp + (ModTrust.TamperedOnLoad ? " [ModLoader] audit: trust store signature did not match; approvals discarded" : " [ModLoader] audit: end") }));
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning("[ModLoader] Could not write " + AuditPath + ": " + ex.Message);
+		}
+	}
+
+	private void OnDestroy()
+	{
+		if (!(Instance != this))
+		{
+			string text = CallingModId();
+			Debug.LogError("[ModLoader] The mod loader object was destroyed" + ((text != null) ? (" by mod '" + text + "'") : "") + "; blocks and tripwire hits can no longer stop mods this session.");
 		}
 	}
 
 	private static ModManifest ParseManifest(string folderPath)
 	{
-		ModManifest modManifest = ParseManifestCore(folderPath, out var problem, out var missing);
+		string problem;
+		bool missing;
+		ModManifest modManifest = ParseManifestCore(folderPath, out problem, out missing);
 		if (modManifest == null)
 		{
 			if (missing)
@@ -776,7 +1173,7 @@ public class ModLoader : MonoBehaviour
 				where !string.IsNullOrEmpty(v)
 				select v).ToList();
 			HashSet<string> seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-			modManifest.Assemblies = modManifest.Assemblies.Where((string a) =>
+			modManifest.Assemblies = modManifest.Assemblies.Where(delegate(string a)
 			{
 				string item;
 				try
@@ -829,22 +1226,99 @@ public class ModLoader : MonoBehaviour
 		}
 	}
 
-	private void LoadAllMods()
+	private void LoadDiscoveredMods()
+	{
+		List<DiscoveredMod> list = new List<DiscoveredMod>();
+		foreach (string item3 in LocalModFolders())
+		{
+			ModManifest modManifest = ParseManifest(item3);
+			if (modManifest != null)
+			{
+				list.Add(new DiscoveredMod
+				{
+					Folder = item3,
+					Source = ModSource.Local,
+					Manifest = modManifest
+				});
+			}
+		}
+		foreach (var item4 in WorkshopModFolders())
+		{
+			ulong item = item4.id;
+			string item2 = item4.folder;
+			ModManifest modManifest2 = ParseManifest(item2);
+			if (modManifest2 != null)
+			{
+				list.Add(new DiscoveredMod
+				{
+					Folder = item2,
+					Source = ModSource.Workshop,
+					WorkshopId = item,
+					Manifest = modManifest2
+				});
+			}
+		}
+		foreach (DiscoveredMod item5 in OrderByPrerequisites(list))
+		{
+			LoadModFromFolder(item5.Folder, item5.Manifest, item5.Source, item5.WorkshopId);
+		}
+		UnityEngine.Debug.Log($"[ModLoader] === {mods.Count} mod(s) registered, {mods.Count((LoadedMod m) => m.IsEnabled)} enabled ===");
+	}
+
+	private IEnumerable<string> LocalModFolders()
 	{
 		if (!System.IO.Directory.Exists(ModsPath))
 		{
 			System.IO.Directory.CreateDirectory(ModsPath);
 			UnityEngine.Debug.Log("[ModLoader] Created Mods folder at: " + ModsPath);
-			return;
+			return Enumerable.Empty<string>();
 		}
 		string[] directories = System.IO.Directory.GetDirectories(ModsPath);
 		UnityEngine.Debug.Log($"[ModLoader] Found {directories.Length} mod folder(s) in {ModsPath}");
-		string[] array = directories;
-		foreach (string folderPath in array)
+		return directories;
+	}
+
+	private static List<DiscoveredMod> OrderByPrerequisites(List<DiscoveredMod> discovered)
+	{
+		List<DiscoveredMod> ordered = new List<DiscoveredMod>(discovered.Count);
+		HashSet<int> done = new HashSet<int>();
+		HashSet<int> visiting = new HashSet<int>();
+		for (int i = 0; i < discovered.Count; i++)
 		{
-			LoadModFromFolder(folderPath, ModSource.Local, 0uL);
+			Visit(i);
 		}
-		UnityEngine.Debug.Log($"[ModLoader] === {Mods.Count} mod(s) registered, {Mods.Count((LoadedMod m) => m.IsEnabled)} enabled ===");
+		return ordered;
+		void Visit(int index)
+		{
+			if (!done.Contains(index))
+			{
+				if (!visiting.Add(index))
+				{
+					Debug.LogWarning("[ModLoader] '" + discovered[index].Manifest.ID + "' is part of a prerequisite cycle; its load order is left as found.");
+				}
+				else
+				{
+					foreach (string prerequisite in discovered[index].Manifest.Prerequisites)
+					{
+						if (!(prerequisite == discovered[index].Manifest.ID))
+						{
+							for (int j = 0; j < discovered.Count; j++)
+							{
+								if (discovered[j].Manifest.ID == prerequisite)
+								{
+									Visit(j);
+								}
+							}
+						}
+					}
+					visiting.Remove(index);
+					if (done.Add(index))
+					{
+						ordered.Add(discovered[index]);
+					}
+				}
+			}
+		}
 	}
 
 	private void ApplySavedOrder()
@@ -853,7 +1327,7 @@ public class ModLoader : MonoBehaviour
 		{
 			return;
 		}
-		Mods.Sort((LoadedMod a, LoadedMod b) =>
+		mods.Sort(delegate(LoadedMod a, LoadedMod b)
 		{
 			int num = _modOrder.IndexOf(a.Manifest.ID);
 			int num2 = _modOrder.IndexOf(b.Manifest.ID);
@@ -869,27 +1343,26 @@ public class ModLoader : MonoBehaviour
 		});
 	}
 
-	private void LoadWorkshopMods()
+	private List<(ulong id, string folder)> WorkshopModFolders()
 	{
 		if (!ModWorkshop.IsAvailable)
 		{
 			UnityEngine.Debug.Log("[ModLoader] Steam Workshop not available (not the main app, or Steam not running); local mods only.");
-			return;
+			return new List<(ulong, string)>();
 		}
 		ModWorkshop.EnsureCallbacks();
 		List<(ulong, string)> installedItems = ModWorkshop.GetInstalledItems();
 		UnityEngine.Debug.Log($"[ModLoader] Found {installedItems.Count} installed Workshop item(s), {ModWorkshop.PendingDownloads} still downloading");
-		foreach (var (workshopId, folderPath) in installedItems)
-		{
-			LoadModFromFolder(folderPath, ModSource.Workshop, workshopId);
-		}
-		ModWorkshop.RequestDetails(installedItems.Select(((ulong id, string folder) i) => i.id));
+		ModWorkshop.RequestDetails(installedItems.Select<(ulong, string), ulong>(((ulong id, string folder) i) => i.id));
+		return installedItems;
 	}
 
+	[ModRestricted("loader-target", "drops a mod from the list, which only the player does")]
 	public static void ForgetMod(string id)
 	{
+		RequireNoMod("forget a mod");
 		SetModEnabled(id, enabled: false);
-		Mods.RemoveAll((LoadedMod m) => m.Manifest.ID == id);
+		mods.RemoveAll((LoadedMod m) => m.Manifest.ID == id);
 	}
 
 	public static List<string> ListedAssemblyPaths(string folderPath, ModManifest manifest)
@@ -981,14 +1454,13 @@ public class ModLoader : MonoBehaviour
 		return false;
 	}
 
-	private void LoadModFromFolder(string folderPath, ModSource source = ModSource.Local, ulong workshopId = 0uL)
+	private void LoadModFromFolder(string folderPath, ModManifest manifest, ModSource source, ulong workshopId)
 	{
-		ModManifest manifest = ParseManifest(folderPath);
 		if (manifest == null)
 		{
 			return;
 		}
-		LoadedMod loadedMod = Mods.FirstOrDefault((LoadedMod m) => m.Manifest.ID == manifest.ID);
+		LoadedMod loadedMod = mods.FirstOrDefault((LoadedMod m) => m.Manifest.ID == manifest.ID);
 		if (loadedMod != null && loadedMod.FolderPath != folderPath)
 		{
 			int num;
@@ -1046,7 +1518,7 @@ public class ModLoader : MonoBehaviour
 						Debug.LogWarning("[" + GetModLabel(manifest) + "] Could not hash the folder: " + ex.Message);
 					}
 				}
-				Mods.Add(loadedMod2);
+				mods.Add(loadedMod2);
 				UnityEngine.Debug.Log($"[ModLoader]   Registered (disabled, {source}): {manifest.Name} v{manifest.ModVersion}");
 				return;
 			}
@@ -1066,7 +1538,7 @@ public class ModLoader : MonoBehaviour
 			}
 			if (!trustGate.Load)
 			{
-				Mods.Add(new LoadedMod
+				mods.Add(new LoadedMod
 				{
 					Manifest = manifest,
 					FolderPath = folderPath,
@@ -1086,13 +1558,14 @@ public class ModLoader : MonoBehaviour
 			}
 			List<(string, Exception)> list2 = new List<(string, Exception)>();
 			loadingMod = (folderPath, manifest);
+			loadingFingerprint = trustGate.Fingerprint;
 			try
 			{
 				foreach (string item2 in ListedAssemblyPaths(folderPath, manifest))
 				{
 					try
 					{
-						LoadModDll(item2, folderPath, manifest, source, workshopId);
+						LoadModDll(item2, folderPath, manifest, source, workshopId, trustGate.Fingerprint);
 					}
 					catch (Exception item)
 					{
@@ -1103,8 +1576,9 @@ public class ModLoader : MonoBehaviour
 			finally
 			{
 				loadingMod = null;
+				loadingFingerprint = null;
 			}
-			LoadedMod loadedMod3 = Mods.LastOrDefault((LoadedMod m) => m.Manifest == manifest);
+			LoadedMod loadedMod3 = mods.LastOrDefault((LoadedMod m) => m.Manifest == manifest);
 			if (loadedMod3 == null)
 			{
 				loadedMod3 = new LoadedMod
@@ -1115,7 +1589,7 @@ public class ModLoader : MonoBehaviour
 					Source = source,
 					WorkshopId = workshopId
 				};
-				Mods.Add(loadedMod3);
+				mods.Add(loadedMod3);
 			}
 			loadedMod3.UnlistedDlls = list;
 			loadedMod3.TrustState = trustGate.State;
@@ -1140,7 +1614,7 @@ public class ModLoader : MonoBehaviour
 		}
 	}
 
-	private void LoadModDll(string dllPath, string modFolder, ModManifest manifest, ModSource source = ModSource.Local, ulong workshopId = 0uL)
+	private void LoadModDll(string dllPath, string modFolder, ModManifest manifest, ModSource source, ulong workshopId, ModFingerprint checkedFiles)
 	{
 		if (!ProbablyStolen.Port.PortPlatform.DynamicMods)
 			throw new PlatformNotSupportedException("External DLL mods are unavailable in offline builds.");
@@ -1151,6 +1625,8 @@ public class ModLoader : MonoBehaviour
 		{
 			throw new InvalidOperationException(fileName + " has the assembly name '" + assemblyName.Name + "', which belongs to the game or its frameworks; a mod cannot ship its own copy");
 		}
+		VerifyUnchanged(dllPath, modFolder, checkedFiles);
+		ModSteamGuard.Install();
 		Assembly assembly = Assembly.LoadFrom(dllPath);
 		List<Type> list = (from t in assembly.GetTypes()
 			where typeof(IMod).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract
@@ -1203,7 +1679,15 @@ public class ModLoader : MonoBehaviour
 			Source = source,
 			WorkshopId = workshopId
 		};
-		Mods.Add(loadedMod);
+		mods.Add(loadedMod);
+		if (harmony != null)
+		{
+			harmonies[manifest.ID] = harmony;
+		}
+		if (checkedFiles != null)
+		{
+			fingerprints[manifest.ID] = checkedFiles;
+		}
 		if (ex != null)
 		{
 			ReportLoadError(loadedMod, ex, "Harmony patching or Init");
@@ -1211,12 +1695,32 @@ public class ModLoader : MonoBehaviour
 		UnityEngine.Debug.Log("[ModLoader]   " + (flag ? "Initialized" : "Init failed") + ": " + manifest.Name + " v" + manifest.ModVersion);
 	}
 
+	private static void VerifyUnchanged(string dllPath, string modFolder, ModFingerprint checkedFiles)
+	{
+		if (checkedFiles == null)
+		{
+			return;
+		}
+		string text = Path.GetFullPath(modFolder).TrimEnd('\\', '/');
+		string relativePath = Path.GetFullPath(dllPath).Substring(text.Length).TrimStart('\\', '/')
+			.Replace('\\', '/');
+		string text2 = checkedFiles.HashOf(relativePath);
+		if (text2 != null)
+		{
+			string text3 = ModFingerprint.HashFile(dllPath);
+			if (!string.Equals(text2, text3, StringComparison.OrdinalIgnoreCase))
+			{
+				throw new InvalidOperationException(Path.GetFileName(dllPath) + " changed between the trust check and the load (expected " + text2.Substring(0, 12) + "..., found " + text3.Substring(0, 12) + "...); restart the game");
+			}
+		}
+	}
+
 	private void ValidatePrerequisites()
 	{
-		HashSet<string> hashSet = new HashSet<string>(from m in Mods
+		HashSet<string> hashSet = new HashSet<string>(from m in mods
 			where m.IsEnabled
 			select m.Manifest.ID);
-		foreach (LoadedMod item in Mods.Where((LoadedMod m) => m.IsEnabled))
+		foreach (LoadedMod item in mods.Where((LoadedMod m) => m.IsEnabled))
 		{
 			foreach (string prerequisite in item.Manifest.Prerequisites)
 			{
@@ -1230,7 +1734,7 @@ public class ModLoader : MonoBehaviour
 
 	private void LoadModAssets()
 	{
-		foreach (LoadedMod mod in Mods)
+		foreach (LoadedMod mod in mods)
 		{
 			if (mod.IsEnabled)
 			{
@@ -1365,17 +1869,93 @@ public class ModLoader : MonoBehaviour
 		return text.Replace("\\n", "\n");
 	}
 
+	private static long FileLength(string file)
+	{
+		try
+		{
+			return new FileInfo(file).Length;
+		}
+		catch
+		{
+			return 0L;
+		}
+	}
+
+	internal static bool HasSoundFile(string modId, string soundKey)
+	{
+		return soundFiles.ContainsKey(ModHelper.GetSoundIdentifier(modId, soundKey));
+	}
+
+	internal static IEnumerator LoadSoundSamplesRoutine(string modId, string soundKey, Action<ModSoundSamples> onLoaded)
+	{
+		string id = ModHelper.GetSoundIdentifier(modId, soundKey);
+		if (!soundFiles.TryGetValue(id, out var source))
+		{
+			Debug.LogWarning("[ModLoader] LoadSoundSamples: no sound '" + soundKey + "' was loaded for '" + modId + "'");
+			onLoaded(null);
+			yield break;
+		}
+		LoadedMod loadedMod = mods.Find((LoadedMod m) => m.Manifest.ID == modId);
+		AudioClip value = null;
+		loadedMod?.Sounds.TryGetValue(soundKey, out value);
+		if (value != null && value.loadType == AudioClipLoadType.DecompressOnLoad && value.loadState == AudioDataLoadState.Loaded)
+		{
+			onLoaded(ReadSamples(value, id));
+			yield break;
+		}
+		using UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip("file://" + source.file, source.type);
+		yield return www.SendWebRequest();
+		if (www.result != UnityWebRequest.Result.Success)
+		{
+			Debug.LogWarning("[ModLoader] LoadSoundSamples: could not read " + Path.GetFileName(source.file) + " for '" + modId + "': " + www.error);
+			onLoaded(null);
+		}
+		else
+		{
+			AudioClip content = DownloadHandlerAudioClip.GetContent(www);
+			ModSoundSamples obj = ((content != null) ? ReadSamples(content, id) : null);
+			if (content != null)
+			{
+				UnityEngine.Object.Destroy(content);
+			}
+			onLoaded(obj);
+		}
+	}
+
+	private static ModSoundSamples ReadSamples(AudioClip clip, string id)
+	{
+		long num = (long)clip.samples * (long)clip.channels;
+		if (num <= 0 || num > 67108864)
+		{
+			Debug.LogWarning(string.Format("[ModLoader] LoadSoundSamples: '{0}' has {1} sample values ({2:0} s), {3}", id, num, clip.length, (num <= 0) ? "nothing to read" : $"more than the {67108864L} this hands out; cut the file or analyse it offline"));
+			return null;
+		}
+		float[] array = new float[num];
+		if (!clip.GetData(array, 0))
+		{
+			Debug.LogWarning("[ModLoader] LoadSoundSamples: the samples of '" + id + "' could not be read");
+			return null;
+		}
+		return new ModSoundSamples
+		{
+			Samples = array,
+			Channels = clip.channels,
+			Frequency = clip.frequency
+		};
+	}
+
 	private IEnumerator LoadSoundsCoroutine(LoadedMod mod)
 	{
 		string soundsPath = Path.Combine(mod.FolderPath, "Sounds");
 		if (System.IO.Directory.Exists(soundsPath))
 		{
-			(string, AudioType)[] array = new (string, AudioType)[3]
+			(string, AudioType)[] array = new(string, AudioType)[3]
 			{
 				("*.wav", AudioType.WAV),
 				("*.ogg", AudioType.OGGVORBIS),
 				("*.mp3", AudioType.MPEG)
 			};
+			int compressedCount = 0;
 			(string, AudioType)[] array2 = array;
 			for (int i = 0; i < array2.Length; i++)
 			{
@@ -1386,14 +1966,24 @@ public class ModLoader : MonoBehaviour
 				foreach (string file in files)
 				{
 					using UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip("file://" + file, audioType);
+					bool compress = audioType != AudioType.WAV && FileLength(file) >= 1048576;
+					if (compress && www.downloadHandler is DownloadHandlerAudioClip downloadHandlerAudioClip)
+					{
+						downloadHandlerAudioClip.compressed = true;
+					}
 					yield return www.SendWebRequest();
 					if (www.result == UnityWebRequest.Result.Success)
 					{
 						string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(file);
 						AudioClip content = DownloadHandlerAudioClip.GetContent(www);
 						mod.Sounds[fileNameWithoutExtension] = content;
+						soundFiles[ModHelper.GetSoundIdentifier(mod.Manifest.ID, fileNameWithoutExtension)] = (file, audioType);
+						if (compress)
+						{
+							compressedCount++;
+						}
 						AudioDirectory.RegisterModClip(ModHelper.GetSoundIdentifier(mod.Manifest.ID, fileNameWithoutExtension), content);
-						UnityEngine.Debug.Log("[ModLoader] Sound loaded: " + Path.GetFileName(file) + " (" + mod.Manifest.Name + ")");
+						UnityEngine.Debug.Log("[ModLoader] Sound loaded: " + Path.GetFileName(file) + (compress ? " (kept compressed)" : "") + " (" + mod.Manifest.Name + ")");
 					}
 					else
 					{
@@ -1401,7 +1991,7 @@ public class ModLoader : MonoBehaviour
 					}
 				}
 			}
-			UnityEngine.Debug.Log($"[ModLoader] {mod.Manifest.Name}: {mod.Sounds.Count} sound(s) loaded");
+			UnityEngine.Debug.Log($"[ModLoader] {mod.Manifest.Name}: {mod.Sounds.Count} sound(s) loaded" + ((compressedCount > 0) ? $", {compressedCount} of them kept compressed (.ogg and .mp3 files of {1L} MB or more: AudioClip.GetData does not work on those, ModHelper.LoadSoundSamples does)" : ""));
 		}
 		ModHook.FireOnModAssetsLoaded(mod);
 	}
@@ -1409,7 +1999,9 @@ public class ModLoader : MonoBehaviour
 	private void OnApplicationQuit()
 	{
 		if (!ProbablyStolen.Port.PortPlatform.DynamicMods) return;
-		foreach (LoadedMod mod in Mods)
+		ModSteamAuth.CancelAll();
+		ModWindowControl.ReleaseAll();
+		foreach (LoadedMod mod in mods)
 		{
 			if (mod.HarmonyInstance != null)
 			{

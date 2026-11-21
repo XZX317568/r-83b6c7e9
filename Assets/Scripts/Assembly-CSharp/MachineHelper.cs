@@ -34,6 +34,8 @@ public class MachineHelper
 
 	public const int MODULE_BAY_2_WIDTH = 7;
 
+	public const string CANCEL_ACTION_TAG = "MACHINE_CANCEL_ACTION_TAG";
+
 	public const string MANUAL_TAG = "MACHINE_MANUAL_TAG";
 
 	public const float MANUAL_TOOLTIP_WIDTH_MULT = 2f;
@@ -166,6 +168,16 @@ public class MachineHelper
 		return (GameGridInventory)GetBodyStorage(machine, 1);
 	}
 
+	public static bool IsModuleBay(GameInventory inventory)
+	{
+		GameItem gameItem = inventory?.GetParentItem();
+		if (gameItem != null)
+		{
+			return GetBodyStorage(gameItem, 1) == inventory;
+		}
+		return false;
+	}
+
 	public static void LockModuleInv(GameItem machine)
 	{
 		machine.EnableTag("LOCKED_WORKING_TAG");
@@ -184,6 +196,42 @@ public class MachineHelper
 		{
 			LockModuleInv(machine);
 		}
+	}
+
+	public static bool HasCancelAction(GameItem item)
+	{
+		return item?.IsTag("MACHINE_CANCEL_ACTION_TAG") ?? false;
+	}
+
+	public static void SetupCancelAction(GameItem machine, Func<GameItem, bool> isWorking, Action<GameItem> onCancel, Func<string> confirmText = null)
+	{
+		machine.EnableTag("MACHINE_CANCEL_ACTION_TAG");
+		machine.onLoaded = (Action<GameItem>)Delegate.Combine(machine.onLoaded, (Action<GameItem>)delegate(GameItem item)
+		{
+			item.EnableTag("MACHINE_CANCEL_ACTION_TAG");
+		});
+		machine.mayActivateSlotItemFunc = (Func<GameItem, GameInventory, SlotMarker, bool>)Delegate.Combine(machine.mayActivateSlotItemFunc, (Func<GameItem, GameInventory, SlotMarker, bool>)((GameItem item, GameInventory _, SlotMarker _) => GeneralHelper.IsItemOwned(item)));
+		machine.canActivateSlotItemFunc = (Func<GameItem, GameInventory, SlotMarker, bool>)Delegate.Combine(machine.canActivateSlotItemFunc, (Func<GameItem, GameInventory, SlotMarker, bool>)((GameItem item, GameInventory _, SlotMarker _) => GeneralHelper.IsItemOwned(item) && isWorking(item)));
+		machine.onActivateSlotItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(machine.onActivateSlotItemFunc, (Action<GameItem, GameInventory, SlotMarker>)delegate(GameItem item, GameInventory _, SlotMarker _)
+		{
+			GenericConfirmationUIManager panel = GenericConfirmationUIManager.Instance;
+			if (!(panel == null) && isWorking(item))
+			{
+				panel.OpenPanel((confirmText != null) ? confirmText() : LocHelper.GetLocalizedMechanicOrDefault("mech_machine_cancel_confirm", "Are you sure you want to cancel?"), LocHelper.GetLocalizedMainMenu("yes"), LocHelper.GetLocalizedMainMenu("no"), delegate
+				{
+					panel.ClosePanel();
+					if (isWorking(item))
+					{
+						onCancel(item);
+						AudioManager.Instance.Play3("module_remove");
+						item.Validate();
+					}
+				}, delegate
+				{
+					panel.ClosePanel();
+				});
+			}
+		});
 	}
 
 	public static GameItem GetLockedModuleBayMachine(GameItem dragged, GameItem hoveredItem, GameInventory hoveredInventory)
@@ -266,24 +314,34 @@ public class MachineHelper
 
 	public static void LoadUpgrade(GameItem item)
 	{
-		if (item.IsTag("STANDARD_MACHINE_TAG"))
+		if (!item.IsTag("STANDARD_MACHINE_TAG"))
 		{
-			int num = item.GetTagReadonly("MODULE_UPGRADE_STAGE_INT").GetInt();
-			Debug.Log("Loaded Module Bay Upgrade " + num);
-			switch (num)
-			{
-			case 0:
-				return;
-			case 1:
-				Debug.Log("Load upgrade stage 1");
-				GetModuleInv(item).SetShape("10000010000000000000000000001000001", 7);
-				break;
-			case 2:
-				GetModuleInv(item).SetShape("00000000000000000000000000000000000", 7);
-				break;
-			}
-			item.contentWindow.Validate();
+			return;
 		}
+		int @int = item.GetTagReadonly("MODULE_UPGRADE_STAGE_INT").GetInt();
+		Debug.Log("Loaded Module Bay Upgrade " + @int);
+		if (@int == 0)
+		{
+			return;
+		}
+		GameGridInventory moduleInv = GetModuleInv(item);
+		if (moduleInv == null)
+		{
+			Debug.LogWarning($"[LoadUpgrade] {item.identifier} has module bay stage {@int} but no module bay grid; the upgrade is not applied on this load");
+			return;
+		}
+		switch (@int)
+		{
+		case 1:
+			Debug.Log("Load upgrade stage 1");
+			moduleInv.SetShape("10000010000000000000000000001000001", 7);
+			break;
+		case 2:
+			moduleInv.SetShape("00000000000000000000000000000000000", 7);
+			break;
+
+		}
+		item.contentWindow?.Validate();
 	}
 
 	public static bool IsMachineRechargable(GameItem gameItem)
@@ -377,3 +435,4 @@ public class MachineHelper
 		ModuleHelper.ApplyBasicModuleEffect(moduleGrid, null, machine);
 	}
 }
+

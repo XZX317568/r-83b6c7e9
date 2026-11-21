@@ -12,6 +12,8 @@ public class GeneralHelper
 
 	public const string IMPORTANT_TAG = "IMPORTANT_TAG";
 
+	public const string CONFIGURE_TAG = "CONFIGURE_TAG";
+
 	public const string REPO_ELIGIBLE_OVERRIDE_TAG = "REPO_ELIGIBLE_OVERRIDE_TAG";
 
 	public const string IS_OWNED_TAG = "IS_OWNED_TAG";
@@ -42,6 +44,8 @@ public class GeneralHelper
 
 	private static readonly HashSet<string> hazardousWasteIds = new HashSet<string> { "nuclear_waste" };
 
+	private static readonly HashSet<string> importantStoryItemIds = new HashSet<string> { "luxury_supply_crate", "self_refilling_neuroactive_perfume" };
+
 	public const string DISPLAY_ONLY_TAG = "DISPLAY_ONLY_TAG";
 
 	public static bool IsHazardousWaste(GameItem item)
@@ -54,6 +58,14 @@ public class GeneralHelper
 		if (hazardousWasteIds.Contains(item.identifier))
 		{
 			item.EnableTag("HAZARDOUS_WASTE_TAG");
+		}
+	}
+
+	public static void LoadImportantStoryItemTag(GameItem item)
+	{
+		if (importantStoryItemIds.Contains(item.identifier))
+		{
+			item.EnableTag("IMPORTANT_TAG");
 		}
 	}
 
@@ -350,6 +362,8 @@ public class GeneralHelper
 
 	public static void SetCustomName(GameItem item, string customName)
 	{
+		try // [BUNDLED-MOD-HOOK]
+		{
 		if (string.IsNullOrEmpty(customName))
 		{
 			item.DisableTag("CUSTOM_NAME_TAG");
@@ -359,7 +373,12 @@ public class GeneralHelper
 		{
 			state.Enable().SetString(customName);
 		});
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.ShowItemNames.Hook.OnSetCustomName(item); // [BUNDLED-MOD-HOOK]
+		}}
 
 	public static void RemoveCustomName(GameItem item)
 	{
@@ -368,7 +387,8 @@ public class GeneralHelper
 			state.SetString("");
 		});
 		item.DisableTag("CUSTOM_NAME_TAG");
-	}
+			ProbablyStolen.Port.BundledMods.ShowItemNames.Hook.OnRemoveCustomName(item); // [BUNDLED-MOD-HOOK]
+}
 
 	public static string GetCustomName(GameItem item)
 	{

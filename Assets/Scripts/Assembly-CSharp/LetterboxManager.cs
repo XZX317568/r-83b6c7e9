@@ -398,10 +398,50 @@ public class LetterboxManager : MonoBehaviour
 		}
 	}
 
+	public static float GetIntendedOrthographicSize(Camera cam)
+	{
+		if (cam == null)
+		{
+			return 0f;
+		}
+		if (Instance != null && Instance.worldCams.TryGetValue(cam, out var value) && !float.IsNaN(value.lastApplied) && Mathf.Approximately(cam.orthographicSize, value.lastApplied))
+		{
+			return value.baseOrtho;
+		}
+		return cam.orthographicSize;
+	}
+
+	public static void SetIntendedOrthographicSize(Camera cam, float size)
+	{
+		if (!(cam == null))
+		{
+			if (Instance != null && Instance.worldCams.TryGetValue(cam, out var value))
+			{
+				float num = size * Instance.CurrentFactor();
+				value.baseOrtho = size;
+				value.lastApplied = num;
+				cam.orthographicSize = num;
+			}
+			else
+			{
+				cam.orthographicSize = size;
+			}
+		}
+	}
+
+	private float CurrentFactor()
+	{
+		if (gameH <= 0)
+		{
+			return 1f;
+		}
+		return (float)appliedHeight / (float)gameH;
+	}
+
 	private void MaintainWorldCameras()
 	{
 		bool flag = gameW != appliedWidth || gameH != appliedHeight;
-		float num = ((gameH > 0) ? ((float)appliedHeight / (float)gameH) : 1f);
+		float num = CurrentFactor();
 		foreach (KeyValuePair<Camera, WorldCamState> worldCam in worldCams)
 		{
 			Camera key = worldCam.Key;

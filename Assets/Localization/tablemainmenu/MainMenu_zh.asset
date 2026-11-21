@@ -650,6 +650,186 @@ MonoBehaviour:
     m_Localized: Esc（备用按键）
     m_Metadata:
       m_Items: []
+  - m_Id: 191034611836174336
+    m_Localized: 本地化
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505984
+    m_Localized: 总监兼项目经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505985
+    m_Localized: 社区经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505986
+    m_Localized: 团队吉祥物
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505987
+    m_Localized: 发行
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505988
+    m_Localized: 首席执行官
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505989
+    m_Localized: 首席财务官
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505990
+    m_Localized: 行政助理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505991
+    m_Localized: 商务拓展与合作授权总监
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505992
+    m_Localized: 销售总监
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505993
+    m_Localized: 发行负责人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505994
+    m_Localized: 执行制作人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505995
+    m_Localized: 制作人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505996
+    m_Localized: 助理制作人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505997
+    m_Localized: 高级市场经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505998
+    m_Localized: 市场经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505999
+    m_Localized: 达人营销负责人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506000
+    m_Localized: 高级达人营销经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506001
+    m_Localized: 高级社区经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506002
+    m_Localized: 社交媒体营销经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506003
+    m_Localized: 用户获取经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506004
+    m_Localized: 移植制作人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506005
+    m_Localized: 长线运营制作人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506006
+    m_Localized: 开发服务负责人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506007
+    m_Localized: 发布经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506008
+    m_Localized: 本地化经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506009
+    m_Localized: Discord社区经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506010
+    m_Localized: 客户支持经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506011
+    m_Localized: QA经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506012
+    m_Localized: 媒体制作负责人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506013
+    m_Localized: 媒体项目经理
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506014
+    m_Localized: 预告片制作人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506015
+    m_Localized: 视频剪辑师
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506016
+    m_Localized: 平面设计师
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506017
+    m_Localized: 人力资源负责人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506018
+    m_Localized: 系统管理员 / DevOps工程师
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506019
+    m_Localized: 禁用流行文化角色
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506020
+    m_Localized: 购买的物品移入库存
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506021
+    m_Localized: 对话气泡大小
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762898788352
+    m_Localized: '{0}的最新存档已损坏（写入时电脑关机），已被移至一旁。本局游戏将从第{1}天继续。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342784
+    m_Localized: '{0}的存档已损坏（写入时电脑关机），且没有更早的天数可用。其文件已被移至存档文件夹的一旁，并未删除。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342785
+    m_Localized: 此存档文件已损坏（写入时电脑关机），无法载入。它已被移至存档文件夹的一旁。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342786
+    m_Localized: Alt-Tab切换后恢复显示模式
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342787
+    m_Localized: 物品菜单、取消（右键）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342788
+    m_Localized: 翻转物品（备用键）
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

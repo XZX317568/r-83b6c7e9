@@ -59,7 +59,15 @@ public static class ItemPinHelper
 
 	public static void SetPinned(GameItem item, bool pinned)
 	{
-		item?.SetEnableDisableTag("PINNED_TAG", pinned);
+		if (item != null)
+		{
+			bool num = IsPinned(item);
+			item.SetEnableDisableTag("PINNED_TAG", pinned);
+			if (num != pinned && PlayerStore.Instance != null)
+			{
+				PlayerStore.Instance.OnCounterItemPinChanged(item, pinned);
+			}
+		}
 	}
 
 	public static bool TogglePinned(GameItem item)
@@ -134,7 +142,7 @@ public static class ItemPinHelper
 			ExitPinMode();
 			return;
 		}
-		if (KeyBindHelper.GetKeyDown("pin_mode") || Input.GetMouseButtonDown(1))
+		if (KeyBindHelper.GetKeyDown("pin_mode") || KeyBindHelper.GetKeyDown("secondary_click"))
 		{
 			ExitPinMode();
 			return;

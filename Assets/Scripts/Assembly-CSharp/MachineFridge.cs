@@ -150,7 +150,7 @@ public class MachineFridge
 		{
 			return false;
 		}
-		return fridge.GetTagReadonly("FRIDGE_STORAGE_UPGRADE_COUNT_TAG").GetInt() < 7;
+		return fridge.ReadTagInt("FRIDGE_STORAGE_UPGRADE_COUNT_TAG") < 7;
 	}
 
 	public static bool CanUpgradePowerEfficiency(GameItem fridge)
@@ -159,15 +159,16 @@ public class MachineFridge
 		{
 			return false;
 		}
-		return fridge.GetTagReadonly("FRIDGE_POWER_UPGRADE_COUNT_TAG").GetInt() < 7;
+		return fridge.ReadTagInt("FRIDGE_POWER_UPGRADE_COUNT_TAG") < 7;
 	}
 
 	public static void UpgradeStorage(GameItem fridge, GameItem upgradeItem)
 	{
 		if (CanUpgradeStorage(fridge))
 		{
-			int count = fridge.GetTagReadonly("FRIDGE_STORAGE_UPGRADE_COUNT_TAG").GetInt();
-			fridge.ModifyTag("FRIDGE_STORAGE_UPGRADE_COUNT_TAG", (TagState state) =>
+			int count = fridge.ReadTagInt("FRIDGE_STORAGE_UPGRADE_COUNT_TAG");
+			fridge.ModifyTag("FRIDGE_STORAGE_UPGRADE_COUNT_TAG", delegate(TagState state)
+
 			{
 				state.SetInt(count + 1);
 			});
@@ -183,8 +184,9 @@ public class MachineFridge
 	{
 		if (fridge != null && fridge.IsTag("FRIDGE_TAG") && CanUpgradePowerEfficiency(fridge))
 		{
-			int count = fridge.GetTagReadonly("FRIDGE_POWER_UPGRADE_COUNT_TAG").GetInt();
-			fridge.ModifyTag("FRIDGE_POWER_UPGRADE_COUNT_TAG", (TagState state) =>
+			int count = fridge.ReadTagInt("FRIDGE_POWER_UPGRADE_COUNT_TAG");
+			fridge.ModifyTag("FRIDGE_POWER_UPGRADE_COUNT_TAG", delegate(TagState state)
+
 			{
 				state.SetInt(count + 1);
 			});
@@ -197,7 +199,8 @@ public class MachineFridge
 
 	public static void ApplyStorageSize(GameItem fridge)
 	{
-		int num = fridge.GetTagReadonly("FRIDGE_STORAGE_UPGRADE_COUNT_TAG").GetInt();
+		int num = fridge.ReadTagInt("FRIDGE_STORAGE_UPGRADE_COUNT_TAG");
+
 		GameGridInventory chillZone = GetChillZone(fridge);
 		GameGridInventory freezeZone = GetFreezeZone(fridge);
 		chillZone.SetShape(5, 2 + num);
@@ -210,8 +213,9 @@ public class MachineFridge
 
 	public static void UpdateFridgePowerUsage(GameItem fridge)
 	{
-		int num = fridge.GetTagReadonly("FRIDGE_STORAGE_UPGRADE_COUNT_TAG").GetInt();
-		int num2 = fridge.GetTagReadonly("FRIDGE_POWER_UPGRADE_COUNT_TAG").GetInt();
+		int num = fridge.ReadTagInt("FRIDGE_STORAGE_UPGRADE_COUNT_TAG");
+		int num2 = fridge.ReadTagInt("FRIDGE_POWER_UPGRADE_COUNT_TAG");
+
 		int total = 2 + num * 2 - num2 * 2;
 		if (total < 2)
 		{
@@ -227,8 +231,9 @@ public class MachineFridge
 	{
 		if (item.IsTag("FRIDGE_TAG"))
 		{
-			int num = item.GetTagReadonly("FRIDGE_STORAGE_UPGRADE_COUNT_TAG").GetInt();
-			int num2 = item.GetTagReadonly("FRIDGE_POWER_UPGRADE_COUNT_TAG").GetInt();
+			int num = item.ReadTagInt("FRIDGE_STORAGE_UPGRADE_COUNT_TAG");
+			int num2 = item.ReadTagInt("FRIDGE_POWER_UPGRADE_COUNT_TAG");
+
 			builder.AddLine(" ");
 			builder.AddLine(LocHelper.GetLocalizedMechanic("mech_fridge_tooltip_upgrade_header"), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
 			builder.AddLine(LocHelper.GetLocalizedMechanic("mech_fridge_tooltip_upgrade_storage", LocHelper.GetLocalizedItem("item_scrap_metal_name"), num, 7), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
@@ -244,7 +249,8 @@ public class MachineFridge
 			{
 				continue;
 			}
-			double num = childItem.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
+			double num = childItem.ReadTagDouble("CONTAINER_TEMP_TAG");
+
 			double newTemp = ((num > targetTemp) ? Math.Max(num - degreesPerSecond, targetTemp) : Math.Min(num + degreesPerSecond, targetTemp));
 			if (newTemp != num)
 			{
@@ -453,3 +459,4 @@ public class MachineFridge
 		return (item, gameSlotInventory, gameGridInventory, gameGridInventory2);
 	}
 }
+

@@ -13,6 +13,11 @@ public static class AppraisalItemsWindow
 
 	public static void Open()
 	{
+		Open(playSound: true);
+	}
+
+	private static void Open(bool playSound)
+	{
 		if (CustomUIManager.Instance == null)
 		{
 			Debug.LogError("[AppraisalItemsWindow] No CustomUIManager, cannot open the window");
@@ -46,7 +51,7 @@ public static class AppraisalItemsWindow
 			customUIBuilder.Center();
 		}
 		customUIBuilder.Show();
-		if (PaperUIManager.Instance != null && PaperUIManager.Instance.audioSourcePickup != null)
+		if (playSound && PaperUIManager.Instance != null && PaperUIManager.Instance.audioSourcePickup != null)
 		{
 			PaperUIManager.Instance.audioSourcePickup.Play();
 		}
@@ -54,20 +59,22 @@ public static class AppraisalItemsWindow
 
 	private static void AddRow(CustomUIBuilder builder, AppraisalItemType type, int rank)
 	{
-		bool num = AppraisalItemRegistry.CanBlock(type, rank);
+		bool flag = AppraisalItemRegistry.CanBlock(type, rank);
+		bool flag2 = AppraisalItemRegistry.IsLastAllowed(type, rank);
+		bool num = !flag || flag2;
 		builder.BeginRow(6f, TextAnchor.MiddleLeft);
 		builder.AddLabel(type.GetDisplayName());
 		builder.AddFlexibleSpace();
-		if (!num)
+		if (num)
 		{
-			string tooltipText = (AppraisalRankHelper.CanProgress() ? LocHelper.GetLocalizedUI("ui_appraisal_items_locked") : LocHelper.GetLocalizedUI("ui_appraisal_items_locked_final"));
+			string tooltipText = (flag ? LocHelper.GetLocalizedUIOrDefault("ui_appraisal_items_locked_last", "At least one item must stay allowed.") : (AppraisalRankHelper.CanProgress() ? LocHelper.GetLocalizedUI("ui_appraisal_items_locked") : LocHelper.GetLocalizedUI("ui_appraisal_items_locked_final")));
 			builder.AddLabel("<sprite name=\"info\" tint=1>").WithTooltip(tooltipText);
 		}
 		builder.AddToggle(LocHelper.GetLocalizedUI("ui_appraisal_items_allowed"), !AppraisalItemRegistry.IsBlocked(type, rank), (bool allowed) =>
 		{
 			SetAllowed(type, allowed);
 		});
-		if (!num)
+		if (num)
 		{
 			builder.Last?.SetInteractable(interactable: false);
 		}
@@ -76,7 +83,8 @@ public static class AppraisalItemsWindow
 
 	private static void SetAllowed(AppraisalItemType type, bool allowed)
 	{
-		if (AppraisalItemRegistry.CanBlock(type, AppraisalRankHelper.GetRank()))
+		int rank = AppraisalRankHelper.GetRank();
+		if (AppraisalItemRegistry.CanBlock(type, rank) && (allowed || !AppraisalItemRegistry.IsLastAllowed(type, rank)))
 		{
 			List<string> list = PlayerStore.Instance.appraisalBlacklist ?? (PlayerStore.Instance.appraisalBlacklist = new List<string>());
 			list.Remove(type.id);
@@ -84,6 +92,7 @@ public static class AppraisalItemsWindow
 			{
 				list.Add(type.id);
 			}
+			Open(playSound: false);
 		}
 	}
 }

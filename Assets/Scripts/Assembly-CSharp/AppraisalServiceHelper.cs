@@ -36,6 +36,7 @@ public class AppraisalServiceHelper
 
 	public static void GiveAppraisalFee(int value, int precision, int correctValue)
 	{
+		StallWatchdog.Crumb("appraisal fee for estimate " + value);
 		int baseFee = AppraisalRankHelper.GetBaseFee();
 		int feePercent = AppraisalRankHelper.GetFeePercent(precision);
 		int num = RNG.CalculatePercentage(value, feePercent);
@@ -149,6 +150,7 @@ public class AppraisalServiceHelper
 
 	public static void OnEstimate(GameItem gameItem, int value)
 	{
+		StallWatchdog.Crumb("appraisal estimate " + gameItem.identifier + " " + value);
 		StoreClient storeClient = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
 		if (storeClient != null && storeClient.clientImpatience >= 100)
 		{

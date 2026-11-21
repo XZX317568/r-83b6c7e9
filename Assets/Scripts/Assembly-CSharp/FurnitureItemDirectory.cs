@@ -110,7 +110,7 @@ public class FurnitureItemDirectory : ItemDirectory
 			}
 			item.SetSprite("Items/items_tool", "powerblock_on");
 			int amount = 2;
-			if (NetworkUpgrade.IsCommercialPowerUnlocked())
+			if (NetworkUpgrade.IsCommercialPowerUnlocked() || ReactorHelper.IsPowerOutputDoubled())
 			{
 				amount = 4;
 			}

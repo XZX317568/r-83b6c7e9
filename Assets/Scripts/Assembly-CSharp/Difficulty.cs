@@ -242,10 +242,12 @@ public class Difficulty
 			augLeftAlivePresenceRise = 10,
 			augWarning = true,
 			augGameOverAtFullPresence = false,
+			louDemandValue = 500,
 			wildBailout = true,
 			wildReminders = true,
 			displayCaseTip = true,
-			eventEndCountdown = true
+			eventEndCountdown = true,
+			impostorTell = true
 		};
 		DifficultyRules difficultyRules2 = new DifficultyRules
 		{
@@ -284,10 +286,12 @@ public class Difficulty
 			augLeftAlivePresenceRise = 10,
 			augWarning = true,
 			augGameOverAtFullPresence = false,
+			louDemandValue = 750,
 			wildBailout = true,
 			wildReminders = true,
 			displayCaseTip = true,
-			eventEndCountdown = true
+			eventEndCountdown = true,
+			impostorTell = true
 		};
 		DifficultyRules difficultyRules3 = new DifficultyRules
 		{
@@ -326,10 +330,12 @@ public class Difficulty
 			augLeftAlivePresenceRise = 15,
 			augWarning = false,
 			augGameOverAtFullPresence = true,
+			louDemandValue = 1000,
 			wildBailout = false,
 			wildReminders = false,
 			displayCaseTip = false,
-			eventEndCountdown = false
+			eventEndCountdown = false,
+			impostorTell = false
 		};
 		DifficultyRules difficultyRules4 = new DifficultyRules
 		{
@@ -368,10 +374,12 @@ public class Difficulty
 			augLeftAlivePresenceRise = 16,
 			augWarning = false,
 			augGameOverAtFullPresence = true,
+			louDemandValue = 1500,
 			wildBailout = false,
 			wildReminders = false,
 			displayCaseTip = false,
-			eventEndCountdown = false
+			eventEndCountdown = false,
+			impostorTell = false
 		};
 		vanilla = new List<Difficulty>
 		{

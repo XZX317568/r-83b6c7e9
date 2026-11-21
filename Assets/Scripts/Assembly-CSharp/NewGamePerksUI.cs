@@ -425,20 +425,7 @@ public static class NewGamePerksUI
 
 	private static Sprite ResolveIcon(StartingPerk perk)
 	{
-		Sprite value = null;
-		if (!string.IsNullOrEmpty(perk.iconKey) && CustomUIManager.Instance != null)
-		{
-			value = CustomUIManager.Instance.GetSprite(perk.iconKey);
-		}
-		if (value == null)
-		{
-			StartingPerkIconLoader.perkIcons.TryGetValue(perk.id, out value);
-		}
-		if (value == null)
-		{
-			StartingPerkIconLoader.perkIcons.TryGetValue("default", out value);
-		}
-		return value;
+		return StartingPerkIconLoader.GetIcon(perk);
 	}
 
 	private static void RefreshCounters()

@@ -1075,6 +1075,7 @@ public class StoreClientList
 		AddIfNotOwn("sign_medical", hashSet);
 		AddIfNotOwn("sign_household", hashSet);
 		AddIfNotOwn("sign_material", hashSet);
+		AddIfNotOwn("sign_out_of_stock", hashSet);
 		if (NetworkUpgrade.IsGunPermitIUnlocked())
 		{
 			AddIfNotOwn("sign_firearm", hashSet);
@@ -1332,7 +1333,7 @@ public class StoreClientList
 		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_shady_pharma_1")).NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_shady_pharma_2"))
 			.SetEndAction(() =>
 			{
-				if (PlayerStore.Instance.isInjectorIntroduced && RNG.Roll(50))
+				if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
 				{
 					PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.CreateRandomInjector(), isOwend: false, isStolen: true);
 					if (StoreStation.GetDayCounter() >= 20)
@@ -1706,15 +1707,18 @@ public class StoreClientList
 		{
 			PlayerStore.Instance.AddDirectSellingItemToTable("birth_control_pill");
 		}
-		if (RNG.Roll(15))
+		if (!OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_cigarette"))
 		{
-			PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.RandomCigarette());
+			if (RNG.Roll(15))
+			{
+				PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.RandomCigarette());
+			}
+			if (RNG.Roll(15))
+			{
+				PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.RandomCigarette());
+			}
 		}
-		if (RNG.Roll(15))
-		{
-			PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.RandomCigarette());
-		}
-		if (PlayerStore.Instance.isInjectorIntroduced && RNG.Roll(20))
+		if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(20))
 		{
 			PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.CreateRandomInjector());
 		}
@@ -1977,41 +1981,24 @@ public class StoreClientList
 		storeClient.mainDialogue.SetText(storeClient.displayName, scavGreetingLines[RNG.GetRandomInt(0, scavGreetingLines.Count - 1)]).NextDialogue().SetText(storeClient.displayName, scavOfferLines[RNG.GetRandomInt(0, scavOfferLines.Count - 1)])
 			.SetEndAction(() =>
 			{
-				List<Action> list = new List<Action>();
-				if (PlayerStore.Instance.isStampIntroduced)
+				List<OutOfStockSignHelper.InspectableKind> inspectableKindsOnOffer = OutOfStockSignHelper.GetInspectableKindsOnOffer();
+				if (inspectableKindsOnOffer.Count > 0)
 				{
-					list.Add(() =>
+					OutOfStockSignHelper.InspectableKind inspectableKind = inspectableKindsOnOffer[RNG.GetRandomIntExculsive(0, inspectableKindsOnOffer.Count)];
+					PlayerStore.Instance.AddDirectSellingItemToTable(inspectableKind.create());
+					if (StoreStation.Instance.dayCounter >= 15)
 					{
-						PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.CreateRandomStamp());
-					});
-				}
-				if (PlayerStore.Instance.isVisualInspectionIntroduced)
-				{
-					list.Add(() =>
+						PlayerStore.Instance.AddDirectSellingItemToTable(inspectableKind.create());
+					}
+					if (StoreStation.Instance.dayCounter >= 40)
 					{
-						PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.RandomCigarette());
-					});
-				}
-				if (PlayerStore.Instance.isInjectorIntroduced)
-				{
-					list.Add(() =>
+						PlayerStore.Instance.AddDirectSellingItemToTable(inspectableKind.create());
+					}
+					if (StoreStation.Instance.dayCounter >= 75)
+
 					{
-						PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.CreateRandomInjector());
-					});
-				}
-				int randomIntExculsive = RNG.GetRandomIntExculsive(0, list.Count);
-				list[randomIntExculsive]();
-				if (StoreStation.Instance.dayCounter >= 15)
-				{
-					list[randomIntExculsive]();
-				}
-				if (StoreStation.Instance.dayCounter >= 40)
-				{
-					list[randomIntExculsive]();
-				}
-				if (StoreStation.Instance.dayCounter >= 75)
-				{
-					list[randomIntExculsive]();
+						PlayerStore.Instance.AddDirectSellingItemToTable(inspectableKind.create());
+					}
 				}
 				if (EmporiumEntry.Instance.IsFrontCounterEmptyNonOwned())
 				{
@@ -2628,11 +2615,15 @@ public class StoreClientList
 		Dialogue buyoutDialogue = new Dialogue();
 		buyoutDialogue.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_landlord_player_buyout", PlayerStore.Instance.GetStoreBuyPrice()));
 		string text = ((!NetworkUpgrade.IsLandlordGraceUnlocked()) ? LocHelper.GetLocalizedDialogue("dialog_landlord_first_line_grace") : LocHelper.GetLocalizedDialogue("dialog_landlord_first_line_normal"));
-		storeClient.mainDialogue.SetText(storeClient.displayName, text).SetStartAction(() =>
+		bool areChoicesAdded = false;
+		storeClient.mainDialogue.SetText(storeClient.displayName, text).SetStartAction(delegate
+
 		{
-			if (PlayerStore.Instance.CanPayRent())
+			if (!areChoicesAdded)
 			{
-				storeClient.mainDialogue.AddChoice(DirectoryMaster.Item("$"), "pay rent choice", "", onRentPaidDialogue, () =>
+				areChoicesAdded = true;
+				storeClient.mainDialogue.AddChoice(DirectoryMaster.Item("$"), "pay rent choice", "", onRentPaidDialogue, delegate
+
 				{
 					PlayerStore.Instance.OnRentPaid();
 					onRentPaidDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_rent_paid_1", PlayerStore.Instance.GetRentValue())).SetStartAction(() =>
@@ -2644,66 +2635,68 @@ public class StoreClientList
 						{
 							DialogUIManager.Instance.CurrentClientLeave();
 						});
-				});
-			}
-			storeClient.mainDialogue.AddChoice(DirectoryMaster.Item("$"), "Don't pay the rent", "", onRentNoPaidDialogue, () =>
-			{
-				if (!NetworkUpgrade.IsLandlordGraceUnlocked())
+				}, () => PlayerStore.Instance.CanPayRent());
+				storeClient.mainDialogue.AddChoice(DirectoryMaster.Item("$"), "Don't pay the rent", "", onRentNoPaidDialogue, delegate
 				{
-					onRentNoPaidDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_no_grace_1")).SetStartAction(() =>
+					if (!NetworkUpgrade.IsLandlordGraceUnlocked())
 					{
-					})
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_no_grace_2"))
-						.SetEndAction(() =>
-						{
-							PlayerStore.Instance.ExecuteGameOver();
-						});
-				}
-				else
-				{
-					onRentNoPaidDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_1")).SetStartAction(() =>
-					{
-					})
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_2"))
-						.SetStartAction(() =>
+						onRentNoPaidDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_no_grace_1")).SetStartAction(delegate
 						{
 						})
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_3"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_4"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_5"))
-						.SetEndAction(() =>
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_no_grace_2"))
+							.SetEndAction(delegate
+							{
+								PlayerStore.Instance.ExecuteGameOver();
+							});
+					}
+					else
+					{
+						onRentNoPaidDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_1")).SetStartAction(delegate
+
 						{
-							DialogUIManager.Instance.CurrentClientLeave();
-						});
-				}
-				PlayerStore.Instance.OnRentNotPaid();
-			});
-			if (PlayerStore.Instance.CanBuyOutStore())
-			{
-				storeClient.mainDialogue.AddChoice(DirectoryMaster.Item("$"), "buyout choice", "", buyoutDialogue, () =>
-				{
-					PlayerStore.Instance.BuyOutStore();
-					buyoutDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_1")).NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_2"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_3"))
-						.SetStartAction(() =>
-						{
-							PlayerStore.Instance.AddDirectSellingItemToTableMiddle(DirectoryMaster.Item("deed"), isOwend: true);
 						})
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_4"))
-						.SetEndAction(() =>
-						{
-							DialogUIManager.Instance.CurrentClientLeave();
-							PlayerStore.Instance.ExecuteGameOver("buyout");
-						});
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_2"))
+							.SetStartAction(delegate
+							{
+							})
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_3"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_4"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_grace_5"))
+							.SetEndAction(delegate
+							{
+								DialogUIManager.Instance.CurrentClientLeave();
+							});
+					}
+					PlayerStore.Instance.OnRentNotPaid();
+
 				});
+				if (PlayerStore.Instance.CanBuyOutStore())
+				{
+					storeClient.mainDialogue.AddChoice(DirectoryMaster.Item("$"), "buyout choice", "", buyoutDialogue, delegate
+					{
+						PlayerStore.Instance.BuyOutStore();
+						buyoutDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_1")).NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_2"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_3"))
+							.SetStartAction(delegate
+							{
+								PlayerStore.Instance.AddDirectSellingItemToTableMiddle(DirectoryMaster.Item("deed"), isOwend: true);
+							})
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_buyout_4"))
+							.SetEndAction(delegate
+							{
+								DialogUIManager.Instance.CurrentClientLeave();
+								PlayerStore.Instance.ExecuteGameOver("buyout");
+							});
+					});
+				}
 			}
 		});
 		return storeClient;
@@ -2723,6 +2716,8 @@ public class StoreClientList
 		vendingFountainDialogue.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_landlord_vending_player_water"));
 		vendingMachineDialogue.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_landlord_vending_player_machine"));
 		noDialogue.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_landlord_vending_player_decline"));
+		Dialogue neverDialogue = new Dialogue();
+		neverDialogue.SetText("PLAYER", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_landlord_vending_player_decline_for_good", "[Decline for good]"));
 		Dialogue lastLineDialogue = new Dialogue();
 		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_1")).NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_2"))
 			.NextDialogue()
@@ -2730,43 +2725,59 @@ public class StoreClientList
 			.SetNextDialogue(lastLineDialogue);
 		lastLineDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_last")).SetStartAction(() =>
 		{
-			if (!PlayerStore.Instance.isVendingFountainUnlocked)
+			if (lastLineDialogue.choices.Count <= 0)
 			{
-				lastLineDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", vendingFountainDialogue, () =>
+				if (!PlayerStore.Instance.isVendingFountainUnlocked)
 				{
-					vendingFountainDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_1")).NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_2"))
-						.SetEndAction(() =>
-						{
-							VendingFountainHelper.UnlockVendingFountain();
-							PlayerStore.Instance.rentValue += 150;
-							DialogUIManager.Instance.CurrentClientLeave();
-						});
-				});
-			}
-			if (!PlayerStore.Instance.isVendingMachineUnlocked)
-			{
-				lastLineDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", vendingMachineDialogue, () =>
-				{
-					vendingMachineDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_1")).NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_2"))
-						.SetEndAction(() =>
-						{
-							VendingMachineHelper.UnlockVendingMachine();
-							PlayerStore.Instance.rentValue += 150;
-							DialogUIManager.Instance.CurrentClientLeave();
-						});
-				});
-			}
-			lastLineDialogue.AddChoice(DirectoryMaster.Item("x"), "", "", noDialogue, () =>
-			{
-				noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_no_1")).NextDialogue()
-					.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_no_2"))
-					.SetEndAction(() =>
+					lastLineDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", vendingFountainDialogue, delegate
 					{
-						DialogUIManager.Instance.CurrentClientLeave();
+						vendingFountainDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_1")).NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_2"))
+							.SetEndAction(delegate
+							{
+								VendingFountainHelper.UnlockVendingFountain();
+								PlayerStore.Instance.rentValue += 150;
+								DialogUIManager.Instance.CurrentClientLeave();
+							});
 					});
-			});
+				}
+				if (!PlayerStore.Instance.isVendingMachineUnlocked)
+				{
+					lastLineDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", vendingMachineDialogue, delegate
+					{
+						vendingMachineDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_1")).NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_yes_2"))
+							.SetEndAction(delegate
+							{
+								VendingMachineHelper.UnlockVendingMachine();
+								PlayerStore.Instance.rentValue += 150;
+								DialogUIManager.Instance.CurrentClientLeave();
+							});
+					});
+				}
+				lastLineDialogue.AddChoice(DirectoryMaster.Item("x"), "", "", noDialogue, delegate
+				{
+					noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_no_1")).NextDialogue()
+						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_no_2"))
+						.SetEndAction(delegate
+
+						{
+							DialogUIManager.Instance.CurrentClientLeave();
+						});
+				});
+				lastLineDialogue.AddChoice(DirectoryMaster.Item("x"), "", "", neverDialogue, delegate
+				{
+					PlayerStore.Instance.storeClientData.isLandlordVendingDeclinedForGood = true;
+					neverDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_landlord_vending_never_1", "Your loss. I will not bring it up again.")).NextDialogue()
+						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_landlord_vending_no_2"))
+						.SetEndAction(delegate
+
+						{
+							DialogUIManager.Instance.CurrentClientLeave();
+						});
+				});
+			}
+
 		});
 		return storeClient;
 	}
@@ -2964,7 +2975,7 @@ public class StoreClientList
 		lastLine.SetStartAction(() =>
 		{
 			PlayerStore.Instance.storeClientManager.uniqueClientTracker.TryAdd(storeClient.identifier, StoreStation.Instance.dayCounter);
-			if (PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetMortgageDownPayment())
+			if (lastLine.choices.Count <= 0)
 			{
 				lastLine.AddChoice(DirectoryMaster.Item("$"), "yes choice", "", yesDialogue, () =>
 				{
@@ -2984,25 +2995,27 @@ public class StoreClientList
 						{
 							DialogUIManager.Instance.CurrentClientLeave();
 						});
+				}, () => PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetMortgageDownPayment());
+				lastLine.AddChoice(DirectoryMaster.Item("$"), "no choice", "", noDialogue, delegate
+				{
+					noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark2_no_1")).NextDialogue()
+						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark2_no_2"))
+						.SetEndAction(delegate
+						{
+							PlayerStore.Instance.IsMortgageOfferDeclined = true;
+							DialogUIManager.Instance.CurrentClientLeave();
+						});
 				});
-			}
-			lastLine.AddChoice(DirectoryMaster.Item("$"), "no choice", "", noDialogue, () =>
-			{
-				noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark2_no_1")).NextDialogue()
-					.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark2_no_2"))
-					.SetEndAction(() =>
+				lastLine.AddChoice(DirectoryMaster.Item("$"), "soon choice", "", soonDialogue, delegate
+				{
+					soonDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark2_soon_1")).SetEndAction(delegate
+
 					{
-						PlayerStore.Instance.IsMortgageOfferDeclined = true;
 						DialogUIManager.Instance.CurrentClientLeave();
 					});
-			});
-			lastLine.AddChoice(DirectoryMaster.Item("$"), "soon choice", "", soonDialogue, () =>
-			{
-				soonDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark2_soon_1")).SetEndAction(() =>
-				{
-					DialogUIManager.Instance.CurrentClientLeave();
+
 				});
-			});
+			}
 		});
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
@@ -3022,38 +3035,25 @@ public class StoreClientList
 		Dialogue noDialogue = new Dialogue();
 		yesDialogue.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_player_pay", PlayerStore.Instance.mortgageWeeklyPayment));
 		noDialogue.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_player_no"));
+		Dialogue payoffDialogue = new Dialogue();
+		payoffDialogue.SetText("PLAYER", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_loan_shark_collect_player_payoff", "[Pay off the whole loan ({0} Credits)]", PlayerStore.Instance.GetMortgagePayoffAmount()));
 		Dialogue lastDialogue = new Dialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_2"));
 		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_1")).SetNextDialogue(lastDialogue);
-		lastDialogue.SetStartAction(() =>
+		bool isLoanSettled = false;
+		lastDialogue.SetStartAction(delegate
+
 		{
-			if (PlayerStore.Instance.playerCash >= PlayerStore.Instance.mortgageWeeklyPayment)
+			if (lastDialogue.choices.Count <= 0)
 			{
 				lastDialogue.AddChoice(DirectoryMaster.Item("$"), "yes choice", "", yesDialogue, () =>
 				{
 					if (PlayerStore.Instance.mortgageWeekLeft == 1)
 					{
-						yesDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_1")).SetStartAction(() =>
+						BuildLoanSettled(yesDialogue, delegate
 						{
 							PlayerStore.Instance.PayWeeklyMortgage();
-							PlayerStore.Instance.OnMortgagePaidOff();
-						})
-							.NextDialogue()
-							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_2"))
-							.NextDialogue()
-							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_3"))
-							.NextDialogue()
-							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_4"))
-							.SetStartAction(() =>
-							{
-								PlayerStore.Instance.AddDirectSellingItemToTableMiddle(DirectoryMaster.Item("deed"), isOwend: true);
-							})
-							.NextDialogue()
-							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_5"))
-							.SetEndAction(() =>
-							{
-								PlayerStore.Instance.ExecuteGameOver("buyout_mortgage");
-								DialogUIManager.Instance.CurrentClientLeave();
-							});
+						});
+
 					}
 					else
 					{
@@ -3070,50 +3070,91 @@ public class StoreClientList
 								DialogUIManager.Instance.CurrentClientLeave();
 							});
 					}
-				});
-			}
-			if (PlayerStore.Instance.IsEnoughForRepo())
-			{
-				lastDialogue.AddChoice(DirectoryMaster.Item("$"), "no choice", "", noDialogue, () =>
+				}, () => PlayerStore.Instance.playerCash >= PlayerStore.Instance.mortgageWeeklyPayment);
+				if (PlayerStore.Instance.mortgageWeekLeft > 1)
 				{
-					noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_1")).NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_2"))
-						.SetEndAction(() =>
+					lastDialogue.AddChoice(DirectoryMaster.Item("$"), "yes choice", "", payoffDialogue, delegate
+					{
+						BuildLoanSettled(payoffDialogue, delegate
+
 						{
-							PlayerStore.Instance.Repo();
-						})
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_3"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_4"))
-						.SetEndAction(() =>
-						{
-							DialogUIManager.Instance.CurrentClientLeave();
+							PlayerStore.Instance.PayOffMortgage();
 						});
-				});
-			}
-			else
-			{
-				lastDialogue.AddChoice(DirectoryMaster.Item("$"), "no choice", "", noDialogue, () =>
+					}, () => PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetMortgagePayoffAmount());
+				}
+				if (PlayerStore.Instance.IsEnoughForRepo())
 				{
-					noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_1")).NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_2"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_3"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_4"))
-						.NextDialogue()
-						.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_5"))
-						.SetEndAction(() =>
-						{
-							PlayerStore.Instance.ExecuteGameOver("repo");
-						});
-				});
+					lastDialogue.AddChoice(DirectoryMaster.Item("$"), "no choice", "", noDialogue, delegate
+					{
+						noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_1")).NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_2"))
+							.SetEndAction(delegate
+							{
+								PlayerStore.Instance.Repo();
+							})
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_3"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_repo_4"))
+							.SetEndAction(delegate
+							{
+								DialogUIManager.Instance.CurrentClientLeave();
+							});
+					});
+				}
+				else
+				{
+					lastDialogue.AddChoice(DirectoryMaster.Item("$"), "no choice", "", noDialogue, delegate
+					{
+						noDialogue.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_1")).NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_2"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_3"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_4"))
+							.NextDialogue()
+							.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_gameover_5"))
+							.SetEndAction(delegate
+							{
+								PlayerStore.Instance.ExecuteGameOver("repo");
+							});
+					});
+				}
+
 			}
 		});
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
+		void BuildLoanSettled(Dialogue playerLine, Action pay)
+		{
+			playerLine.NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_1")).SetStartAction(delegate
+			{
+				if (!isLoanSettled)
+				{
+					isLoanSettled = true;
+					pay();
+					PlayerStore.Instance.OnMortgagePaidOff();
+				}
+			})
+				.NextDialogue()
+				.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_2"))
+				.NextDialogue()
+				.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_3"))
+				.NextDialogue()
+				.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_4"))
+				.SetStartAction(delegate
+				{
+					PlayerStore.Instance.AddDirectSellingItemToTableMiddle(DirectoryMaster.Item("deed"), isOwend: true);
+				})
+				.NextDialogue()
+				.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_loan_shark_collect_last_5"))
+				.SetEndAction(delegate
+				{
+					PlayerStore.Instance.ExecuteGameOver("buyout_mortgage");
+					DialogUIManager.Instance.CurrentClientLeave();
+				});
+		}
 	}
 
 	public static StoreClient CreateMercBuyer()
@@ -3741,7 +3782,8 @@ public class StoreClientList
 			.SetEndAction(() =>
 			{
 			});
-		storeClient.onItemAddedToWeighted = (GameItem item) =>
+		storeClient.onItemAddedToCounters = delegate(GameItem item)
+
 		{
 			if (GeneralHelper.IsItemOwned(item))
 			{
@@ -4049,11 +4091,11 @@ public class StoreClientList
 				.SetStartAction(() =>
 				{
 					PlayerStore.Instance.storeClientData.businessPermitOfficialState = 1;
-					if (PlayerStore.Instance.playerCash >= PlayerStore.GetBusinessPermitPrice())
+					if (!lastDialogue.choices.Exists(((GameItem, Dialogue, Action) c) => c.Item2 == option1))
 					{
 						lastDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", option1, () =>
 						{
-						});
+						}, () => PlayerStore.Instance.playerCash >= PlayerStore.GetBusinessPermitPrice());
 					}
 				})
 				.nextDialogue = lastDialogue;
@@ -4083,11 +4125,11 @@ public class StoreClientList
 				{
 					PlayerStore.Instance.storeClientData.businessPermitOfficialState = 2;
 					storeClient.clientIntent = StoreClient.ClientIntent.BUY;
-					if (PlayerStore.Instance.playerCash >= PlayerStore.GetBusinessPermitPrice())
+					if (!lastDialogue2.choices.Exists(((GameItem, Dialogue, Action) c) => c.Item2 == option1))
 					{
 						lastDialogue2.AddChoice(DirectoryMaster.Item("$"), "", "", option1, () =>
 						{
-						});
+						}, () => PlayerStore.Instance.playerCash >= PlayerStore.GetBusinessPermitPrice());
 					}
 				})
 				.nextDialogue = lastDialogue2;
@@ -4112,11 +4154,11 @@ public class StoreClientList
 				.SetStartAction(() =>
 				{
 					storeClient.clientIntent = StoreClient.ClientIntent.BUY;
-					if (PlayerStore.Instance.playerCash >= PlayerStore.GetBusinessPermitPrice())
+					if (!lastDialogue2.choices.Exists(((GameItem, Dialogue, Action) c) => c.Item2 == option1))
 					{
 						lastDialogue2.AddChoice(DirectoryMaster.Item("$"), "", "", option1, () =>
 						{
-						});
+						}, () => PlayerStore.Instance.playerCash >= PlayerStore.GetBusinessPermitPrice());
 					}
 				})
 				.nextDialogue = lastDialogue2;
@@ -4248,3 +4290,4 @@ public class StoreClientList
 		return obj;
 	}
 }
+

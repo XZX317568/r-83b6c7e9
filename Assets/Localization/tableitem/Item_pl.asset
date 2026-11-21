@@ -1227,7 +1227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: Nóż ze stali nierdzewnej. Trzymać z dala od dzieci i osób o złych zamiarach.
+    m_Localized: Nóż ze stali nierdzewnej. Trzymać z dala od dzieci i spiskujących żon z Wyższych Poziomów.
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -3912,6 +3912,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: Użyj na nim bandaża, by owinąć Szklany majcher. Bandaż nie zostaje zużyty.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: Nadajnik Republiki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: Maleńki nadajnik, który dał ci agent Republiki.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: Ukryj go w czymś, co Lou zabierze ze sobą.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: Jeden nabój, zostawiony nocą na twojej ladzie. Na łusce wyryto „{0}”.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: Szafka Lou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: Pusta, otwarta, czeka. Napełnij ją i zostaw na frontowej ladzie przy zamknięciu.
     m_Metadata:
       m_Items: []
   references:

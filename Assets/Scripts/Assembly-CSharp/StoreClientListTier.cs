@@ -64,7 +64,9 @@ public class StoreClientListTier
 				PlayerStore.Instance.AddDirectSellingItemToTable("small_bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("small_bottled_water");
 			});
-		storeClient.willAcceptItem = (GameItem targetItem) =>
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
+		storeClient.willAcceptItem = delegate(GameItem targetItem)
+
 		{
 			if (targetItem.IsGameItemType("WATER_RATION"))
 			{
@@ -119,7 +121,9 @@ public class StoreClientListTier
 				PlayerStore.Instance.AddDirectSellingItemToTable("small_bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 			});
-		storeClient.willAcceptItem = (GameItem targetItem) =>
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
+		storeClient.willAcceptItem = delegate(GameItem targetItem)
+
 		{
 			if (targetItem.IsGameItemType("WATER_RATION"))
 			{
@@ -172,7 +176,9 @@ public class StoreClientListTier
 				PlayerStore.Instance.AddDirectSellingItemToTable("small_bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 			});
-		storeClient.willAcceptItem = (GameItem targetItem) =>
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
+		storeClient.willAcceptItem = delegate(GameItem targetItem)
+
 		{
 			if (targetItem.IsGameItemType("WATER_RATION"))
 			{
@@ -229,7 +235,9 @@ public class StoreClientListTier
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("large_bottled_water");
 			});
-		storeClient.willAcceptItem = (GameItem targetItem) =>
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
+		storeClient.willAcceptItem = delegate(GameItem targetItem)
+
 		{
 			if (targetItem.IsGameItemType("WATER_RATION"))
 			{
@@ -288,7 +296,9 @@ public class StoreClientListTier
 				PlayerStore.Instance.AddDirectSellingItemToTable("water_jug");
 				PlayerStore.Instance.AddDirectSellingItemToTable("large_bottled_water");
 			});
-		storeClient.willAcceptItem = (GameItem targetItem) =>
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
+		storeClient.willAcceptItem = delegate(GameItem targetItem)
+
 		{
 			if (!targetItem.IsTag("WATER"))
 			{
@@ -778,3 +788,4 @@ public class StoreClientListTier
 		return storeClient;
 	}
 }
+

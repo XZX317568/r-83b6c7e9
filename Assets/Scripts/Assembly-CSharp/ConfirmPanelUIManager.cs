@@ -37,12 +37,14 @@ public class ConfirmPanelUIManager : MonoBehaviour
 
 	public void OnYesClick()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
 		panel.SetActive(value: false);
 		if (yesAction != null)
 		{
 			yesAction();
 		}
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void OnNoClick()
 	{

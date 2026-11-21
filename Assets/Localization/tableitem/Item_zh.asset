@@ -691,7 +691,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: 一把不锈钢刀具。请置于儿童以及心怀鬼胎之人接触不到的地方。
+    m_Localized: 一把不锈钢刀具。请置于儿童以及心怀鬼胎的上层区家庭主妇接触不到的地方。
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -791,7 +791,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619548
-    m_Localized: 专门收集整理导师给你的所有便签的册子。非常方便！
+    m_Localized: 专门收集整理导师给你的所有笔记的册子。非常方便！
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619549
@@ -3095,7 +3095,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510310
-    m_Localized: "[模组影响]：\n 效率影响功耗\n 性能影响打印速度\n 质量影响适用物品的打印质量（系数：0.5）"
+    m_Localized: "[模组影响]：\n 效率影响功耗\n性能影响打印速度\n 质量影响适用物品的打印质量（系数：0.5）"
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510311
@@ -3115,7 +3115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510315
-    m_Localized: "[模组影响]：\n 效率影响功耗\n 性能影响生长速度（系数：0.5）\n 质量影响产量上限（系数：0.5）"
+    m_Localized: "[模组影响]：\n 效率影响功耗\n性能影响生长速度（系数：0.5）\n质量影响产量上限（系数：0.5）"
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510316
@@ -3912,6 +3912,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: 用绷带缠上它，就能做成玻璃刀。绷带不会被消耗。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: 共和国发射器
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: 共和国特工交给你的一个微型发射器。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: 把它藏进卢会带走的东西里。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: 一颗子弹，夜里被留在了你的柜台上。弹壳上刻着“{0}”。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: 卢的储物柜
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: 空的，没上锁，等着你。装满它，关店时把它留在前柜台上。
     m_Metadata:
       m_Items: []
   references:

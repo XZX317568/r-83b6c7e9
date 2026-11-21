@@ -87,8 +87,9 @@ public class PowerHelper
 
 	public static int TryToPowerMachinery(GameItem machinery, int availableEnergy)
 	{
-		int num = machinery.GetTagReadonly("machinery_drawn_power").GetInt();
-		if (machinery.GetTagReadonly("machinery_drawn_power").GetInt() <= availableEnergy)
+		int num = machinery.ReadTagInt("machinery_drawn_power");
+		if (machinery.ReadTagInt("machinery_drawn_power") <= availableEnergy)
+
 		{
 			machinery.ModifyTag("machinery_received_power", (TagState state) =>
 			{
@@ -101,8 +102,9 @@ public class PowerHelper
 
 	public static int TryToPowerMachinerySimulation(GameItem machinery, int availableEnergy)
 	{
-		int num = machinery.GetTagReadonly("machinery_drawn_power").GetInt();
-		if (machinery.GetTagReadonly("machinery_drawn_power").GetInt() <= availableEnergy)
+		int num = machinery.ReadTagInt("machinery_drawn_power");
+		if (machinery.ReadTagInt("machinery_drawn_power") <= availableEnergy)
+
 		{
 			machinery.ModifyTag("WILL_MACHINERY_RECEIVED_POWER", (TagState state) =>
 			{
@@ -119,8 +121,9 @@ public class PowerHelper
 
 	public static void RemoveMaxEnergy(GameItem powerSourceItem)
 	{
-		int availableEnergy = powerSourceItem.GetTagReadonly("power_source_item_energy").GetInt();
-		int num = powerSourceItem.GetTagReadonly("power_source_item_bandwidth").GetInt();
+		int availableEnergy = powerSourceItem.ReadTagInt("power_source_item_energy");
+		int num = powerSourceItem.ReadTagInt("power_source_item_bandwidth");
+
 		int bottleNeck = 0;
 		if (availableEnergy < num)
 		{
@@ -134,8 +137,8 @@ public class PowerHelper
 
 	public static int TryRemoveEnergy(GameItem powerSourceItem, int desiredEnergy, bool useBandwidth = true)
 	{
-		int availableEnergy = powerSourceItem.GetTagReadonly("power_source_item_energy").GetInt();
-		int num = powerSourceItem.GetTagReadonly("power_source_item_bandwidth").GetInt();
+		int availableEnergy = powerSourceItem.ReadTagInt("power_source_item_energy");
+		int num = powerSourceItem.ReadTagInt("power_source_item_bandwidth");
 		int bottleNeck = 0;
 		if (!useBandwidth)
 		{
@@ -190,7 +193,8 @@ public class PowerHelper
 		int num = 0;
 		foreach (GameItem item in allPowerSourceItem)
 		{
-			int num2 = item.GetTagReadonly("power_source_item_energy").GetInt();
+			int num2 = item.ReadTagInt("power_source_item_energy");
+
 			num += num2;
 		}
 		return num;
@@ -202,7 +206,8 @@ public class PowerHelper
 		int num = 0;
 		foreach (GameItem item in allPowerSourceItem)
 		{
-			int num2 = item.GetTagReadonly("power_source_item_max_energy").GetInt();
+			int num2 = item.ReadTagInt("power_source_item_max_energy");
+
 			num += num2;
 		}
 		return num;
@@ -214,7 +219,7 @@ public class PowerHelper
 		int num = 0;
 		foreach (GameItem item in allPoweredOnMachinery)
 		{
-			num += item.GetTagReadonly("machinery_drawn_power").GetInt();
+			num += item.ReadTagInt("machinery_drawn_power");
 		}
 		return num;
 	}
@@ -283,8 +288,9 @@ public class PowerHelper
 	{
 		if (gameItem.IsTag("power_source_item"))
 		{
-			int num = gameItem.GetTagReadonly("power_source_item_energy").GetInt();
-			int num2 = gameItem.GetTagReadonly("power_source_item_max_energy").GetInt();
+			int num = gameItem.ReadTagInt("power_source_item_energy");
+			int num2 = gameItem.ReadTagInt("power_source_item_max_energy");
+
 			if (num >= num2)
 			{
 				return true;
@@ -304,8 +310,9 @@ public class PowerHelper
 
 	public static void UpdateEnergyCreditSprite(GameItem item)
 	{
-		int num = item.GetTagReadonly("power_source_item_energy").GetInt();
-		int num2 = item.GetTagReadonly("power_source_item_max_energy").GetInt();
+		int num = item.ReadTagInt("power_source_item_energy");
+		int num2 = item.ReadTagInt("power_source_item_max_energy");
+
 		if (num2 <= 0)
 		{
 			return;
@@ -448,9 +455,9 @@ public class PowerHelper
 		int num3 = 0;
 		foreach (GameItem item2 in list)
 		{
-			num += item2.GetTagReadonly("power_source_item_energy").GetInt();
-			num2 += item2.GetTagReadonly("power_source_item_max_energy").GetInt();
-			if (item2.GetTagReadonly("power_source_item_energy").GetInt() != 0)
+			num += item2.ReadTagInt("power_source_item_energy");
+			num2 += item2.ReadTagInt("power_source_item_max_energy");
+			if (item2.ReadTagInt("power_source_item_energy") != 0)
 			{
 				num3 += GetAvailableEnergyFromItem(item2);
 			}
@@ -470,10 +477,11 @@ public class PowerHelper
 	{
 		if (item.IsTag("power_source_item"))
 		{
-			int num = item.GetTagReadonly("power_source_item_energy").GetInt();
-			int num2 = item.GetTagReadonly("power_source_item_max_energy").GetInt();
-			item.GetTagReadonly("power_source_item_bandwidth").GetInt();
-			int num3 = item.GetTagReadonly("power_source_item_recharge").GetInt();
+			int num = item.ReadTagInt("power_source_item_energy");
+			int num2 = item.ReadTagInt("power_source_item_max_energy");
+			item.ReadTagInt("power_source_item_bandwidth");
+			int num3 = item.ReadTagInt("power_source_item_recharge");
+
 			if (num2 > 0)
 			{
 				builder.AddLine(" ");
@@ -488,7 +496,7 @@ public class PowerHelper
 			}
 			if (IsDisposablePowerSource(item))
 			{
-				builder.AddLine("Disposable: cannot be recharged", ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
+				builder.AddLine(LocHelper.GetLocalizedMechanicOrDefault("mech_power_disposable", "Disposable: cannot be recharged"), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
 			}
 		}
 	}
@@ -526,9 +534,10 @@ public class PowerHelper
 	{
 		if (powerSourceItem.IsTag("power_source_item"))
 		{
-			int num = powerSourceItem.GetTagReadonly("power_source_item_bandwidth").GetInt();
-			int num2 = powerSourceItem.GetTagReadonly("power_source_item_energy").GetInt();
-			if ((num < num2) & useBandwidth)
+			int num = powerSourceItem.ReadTagInt("power_source_item_bandwidth");
+			int num2 = powerSourceItem.ReadTagInt("power_source_item_energy");
+			if (num < num2 && useBandwidth)
+
 			{
 				return num;
 			}
@@ -543,9 +552,9 @@ public class PowerHelper
 		{
 			return;
 		}
-		int energy = gameItem.GetTagReadonly("power_source_item_energy").GetInt();
-		int max = gameItem.GetTagReadonly("power_source_item_max_energy").GetInt();
-		int recharge = gameItem.GetTagReadonly("power_source_item_recharge").GetInt();
+		int energy = gameItem.ReadTagInt("power_source_item_energy");
+		int max = gameItem.ReadTagInt("power_source_item_max_energy");
+		int recharge = gameItem.ReadTagInt("power_source_item_recharge");
 		if (energy + recharge <= max)
 		{
 			gameItem.ModifyTag("power_source_item_energy", (TagState state) =>
@@ -568,8 +577,8 @@ public class PowerHelper
 		{
 			return;
 		}
-		int energy = gameItem.GetTagReadonly("power_source_item_energy").GetInt();
-		int max = gameItem.GetTagReadonly("power_source_item_max_energy").GetInt();
+		int energy = gameItem.ReadTagInt("power_source_item_energy");
+		int max = gameItem.ReadTagInt("power_source_item_max_energy");
 		if (energy + amount <= max)
 		{
 			gameItem.ModifyTag("power_source_item_energy", (TagState state) =>
@@ -584,7 +593,7 @@ public class PowerHelper
 				state.SetInt(max);
 			});
 		}
-		gameItem.GetTagReadonly("power_source_item_energy").GetInt();
+		gameItem.ReadTagInt("power_source_item_energy");
 		UpdateEnergyCreditSprite(gameItem);
 	}
 
@@ -609,10 +618,10 @@ public class PowerHelper
 	{
 		if (gameItem.IsTag("power_source_item"))
 		{
-			int num = gameItem.GetTagReadonly("power_source_item_energy").GetInt();
+			int num = gameItem.ReadTagInt("power_source_item_energy");
 			if (gameItem.IsTag("POWER_SOURCE_ITEM_VALUE_PERCENT_INT"))
 			{
-				num = num * gameItem.GetTagReadonly("POWER_SOURCE_ITEM_VALUE_PERCENT_INT").GetInt() / 100;
+				num = num * gameItem.ReadTagInt("POWER_SOURCE_ITEM_VALUE_PERCENT_INT") / 100;
 			}
 			return (int)(num + gameItem.unitBaseValue);
 		}
@@ -641,9 +650,10 @@ public class PowerHelper
 	{
 		if (gameItem.IsTag("power_source_item"))
 		{
-			int maxInclusive = gameItem.GetTagReadonly("power_source_item_max_energy").GetInt();
+			int maxInclusive = gameItem.ReadTagInt("power_source_item_max_energy");
 			int randomizedEnergyValue = RNG.GetRandomInt(0, maxInclusive);
-			gameItem.ModifyTag("power_source_item_energy", (TagState state) =>
+			gameItem.ModifyTag("power_source_item_energy", delegate(TagState state)
+
 			{
 				state.Enable().SetInt(randomizedEnergyValue);
 			});
@@ -662,8 +672,8 @@ public class PowerHelper
 		}
 		if (gameItem.IsTag("power_source_item"))
 		{
-			int energy = gameItem.GetTagReadonly("power_source_item_energy").GetInt();
-			gameItem.GetTagReadonly("power_source_item_max_energy").GetInt();
+			int energy = gameItem.ReadTagInt("power_source_item_energy");
+			gameItem.ReadTagInt("power_source_item_max_energy");
 			if (energy - amount >= 0)
 			{
 				gameItem.ModifyTag("power_source_item_energy", (TagState state) =>
@@ -694,8 +704,9 @@ public class PowerHelper
 		}
 		if (gameItem.IsTag("power_source_item"))
 		{
-			int num = gameItem.GetTagReadonly("power_source_item_energy").GetInt();
-			gameItem.GetTagReadonly("power_source_item_max_energy").GetInt();
+			int num = gameItem.ReadTagInt("power_source_item_energy");
+			gameItem.ReadTagInt("power_source_item_max_energy");
+
 			if (num - amount >= 0)
 			{
 				return true;
@@ -705,3 +716,4 @@ public class PowerHelper
 		return false;
 	}
 }
+

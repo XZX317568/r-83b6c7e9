@@ -77,7 +77,7 @@ public class ShipSystemDirectory : ItemDirectory
 		GameInventory item2 = tuple.Item2;
 		GameItem gameItem = Empty().SetContentWindow(item).SetSpriteAndShape("Items/items_ship", "storage_bay_gun");
 		gameItem.unitValue = 400L;
-		List<string> allowedTags = new List<string> { "FIREARM", "GUN_MOD", "AMMUNITION" };
+		List<string> allowedTags = new List<string> { "FIREARM", "GUN_MOD", "AMMUNITION", "GUN_FRAME_TAG" };
 		List<string> allowedId = new List<string> { "gun_part", "printer_plastic", "screwdriver", "tazer", "stun_gun" };
 		ContainerHelper.InitContainerItem(item2, gameItem, allowedTags, allowedId);
 		gameItem.name = LocHelper.GetLocalizedItem("item_storage_bay_gun_name");

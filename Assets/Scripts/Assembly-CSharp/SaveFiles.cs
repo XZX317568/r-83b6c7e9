@@ -1,25 +1,113 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using UnityEngine;
 
+[ModRestricted("files", "reads, moves or copies files in the save folder")]
 public static class SaveFiles
 {
+	private class HistoryFileOnDisk
+	{
+		public string file;
+
+		public string absPath;
+
+		public int dayCount;
+
+		public DateTime stamp;
+	}
+
+	public class RepairResult
+	{
+		public int slotId;
+
+		public string runName;
+
+		public int promotedDay = -1;
+
+		public int quarantined;
+	}
+
 	public const string Index = "saves_index.es3";
 
 	private const string HISTORY_KEY_PREFIX = "history_";
 
-	private static readonly Regex HistoryStem = new Regex("^save_(\\d+)_day(\\d+)_\\d{8}-\\d{6}$");
+	private const string HISTORY_STAMP_FORMAT = "yyyyMMdd-HHmmss";
+
+	private static readonly Regex HistoryStem = new Regex("^save_(\\d+)_day(\\d+)_(\\d{8}-\\d{6})$");
 
 	private static bool s_healingIndex = false;
 
 	private const int IO_RETRY_ATTEMPTS = 3;
 
 	private const int IO_RETRY_DELAY_MS = 150;
+
+	private const int INTEGRITY_PROBE_BYTES = 4096;
+
+	private const int HEAD_FIELDS_BYTES = 262144;
+
+	private static readonly Regex HeadCash = new Regex("\"playerCash\":(-?\\d+)");
+
+	private static readonly Regex HeadVersion = new Regex("\"saveVersion\":\"([^\"]*)\"");
+
+	private static readonly List<RepairResult> recentRepairs = new List<RepairResult>();
+
+	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+	private static void RepairSettingsFileAtStartup()
+	{
+		try
+		{
+			RepairSettingsFile();
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError("[SaveFiles] Settings file check failed: " + ex.Message);
+		}
+	}
+
+	public static bool RepairSettingsFile()
+	{
+		string abs = new ES3Settings().FullPath;
+		if (!File.Exists(abs))
+		{
+			return false;
+		}
+		string reason = null;
+		bool flag = !IsSaveFileIntact(abs, out reason);
+		if (!flag)
+		{
+			try
+			{
+				ES3.KeyExists("__settings_integrity_probe__");
+			}
+			catch (Exception ex)
+			{
+				flag = true;
+				reason = ex.Message;
+			}
+		}
+		if (!flag)
+		{
+			return false;
+		}
+		string quarantined = abs + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+		WithIORetry(delegate
+		{
+			if (File.Exists(quarantined))
+			{
+				File.Delete(quarantined);
+			}
+			File.Move(abs, quarantined);
+		});
+		Debug.LogWarning("[SaveFiles] The settings file was unreadable (" + reason + "); moved it to " + quarantined + " and continuing with default settings");
+		return true;
+	}
 
 	public static string Slot(int slotId)
 	{
@@ -28,14 +116,30 @@ public static class SaveFiles
 
 	public static string HistoryFile(int slotId, int dayCount, DateTime stamp)
 	{
-		return $"save_{slotId}_day{dayCount}_{stamp:yyyyMMdd-HHmmss}.es3";
+		return string.Format("save_{0}_day{1}_{2}.es3", slotId, dayCount, stamp.ToString("yyyyMMdd-HHmmss"));
 	}
 
 	public static bool IsHistoryStem(string stem, out int slotId)
 	{
+		int dayCount;
+		DateTime stamp;
+		return TryParseHistoryName(stem, out slotId, out dayCount, out stamp);
+	}
+
+	public static bool TryParseHistoryName(string stem, out int slotId, out int dayCount, out DateTime stamp)
+	{
+		slotId = -1;
+		dayCount = 0;
+		stamp = DateTime.MinValue;
 		Match match = HistoryStem.Match(stem);
-		slotId = (match.Success ? int.Parse(match.Groups[1].Value) : (-1));
-		return match.Success;
+		if (!match.Success)
+		{
+			return false;
+		}
+		slotId = int.Parse(match.Groups[1].Value);
+		dayCount = int.Parse(match.Groups[2].Value);
+		DateTime.TryParseExact(match.Groups[3].Value, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out stamp);
+		return true;
 	}
 
 	public static string AbsolutePath(string relativeName)
@@ -125,6 +229,7 @@ public static class SaveFiles
 		}
 	}
 
+	[ModRestricted("files", "moves a file named by the caller into a save slot")]
 	public static void RestoreFromHistory(int slotId, string historyName)
 	{
 		if (string.IsNullOrEmpty(historyName))
@@ -379,6 +484,7 @@ public static class SaveFiles
 		}
 	}
 
+	[ModRestricted("files", "moves a file named by the caller")]
 	public static bool QuarantineFile(string relativeName)
 	{
 		if (string.IsNullOrEmpty(relativeName) || Path.GetFileName(relativeName) != relativeName)
@@ -412,10 +518,376 @@ public static class SaveFiles
 		}
 	}
 
+	[ModRestricted("files", "reads a file at a path named by the caller")]
+	public static bool IsSaveFileIntact(string absPath, out string reason)
+	{
+		reason = null;
+		try
+		{
+			FileInfo fileInfo = new FileInfo(absPath);
+			if (!fileInfo.Exists)
+			{
+				reason = "missing";
+				return false;
+			}
+			if (fileInfo.Length == 0L)
+			{
+				reason = "empty";
+				return false;
+			}
+			byte[] array = new byte[4096];
+			using (FileStream fileStream = new FileStream(absPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+			{
+				int count = fileStream.Read(array, 0, array.Length);
+				int num = FirstContentByte(array, count);
+				if (num != 123)
+				{
+					reason = ((num < 0) ? "no content" : ((num == 0) ? "zero-filled" : "not a save file"));
+					return false;
+				}
+				fileStream.Seek(Math.Max(0L, fileInfo.Length - array.Length), SeekOrigin.Begin);
+				count = fileStream.Read(array, 0, array.Length);
+				int num2 = LastContentByte(array, count);
+				if (num2 != 125)
+				{
+					reason = ((num2 == 0) ? "cut short, the end is zero-filled" : "cut short");
+					return false;
+				}
+			}
+			return true;
+		}
+		catch (Exception ex)
+		{
+			reason = ex.Message;
+			return false;
+		}
+	}
+
+	private static bool IsJsonWhitespace(byte b)
+	{
+		if (b != 32 && b != 9 && b != 13)
+		{
+			return b == 10;
+		}
+		return true;
+	}
+
+	private static int FirstContentByte(byte[] buffer, int count)
+	{
+		int i = 0;
+		if (count >= 3 && buffer[0] == 239 && buffer[1] == 187 && buffer[2] == 191)
+		{
+			i = 3;
+		}
+		for (; i < count; i++)
+		{
+			if (!IsJsonWhitespace(buffer[i]))
+			{
+				return buffer[i];
+			}
+		}
+		return -1;
+	}
+
+	private static int LastContentByte(byte[] buffer, int count)
+	{
+		for (int num = count - 1; num >= 0; num--)
+		{
+			if (!IsJsonWhitespace(buffer[num]))
+			{
+				return buffer[num];
+			}
+		}
+		return -1;
+	}
+
+	private static void ReadHeadFields(string absPath, out int credit, out string version)
+	{
+		credit = 0;
+		version = "";
+		try
+		{
+			byte[] array = new byte[262144];
+			int count;
+			using (FileStream fileStream = new FileStream(absPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+			{
+				count = fileStream.Read(array, 0, array.Length);
+			}
+			string @string = Encoding.UTF8.GetString(array, 0, count);
+			Match match = HeadCash.Match(@string);
+			if (match.Success)
+			{
+				int.TryParse(match.Groups[1].Value, out credit);
+			}
+			Match match2 = HeadVersion.Match(@string);
+			if (match2.Success)
+			{
+				version = match2.Groups[1].Value;
+			}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning("[SaveFiles] Could not read the head of " + absPath + ": " + ex.Message);
+		}
+	}
+
+	private static List<HistoryFileOnDisk> FindHistoryFilesOnDisk(int slotId)
+	{
+		List<HistoryFileOnDisk> list = new List<HistoryFileOnDisk>();
+		string[] files;
+		try
+		{
+			files = System.IO.Directory.GetFiles(Application.persistentDataPath, $"save_{slotId}_day*.es3");
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning($"[SaveFiles] Could not list the earlier days of slot {slotId}: {ex.Message}");
+			return list;
+		}
+		string[] array = files;
+		foreach (string text in array)
+		{
+			if (TryParseHistoryName(Path.GetFileNameWithoutExtension(text), out var slotId2, out var dayCount, out var stamp) && slotId2 == slotId)
+			{
+				list.Add(new HistoryFileOnDisk
+				{
+					file = Path.GetFileName(text),
+					absPath = text,
+					dayCount = dayCount,
+					stamp = stamp
+				});
+			}
+		}
+		list.Sort(delegate(HistoryFileOnDisk a, HistoryFileOnDisk b)
+		{
+			int num = b.stamp.CompareTo(a.stamp);
+			return (num == 0) ? b.dayCount.CompareTo(a.dayCount) : num;
+		});
+		return list;
+	}
+
+	private static void RestoreHistoryFromDisk(int slotId)
+	{
+		List<SaveHistoryEntry> list = LoadHistory(slotId);
+		List<HistoryFileOnDisk> list2 = FindHistoryFilesOnDisk(slotId);
+		if (list2.Count == 0)
+		{
+			return;
+		}
+		List<SaveHistoryEntry> list3 = new List<SaveHistoryEntry>(list2.Count);
+		bool flag = false;
+		foreach (HistoryFileOnDisk day in list2)
+		{
+			SaveHistoryEntry saveHistoryEntry = list.Find((SaveHistoryEntry k) => k != null && k.file == day.file);
+			if (saveHistoryEntry == null)
+			{
+				if (!IsSaveFileIntact(day.absPath, out var reason))
+				{
+					Debug.LogWarning($"[SaveFiles] Earlier day {day.file} of slot {slotId} is damaged ({reason}) and is not listed");
+					continue;
+				}
+				ReadHeadFields(day.absPath, out var credit, out var version);
+				saveHistoryEntry = new SaveHistoryEntry
+				{
+					file = day.file,
+					dayCount = day.dayCount,
+					credit = credit,
+					saveDateTime = day.stamp,
+					version = version
+				};
+				flag = true;
+			}
+			list3.Add(saveHistoryEntry);
+		}
+		if (flag)
+		{
+			TrimHistory(list3, EmporiumOption.SaveHistoryDays - 1);
+			SaveHistory(slotId, list3);
+			Debug.Log($"[SaveFiles] Listed {list3.Count} earlier day(s) of slot {slotId} from the save folder");
+		}
+	}
+
+	public static List<RepairResult> TakeRecentRepairs()
+	{
+		List<RepairResult> result = new List<RepairResult>(recentRepairs);
+		recentRepairs.Clear();
+		return result;
+	}
+
+	public static int RepairDamagedRuns()
+	{
+		int num = 0;
+		foreach (int item in IndexLoad("activeSaveSlotId", new List<int>()).ToList())
+		{
+			string text = AbsolutePath(Slot(item));
+			bool flag = File.Exists(text);
+			if ((!flag || !IsSaveFileIntact(text, out var _)) && (flag || FindHistoryFilesOnDisk(item).Count != 0) && RepairDamagedRun(item, null) != null)
+			{
+				num++;
+			}
+		}
+		return num;
+	}
+
+	public static RepairResult RepairDamagedRun(int slotId, List<int> knownActive)
+	{
+		string relativeName = Slot(slotId);
+		string latest = AbsolutePath(relativeName);
+		bool flag = File.Exists(latest);
+		string reason = null;
+		if (flag && IsSaveFileIntact(latest, out reason))
+		{
+			return null;
+		}
+		List<HistoryFileOnDisk> list = FindHistoryFilesOnDisk(slotId);
+		if (!flag && list.Count == 0)
+		{
+			return null;
+		}
+		SavePreviewData savePreviewData = IndexLoad<SavePreviewData>("preview_" + slotId, null);
+		RepairResult repairResult = new RepairResult
+		{
+			slotId = slotId,
+			runName = savePreviewData?.GetDisplayName()
+		};
+		if (flag)
+		{
+			Debug.LogError($"[SaveFiles] Latest save of slot {slotId} is damaged ({reason}), moving it aside");
+			if (!QuarantineFile(relativeName))
+			{
+				return null;
+			}
+			repairResult.quarantined++;
+		}
+		List<SaveHistoryEntry> list2 = IndexLoad("history_" + slotId, new List<SaveHistoryEntry>()) ?? new List<SaveHistoryEntry>();
+		HistoryFileOnDisk promoted = null;
+		List<SaveHistoryEntry> list3 = new List<SaveHistoryEntry>();
+		foreach (HistoryFileOnDisk day in list)
+		{
+			if (!IsSaveFileIntact(day.absPath, out var reason2))
+			{
+				Debug.LogError($"[SaveFiles] Earlier day {day.file} of slot {slotId} is damaged ({reason2}), moving it aside");
+				if (QuarantineFile(day.file))
+				{
+					repairResult.quarantined++;
+				}
+				continue;
+			}
+			if (promoted == null)
+			{
+				try
+				{
+					WithIORetry(delegate
+					{
+						File.Move(day.absPath, latest);
+					});
+					promoted = day;
+				}
+				catch (Exception ex)
+				{
+					Debug.LogError($"[SaveFiles] Could not make {day.file} the latest save of slot {slotId}: {ex.Message}");
+					goto IL_01e3;
+				}
+				continue;
+			}
+			goto IL_01e3;
+			IL_01e3:
+			SaveHistoryEntry saveHistoryEntry = list2.Find((SaveHistoryEntry k) => k != null && k.file == day.file);
+			if (saveHistoryEntry == null)
+			{
+				ReadHeadFields(day.absPath, out var credit, out var version);
+				saveHistoryEntry = new SaveHistoryEntry
+				{
+					file = day.file,
+					dayCount = day.dayCount,
+					credit = credit,
+					saveDateTime = day.stamp,
+					version = version
+				};
+			}
+			list3.Add(saveHistoryEntry);
+		}
+		if (promoted == null)
+		{
+			Debug.LogError($"[SaveFiles] Slot {slotId} has no intact save left and is removed from the list (its files were moved aside, not deleted)");
+			UnregisterSlot(slotId);
+			knownActive?.Remove(slotId);
+			recentRepairs.Add(repairResult);
+			return repairResult;
+		}
+		SaveHistoryEntry saveHistoryEntry2 = list2.Find((SaveHistoryEntry k) => k != null && k.file == promoted.file);
+		int credit2;
+		string version2;
+		if (saveHistoryEntry2 != null)
+		{
+			credit2 = saveHistoryEntry2.credit;
+			version2 = saveHistoryEntry2.version;
+		}
+		else
+		{
+			ReadHeadFields(latest, out credit2, out version2);
+		}
+		if (savePreviewData == null)
+		{
+			try
+			{
+				savePreviewData = BuildPreviewFromStore(ReadStoreForPreview(new ES3Settings(latest, ES3.Location.File)), slotId, latest);
+			}
+			catch (Exception ex2)
+			{
+				Debug.LogError($"[SaveFiles] Could not read the promoted save of slot {slotId} for its preview, listing it with what the file name says: {ex2.Message}");
+				savePreviewData = new SavePreviewData
+				{
+					slotId = slotId,
+					startName = "",
+					startScenarioId = "",
+					startLocale = ""
+				};
+			}
+		}
+		savePreviewData.slotId = slotId;
+		savePreviewData.dayCount = promoted.dayCount;
+		savePreviewData.credit = credit2;
+		savePreviewData.lastSaveDateTime = promoted.stamp;
+		if (!string.IsNullOrEmpty(version2))
+		{
+			savePreviewData.version = version2;
+		}
+		RegisterSlot(slotId, savePreviewData);
+		if (knownActive != null && !knownActive.Contains(slotId))
+		{
+			knownActive.Add(slotId);
+		}
+		SaveHistory(slotId, list3);
+		repairResult.runName = savePreviewData.GetDisplayName();
+		repairResult.promotedDay = promoted.dayCount;
+		Debug.LogWarning($"[SaveFiles] Slot {slotId} continues from day {promoted.dayCount} ({promoted.file}), {list3.Count} earlier day(s) remain");
+		recentRepairs.Add(repairResult);
+		return repairResult;
+	}
+
+	private static void UnregisterSlot(int slotId)
+	{
+		List<int> list = IndexLoad("activeSaveSlotId", new List<int>());
+		if (list.Remove(slotId))
+		{
+			IndexSave("activeSaveSlotId", list);
+		}
+		IndexDeleteKey("preview_" + slotId);
+		IndexDeleteKey("history_" + slotId);
+		SaveUIManager.RemoveCacheEntry(slotId);
+	}
+
+	[ModRestricted("files", "copies a file at a path named by the caller into the save folder")]
 	public static int ImportFromFile(string absoluteSourcePath)
 	{
 		if (!File.Exists(absoluteSourcePath))
 		{
+			return -1;
+		}
+		if (!IsSaveFileIntact(absoluteSourcePath, out var reason))
+		{
+			Debug.LogWarning("[SaveFiles] Cannot import damaged save file " + absoluteSourcePath + ": " + reason);
 			return -1;
 		}
 		ES3Settings settings = new ES3Settings(absoluteSourcePath, ES3.Location.File);
@@ -451,9 +923,39 @@ public static class SaveFiles
 			try
 			{
 				string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(text);
-				bool flag = int.TryParse(fileNameWithoutExtension.Substring("save_".Length), out var result) && result >= 0 && fileNameWithoutExtension == "save_" + result;
-				if ((flag && list2.Contains(result)) || (IsHistoryStem(fileNameWithoutExtension, out var slotId) && list2.Contains(slotId)))
+				int result;
+				bool flag = int.TryParse(fileNameWithoutExtension.Substring("save_".Length), out result) && result >= 0 && fileNameWithoutExtension == "save_" + result;
+				if (flag && list2.Contains(result))
 				{
+					continue;
+				}
+				if (IsHistoryStem(fileNameWithoutExtension, out var slotId))
+
+				{
+					if (!list2.Contains(slotId))
+					{
+						RepairResult repairResult = RepairDamagedRun(slotId, list2);
+						if (repairResult != null && repairResult.promotedDay >= 0)
+						{
+							list.Add(slotId);
+						}
+					}
+					continue;
+				}
+				if (!IsSaveFileIntact(text, out var reason))
+				{
+					if (flag)
+					{
+						RepairResult repairResult2 = RepairDamagedRun(result, list2);
+						if (repairResult2 != null && repairResult2.promotedDay >= 0)
+						{
+							list.Add(result);
+						}
+					}
+					else
+					{
+						Debug.LogWarning("[SaveFiles] Skipped damaged save file " + text + ": " + reason);
+					}
 					continue;
 				}
 				ES3Settings settings = new ES3Settings(text, ES3.Location.File);
@@ -472,6 +974,10 @@ public static class SaveFiles
 					IndexSave("preview_" + result, savePreviewData);
 					SaveUIManager.UpdateCacheEntry(result, savePreviewData);
 					list.Add(result);
+					if (flag)
+					{
+						RestoreHistoryFromDisk(result);
+					}
 					Debug.Log($"[SaveFiles] Registered orphan slot {result} from {text}");
 				}
 			}
@@ -565,3 +1071,4 @@ public static class SaveFiles
 		};
 	}
 }
+

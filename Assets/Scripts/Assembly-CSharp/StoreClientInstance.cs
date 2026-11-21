@@ -77,6 +77,10 @@ public class StoreClientInstance
 	{
 		if (PlayerStore.Instance.currentClientInstance != null)
 		{
+			if (StockPageHelper.HasHeldStock(PlayerStore.Instance.currentClientInstance.GetClientBlueprint()))
+			{
+				return true;
+			}
 			foreach (GameItem childItem in EmporiumEntry.Instance.frontInvinvElement.childItems)
 			{
 				if (!GeneralHelper.IsItemOwned(childItem))

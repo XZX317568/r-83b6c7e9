@@ -4731,7 +4731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736949
-    m_Localized: 我们悬赏400信用点征集线索。
+    m_Localized: 我们悬赏300信用点征集线索。
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736950
@@ -9808,6 +9808,390 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 91851101476384768
     m_Localized: 先把里面的滤水器拿出来。我只想买水。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491328
+    m_Localized: 听话的小营养果，可是有奖励的哦。来，挑一个吧。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491329
+    m_Localized: 哦～眼光不错嘛。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491330
+    m_Localized: '[请他帮个忙（下层区声望{0}+）]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491331
+    m_Localized: 下层区那边这么看重你？不用多说了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491332
+    m_Localized: '[给她{0}信用点]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491333
+    m_Localized: 店主，跟你说一下我们在这里带走的那个姑娘，埃莉诺。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491334
+    m_Localized: 她发誓说是有人陷害她。她说你也许愿意替她交保释金。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491335
+    m_Localized: 保释金定为{0}信用点。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491336
+    m_Localized: '[替她交保释金（{0}信用点）]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491337
+    m_Localized: '[为她担保（治安部声望{0}+）]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491338
+    m_Localized: 已经全额付清。她明天就能出来。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491339
+    m_Localized: 行吧，你帮过我们几次忙。这次就算了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491340
+    m_Localized: 随你。那她就待在里面吧。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491341
+    m_Localized: 治安部放我出来了。他们说，是多亏了你。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491342
+    m_Localized: 那个箱子不是我的，我也根本没有叔叔。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491343
+    m_Localized: 有人想把我关进牢里，就像我母亲一样。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491344
+    m_Localized: 这份恩情我不会忘记。谢谢你。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341568
+    m_Localized: 那个年轻人饿坏了，对吧？正好乔治奥手上有一箱营养果。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341569
+    m_Localized: 只要{0}信用点，乔治奥替你送过去。你一口吃的都不用带！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341570
+    m_Localized: 嗯……不过乔治奥听说你这些天去不了垃圾场。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341571
+    m_Localized: 别担心！正好乔治奥手上有一箱营养果。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341572
+    m_Localized: 只要{0}信用点，乔治奥替你送过去。不然的话，乔治奥怕那个年轻人撑不下去了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341573
+    m_Localized: 太好了！今晚那个年轻人能吃得像国王一样。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341574
+    m_Localized: 你的朋友就是乔治奥的朋友！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341575
+    m_Localized: 没关系，朋友。乔治奥相信你会亲自喂饱他。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341576
+    m_Localized: 乔治奥明白。但愿那个年轻人能自己找到吃的。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676211060736
+    m_Localized: 哇，这是怎么回事？把那玩意儿收起来！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420864
+    m_Localized: '<i>*把尸体翻过来*</i> 等等。实习警员塞尔皮科。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420865
+    m_Localized: '<i>*轻笑*</i> 那个管不住自己嘴的小子。弟兄们肯定乐坏了。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420866
+    m_Localized: 不过呢，严格来说，你那把枪只能用来对付改造体。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420867
+    m_Localized: 但私下说一句？你刚帮部里省了一大堆文书工作。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420868
+    m_Localized: 我们会按抓捕记录上报。赏金归你。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420869
+    m_Localized: 等等。你要举报我？现在？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420870
+    m_Localized: 哟，瞧瞧这是谁。变成革命军的实习警员。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420871
+    m_Localized: 已经传出去了。每一个名字。抓我改变不了什么。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420872
+    m_Localized: 谁说要抓你了？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420873
+    m_Localized: 把他装袋带走。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420874
+    m_Localized: 不……我们今晚就要走了。我的家人在码头等着。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420875
+    m_Localized: 那他们可得等上很久了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420876
+    m_Localized: 干得好，公民。又少了一个隐患。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420877
+    m_Localized: 这家伙身上没有改造体……等等。李北文？那个化学家？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420878
+    m_Localized: 哦，你干得漂亮，公民。那个人很危险。非常、非常危险。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420879
+    m_Localized: 嘿嘿，结了这个案子，企业代表多半会给我发笔奖金。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420880
+    m_Localized: 赏金归你。尸体我们带走。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420881
+    m_Localized: 等等。我认得这张脸。{0}，通缉名单上的。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420882
+    m_Localized: 那把枪是用来对付改造体的，店主。再拿它指着一位公民，咱们的谈话可就不一样了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420883
+    m_Localized: 不过没人会为一个危险罪犯睡不着觉。我们会按抓捕记录。赏金归你。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420884
+    m_Localized: 啊！你会为此付出代价的
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420885
+    m_Localized: 哇，你吓到我了……
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420886
+    m_Localized: 别紧张。拜托。别……紧张。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420887
+    m_Localized: 这是一次例行治安盘查。例行的。非常例行。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420888
+    m_Localized: 这次……比较特殊。上面的命令。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420889
+    m_Localized: 那个，呃。打开货舱门，然后退一边去。快点，在我当班……我是说，在我下班之前。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420890
+    m_Localized: 包括那把霰弹枪。交出来。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420891
+    m_Localized: 你的武器许可证涵盖这把霰弹枪。留着吧，用来自卫。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420892
+    m_Localized: 哦呵。小心点哦，小营养果。对付我，你可只有一次机会。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420893
+    m_Localized: 啊！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420894
+    m_Localized: ……你从哪儿弄来这个的？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420895
+    m_Localized: 我认得这个小玩意儿。共和国的制式货。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420896
+    m_Localized: 你本可以把它藏进我的东西里。可你却拿给我看了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420897
+    m_Localized: 他们现在要来抓我了。行啊。让他们来。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420898
+    m_Localized: 之前的事，对不起。现在我得请你帮个忙。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420899
+    m_Localized: 我需要武器、弹药、药品。你能匀出来的，都给我。拜托。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420900
+    m_Localized: 放到柜台上吧。能匀多少是多少。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420901
+    m_Localized: '[我只有这些了]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420902
+    m_Localized: 好。还有的话，再来点。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420903
+    m_Localized: 够了。这就够了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420904
+    m_Localized: 谢谢你，小营养果。我会再联系你的。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420905
+    m_Localized: 这可能不够。不是我不知好歹。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420906
+    m_Localized: 那就只能这样了。祝我好运吧，小营养果。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420907
+    m_Localized: 店主，我和我的小队追踪一个名叫卢的女人已经有一阵子了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420908
+    m_Localized: 我们认为你刚刚见过她。她是共和国的叛徒，也是恐怖分子。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420909
+    m_Localized: 那些普通的治安警员关不住她。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420910
+    m_Localized: 她会回到这里，而且她会想玩游戏。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420911
+    m_Localized: 她是个疯子，但有迹可循。耐心点。陪她玩下去。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420912
+    m_Localized: 拿着这个发射器。把它藏进她会带走的东西里。箱子、板条箱，任何会跟她一起离开的东西。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420913
+    m_Localized: 等它到了她的藏身处，我们就行动。那里有共和国需要取回的情报。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420914
+    m_Localized: 帮我们抓住她，{0}信用点就归你。此事不得对任何人提起。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420915
+    m_Localized: 你昨天开枪打的那个女人。你是多年来第一个在她身上开了个洞的人。恭喜。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420916
+    m_Localized: 她是共和国的叛徒，也是恐怖分子。而且她从不原谅。她会缠上你的。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420917
+    m_Localized: 你最好的选择就是与我们合作。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420918
+    m_Localized: 拿着这个发射器。她会来讨债的。不管她逼你交出什么，把它藏在里面。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420919
+    m_Localized: 先给你{0}信用点，算是补偿。等我们抓到她，再给{1}。此事不得对任何人提起。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420920
+    m_Localized: 搞定了。她在我们手里了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420921
+    m_Localized: 共和国感谢你。这是你的{0}信用点。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420922
+    m_Localized: 她下半辈子都会在一处黑狱里烂掉。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420923
+    m_Localized: 搞定了。她在我们手里了。不过我们折了两个好手。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420924
+    m_Localized: 不知怎么的，她知道我们要来。真有意思。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420925
+    m_Localized: 这是说好的{0}信用点。共和国言出必行。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420926
+    m_Localized: 从今往后，治安部会密切盯着这家店。以防万一。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420927
+    m_Localized: 我想你看过新闻了。一位共和国海军上将，死在了这座空间站上。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420928
+    m_Localized: 是她干的，而我们本可以阻止她。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420929
+    m_Localized: 我以为在她的事上，我们之间是有默契的。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420930
+    m_Localized: 算你走运，我们很快就得动身去追她，否则我们会进一步调查你在此事中的牵连。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378955673600
+    m_Localized: 我认识附近一个军火贩子。再有{0}信用点就够了。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378997616640
+    m_Localized: '[给她{0}信用点]'
     m_Metadata:
       m_Items: []
   references:

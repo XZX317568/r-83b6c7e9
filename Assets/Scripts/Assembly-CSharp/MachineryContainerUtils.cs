@@ -24,6 +24,37 @@ public static class MachineryContainerUtils
 		return list;
 	}
 
+	public static void CollectSelectedTabStorage(PixelElement element, List<GraphNodeStorage> list)
+	{
+		if (element == null)
+		{
+			return;
+		}
+		if (element is MachineryTabs machineryTabs)
+		{
+			Collect(machineryTabs.GetPage(machineryTabs.selected), list);
+		}
+		else if (element is MachineryPanel machineryPanel)
+		{
+			CollectSelectedTabStorage(machineryPanel.content, list);
+		}
+		else if (element is MachineryIntake machineryIntake)
+		{
+			CollectSelectedTabStorage(machineryIntake.content, list);
+		}
+		else
+		{
+			if (!(element is MachineryStack machineryStack))
+			{
+				return;
+			}
+			foreach (PixelElement element2 in machineryStack.elements)
+			{
+				CollectSelectedTabStorage(element2, list);
+			}
+		}
+	}
+
 	public static void SetOwner(PixelElement element, MachineryStorageOwner owner)
 	{
 		if (element is MachineryContainer machineryContainer)

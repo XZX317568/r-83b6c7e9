@@ -12,6 +12,25 @@ public static class ModScanner
 {
 	private sealed class Pass
 	{
+		private sealed class PatchTarget
+		{
+			public TypeReference Type;
+
+			public string TypeName;
+
+			public string MethodName;
+
+			public PatchTarget Clone()
+			{
+				return new PatchTarget
+				{
+					Type = Type,
+					TypeName = TypeName,
+					MethodName = MethodName
+				};
+			}
+		}
+
 		private readonly ModScanResult result;
 
 		private readonly AssemblyDefinition assembly;
@@ -27,13 +46,15 @@ public static class ModScanner
 			"/tdata", "config.vdf", "\\steam\\config", "/steam/config"
 		};
 
-		private static readonly string[] FileTypes = new string[20]
+		private static readonly string[] FileTypes = new string[19]
 		{
 			"System.IO.File", "System.IO.FileStream", "System.IO.Directory", "System.IO.FileInfo", "System.IO.DirectoryInfo", "System.IO.FileSystemInfo", "System.IO.FileSystemWatcher", "System.IO.DriveInfo", "System.IO.Compression.ZipFile", "UnityEngine.Windows.File",
-			"UnityEngine.Windows.Directory", "UnityEngine.ScreenCapture", "UnityEngine.AssetBundle", "Microsoft.Win32.Registry", "Microsoft.Win32.RegistryKey", "ES3File", "ES3Writer", "ES3Reader", "ES3Stream", "ES3Directory"
+			"UnityEngine.Windows.Directory", "UnityEngine.ScreenCapture", "Microsoft.Win32.Registry", "Microsoft.Win32.RegistryKey", "ES3File", "ES3Writer", "ES3Reader", "ES3Stream", "ES3Directory"
 		};
 
 		private static readonly string[] FilePrefixes = new string[2] { "System.IO.IsolatedStorage.", "System.IO.MemoryMappedFiles." };
+
+		private static readonly string[] AssetBundlePathMethods = new string[3] { "LoadFromFile", "LoadFromFileAsync", "RecompressAssetBundleAsync" };
 
 		private static readonly string[] ES3PathMethods = new string[23]
 		{
@@ -42,7 +63,11 @@ public static class ModScanner
 			"StoreCachedFile", "CacheFile", "Init"
 		};
 
-		private static readonly string[] TrustKeys = new string[4] { "modTrust", "modOrder", "workshopOwners", "modUiWarningAcceptedVersion" };
+		private static readonly string[] SteamAuthHelperMethods = new string[2] { "RequestSteamAuthTicket", "CancelSteamAuthTicket" };
+
+		private static readonly string[] WindowHelperMethods = new string[3] { "SetWindowClientRect", "SetWindowClientPosition", "ReleaseWindow" };
+
+		private static readonly string[] TrustKeys = new string[6] { "modTrustStore", "modTrust", "modTrustMac", "modOrder", "workshopOwners", "modUiWarningAcceptedVersion" };
 
 		private static readonly string[] PathStringTypes = new string[5] { "System.Xml.Linq.XDocument", "System.Xml.Linq.XElement", "System.Xml.XmlDocument", "System.Xml.XmlReader", "System.Xml.XmlWriter" };
 
@@ -55,6 +80,8 @@ public static class ModScanner
 		private static readonly string[] ProcessTypes = new string[2] { "System.Diagnostics.Process", "System.Diagnostics.ProcessStartInfo" };
 
 		private static readonly string[] DynamicCodePrefixes = new string[6] { "System.Reflection.Emit.", "System.Runtime.Loader.", "System.CodeDom.", "Microsoft.CSharp.CSharpCodeProvider", "System.Runtime.Serialization.Formatters.", "System.Runtime.Serialization.NetDataContractSerializer" };
+
+		private static readonly string[] DynamicCodeExceptions = new string[10] { "System.Reflection.Emit.OpCode", "System.Reflection.Emit.OpCodes", "System.Reflection.Emit.ILGenerator", "System.Reflection.Emit.Label", "System.Reflection.Emit.LocalBuilder", "System.Reflection.Emit.FlowControl", "System.Reflection.Emit.OperandType", "System.Reflection.Emit.OpCodeType", "System.Reflection.Emit.StackBehaviour", "System.Reflection.Emit.PackingSize" };
 
 		private static readonly string[] ReflectionExternalPrefixes = new string[2] { "Microsoft.CSharp.RuntimeBinder.", "System.Runtime.CompilerServices.CallSite" };
 
@@ -78,6 +105,20 @@ public static class ModScanner
 
 		private static readonly string[] ExternalNamePrefixes = new string[10] { "System.", "Mono.", "Microsoft.", "UnityEngine.", "UnityEditor.", "Unity.", "HarmonyLib.", "MonoMod.", "Steamworks.", "ES3" };
 
+		private static readonly string[] ThreadStartTypes = new string[3] { "System.Threading.Tasks.Parallel", "System.Threading.Timer", "System.Timers.Timer" };
+
+		private static readonly string[] TaskStartMethods = new string[6] { "Run", ".ctor", "Start", "Delay", "ContinueWith", "RunSynchronously" };
+
+		private static readonly string[] TaskFactoryMethods = new string[4] { "StartNew", "ContinueWhenAll", "ContinueWhenAny", "FromAsync" };
+
+		private static readonly string[] ThreadPoolMethods = new string[5] { "QueueUserWorkItem", "UnsafeQueueUserWorkItem", "RegisterWaitForSingleObject", "UnsafeRegisterWaitForSingleObject", "UnsafeQueueNativeOverlapped" };
+
+		private readonly Dictionary<string, (string rule, string reason)> restrictionCache = new Dictionary<string, (string, string)>();
+
+		private static readonly string[] ConsoleAllowedMembers = new string[9] { "get_Instance", "get_IsActive", "Activate", "Deactivate", "Toggle", "LogToConsole", "LogToConsoleAsync", "ClearConsole", "FocusConsoleInput" };
+
+		private List<AssemblyDefinition> shippedLibraries;
+
 		public Pass(ModScanResult result, AssemblyDefinition assembly, string fileName, HashSet<string> allowedReferences)
 		{
 			this.result = result;
@@ -99,7 +140,7 @@ public static class ModScanner
 				{
 					if (!ModLoader.IsGameAssemblyName(assemblyReference.Name) && !allowedReferences.Contains(assemblyReference.Name))
 					{
-						Hard("unlisted-reference", fileName, "references " + assemblyReference.Name + ", which is not a game assembly and not listed in <Assemblies>");
+						Hard("unlisted-reference", fileName, "references " + assemblyReference.Name + ", which is not a game assembly, not listed in <Assemblies>, and not an assembly of an installed mod listed in <Prerequisites>");
 					}
 				}
 				ScanResources(module);
@@ -274,12 +315,18 @@ public static class ModScanner
 			{
 				Hard("bundled-framework", type.FullName, "framework type compiled into the mod");
 			}
-			CheckPatchAttributes(type.CustomAttributes, type.FullName);
+			PatchTarget classTarget = CheckPatchAttributes(type.CustomAttributes, type.FullName, null);
+			CheckJsonAttributes(type.CustomAttributes, type.FullName);
+			foreach (PropertyDefinition property in type.Properties)
+			{
+				CheckJsonAttributes(property.CustomAttributes, type.FullName + "." + property.Name);
+			}
 			foreach (FieldDefinition field in type.Fields)
 			{
+				CheckJsonAttributes(field.CustomAttributes, type.FullName + "." + field.Name);
 				if (ContainsPointer(field.FieldType))
 				{
-					Capability("native", type.FullName + "." + field.Name, "pointer field");
+					Native(type.FullName + "." + field.Name, "pointer field");
 				}
 				if (field.HasLayoutInfo || field.RVA != 0)
 				{
@@ -299,34 +346,92 @@ public static class ModScanner
 			}
 			foreach (MethodDefinition method in type.Methods)
 			{
-				ScanMethod(type, method);
+				ScanMethod(type, method, classTarget);
 			}
 		}
 
-		private void CheckPatchAttributes(IEnumerable<CustomAttribute> attributes, string location)
+		private PatchTarget CheckPatchAttributes(IEnumerable<CustomAttribute> attributes, string location, PatchTarget inherited)
 		{
+			PatchTarget patchTarget = inherited?.Clone();
+			bool flag = false;
 			foreach (CustomAttribute attribute in attributes)
 			{
 				if (attribute.AttributeType.FullName != "HarmonyLib.HarmonyPatch")
 				{
 					continue;
 				}
+				flag = true;
 				var constructorArguments = attribute.ConstructorArguments;
+
 				if (!attribute.IsResolved || (attribute.Constructor.Parameters.Count > 0 && constructorArguments.Count == 0))
 				{
 					Hard("unreadable", location, "[HarmonyPatch] arguments could not be read");
 					continue;
 				}
-				foreach (CustomAttributeArgument item in constructorArguments)
+				if (patchTarget == null)
 				{
-					object obj = ((item.Value is CustomAttributeArgument customAttributeArgument) ? customAttributeArgument.Value : item.Value);
-					if (obj is TypeReference typeReference && IsGuardType(typeReference))
+					patchTarget = new PatchTarget();
+				}
+				object obj = ((constructorArguments.Count > 0) ? Unwrap(constructorArguments[0]) : null);
+				object obj2 = ((constructorArguments.Count > 1) ? Unwrap(constructorArguments[1]) : null);
+				bool flag2 = obj is string && obj2 is string;
+				if (obj is TypeReference type)
+				{
+					ClassifyTypeReference(location, "[HarmonyPatch]", type, newRule: true);
+					patchTarget.Type = type;
+					patchTarget.TypeName = null;
+					if (obj2 is string methodName)
 					{
-						Hard("loader-target", location, "[HarmonyPatch] on " + typeReference.FullName);
+						patchTarget.MethodName = methodName;
 					}
-					if (obj is string text && IsGuardTypeName(text))
+				}
+				else if (flag2)
+				{
+					ClassifyLiteralTypeName(location, "[HarmonyPatch]", (string)obj, newRule: true);
+					patchTarget.TypeName = (string)obj;
+					patchTarget.Type = null;
+					patchTarget.MethodName = (string)obj2;
+				}
+				else if (obj is string methodName2)
+				{
+					patchTarget.MethodName = methodName2;
+				}
+				for (int i = (flag2 ? 1 : 0); i < constructorArguments.Count; i++)
+				{
+					if (Unwrap(constructorArguments[i]) is string text && IsGuardTypeName(text))
 					{
 						Hard("loader-target", location, "[HarmonyPatch] on \"" + text + "\"");
+					}
+				}
+			}
+			if (flag || inherited == null)
+			{
+				CheckPatchedRestriction(location, patchTarget);
+			}
+			return patchTarget;
+			static object Unwrap(CustomAttributeArgument argument)
+			{
+				if (!(argument.Value is CustomAttributeArgument customAttributeArgument))
+				{
+					return argument.Value;
+				}
+				return customAttributeArgument.Value;
+			}
+		}
+
+		private void CheckJsonAttributes(IEnumerable<CustomAttribute> attributes, string location)
+		{
+			foreach (CustomAttribute attribute in attributes)
+			{
+				if (attribute.AttributeType.Namespace != "Newtonsoft.Json" || !attribute.HasProperties)
+				{
+					continue;
+				}
+				foreach (CustomAttributeNamedArgument property in attribute.Properties)
+				{
+					if (property.Name.EndsWith("TypeNameHandling", StringComparison.Ordinal) && (!(property.Argument.Value is IConvertible value) || Convert.ToInt64(value) != 0L))
+					{
+						DynamicCode(location, $"[{attribute.AttributeType.Name}({property.Name} = {property.Argument.Value})]", newRule: true);
 					}
 				}
 			}
@@ -350,13 +455,14 @@ public static class ModScanner
 			return false;
 		}
 
-		private void ScanMethod(TypeDefinition type, MethodDefinition method)
+		private void ScanMethod(TypeDefinition type, MethodDefinition method, PatchTarget classTarget = null)
 		{
 			string location = type.FullName + "." + method.Name;
-			CheckPatchAttributes(method.CustomAttributes, location);
+			CheckPatchAttributes(method.CustomAttributes, location, classTarget);
+			CheckJsonAttributes(method.CustomAttributes, location);
 			if (method.IsPInvokeImpl || method.HasPInvokeInfo)
 			{
-				Capability("native", location, method.HasPInvokeInfo ? ("DllImport " + method.PInvokeInfo.Module.Name + "!" + method.PInvokeInfo.EntryPoint) : "DllImport");
+				Native(location, method.HasPInvokeInfo ? ("DllImport " + method.PInvokeInfo.Module.Name + "!" + method.PInvokeInfo.EntryPoint) : "DllImport");
 				if (method.HasPInvokeInfo && ModSteamRules.IsSteamNativeLibrary(method.PInvokeInfo.Module?.Name))
 				{
 					Hard("steam-account", location, "DllImport " + method.PInvokeInfo.Module.Name + "!" + method.PInvokeInfo.EntryPoint);
@@ -364,7 +470,7 @@ public static class ModScanner
 			}
 			if (ContainsPointer(method.ReturnType) || method.Parameters.Any((ParameterDefinition p) => ContainsPointer(p.ParameterType)))
 			{
-				Capability("native", location, "pointer in signature");
+				Native(location, "pointer in signature");
 			}
 			if (!method.HasBody)
 			{
@@ -383,7 +489,7 @@ public static class ModScanner
 			}
 			if (body.HasVariables && body.Variables.Any((VariableDefinition v) => ContainsPointer(v.VariableType)))
 			{
-				Capability("native", location, "pointer local");
+				Native(location, "pointer local");
 			}
 			var instructions = body.Instructions;
 			HashSet<Instruction> branchTargets = BranchTargets(instructions);
@@ -393,7 +499,7 @@ public static class ModScanner
 				switch (instruction.OpCode.Code)
 				{
 				case DseCecil.Cil.Code.Calli:
-					Capability("native", location, "calli");
+					Native(location, "calli");
 					break;
 				case DseCecil.Cil.Code.Ldstr:
 					CheckString(location, (string)instruction.Operand);
@@ -416,6 +522,10 @@ public static class ModScanner
 					else if (instruction.Operand is FieldReference fieldReference2)
 					{
 						CheckTypeUse(location, fieldReference2.DeclaringType.GetElementType(), fieldReference2.DeclaringType.Name + "." + fieldReference2.Name);
+					}
+					else if (instruction.Operand is TypeReference typeReference)
+					{
+						CheckTypeUse(location, typeReference.GetElementType(), "typeof(" + typeReference.Name + ")");
 					}
 					break;
 				case DseCecil.Cil.Code.Stfld:
@@ -444,13 +554,13 @@ public static class ModScanner
 			{
 				Hard("process-start", location, target);
 			}
-			else if (DynamicCodePrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)))
+			else if (IsDynamicCodeType(typeName))
 			{
-				Capability("dynamic-code", location, target);
+				DynamicCode(location, target);
 			}
 			else if (NativeTypes.Contains(typeName))
 			{
-				Capability("native", location, target);
+				Native(location, target);
 			}
 		}
 
@@ -497,6 +607,23 @@ public static class ModScanner
 			return true;
 		}
 
+		private static bool IsDynamicCodeType(string typeName)
+		{
+			if (DynamicCodeExceptions.Contains(typeName))
+			{
+				return false;
+			}
+			string[] dynamicCodePrefixes = DynamicCodePrefixes;
+			foreach (string value in dynamicCodePrefixes)
+			{
+				if (typeName.StartsWith(value, StringComparison.Ordinal))
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
 		private static bool IsNetworkType(string typeName)
 		{
 			if (NetworkExceptions.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)))
@@ -518,12 +645,68 @@ public static class ModScanner
 			string text = elementType.Name + "." + name;
 			int num = mr.Parameters.Count((ParameterDefinition p) => p.ParameterType.FullName == "System.String");
 			bool flag = mr.Parameters.Count > 0 && mr.Parameters[0].ParameterType.FullName == "System.String";
+			if (mr is GenericInstanceMethod genericInstanceMethod)
+			{
+				foreach (TypeReference genericArgument in genericInstanceMethod.GenericArguments)
+				{
+					CheckTypeUse(location, genericArgument.GetElementType(), text + "<" + genericArgument.Name + ">");
+				}
+			}
+			if (typeName == "ModHelper" && SteamAuthHelperMethods.Contains(name))
+			{
+				Capability("steam-auth", location, text);
+				return;
+			}
+			if (typeName == "ModHelper" && WindowHelperMethods.Contains(name))
+			{
+				Capability("window", location, text);
+				return;
+			}
+			if (!IsExternalScope(elementType) && !(elementType.Scope is ModuleDefinition) && TryGetRestriction(mr, out var rule, out var reason))
+			{
+				ApplyRestriction(rule, reason, location, text);
+				return;
+			}
+			string text2 = LibraryOf(elementType);
+			if (text2 != null && TryGetLibraryRule(text2, OuterName(elementType), name, out var rule2, out var reason2))
+			{
+				ApplyRestriction(rule2, reason2, location, text);
+				return;
+			}
+			if (IsThreadStart(typeName, name))
+			{
+				Retiring("threads", location, text, allowCapability: false, newRule: true);
+				return;
+			}
+			if (typeName == "UnityEngine.MonoBehaviour" && mr.HasThis)
+			{
+				switch (name)
+				{
+				case "StartCoroutine":
+				case "Invoke":
+				case "InvokeRepeating":
+				{
+					Instruction instruction = FindProducer(instructions, index, 0, mr.Parameters.Count + 1, branchTargets);
+					if (instruction == null || instruction.OpCode.Code != DseCecil.Cil.Code.Ldarg_0)
+					{
+						Retiring("threads", location, text + " on another object's MonoBehaviour", allowCapability: false, newRule: true);
+					}
+					return;
+				}
+				}
+			}
 			if (FileTypes.Contains(typeName) || FilePrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)))
 			{
 				Capability("files", location, text);
 				return;
 			}
-			if (((typeName == "System.IO.StreamWriter" || typeName == "System.IO.StreamReader") && name == ".ctor") & flag)
+			if (typeName == "UnityEngine.AssetBundle" && AssetBundlePathMethods.Contains(name))
+			{
+				Capability("files", location, text + "(path)");
+				return;
+			}
+			if ((typeName == "System.IO.StreamWriter" || typeName == "System.IO.StreamReader") && name == ".ctor" && flag)
+
 			{
 				Capability("files", location, text + "(path)");
 				return;
@@ -543,10 +726,10 @@ public static class ModScanner
 				bool flag2 = name.StartsWith("Load", StringComparison.Ordinal) || name == "KeyExists" || name == "GetKeys";
 				if (flag && !mr.HasThis && !flag2)
 				{
-					Instruction instruction = FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets);
-					if (instruction != null && instruction.OpCode.Code == DseCecil.Cil.Code.Ldstr && TrustKeys.Contains((string)instruction.Operand))
+					Instruction instruction2 = FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets);
+					if (instruction2 != null && instruction2.OpCode.Code == DseCecil.Cil.Code.Ldstr && TrustKeys.Contains((string)instruction2.Operand))
 					{
-						Hard("loader-target", location, text + "(\"" + (string)instruction.Operand + "\")");
+						Hard("loader-target", location, text + "(\"" + (string)instruction2.Operand + "\")");
 					}
 				}
 				return;
@@ -578,12 +761,26 @@ public static class ModScanner
 			}
 			if (ReflectionExternalPrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)))
 			{
-				Capability("reflection-external", location, text + " (dynamic)");
+				ReflectionExternal(location, text + " (dynamic)");
+				return;
+			}
+			if ((typeName == "System.Type" && (name == "GetTypeFromProgID" || name == "GetTypeFromCLSID")) || (typeName == "System.Runtime.InteropServices.Marshal" && (name == "GetActiveObject" || name == "BindToMoniker")))
+			{
+				ReflectionExternal(location, text + " (COM activation)", newRule: true);
+				return;
+			}
+			if ((typeName == "Newtonsoft.Json.JsonSerializerSettings" || typeName == "Newtonsoft.Json.JsonSerializer") && name == "set_TypeNameHandling")
+			{
+				Instruction instruction3 = FindProducer(instructions, index, 1, 2, branchTargets);
+				if (instruction3 == null || instruction3.OpCode.Code != DseCecil.Cil.Code.Ldc_I4_0)
+				{
+					DynamicCode(location, (instruction3 != null && instruction3.OpCode.Code == DseCecil.Cil.Code.Ldc_I4) ? $"{text} = {instruction3.Operand}" : (text + " (not None)"), newRule: true);
+				}
 				return;
 			}
 			if ((typeName == "System.Linq.Expressions.LambdaExpression" || typeName == "System.Linq.Expressions.Expression`1") && name == "Compile")
 			{
-				Capability("dynamic-code", location, text);
+				DynamicCode(location, text);
 				return;
 			}
 			if (ProcessTypes.Contains(typeName))
@@ -593,23 +790,23 @@ public static class ModScanner
 			}
 			if (typeName == "UnityEngine.Application" && name == "OpenURL")
 			{
-				Instruction instruction2 = FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets);
-				string text2 = ((instruction2 != null && instruction2.OpCode.Code == DseCecil.Cil.Code.Ldstr) ? ((string)instruction2.Operand) : null);
-				if (text2 != null && (text2.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || text2.StartsWith("http://", StringComparison.OrdinalIgnoreCase)))
+				Instruction instruction4 = FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets);
+				string text3 = ((instruction4 != null && instruction4.OpCode.Code == DseCecil.Cil.Code.Ldstr) ? ((string)instruction4.Operand) : null);
+				if (text3 != null && (text3.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || text3.StartsWith("http://", StringComparison.OrdinalIgnoreCase)))
 				{
-					Capability("process", location, text + "(\"" + Truncate(text2, 60) + "\")");
+					Capability("process", location, text + "(\"" + Truncate(text3, 60) + "\")");
 				}
 				else
 				{
-					Hard("process-start", location, (text2 != null) ? (text + "(\"" + Truncate(text2, 60) + "\")") : (text + " with a computed argument"));
+					Hard("process-start", location, (text3 != null) ? (text + "(\"" + Truncate(text3, 60) + "\")") : (text + " with a computed argument"));
 				}
 				return;
 			}
-			if (!DynamicCodePrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)) && (!(typeName == "System.Reflection.Assembly") || !AssemblyLoadMethods.Contains(name)) && (!(typeName == "System.AppDomain") || !AppDomainLoadMethods.Contains(name)))
+			if (!IsDynamicCodeType(typeName) && (!(typeName == "System.Reflection.Assembly") || !AssemblyLoadMethods.Contains(name)) && (!(typeName == "System.AppDomain") || !AppDomainLoadMethods.Contains(name)))
 			{
 				if (!(typeName == "System.Activator"))
 				{
-					goto IL_055f;
+					goto IL_0850;
 				}
 				switch (name)
 				{
@@ -618,26 +815,26 @@ public static class ModScanner
 					{
 						break;
 					}
-					goto IL_055f;
+					goto IL_0850;
 				case "CreateInstanceFrom":
 				case "CreateComInstanceFrom":
 					break;
 				default:
-					goto IL_055f;
+					goto IL_0850;
 				}
 			}
-			Capability("dynamic-code", location, text);
+			DynamicCode(location, text);
 			return;
-			IL_055f:
+			IL_0850:
 			if (NativeTypes.Contains(typeName))
 			{
-				Capability("native", location, text);
+				Native(location, text);
 				return;
 			}
 			if (typeName == "HarmonyLib.Harmony" && name == "UnpatchAll" && mr.HasThis && mr.Parameters.Count == 1)
 			{
-				Instruction instruction3 = FindProducer(instructions, index, 1, 2, branchTargets);
-				if (instruction3 != null && instruction3.OpCode.Code == DseCecil.Cil.Code.Ldnull)
+				Instruction instruction5 = FindProducer(instructions, index, 1, 2, branchTargets);
+				if (instruction5 != null && instruction5.OpCode.Code == DseCecil.Cil.Code.Ldnull)
 				{
 					Hard("unpatch-all", location, "Harmony.UnpatchAll() without an id");
 				}
@@ -645,23 +842,24 @@ public static class ModScanner
 			if (typeName == "HarmonyLib.Harmony" && name.StartsWith("Unpatch", StringComparison.Ordinal))
 			{
 				int num2 = (mr.HasThis ? 1 : 0);
-				for (int num3 = 0; num3 < mr.Parameters.Count; num3++)
+				for (int i = 0; i < mr.Parameters.Count; i++)
 				{
-					if (mr.Parameters[num3].ParameterType.FullName != "System.String")
+					if (mr.Parameters[i].ParameterType.FullName != "System.String")
 					{
 						continue;
 					}
-					Instruction instruction4 = FindProducer(instructions, index, num3 + num2, mr.Parameters.Count + num2, branchTargets);
-					if (instruction4 != null && instruction4.OpCode.Code == DseCecil.Cil.Code.Ldstr)
+					Instruction instruction6 = FindProducer(instructions, index, i + num2, mr.Parameters.Count + num2, branchTargets);
+					if (instruction6 != null && instruction6.OpCode.Code == DseCecil.Cil.Code.Ldstr)
+
 					{
-						string text3 = (string)instruction4.Operand;
-						if (text3 == "*")
+						string text4 = (string)instruction6.Operand;
+						if (text4 == "*")
 						{
 							Hard("unpatch-all", location, "Harmony." + name + "(\"*\")");
 						}
-						else if (text3.StartsWith("dse.", StringComparison.Ordinal))
+						else if (text4.StartsWith("dse.", StringComparison.Ordinal))
 						{
-							Hard("loader-target", location, "Harmony." + name + "(\"" + Truncate(text3, 40) + "\")");
+							Hard("loader-target", location, "Harmony." + name + "(\"" + Truncate(text4, 40) + "\")");
 						}
 					}
 				}
@@ -686,18 +884,28 @@ public static class ModScanner
 				case "GetExportedTypes":
 				case "CreateInstance":
 				{
-					Instruction instruction5 = FindProducer(instructions, index, 0, mr.Parameters.Count + 1, branchTargets);
-					if ((name == "GetType") & flag)
+					Instruction instruction7 = ResolveThroughLocals(instructions, FindProducer(instructions, index, 0, mr.Parameters.Count + 1, branchTargets), branchTargets);
+					if (name == "GetType" && flag)
+
 					{
-						ClassifyStringTarget(location, text, FindProducer(instructions, index, 1, mr.Parameters.Count + 1, branchTargets));
+						Instruction instruction8 = ResolveThroughLocals(instructions, FindProducer(instructions, index, 1, mr.Parameters.Count + 1, branchTargets), branchTargets);
+						if (instruction8 != null && instruction8.OpCode.Code == DseCecil.Cil.Code.Ldstr)
+						{
+							ClassifyLiteralTypeName(location, text, (string)instruction8.Operand);
+						}
+						else
+						{
+							ReflectionExternal(location, text + " with a computed name");
+						}
+						return;
 					}
-					if (instruction5 != null && instruction5.Operand is MethodReference methodReference && (methodReference.Name == "GetExecutingAssembly" || methodReference.Name == "GetCallingAssembly"))
+					if (instruction7 != null && instruction7.Operand is MethodReference methodReference && (methodReference.Name == "GetExecutingAssembly" || methodReference.Name == "GetCallingAssembly"))
 					{
 						return;
 					}
-					if (instruction5 != null && instruction5.Operand is MethodReference { Name: "get_Assembly" } methodReference2 && methodReference2.DeclaringType.FullName == "System.Type")
+					if (instruction7 != null && instruction7.Operand is MethodReference { Name: "get_Assembly" } methodReference2 && methodReference2.DeclaringType.FullName == "System.Type")
 					{
-						int callIndex = instructions.IndexOf(instruction5);
+						int callIndex = instructions.IndexOf(instruction7);
 						Instruction producer = FindProducer(instructions, callIndex, 0, 1, branchTargets);
 						TypeReference typeReference = TypeofTarget(instructions, producer, branchTargets);
 						if (typeReference != null)
@@ -706,20 +914,24 @@ public static class ModScanner
 							return;
 						}
 					}
-					Capability("reflection-external", location, text + " on a computed assembly");
+					ReflectionExternal(location, text + " on a computed assembly");
 					return;
 				}
 				}
 			}
-			if (!(typeName == "HarmonyLib.AccessTools") && !(typeName == "HarmonyLib.Traverse"))
+			if (!(typeName == "HarmonyLib.AccessTools") && !(typeName == "HarmonyLib.Traverse") && (!(typeName == "HarmonyLib.CodeInstruction") || mr.HasThis))
 			{
 				return;
 			}
-			if (mr is GenericInstanceMethod genericInstanceMethod)
+			bool newRule = typeName == "HarmonyLib.CodeInstruction";
+			if (mr is GenericInstanceMethod genericInstanceMethod2)
 			{
-				foreach (TypeReference genericArgument in genericInstanceMethod.GenericArguments)
 				{
-					ClassifyTypeReference(location, text, genericArgument);
+					foreach (TypeReference genericArgument2 in genericInstanceMethod2.GenericArguments)
+					{
+						ClassifyTypeReference(location, text, genericArgument2, newRule);
+					}
+					return;
 				}
 			}
 			if (mr.Parameters.Count == 0)
@@ -733,44 +945,399 @@ public static class ModScanner
 			}
 			if (fullName == "System.String")
 			{
-				ClassifyStringTarget(location, text, FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets));
+				ClassifyStringTarget(location, text, FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets), newRule);
+				return;
 			}
-			else if (fullName == "System.Type")
+			if (!(fullName == "System.Type"))
 			{
-				Instruction producer2 = FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets);
-				TypeReference typeReference2 = TypeofTarget(instructions, producer2, branchTargets);
-				if (typeReference2 != null)
+				return;
+			}
+			string member = null;
+			if (name == "Constructor" || name == "DeclaredConstructor")
+			{
+				member = ".ctor";
+			}
+			else if (mr.Parameters.Count > 1 && mr.Parameters[1].ParameterType.FullName == "System.String")
+			{
+				Instruction instruction9 = FindProducer(instructions, index, 1, mr.Parameters.Count, branchTargets);
+				if (instruction9 != null && instruction9.OpCode.Code == DseCecil.Cil.Code.Ldstr)
 				{
-					ClassifyTypeReference(location, text, typeReference2);
+					member = (string)instruction9.Operand;
+				}
+			}
+			Instruction producer2 = FindProducer(instructions, index, 0, mr.Parameters.Count, branchTargets);
+			if (TryResolveTypeSource(instructions, producer2, branchTargets, out var type, out var literalName))
+			{
+				if (type != null)
+				{
+					ClassifyTypeReference(location, text, type, newRule, member);
 				}
 				else
 				{
-					Capability("reflection-external", location, text + " on a computed type");
+					ClassifyLiteralTypeName(location, text, literalName, newRule, member);
+				}
+			}
+			else
+			{
+				ReflectionExternal(location, text + " on a computed type", newRule);
+			}
+		}
+
+		private void ReflectionExternal(string location, string target, bool newRule = false)
+		{
+			Retiring("reflection-external", location, target, allowCapability: false, newRule);
+		}
+
+		private void Native(string location, string target, bool newRule = false)
+		{
+			Retiring("native", location, target, allowCapability: false, newRule);
+		}
+
+		private void DynamicCode(string location, string target, bool newRule = false)
+		{
+			Retiring("dynamic-code", location, target, allowCapability: false, newRule);
+		}
+
+		private void Pending(string rule, string location, string target)
+		{
+			if (result.Pending.Count < 400)
+			{
+				result.Pending.Add(new ModScanFinding
+				{
+					Kind = rule,
+					Location = location,
+					Target = target
+				});
+			}
+		}
+
+		private void Retiring(string capability, string location, string target, bool allowCapability = false, bool newRule = false)
+		{
+			bool flag = ModCapability.Retiring.Contains(capability);
+			if (flag && REFUSE_UNSCANNABLE_CAPABILITIES)
+			{
+				Hard(capability, location, target);
+			}
+			else if (flag && newRule)
+			{
+				Pending(capability, location, target);
+			}
+			else if (flag || allowCapability)
+			{
+				Capability(capability, location, target);
+			}
+			else
+			{
+				Hard(capability, location, target);
+			}
+		}
+
+		private bool ClassifyDangerousTarget(string location, string target, string fullName)
+		{
+			if (ProcessTypes.Contains(fullName))
+			{
+				Hard("process-start", location, target + " on " + fullName);
+				return true;
+			}
+			if (FileTypes.Contains(fullName) || FilePrefixes.Any((string p) => fullName.StartsWith(p, StringComparison.Ordinal)))
+			{
+				Capability("files", location, target + " on " + fullName);
+				return true;
+			}
+			if (IsNetworkType(fullName))
+			{
+				Capability("network", location, target + " on " + fullName);
+				return true;
+			}
+			if (NativeTypes.Contains(fullName))
+			{
+				Native(location, target + " on " + fullName);
+				return true;
+			}
+			if (IsDynamicCodeType(fullName))
+			{
+				DynamicCode(location, target + " on " + fullName);
+				return true;
+			}
+			if (IsThreadStart(fullName, ".ctor"))
+			{
+				Retiring("threads", location, target + " on " + fullName, allowCapability: false, newRule: true);
+				return true;
+			}
+			return false;
+		}
+
+		private static bool IsThreadStart(string typeName, string methodName)
+		{
+			if (ThreadStartTypes.Contains(typeName))
+			{
+				return true;
+			}
+			switch (typeName)
+			{
+			case "System.Threading.Thread":
+				if (!(methodName == ".ctor"))
+				{
+					return methodName == "Start";
+				}
+				return true;
+			case "System.Threading.ThreadPool":
+				return ThreadPoolMethods.Contains(methodName);
+			default:
+				if (!typeName.StartsWith("System.Threading.Tasks.Task`", StringComparison.Ordinal))
+				{
+					if (typeName == "System.Threading.Tasks.TaskFactory" || typeName.StartsWith("System.Threading.Tasks.TaskFactory`", StringComparison.Ordinal))
+					{
+						return TaskFactoryMethods.Contains(methodName);
+					}
+					return false;
+				}
+				goto case "System.Threading.Tasks.Task";
+			case "System.Threading.Tasks.Task":
+				return TaskStartMethods.Contains(methodName);
+			}
+		}
+
+		private void ApplyRestriction(string rule, string reason, string location, string target)
+		{
+			string target2 = ((reason != null) ? (target + " (" + reason + ")") : target);
+			if (rule == "loader-target")
+			{
+				Hard(rule, location, target2);
+			}
+			else if (!REFUSE_UNSCANNABLE_CAPABILITIES)
+			{
+				Pending(rule, location, target2);
+			}
+			else if (ModCapability.IsKnown(rule))
+			{
+				Retiring(rule, location, target2, allowCapability: true);
+			}
+			else
+			{
+				Hard(rule, location, target2);
+			}
+		}
+
+		private void CheckPatchedRestriction(string location, PatchTarget patch)
+		{
+			if (patch == null || (patch.Type == null && patch.TypeName == null))
+			{
+				return;
+			}
+			TypeDefinition typeDefinition = null;
+			try
+			{
+				if (patch.Type != null)
+
+				{
+					if (patch.Type.Scope is ModuleDefinition || IsExternalScope(patch.Type))
+					{
+						return;
+					}
+					typeDefinition = patch.Type.Resolve();
+				}
+				else
+				{
+					typeDefinition = ResolveGameType(patch.TypeName);
+				}
+			}
+			catch (Exception)
+			{
+				typeDefinition = null;
+			}
+			if (typeDefinition == null)
+			{
+				return;
+			}
+			string target = "[HarmonyPatch] on " + typeDefinition.FullName + ((patch.MethodName != null) ? ("." + patch.MethodName) : "");
+			CustomAttribute customAttribute = FindRestrictionAttribute(typeDefinition.CustomAttributes);
+			if (customAttribute != null)
+			{
+				ApplyRestriction(RuleOf(customAttribute), ReasonOf(customAttribute), location, target);
+			}
+			else
+			{
+				if (patch.MethodName == null)
+				{
+					return;
+				}
+				foreach (MethodDefinition method in typeDefinition.Methods)
+				{
+					if (!(method.Name != patch.MethodName))
+					{
+						CustomAttribute customAttribute2 = FindRestrictionAttribute(method.CustomAttributes);
+						if (customAttribute2 != null)
+						{
+							ApplyRestriction(RuleOf(customAttribute2), ReasonOf(customAttribute2), location, target);
+							break;
+						}
+					}
 				}
 			}
 		}
 
+		private TypeDefinition ResolveGameType(string name)
+		{
+			IAssemblyResolver assemblyResolver = assembly.MainModule.AssemblyResolver;
+			if (assemblyResolver == null || string.IsNullOrEmpty(name))
+			{
+				return null;
+			}
+			string text = name.Split(',')[0].Trim();
+			string[] array = new string[2] { "Assembly-CSharp", "Assembly-CSharp-firstpass" };
+			foreach (string name2 in array)
+			{
+				AssemblyDefinition assemblyDefinition;
+				try
+				{
+					assemblyDefinition = assemblyResolver.Resolve(new AssemblyNameReference(name2, new Version(0, 0, 0, 0)));
+				}
+				catch (Exception)
+				{
+					continue;
+				}
+				if (assemblyDefinition == null)
+				{
+					continue;
+				}
+				TypeDefinition type = assemblyDefinition.MainModule.GetType(text.Replace('+', '/'));
+				if (type != null)
+				{
+					return type;
+				}
+				if (text.Contains('.'))
+				{
+					continue;
+				}
+				foreach (TypeDefinition type2 in assemblyDefinition.MainModule.Types)
+				{
+					if (type2.Name == text)
+					{
+						return type2;
+					}
+				}
+			}
+			return null;
+		}
+
+		private static CustomAttribute FindRestrictionAttribute(IEnumerable<CustomAttribute> attributes)
+		{
+			if (attributes == null)
+			{
+				return null;
+			}
+			foreach (CustomAttribute attribute in attributes)
+			{
+				if (attribute.AttributeType.Name == "ModRestrictedAttribute")
+				{
+					return attribute;
+				}
+			}
+			return null;
+		}
+
+		private static string RuleOf(CustomAttribute mark)
+		{
+			if (mark.ConstructorArguments.Count <= 0)
+			{
+				return null;
+			}
+			return mark.ConstructorArguments[0].Value as string;
+		}
+
+		private static string ReasonOf(CustomAttribute mark)
+		{
+			if (mark.ConstructorArguments.Count <= 1)
+			{
+				return null;
+			}
+			return mark.ConstructorArguments[1].Value as string;
+		}
+
+		private bool TryGetRestriction(MethodReference mr, out string rule, out string reason)
+		{
+			rule = null;
+			reason = null;
+			string fullName = mr.FullName;
+			if (restrictionCache.TryGetValue(fullName, out (string, string) value))
+			{
+				(rule, reason) = value;
+				return rule != null;
+			}
+			try
+			{
+				MethodDefinition methodDefinition = mr.Resolve();
+				CustomAttribute customAttribute = ((methodDefinition != null) ? (FindRestrictionAttribute(methodDefinition.CustomAttributes) ?? FindRestrictionAttribute(methodDefinition.DeclaringType?.CustomAttributes)) : null);
+				if (customAttribute != null)
+				{
+					rule = RuleOf(customAttribute);
+					reason = ReasonOf(customAttribute);
+				}
+			}
+			catch (Exception)
+			{
+				rule = null;
+			}
+			restrictionCache[fullName] = (rule, reason);
+			return rule != null;
+		}
+
+		private static bool IsAllowedExternalName(string typeName)
+		{
+			return ReflectionAllowedExternalPrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal));
+		}
+
+		private static bool IsAllowedExternalType(TypeReference type)
+		{
+			TypeReference typeReference = type;
+			while (typeReference.DeclaringType != null)
+			{
+				typeReference = typeReference.DeclaringType;
+			}
+			if (!string.IsNullOrEmpty(typeReference.Namespace))
+			{
+				return IsAllowedExternalName(typeReference.Namespace + ".");
+			}
+			return false;
+		}
+
 		private void ClassifyReceiver(string location, string target, IList<Instruction> instructions, int index, MethodReference mr, HashSet<Instruction> branchTargets)
 		{
-			Instruction instruction = FindProducer(instructions, index, 0, mr.Parameters.Count + 1, branchTargets);
-			TypeReference typeReference = TypeofTarget(instructions, instruction, branchTargets);
-			if (typeReference != null)
+			Instruction producer = FindProducer(instructions, index, 0, mr.Parameters.Count + 1, branchTargets);
+			string member = null;
+			if (mr.Name == "GetConstructor")
 			{
-				ClassifyTypeReference(location, target, typeReference);
+				member = ".ctor";
 			}
-			else if (instruction != null && instruction.Operand is MethodReference methodReference && methodReference.DeclaringType.FullName == "System.Type" && methodReference.Name == "GetType" && methodReference.Parameters.Count > 0)
+			else if (mr.Parameters.Count > 0 && mr.Parameters[0].ParameterType.FullName == "System.String")
 			{
-				int callIndex = instructions.IndexOf(instruction);
-				ClassifyStringTarget(location, target, FindProducer(instructions, callIndex, 0, methodReference.Parameters.Count, branchTargets));
+				Instruction instruction = FindProducer(instructions, index, 1, mr.Parameters.Count + 1, branchTargets);
+				if (instruction != null && instruction.OpCode.Code == DseCecil.Cil.Code.Ldstr)
+				{
+					member = (string)instruction.Operand;
+				}
+			}
+			if (TryResolveTypeSource(instructions, producer, branchTargets, out var type, out var literalName))
+			{
+				if (type != null)
+				{
+					ClassifyTypeReference(location, target, type, newRule: false, member);
+				}
+				else
+				{
+					ClassifyLiteralTypeName(location, target, literalName, newRule: false, member);
+				}
 			}
 			else
 			{
-				Capability("reflection-external", location, target + " on a computed type");
+				ReflectionExternal(location, target + " on a computed type");
 			}
 		}
 
 		private TypeReference TypeofTarget(IList<Instruction> instructions, Instruction producer, HashSet<Instruction> branchTargets)
 		{
+			producer = ResolveThroughLocals(instructions, producer, branchTargets);
 			if (producer == null)
 			{
 				return null;
@@ -787,35 +1354,360 @@ public static class ModScanner
 			return null;
 		}
 
-		private void ClassifyTypeReference(string location, string target, TypeReference type)
+		private Instruction ResolveThroughLocals(IList<Instruction> instructions, Instruction producer, HashSet<Instruction> branchTargets, int depth = 0)
+		{
+			if (producer == null || depth > 6)
+			{
+				return producer;
+			}
+			if (producer.OpCode.Code == DseCecil.Cil.Code.Dup)
+			{
+				Instruction instruction = FindProducer(instructions, instructions.IndexOf(producer), 0, 1, branchTargets);
+				if (instruction != null)
+				{
+					return ResolveThroughLocals(instructions, instruction, branchTargets, depth + 1);
+				}
+				return producer;
+			}
+			if (!TryLocalIndex(producer, isLoad: true, out var index))
+			{
+				return producer;
+			}
+			Instruction instruction2 = null;
+			foreach (Instruction instruction5 in instructions)
+			{
+				if (instruction5.OpCode.Code == DseCecil.Cil.Code.Ldloca || instruction5.OpCode.Code == DseCecil.Cil.Code.Ldloca_S)
+				{
+					if (TryLocalIndex(instruction5, isLoad: false, out var index2, allowAddress: true) && index2 == index)
+					{
+						return producer;
+					}
+				}
+				else
+				{
+					if (!TryLocalIndex(instruction5, isLoad: false, out var index3) || index3 != index)
+					{
+						continue;
+					}
+					Instruction instruction3 = FindProducer(instructions, instructions.IndexOf(instruction5), 0, 1, branchTargets);
+					if (instruction3 == null || instruction3.OpCode.Code != DseCecil.Cil.Code.Ldnull)
+					{
+						if (instruction2 != null)
+						{
+							return producer;
+						}
+						instruction2 = instruction5;
+					}
+				}
+			}
+			if (instruction2 == null)
+			{
+				return producer;
+			}
+			Instruction instruction4 = FindProducer(instructions, instructions.IndexOf(instruction2), 0, 1, branchTargets);
+			if (instruction4 == null)
+			{
+				return producer;
+			}
+			return ResolveThroughLocals(instructions, instruction4, branchTargets, depth + 1);
+		}
+
+		private static bool TryLocalIndex(Instruction ins, bool isLoad, out int index, bool allowAddress = false)
+		{
+			index = -1;
+			switch (ins.OpCode.Code)
+			{
+			case DseCecil.Cil.Code.Ldloc_0:
+				if (isLoad)
+				{
+					index = 0;
+				}
+				break;
+			case DseCecil.Cil.Code.Ldloc_1:
+				if (isLoad)
+				{
+					index = 1;
+				}
+				break;
+			case DseCecil.Cil.Code.Ldloc_2:
+				if (isLoad)
+				{
+					index = 2;
+				}
+				break;
+			case DseCecil.Cil.Code.Ldloc_3:
+				if (isLoad)
+				{
+					index = 3;
+				}
+				break;
+			case DseCecil.Cil.Code.Stloc_0:
+				if (!isLoad)
+				{
+					index = 0;
+				}
+				break;
+			case DseCecil.Cil.Code.Stloc_1:
+				if (!isLoad)
+				{
+					index = 1;
+				}
+				break;
+			case DseCecil.Cil.Code.Stloc_2:
+				if (!isLoad)
+				{
+					index = 2;
+				}
+				break;
+			case DseCecil.Cil.Code.Stloc_3:
+				if (!isLoad)
+				{
+					index = 3;
+				}
+				break;
+			case DseCecil.Cil.Code.Ldloc_S:
+			case DseCecil.Cil.Code.Ldloc:
+				if (isLoad && ins.Operand is VariableReference variableReference3)
+				{
+					index = variableReference3.Index;
+				}
+				break;
+			case DseCecil.Cil.Code.Stloc_S:
+			case DseCecil.Cil.Code.Stloc:
+				if (!isLoad && ins.Operand is VariableReference variableReference2)
+				{
+					index = variableReference2.Index;
+				}
+				break;
+			case DseCecil.Cil.Code.Ldloca_S:
+			case DseCecil.Cil.Code.Ldloca:
+				if (allowAddress && ins.Operand is VariableReference variableReference)
+				{
+					index = variableReference.Index;
+				}
+				break;
+			}
+			return index >= 0;
+		}
+
+		private bool TryResolveTypeSource(IList<Instruction> instructions, Instruction producer, HashSet<Instruction> branchTargets, out TypeReference type, out string literalName)
+		{
+			type = null;
+			literalName = null;
+			producer = ResolveThroughLocals(instructions, producer, branchTargets);
+			if (producer == null)
+			{
+				return false;
+			}
+			TypeReference typeReference = TypeofTarget(instructions, producer, branchTargets);
+			if (typeReference != null)
+			{
+				type = typeReference;
+				return true;
+			}
+			if (producer.Operand is MethodReference methodReference)
+			{
+				int callIndex = instructions.IndexOf(producer);
+				string fullName = methodReference.DeclaringType.FullName;
+				Instruction producer2 = null;
+				if (fullName == "System.Type" && methodReference.Name == "GetType" && methodReference.Parameters.Count > 0 && methodReference.Parameters[0].ParameterType.FullName == "System.String")
+				{
+					producer2 = FindProducer(instructions, callIndex, 0, methodReference.Parameters.Count, branchTargets);
+				}
+				else if (fullName == "System.Reflection.Assembly" && methodReference.Name == "GetType" && methodReference.HasThis && methodReference.Parameters.Count > 0 && methodReference.Parameters[0].ParameterType.FullName == "System.String")
+				{
+					producer2 = FindProducer(instructions, callIndex, 1, methodReference.Parameters.Count + 1, branchTargets);
+				}
+				else if (fullName == "HarmonyLib.AccessTools" && methodReference.Name == "TypeByName" && methodReference.Parameters.Count == 1)
+				{
+					producer2 = FindProducer(instructions, callIndex, 0, 1, branchTargets);
+				}
+				producer2 = ResolveThroughLocals(instructions, producer2, branchTargets);
+				if (producer2 != null && producer2.OpCode.Code == DseCecil.Cil.Code.Ldstr)
+				{
+					literalName = (string)producer2.Operand;
+					return true;
+				}
+			}
+			return false;
+		}
+
+		private bool IsKnownBareTypeName(string bare)
+		{
+			foreach (TypeDefinition type in assembly.MainModule.GetTypes())
+			{
+				if (type.Name == bare || type.FullName == bare)
+				{
+					return true;
+				}
+			}
+			return ResolveGameType(bare) != null;
+		}
+
+		private void ClassifyTypeReference(string location, string target, TypeReference type, bool newRule = false, string member = null)
 		{
 			if (IsGuardType(type))
 			{
 				Hard("loader-target", location, target + " on " + type.FullName);
 			}
-			else if (IsExternalScope(type))
+			else
 			{
-				Capability("reflection-external", location, target + " on " + type.FullName);
+				if (IsAllowedExternalType(type))
+				{
+					return;
+				}
+				if (!IsExternalScope(type))
+				{
+					if (IsUnlistedLibraryScope(type))
+					{
+						ClassifyLibraryTarget(location, target + " on " + type.FullName, LibraryOf(type), OuterName(type), member);
+					}
+					return;
+				}
+				string fullName = type.GetElementType().FullName;
+				if (member != null)
+				{
+					ClassifyReflectedMember(location, target, fullName, member, newRule || IsEs3Type(type));
+					return;
+				}
+				ClassifyDangerousTarget(location, target, fullName);
+				ReflectionExternal(location, target + " on " + type.FullName, newRule || IsEs3Type(type));
 			}
 		}
 
-		private void ClassifyStringTarget(string location, string target, Instruction producer)
+		private void ClassifyStringTarget(string location, string target, Instruction producer, bool newRule = false, string member = null)
 		{
 			if (producer == null || producer.OpCode.Code != DseCecil.Cil.Code.Ldstr)
 			{
-				Capability("reflection-external", location, target + " with a computed name");
-				return;
+				ReflectionExternal(location, target + " with a computed name", newRule);
 			}
-			string text = (string)producer.Operand;
-			string typeName = text.Split(':')[0].Split(',')[0].Trim();
+			else
+			{
+				ClassifyLiteralTypeName(location, target, (string)producer.Operand, newRule, member);
+			}
+		}
+
+		private void ClassifyLiteralTypeName(string location, string target, string literal, bool newRule = false, string member = null)
+		{
+			string typeName = literal.Split(':')[0].Split(',')[0].Trim();
+			if (member == null && literal.Contains(':'))
+			{
+				member = literal.Substring(literal.IndexOf(':') + 1).Split(',')[0].Trim();
+			}
 			if (IsGuardTypeName(typeName))
 			{
-				Hard("loader-target", location, target + "(\"" + Truncate(text, 60) + "\")");
+				Hard("loader-target", location, target + "(\"" + Truncate(literal, 60) + "\")");
 			}
-			else if (ExternalNamePrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)))
+			else
 			{
-				Capability("reflection-external", location, target + "(\"" + Truncate(text, 60) + "\")");
+				if (IsAllowedExternalName(typeName))
+				{
+					return;
+				}
+				if (!ExternalNamePrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)))
+				{
+					if (typeName.Contains('.') || IsKnownBareTypeName(typeName.Split('/')[0].Split('+')[0]))
+					{
+						string text = typeName.Split('/')[0].Split('+')[0];
+						string text2 = (typeName.Contains('.') ? FindShippedLibraryOf(text) : null);
+						if (text2 != null)
+						{
+							ClassifyLibraryTarget(location, target + "(\"" + Truncate(literal, 60) + "\")", text2, text.Substring(text.LastIndexOf('.') + 1), member);
+						}
+					}
+					else
+					{
+						ReflectionExternal(location, target + "(\"" + Truncate(literal, 60) + "\") names no type of the game or the mod", newRule);
+					}
+				}
+				else if (!string.IsNullOrEmpty(member))
+				{
+					ClassifyReflectedMember(location, target, typeName, member, newRule);
+				}
+				else
+				{
+					ClassifyDangerousTarget(location, target, typeName);
+					ReflectionExternal(location, target + "(\"" + Truncate(literal, 60) + "\")", newRule);
+				}
 			}
+		}
+
+		private void ClassifyReflectedMember(string location, string target, string typeName, string member, bool newRule)
+		{
+			string text = target + " on " + typeName + "." + member;
+			if (ProcessTypes.Contains(typeName) || (typeName == "UnityEngine.Application" && member == "OpenURL"))
+			{
+				Hard("process-start", location, text);
+				return;
+			}
+			if (FileTypes.Contains(typeName) || FilePrefixes.Any((string p) => typeName.StartsWith(p, StringComparison.Ordinal)) || typeName == "ES3" || typeName == "ES3Settings" || typeName.StartsWith("ES3", StringComparison.Ordinal) || typeName == "System.IO.StreamWriter" || typeName == "System.IO.StreamReader" || PathStringTypes.Contains(typeName) || (typeName == "UnityEngine.AssetBundle" && AssetBundlePathMethods.Contains(member)))
+			{
+				Capability("files", location, text);
+				return;
+			}
+			if (IsNetworkType(typeName))
+			{
+				Capability("network", location, text);
+				return;
+			}
+			if (NativeTypes.Contains(typeName))
+			{
+				Native(location, text);
+				return;
+			}
+			if (IsDynamicCodeType(typeName) || (typeName == "System.Reflection.Assembly" && AssemblyLoadMethods.Contains(member)) || (typeName == "System.AppDomain" && AppDomainLoadMethods.Contains(member)) || (typeName == "System.Activator" && member.StartsWith("Create", StringComparison.Ordinal)) || (typeName.StartsWith("System.Linq.Expressions.", StringComparison.Ordinal) && member == "Compile"))
+			{
+				DynamicCode(location, text);
+				return;
+			}
+			if (typeName == "System.Type" || typeName.StartsWith("System.Reflection.", StringComparison.Ordinal) || typeName.StartsWith("HarmonyLib.", StringComparison.Ordinal) || typeName.StartsWith("MonoMod.", StringComparison.Ordinal) || typeName == "System.Delegate" || typeName == "System.RuntimeTypeHandle" || typeName == "System.RuntimeMethodHandle")
+			{
+				ReflectionExternal(location, text + " (reflection on reflection)", newRule);
+				return;
+			}
+			switch (ModSteamRules.Classify(typeName, member))
+			{
+			case ModSteamUse.WorkshopPublish:
+				Hard("workshop-publish", location, text);
+				return;
+			case ModSteamUse.Account:
+				Hard("steam-account", location, text);
+				return;
+			case ModSteamUse.Capability:
+				Capability("steam", location, text);
+				return;
+			}
+			if (!IsThreadStart(typeName, member))
+			{
+				if (!(typeName == "UnityEngine.MonoBehaviour"))
+				{
+					return;
+				}
+				switch (member)
+				{
+				default:
+					return;
+				case "StartCoroutine":
+				case "Invoke":
+				case "InvokeRepeating":
+					break;
+				}
+			}
+			Retiring("threads", location, text, allowCapability: false, newRule: true);
+		}
+
+		private static bool IsEs3Type(TypeReference type)
+		{
+			TypeReference typeReference = type;
+			while (typeReference.DeclaringType != null)
+			{
+				typeReference = typeReference.DeclaringType;
+			}
+			if (!(typeReference.Scope is ModuleDefinition) && string.IsNullOrEmpty(typeReference.Namespace))
+			{
+				return typeReference.Name.StartsWith("ES3", StringComparison.Ordinal);
+			}
+			return false;
 		}
 
 		private bool IsExternalScope(TypeReference type)
@@ -829,6 +1721,10 @@ public static class ModScanner
 			{
 				return false;
 			}
+			if (string.IsNullOrEmpty(typeReference.Namespace) && typeReference.Name.StartsWith("ES3", StringComparison.Ordinal))
+			{
+				return true;
+			}
 			string scopeName = typeReference.Scope?.Name ?? "";
 			if (scopeName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
 			{
@@ -839,6 +1735,139 @@ public static class ModScanner
 				return false;
 			}
 			return ExternalScopePrefixes.Any((string p) => scopeName.StartsWith(p, StringComparison.Ordinal));
+		}
+
+		private static string LibraryOf(TypeReference type)
+		{
+			TypeReference typeReference = type;
+			while (typeReference.DeclaringType != null)
+			{
+				typeReference = typeReference.DeclaringType;
+			}
+			if (typeReference.Scope == null || typeReference.Scope is ModuleDefinition)
+			{
+				return null;
+			}
+			string text = typeReference.Scope.Name ?? "";
+			if (text.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+			{
+				text = text.Substring(0, text.Length - 4);
+			}
+			return text;
+		}
+
+		private static string OuterName(TypeReference type)
+		{
+			TypeReference typeReference = type;
+			while (typeReference.DeclaringType != null)
+			{
+				typeReference = typeReference.DeclaringType;
+			}
+			return typeReference.Name ?? "";
+		}
+
+		private bool IsUnlistedLibraryScope(TypeReference type)
+		{
+			string text = LibraryOf(type);
+			if (text == null || IsAllowedExternalType(type) || IsExternalScope(type))
+			{
+				return false;
+			}
+			if (text == "Assembly-CSharp" || text == "Assembly-CSharp-firstpass")
+			{
+				return false;
+			}
+			return !allowedReferences.Contains(text);
+		}
+
+		private static bool TryGetLibraryRule(string library, string typeName, string member, out string rule, out string reason)
+		{
+			rule = null;
+			reason = null;
+			if (string.IsNullOrEmpty(library))
+			{
+				return false;
+			}
+			if (library == "QFSW.QC" || library.StartsWith("QFSW.QC.", StringComparison.Ordinal))
+			{
+				if (typeName == "QuantumConsole" && member != null && ConsoleAllowedMembers.Contains(member))
+				{
+					return false;
+				}
+				rule = "reflection-external";
+				reason = "the developer console runs code named in a string";
+				return true;
+			}
+			if (library == "DseCecil")
+			{
+				rule = "files";
+				reason = "reads and writes assembly files at a path the caller names";
+				return true;
+			}
+			if ((library == "CsvExport" && member == "ExportToFile") || (library == "StarphaseTools.Core" && typeName == "JsonUtils"))
+			{
+				rule = "files";
+				reason = "reads or writes a file at a path the caller names";
+				return true;
+			}
+			return false;
+		}
+
+		private void ClassifyLibraryTarget(string location, string what, string library, string typeName, string member)
+		{
+			if (!string.IsNullOrEmpty(member))
+			{
+				if (TryGetLibraryRule(library, typeName, member, out var rule, out var reason))
+				{
+					ApplyRestriction(rule, reason, location, what + "." + member);
+				}
+			}
+			else
+			{
+				ReflectionExternal(location, what + " (in " + library + ", a library the game ships, not the game's own code)", newRule: true);
+			}
+		}
+
+		private string FindShippedLibraryOf(string typeFullName)
+		{
+			try
+			{
+				if (shippedLibraries == null)
+				{
+					shippedLibraries = new List<AssemblyDefinition>();
+					IAssemblyResolver assemblyResolver = assembly.MainModule.AssemblyResolver;
+					string[] gameAssemblyNames = ModLoader.GameAssemblyNames;
+					foreach (string name in gameAssemblyNames)
+					{
+						if (assemblyResolver == null || name == "Assembly-CSharp" || name == "Assembly-CSharp-firstpass" || ExternalScopePrefixes.Any((string p) => name.StartsWith(p, StringComparison.Ordinal)) || allowedReferences.Contains(name))
+						{
+							continue;
+						}
+						try
+						{
+							AssemblyDefinition assemblyDefinition = assemblyResolver.Resolve(new AssemblyNameReference(name, new Version(0, 0, 0, 0)));
+							if (assemblyDefinition != null)
+							{
+								shippedLibraries.Add(assemblyDefinition);
+							}
+						}
+						catch (Exception)
+						{
+						}
+					}
+				}
+				foreach (AssemblyDefinition shippedLibrary in shippedLibraries)
+				{
+					if (shippedLibrary.MainModule.GetType(typeFullName) != null)
+					{
+						return shippedLibrary.Name.Name;
+					}
+				}
+			}
+			catch (Exception)
+			{
+			}
+			return null;
 		}
 
 		private static bool IsGuardType(TypeReference type)
@@ -907,7 +1936,7 @@ public static class ModScanner
 				{
 					return null;
 				}
-				if (instruction.OpCode.Code != DseCecil.Cil.Code.Nop)
+				if (instruction.OpCode.Code != 0)
 				{
 					if (instruction.OpCode.FlowControl == FlowControl.Branch || instruction.OpCode.FlowControl == FlowControl.Cond_Branch || instruction.OpCode.FlowControl == FlowControl.Return || instruction.OpCode.FlowControl == FlowControl.Throw)
 					{
@@ -1129,16 +2158,24 @@ public static class ModScanner
 
 	public const string FLAG_PROCESS_START = "process-start";
 
-	public const int VERSION = 2;
+	public const string FLAG_REFLECTION_EXTERNAL = "reflection-external";
+
+	public const string FLAG_NATIVE = "native";
+
+	public const string FLAG_DYNAMIC_CODE = "dynamic-code";
+
+	public static readonly bool REFUSE_UNSCANNABLE_CAPABILITIES = false;
+
+	public const int VERSION = 4;
 
 	public const int MAX_FOLDER_FILES = 50000;
 
 	private const long MAX_OPAQUE_FILE_BYTES = 8388608L;
 
-	public static readonly string[] GuardTypes = new string[12]
+	public static readonly string[] GuardTypes = new string[16]
 	{
 		"ModLoader", "ModTrust", "ModTrustRecord", "ModFingerprint", "ModTrustList", "ModScanner", "ModCapability", "ModSecurityDebug", "ModSteamRules", "ModSteamGuard",
-		"ModWorkshop", "SteamManager"
+		"ModSteamAuth", "ModWorkshop", "SteamManager", "PaperBookRegistry", "ModReflect", "ModWindowControl"
 	};
 
 	private static readonly string[] ExecutableExtensions = new string[29]
@@ -1147,6 +2184,10 @@ public static class ModScanner
 		".ocx", ".bat", ".cmd", ".ps1", ".psm1", ".psd1", ".vbs", ".vbe", ".js", ".jse",
 		".wsf", ".wsh", ".hta", ".lnk", ".url", ".reg", ".jar", ".so", ".dylib"
 	};
+
+	public static readonly string[] ReflectionAllowedExternalPrefixes = new string[6] { "UnityEngine.UI.", "TMPro.", "UnityEngine.EventSystems.", "Febucci.", "DG.Tweening.", "DG.DemiLib." };
+
+	public static bool REFUSE_REFLECTION_EXTERNAL => REFUSE_UNSCANNABLE_CAPABILITIES;
 
 	public static ModScanResult Scan(IEnumerable<string> dllPaths, IEnumerable<string> allowedReferences = null, string folderPath = null, bool localFolder = false)
 	{
@@ -1355,3 +2396,4 @@ public static class ModScanner
 		}
 	}
 }
+

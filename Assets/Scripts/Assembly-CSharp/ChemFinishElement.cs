@@ -21,6 +21,7 @@ public class ChemFinishElement : MonoBehaviour
 
 	public void OnButtonClick()
 	{
+		EmporiumAudioPlayer.Instance.audioButton2.Play();
 		ChemFinisherUIManager.Instance.OnChemRecipeSelected(identifier);
 	}
 }

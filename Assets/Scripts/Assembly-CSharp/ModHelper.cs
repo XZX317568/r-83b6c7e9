@@ -1,8 +1,13 @@
 using System;
+using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -36,6 +41,18 @@ public class ModHelper
 	public const string OPTION_SECTION_DIALOGUE = "dialogue";
 
 	public const string OPTION_SECTION_KEYBIND = "keybind";
+
+	private static readonly Dictionary<string, List<Coroutine>> modCoroutines = new Dictionary<string, List<Coroutine>>();
+
+	private static readonly Dictionary<string, CancellationTokenSource> modCancellation = new Dictionary<string, CancellationTokenSource>();
+
+	private static readonly ConcurrentQueue<(string modId, Action action)> mainThreadQueue = new ConcurrentQueue<(string, Action)>();
+
+	private static readonly Dictionary<string, object> exposedServices = new Dictionary<string, object>();
+
+	private static readonly Dictionary<string, List<(string modId, Action<string, object> handler)>> messageHandlers = new Dictionary<string, List<(string, Action<string, object>)>>();
+
+	private static readonly HashSet<string> lookupRefusals = new HashSet<string>();
 
 	public static void AddCredit(int amount, bool playSound = true)
 	{
@@ -153,6 +170,34 @@ public class ModHelper
 		return AudioManager.Instance.Play3(GetSoundIdentifier(modId, soundKey));
 	}
 
+	public static bool IsSoundCompressed(string modId, string soundKey)
+	{
+		LoadedMod loadedMod = ModLoader.Mods.Find((LoadedMod m) => m.Manifest != null && m.Manifest.ID == modId);
+		if (loadedMod != null && !string.IsNullOrEmpty(soundKey) && loadedMod.Sounds.TryGetValue(soundKey, out var value) && value != null)
+		{
+			return value.loadType == AudioClipLoadType.CompressedInMemory;
+		}
+		return false;
+	}
+
+	public static bool LoadSoundSamples(string modId, string soundKey, Action<ModSoundSamples> onLoaded)
+	{
+		RequireCaller(modId, "load sound samples for");
+		if (onLoaded == null)
+		{
+			throw new ArgumentNullException("onLoaded");
+		}
+		if (string.IsNullOrEmpty(soundKey) || !ModLoader.HasSoundFile(modId, soundKey))
+		{
+			if (warnedLocalizationKeys.Add(modId + ":" + soundKey + ":samples"))
+			{
+				Debug.LogWarning("[ModHelper] LoadSoundSamples: mod '" + modId + "' has no loaded sound '" + soundKey + "' (the key is the file name without extension; sounds finish loading at ModHook.OnModAssetsLoaded)");
+			}
+			return false;
+		}
+		return StartCoroutineInternal(modId, ModLoader.LoadSoundSamplesRoutine(modId, soundKey, onLoaded)) != null;
+	}
+
 	public static void SetSource(GameItem item, string modId, string modName)
 	{
 		item.ModifyTag("MOD_ID_TAG", (TagState state) =>
@@ -181,6 +226,21 @@ public class ModHelper
 	public static int RemoveDebugFunctions(string modId)
 	{
 		return CustomUIDebugPanel.Remove(modId);
+	}
+
+	public static bool AddDebugPanel(string modId, string id, string title, string[] categories, bool searchable = true)
+	{
+		return CustomUIDebugPanel.AddPanel(id, title, categories, modId, searchable);
+	}
+
+	public static bool RemoveDebugPanel(string modId, string id)
+	{
+		return CustomUIDebugPanel.RemovePanel(id, modId);
+	}
+
+	public static bool OpenDebugPanel(string modId, string id)
+	{
+		return CustomUIDebugPanel.OpenPanel(id, modId);
 	}
 
 	public static ModConfig GetConfig(string modId)
@@ -588,6 +648,65 @@ public class ModHelper
 		AfterhourLocation.Register(location);
 	}
 
+	public static void AddEnding(string modId, string id, Func<string> title, Func<string> description, bool victory = false, Action onTriggered = null)
+	{
+		if (string.IsNullOrEmpty(modId) || string.IsNullOrEmpty(id))
+		{
+			UnityEngine.Debug.LogError("[ModHelper] AddEnding needs a mod id and an ending id");
+			return;
+		}
+		GameEnding.Register(new GameEnding
+		{
+			id = id,
+			source = modId,
+			titleProvider = title,
+			descriptionProvider = description,
+			victory = victory,
+			onTriggered = onTriggered
+		});
+	}
+
+	public static int RemoveEndings(string modId)
+	{
+		return GameEnding.RemoveMod(modId);
+	}
+
+	public static bool TriggerEnding(string modId, string id)
+	{
+		RequireCaller(modId, "end the run for");
+		if (PlayerStore.Instance == null || StoreStation.Instance == null || GameOverUIManager.Instance == null)
+		{
+			UnityEngine.Debug.LogWarning("[" + modId + "] TriggerEnding('" + id + "'): no run is loaded");
+			return false;
+		}
+		if (GameEnding.Get(id) == null)
+		{
+			UnityEngine.Debug.LogError("[" + modId + "] TriggerEnding: no ending '" + id + "' is registered");
+			return false;
+		}
+		if (GameOverUIManager.Instance.IsShowing)
+		{
+			UnityEngine.Debug.LogWarning("[" + modId + "] TriggerEnding('" + id + "'): a game over is already on screen");
+			return false;
+		}
+		PlayerStore.Instance.ExecuteGameOver(id);
+		return true;
+	}
+
+	public static bool IsGameOver()
+	{
+		if (GameOverUIManager.Instance != null)
+		{
+			return GameOverUIManager.Instance.IsShowing;
+		}
+		return false;
+	}
+
+	public static List<string> GetEndingIds()
+	{
+		return GameEnding.GetAll().ConvertAll((GameEnding e) => e.id);
+	}
+
 	public static PaperUI OpenPaper(string modId, string bookId)
 	{
 		return PaperBookRegistry.Open(PaperBookRegistry.FullId(modId, bookId));
@@ -909,6 +1028,71 @@ public class ModHelper
 		return ItemSpawner.SpawnFromTableGroup(groupId);
 	}
 
+	public static string GetGameVersion()
+	{
+		return ModGameVersion.Current;
+	}
+
+	public static bool IsGameVersionAtLeast(string version)
+	{
+		return ModGameVersion.IsAtLeast(version);
+	}
+
+	public static bool GameVersionMatches(string entry)
+	{
+		return ModGameVersion.Check(entry) == ModGameVersion.Match.Yes;
+	}
+
+	public static bool IsWindowControlSupported()
+	{
+		return ModWindowControl.IsSupported;
+	}
+
+	public static List<ModMonitor> GetMonitors()
+	{
+		return ModWindowControl.GetMonitors();
+	}
+
+	public static ModWindowRect? GetWindowClientRect()
+	{
+		if (!ModWindowControl.TryGetClientRect(out var rect))
+		{
+			return null;
+		}
+		return rect;
+	}
+
+	public static bool SetWindowClientRect(int x, int y, int width, int height)
+	{
+		return ModWindowControl.SetClientRect(x, y, width, height, resize: true);
+	}
+
+	public static bool SetWindowClientPosition(int x, int y)
+	{
+		return ModWindowControl.SetClientRect(x, y, 0, 0, resize: false);
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public static bool ReleaseWindow()
+	{
+		string text = ModLoader.CallingModId();
+		if (text != null)
+		{
+			return ModWindowControl.Release(text);
+		}
+		return false;
+	}
+
+	public static bool RequestSteamAuthTicket(string serverIdentity, Action<byte[]> onTicket)
+	{
+		return ModSteamAuth.Request(serverIdentity, onTicket);
+	}
+
+	public static void CancelSteamAuthTicket()
+	{
+		ModSteamAuth.Cancel();
+	}
+
 	private static string ModDataKey(string modId, string key)
 	{
 		return modId + ":" + key;
@@ -1027,6 +1211,391 @@ public class ModHelper
 		return result;
 	}
 
+	public static Coroutine StartCoroutine(string modId, IEnumerator routine)
+	{
+		RequireCaller(modId, "start a coroutine for");
+		if (routine == null)
+		{
+			throw new ArgumentNullException("routine");
+		}
+		return StartCoroutineInternal(modId, routine);
+	}
+
+	public static void StopCoroutine(string modId, Coroutine coroutine)
+	{
+		RequireCaller(modId, "stop a coroutine for");
+		if (coroutine != null && !(ModLoader.Instance == null))
+		{
+			ModLoader.Instance.StopCoroutine(coroutine);
+			Untrack(modId, coroutine);
+		}
+	}
+
+	public static void StopAllCoroutines(string modId)
+	{
+		RequireCaller(modId, "stop the coroutines of");
+		StopModCoroutines(modId);
+	}
+
+	public static Coroutine Delay(string modId, float seconds, Action action)
+	{
+		RequireCaller(modId, "schedule a delayed action for");
+		if (action == null)
+		{
+			throw new ArgumentNullException("action");
+		}
+		return StartCoroutineInternal(modId, DelayRoutine(seconds, action));
+	}
+
+	public static bool RunInBackground(string modId, Action<CancellationToken> work, Action onFinished = null)
+	{
+		RequireCaller(modId, "start background work for");
+		if (work == null)
+		{
+			throw new ArgumentNullException("work");
+		}
+		if (!IsModRunning(modId))
+		{
+			return false;
+		}
+		CancellationToken token = CancellationFor(modId);
+		Task.Run(delegate
+		{
+			try
+			{
+				work(token);
+			}
+			catch (OperationCanceledException)
+			{
+				return;
+			}
+			catch (Exception ex2)
+			{
+				UnityEngine.Debug.LogError($"[{modId}] background work threw: {ex2.Message}\n{ex2}");
+				return;
+			}
+			if (onFinished != null && !token.IsCancellationRequested)
+			{
+				mainThreadQueue.Enqueue((modId, onFinished));
+			}
+		}, token);
+		return true;
+	}
+
+	public static void RunOnMainThread(string modId, Action action)
+	{
+		if (string.IsNullOrEmpty(modId) || action == null)
+		{
+			throw new ArgumentException("modId or action is empty");
+		}
+		mainThreadQueue.Enqueue((modId, action));
+	}
+
+	internal static void DrainMainThread()
+	{
+		int num = 256;
+		(string, Action) result;
+		while (num-- > 0 && mainThreadQueue.TryDequeue(out result))
+		{
+			if (IsModRunning(result.Item1))
+			{
+				try
+				{
+					result.Item2();
+				}
+				catch (Exception ex)
+				{
+					UnityEngine.Debug.LogError($"[{result.Item1}] main-thread callback threw: {ex.Message}\n{ex}");
+				}
+			}
+		}
+	}
+
+	internal static void StopBackgroundWork(string modId)
+	{
+		StopModCoroutines(modId);
+		lock (modCancellation)
+		{
+			if (modCancellation.TryGetValue(modId, out var value))
+			{
+				try
+				{
+					value.Cancel();
+				}
+				catch
+				{
+				}
+				modCancellation.Remove(modId);
+			}
+		}
+	}
+
+	private static Coroutine StartCoroutineInternal(string modId, IEnumerator routine)
+	{
+		if (ModLoader.Instance == null || !IsModRunning(modId))
+		{
+			return null;
+		}
+		Coroutine handle = null;
+		handle = ModLoader.Instance.StartCoroutine(Guarded(modId, routine, delegate
+		{
+			Untrack(modId, handle);
+		}));
+		lock (modCoroutines)
+		{
+			if (!modCoroutines.TryGetValue(modId, out var value))
+			{
+				value = (modCoroutines[modId] = new List<Coroutine>());
+			}
+			value.Add(handle);
+		}
+		return handle;
+	}
+
+	private static void StopModCoroutines(string modId)
+	{
+		List<Coroutine> value;
+		lock (modCoroutines)
+		{
+			if (!modCoroutines.TryGetValue(modId, out value))
+			{
+				return;
+			}
+			modCoroutines.Remove(modId);
+		}
+		if (ModLoader.Instance == null)
+		{
+			return;
+		}
+		foreach (Coroutine item in value)
+		{
+			if (item != null)
+			{
+				ModLoader.Instance.StopCoroutine(item);
+			}
+		}
+	}
+
+	private static void Untrack(string modId, Coroutine coroutine)
+	{
+		lock (modCoroutines)
+		{
+			if (modCoroutines.TryGetValue(modId, out var value))
+			{
+				value.Remove(coroutine);
+			}
+		}
+	}
+
+	private static CancellationToken CancellationFor(string modId)
+	{
+		lock (modCancellation)
+		{
+			if (!modCancellation.TryGetValue(modId, out var value))
+			{
+				value = (modCancellation[modId] = new CancellationTokenSource());
+			}
+			return value.Token;
+		}
+	}
+
+	private static IEnumerator Guarded(string modId, IEnumerator routine, Action onEnd)
+	{
+		try
+		{
+			while (true)
+			{
+				object current;
+				try
+				{
+					if (!routine.MoveNext())
+					{
+						break;
+					}
+					current = routine.Current;
+				}
+				catch (Exception ex)
+				{
+					UnityEngine.Debug.LogError($"[{modId}] coroutine threw: {ex.Message}\n{ex}");
+					break;
+				}
+				yield return current;
+			}
+		}
+		finally
+		{
+			onEnd?.Invoke();
+		}
+	}
+
+	private static IEnumerator DelayRoutine(float seconds, Action action)
+	{
+		yield return new WaitForSecondsRealtime(Mathf.Max(0f, seconds));
+		action();
+	}
+
+	public static void Expose(string modId, string key, object service)
+	{
+		RequireCaller(modId, "expose a service as");
+		if (string.IsNullOrEmpty(key))
+		{
+			throw new ArgumentException("key is empty");
+		}
+		string key2 = modId + ":" + key;
+		lock (exposedServices)
+		{
+			if (service == null)
+			{
+				exposedServices.Remove(key2);
+			}
+			else
+			{
+				exposedServices[key2] = service;
+			}
+		}
+	}
+
+	public static T Lookup<T>(string modId, string key) where T : class
+	{
+		if (string.IsNullOrEmpty(modId) || string.IsNullOrEmpty(key))
+		{
+			return null;
+		}
+		object value;
+		lock (exposedServices)
+		{
+			if (!exposedServices.TryGetValue(modId + ":" + key, out value))
+			{
+				return null;
+			}
+		}
+		string caller = ModLoader.CallingModId();
+		if (caller != null && caller != modId)
+		{
+			LoadedMod loadedMod = ModLoader.Mods.Find((LoadedMod m) => m.Manifest.ID == modId);
+			LoadedMod consumer = ModLoader.Mods.Find((LoadedMod m) => m.Manifest.ID == caller);
+			if (loadedMod != null && consumer != null)
+			{
+				List<string> list = loadedMod.Manifest.Capabilities.Where((string c) => !consumer.Manifest.Capabilities.Contains(c)).ToList();
+				if (list.Count > 0)
+				{
+					if (lookupRefusals.Add(caller + "|" + modId + ":" + key))
+					{
+						UnityEngine.Debug.LogWarning("[ModHelper] '" + caller + "' may not use the service '" + key + "' of '" + modId + "': the provider declares " + string.Join(", ", list) + " and the caller does not. A service carries its provider's capabilities; declare the same ones or ask the provider for a capability-free one.");
+					}
+					return null;
+				}
+			}
+		}
+		return value as T;
+	}
+
+	public static bool IsModRunning(string modId)
+	{
+		return ModLoader.Mods.Find((LoadedMod m) => m.Manifest.ID == modId)?.IsEnabled ?? false;
+	}
+
+	public static void OnMessage(string listenerModId, string channel, Action<string, object> handler)
+	{
+		RequireCaller(listenerModId, "subscribe for");
+		if (string.IsNullOrEmpty(channel) || handler == null)
+		{
+			throw new ArgumentException("channel or handler is empty");
+		}
+		lock (messageHandlers)
+		{
+			if (!messageHandlers.TryGetValue(channel, out List<(string, Action<string, object>)> value))
+			{
+				value = (messageHandlers[channel] = new List<(string, Action<string, object>)>());
+			}
+			value.Add((listenerModId, handler));
+		}
+	}
+
+	public static void OffMessage(string listenerModId, string channel, Action<string, object> handler = null)
+	{
+		RequireCaller(listenerModId, "unsubscribe for");
+		lock (messageHandlers)
+		{
+			if (!string.IsNullOrEmpty(channel) && messageHandlers.TryGetValue(channel, out List<(string, Action<string, object>)> value))
+			{
+				value.RemoveAll(((string modId, Action<string, object> handler) entry) => entry.modId == listenerModId && (handler == null || entry.handler == handler));
+			}
+		}
+	}
+
+	public static int SendMessage(string senderModId, string channel, object payload)
+	{
+		RequireCaller(senderModId, "send on a channel of");
+		if (string.IsNullOrEmpty(channel))
+		{
+			throw new ArgumentException("channel is empty");
+		}
+		List<(string, Action<string, object>)> list;
+		lock (messageHandlers)
+		{
+			if (!messageHandlers.TryGetValue(senderModId + ":" + channel, out List<(string, Action<string, object>)> value))
+			{
+				return 0;
+			}
+			list = value.ToList();
+		}
+		foreach (var (text, action) in list)
+		{
+			try
+			{
+				action(senderModId, payload);
+			}
+			catch (Exception ex)
+			{
+				Debug.LogError($"[{text}] message handler on '{senderModId}:{channel}' threw: {ex.Message}\n{ex}");
+			}
+		}
+		return list.Count;
+	}
+
+	internal static void ForgetModServices(string modId)
+	{
+		lock (exposedServices)
+		{
+			foreach (string item in exposedServices.Keys.Where((string k) => k.StartsWith(modId + ":", StringComparison.Ordinal)).ToList())
+			{
+				exposedServices.Remove(item);
+			}
+		}
+		lock (messageHandlers)
+		{
+			foreach (List<(string, Action<string, object>)> value in messageHandlers.Values)
+			{
+				value.RemoveAll(((string modId, Action<string, object> handler) entry) => entry.modId == modId);
+			}
+		}
+	}
+
+	private static void RequireCaller(string modId, string action)
+	{
+		if (string.IsNullOrEmpty(modId))
+		{
+			throw new ArgumentException("modId is empty");
+		}
+		string text = ModLoader.CallingModId();
+		if (text == null)
+		{
+			if (ModLoader.Mods.Any((LoadedMod m) => m.Manifest.ID == modId))
+			{
+				if (IsBundledPortTarget(modId))
+				{
+					return;
+				}
+				throw new UnauthorizedAccessException("Cannot " + action + " '" + modId + "' from code that belongs to no mod");
+			}
+		}
+		else if (text != modId)
+		{
+			throw new UnauthorizedAccessException("Mod '" + text + "' cannot " + action + " '" + modId + "'");
+		}
+	}
+
 	public static string GetModFolder(string modId)
 	{
 		return ModLoader.Mods.Find((LoadedMod m) => m.Manifest.ID == modId)?.FolderPath;
@@ -1069,6 +1638,16 @@ public class ModHelper
 		return File.ReadAllText(path);
 	}
 
+	public static AssetBundle LoadModAssetBundle(string modId, string relativePath)
+	{
+		string path = RequireInside(GetModFolder(modId), relativePath, modId);
+		if (!File.Exists(path))
+		{
+			return null;
+		}
+		return AssetBundle.LoadFromFile(path);
+	}
+
 	public static bool ModDataFileExists(string modId, string relativePath)
 	{
 		string text = ResolveInside(GetModDataFolder(modId), relativePath);
@@ -1101,6 +1680,7 @@ public class ModHelper
 
 	public static void WriteModDataFileBytes(string modId, string relativePath, byte[] bytes)
 	{
+		RequireOwnDataFolder(modId);
 		string path = RequireInside(GetModDataFolder(modId), relativePath, modId);
 		System.IO.Directory.CreateDirectory(Path.GetDirectoryName(path));
 		File.WriteAllBytes(path, bytes ?? new byte[0]);
@@ -1108,6 +1688,7 @@ public class ModHelper
 
 	public static void WriteModDataFileText(string modId, string relativePath, string text)
 	{
+		RequireOwnDataFolder(modId);
 		string path = RequireInside(GetModDataFolder(modId), relativePath, modId);
 		System.IO.Directory.CreateDirectory(Path.GetDirectoryName(path));
 		File.WriteAllText(path, text ?? "");
@@ -1115,6 +1696,7 @@ public class ModHelper
 
 	public static bool DeleteModDataFile(string modId, string relativePath)
 	{
+		RequireOwnDataFolder(modId);
 		string path = RequireInside(GetModDataFolder(modId), relativePath, modId);
 		if (!File.Exists(path))
 		{
@@ -1149,6 +1731,58 @@ public class ModHelper
 			return text;
 		}
 		return "_";
+	}
+
+	private static void RequireOwnDataFolder(string modId)
+	{
+		string text = ModLoader.CallingModId();
+		string folder = SafeFolderName(modId);
+		bool flag = ModLoader.Mods.Any((LoadedMod m) => string.Equals(SafeFolderName(m.Manifest.ID), folder, StringComparison.OrdinalIgnoreCase));
+		if (text == null)
+		{
+			if (flag)
+			{
+				if (IsBundledPortTarget(modId))
+				{
+					return;
+				}
+				throw new UnauthorizedAccessException("Cannot write or delete in the data folder of '" + modId + "' from code that belongs to no mod: an installed mod's data folder is read-only to others");
+			}
+		}
+		else if ((!(text == modId) || !OwnsDataFolder(modId)) && (!string.Equals(SafeFolderName(modId), SafeFolderName(text), StringComparison.OrdinalIgnoreCase) || !OwnsDataFolder(text)) && flag)
+		{
+			throw new UnauthorizedAccessException("'" + text + "' cannot write or delete in the data folder of '" + modId + "': another mod's data folder is read-only");
+		}
+	}
+
+	/// <summary>
+	/// True when <paramref name="modId"/> names a statically bundled mod of the offline
+	/// port build. This checks the target only; callers decide whether an unattributed
+	/// (<c>CallingModId() == null</c>) same-assembly call is acceptable, because bundled
+	/// code shares Assembly-CSharp with the loader and cannot be identified by assembly.
+	/// </summary>
+	private static bool IsBundledPortTarget(string modId)
+	{
+		return ProbablyStolen.Port.PortPlatform.Offline && ProbablyStolen.Port.BundledWorkshop.IsBundled(modId);
+	}
+
+	private static bool OwnsDataFolder(string modId)
+	{
+		string folder = SafeFolderName(modId);
+		List<string> list = (from m in ModLoader.Mods
+			select m.Manifest.ID into id
+			where string.Equals(SafeFolderName(id), folder, StringComparison.OrdinalIgnoreCase)
+			select id).Distinct().ToList();
+		if (list.Count <= 1)
+		{
+			return true;
+		}
+		List<string> list2 = list.Where((string id) => SafeFolderName(id) == id).ToList();
+		if (list2.Count == 1)
+		{
+			return list2[0] == modId;
+		}
+		return false;
 	}
 
 	private static string RequireInside(string root, string relativePath, string modId)

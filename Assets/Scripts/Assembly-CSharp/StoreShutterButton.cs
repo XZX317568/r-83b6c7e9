@@ -181,6 +181,7 @@ public class StoreShutterButton : TooltipInterface, IClickable, IPointerEnterHan
 		AppraisalRankHelper.ReissueLostCertificate();
 		PlayerStore.Instance.CheckSkinningKnifeReward();
 		PlayerStore.Instance.CheckButcherCleaver();
+		LouOperativeHelper.OnMorning();
 		LotteryHelper.CheckGamblersCoinReward();
 		for (int i = 0; i < PlayerStore.GetStoreClientData().nuclearWasteLeftOnCounter; i++)
 		{
@@ -192,6 +193,7 @@ public class StoreShutterButton : TooltipInterface, IClickable, IPointerEnterHan
 
 	public void HandlePermit()
 	{
+		Shotgun.ReturnIfLostWithPermit();
 		if (NetworkUpgrade.IsGunPermitIUnlocked() && StoreReputation.GetSecReputation() >= 20 && !PermitHelper.HavePermit("FIREARM", 1))
 		{
 			PlayerStore.Instance.AddDirectSellingItemToTable("permit_gun_1", isOwend: true);

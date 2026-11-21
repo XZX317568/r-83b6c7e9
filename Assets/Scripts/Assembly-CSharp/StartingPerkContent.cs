@@ -80,11 +80,11 @@ public class StartingPerkContent
 		}
 		if (StartingPerk.IsLucky())
 		{
-			PlayerStore.Instance.healthData.luck += 5;
+			PlayerStore.Instance.healthData.luck += 15;
 		}
 		if (StartingPerk.IsUnlucky())
 		{
-			PlayerStore.Instance.healthData.luck += -5;
+			PlayerStore.Instance.healthData.luck += -15;
 		}
 		if (StartingPerk.IsGamblingAddiction())
 		{

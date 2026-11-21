@@ -57,6 +57,8 @@ public class MapUIManager : MonoBehaviour
 
 	public bool isOutside => Current != null;
 
+	public bool IsInTransit => inTransit;
+
 	private void Awake()
 	{
 		if (Instance != null && Instance != this)
@@ -104,7 +106,7 @@ public class MapUIManager : MonoBehaviour
 		});
 	}
 
-	public void CloseUI()
+	public void CloseUI(bool restoreStoreUI = true)
 	{
 		TransitUI.Close();
 		if (mapPanel != null && mapPanel != TransitUI.Root)
@@ -112,11 +114,16 @@ public class MapUIManager : MonoBehaviour
 			mapPanel.SetActive(value: false);
 		}
 		EmporiumEntry.Instance.OnArriveStore(fromMap: true);
+		if (restoreStoreUI)
+		{
+			EmporiumEntry.Instance.RestoreStoreUIAfterReturn();
+		}
 	}
 
 	public void Sleep()
 	{
 		CloseUI();
+		PaperUIManager.Instance.CloseAllPaperUIForSleep();
 		EndOfDayUIManager.Instance.OpenUI();
 		if (TutorialUIManager.Instance != null)
 		{
@@ -255,7 +262,7 @@ public class MapUIManager : MonoBehaviour
 
 	private void OnGoingOutside(AfterhourLocation location)
 	{
-		CloseUI();
+		CloseUI(restoreStoreUI: false);
 		PaperUIManager.Instance.CloseAllPaperUI();
 		EmporiumEntry.Instance.CloseItemWindowUIWindow();
 		EmporiumEntry.Instance.OnLeaveStore();
@@ -288,6 +295,7 @@ public class MapUIManager : MonoBehaviour
 		bagShown = false;
 		StoreShutterButton.Instance.blockerGameObject.transform.parent.gameObject.SetActive(value: true);
 		StoreSoundPlayer.Instance.PlayStoreAmbient();
+		EmporiumEntry.Instance.RestoreStoreUIAfterReturn();
 		if (TutorialUIManager.Instance != null)
 		{
 			TutorialUIManager.Instance.OnReturnFromAfterhours();
@@ -455,6 +463,7 @@ public class MapUIManager : MonoBehaviour
 	public void DeactivateClientOutsideStore()
 	{
 		PlayerStore.Instance.currentClientInstance = null;
+		StockPageHelper.Clear();
 		NegociationUIManager.Instance.currentNegociatedItem = null;
 		PlayerStore.Instance.isClientArrived = false;
 		StoreUIManager.Instance.ResetClientPosition();

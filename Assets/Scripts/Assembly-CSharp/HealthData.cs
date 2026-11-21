@@ -21,6 +21,20 @@ public class HealthData
 
 	public int sentinelPool;
 
+	public const int SENTINEL_WARNING_DAY = 6;
+
+	public const int SENTINEL_OVERDUE_DAY = 7;
+
+	public const int SENTINEL_SEVERE_DAY = 10;
+
+	public const int SENTINEL_CRITICAL_DAY = 14;
+
+	public const int SENTINEL_ADVANCED_POOL = 10;
+
+	public const int SENTINEL_FINAL_POOL = 15;
+
+	public const int SENTINEL_DEATH_POOL = 20;
+
 	public const int IMMUNIVAX_REGULAR_RESET = 0;
 
 	public const int IMMUNIVAX_EXPIRED_RESET = 3;
@@ -309,19 +323,56 @@ public class HealthData
 			{
 				PlayerStore.Instance.ExecuteGameOver("sentinel");
 			}
-			else if (sentinelPool >= 15 && daysSinceSentinelInjection >= 7)
+			else
 			{
-				PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanic("health_sentinel_collapse_final"), "9c3738");
-			}
-			else if (sentinelPool >= 10 && daysSinceSentinelInjection >= 7)
-			{
-				PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanic("health_sentinel_collapse_advanced"), "cc7755");
+				AddSentinelDamageLog();
 			}
 		}
 		if (LotteryHelper.IsLotteryUnlocked() && StoreStation.Instance.dayCounter % 7 == 5)
 		{
 			LotteryHelper.OnDrawWiningNumber();
 		}
+	}
+
+	private void AddSentinelDamageLog()
+	{
+		if (sentinelPool <= 0)
+		{
+			return;
+		}
+		if (sentinelPool + NextOverdueDamage() >= 20)
+		{
+			PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanicOrDefault("health_sentinel_collapse_lethal", "Your body cannot take another missed injection. One more late injection will kill you."), "9c3738");
+		}
+		else if (daysSinceSentinelInjection >= 6)
+		{
+			if (sentinelPool >= 15)
+			{
+				PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanic("health_sentinel_collapse_final"), "9c3738");
+			}
+			else if (sentinelPool >= 10)
+			{
+				PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanic("health_sentinel_collapse_advanced"), "cc7755");
+			}
+			else
+			{
+				PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanicOrDefault("health_sentinel_collapse_light", "Your body carries some lasting damage from the disorder. It is not dangerous yet, but it will not go away."), "cc7755");
+			}
+		}
+	}
+
+	private int NextOverdueDamage()
+	{
+		int num = Mathf.Max(daysSinceSentinelInjection + 1, 7);
+		if (num >= 14)
+		{
+			return 3;
+		}
+		if (num >= 10)
+		{
+			return 2;
+		}
+		return 1;
 	}
 
 	public void ConsumeNicotine(int value)

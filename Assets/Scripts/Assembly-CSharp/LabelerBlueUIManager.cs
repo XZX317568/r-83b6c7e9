@@ -76,7 +76,8 @@ public class LabelerBlueUIManager : MonoBehaviour
 		inputField.Select();
 		inputField.ActivateInputField();
 		StartEdit();
-	}
+			ProbablyStolen.Port.BundledMods.ShowItemNames.Hook.OnPrinterOpen(gameItem, this); // [BUNDLED-MOD-HOOK]
+}
 
 	public void CloseUI()
 	{
@@ -85,7 +86,8 @@ public class LabelerBlueUIManager : MonoBehaviour
 		curItem = null;
 		onTextDone = null;
 		onTextClear = null;
-	}
+			ProbablyStolen.Port.BundledMods.ShowItemNames.Hook.OnPrinterClose(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void OnClearButtonClick()
 	{

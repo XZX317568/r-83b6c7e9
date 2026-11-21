@@ -22,7 +22,7 @@ public class StoreBedroll : TooltipInterface, IClickable
 	{
 		if (PlayerStore.Instance.storeState == PlayerStore.StoreState.CLOSED)
 		{
-			PaperUIManager.Instance.CloseAllPaperUI();
+			PaperUIManager.Instance.CloseAllPaperUIForSleep();
 			EndOfDayUIManager.Instance.OpenUI();
 			EmporiumAudioPlayer.Instance.audioBedroll.Play();
 			TutorialUIManager.Instance.OnSleep();

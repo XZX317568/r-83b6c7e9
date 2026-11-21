@@ -171,6 +171,7 @@ public class MachineDnaManipulator
 			}
 			UpdateSprite(item);
 		};
+		MachineHelper.SetupCancelAction(gameItem, (GameItem item) => MachineProgressHelper.GetMachineState(item).Equals("STATE_WORKING"), CancelOperation);
 		gameItem.onLoaded = (Action<GameItem>)Delegate.Combine(gameItem.onLoaded, new Action<GameItem>(UpdateSprite));
 		return gameItem;
 	}
@@ -270,6 +271,24 @@ public class MachineDnaManipulator
 		MachineHelper.LockModuleInv(machine);
 		AudioManager.Instance.Play3("module_insert");
 		machine.Validate();
+	}
+
+	private static void CancelOperation(GameItem machine)
+	{
+		UnlockIfPresent(GetSeedSlot(machine).childItem);
+		UnlockIfPresent(GetInputDiskSlot(machine).childItem);
+		UnlockIfPresent(GetOutputDiskSlot(machine).childItem);
+		MachineHelper.UnlockModuleInv(machine);
+		MachineProgressHelper.FinishProgressTypeMachine(machine);
+		machine.ModifyTag("DNA_OPERATION_STRING", delegate(TagState state)
+		{
+			state.Enable().SetString("");
+		});
+		machine.ModifyTag("DNA_OPERATION_TRAIT_STRING", delegate(TagState state)
+		{
+			state.Enable().SetString("");
+		});
+		UpdateSprite(machine);
 	}
 
 	private static void FinishOperation(GameItem machine)

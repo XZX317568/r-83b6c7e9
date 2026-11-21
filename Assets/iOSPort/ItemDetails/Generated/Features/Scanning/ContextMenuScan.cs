@@ -35,8 +35,6 @@ namespace ItemDetails
     {
         private const string HarmonyId = "item_details.context_scan";
         private const string MenuNodeTag = "ContextMenuNode";
-        /// <summary>「扫描」所在行：原版第 7 行「固定」之前。</summary>
-        private const int ScanRow = 6;
         // 原版私有字段：直接写 typeof(...)，官方扫描器才认得出反射目标。
         private static readonly FieldInfo? WindowField = AccessTools.Field(typeof(ItemContextHandler), "contextWindow");
         private static readonly FieldInfo? ItemField = AccessTools.Field(typeof(ItemContextHandler), "currentItem");
@@ -51,6 +49,7 @@ namespace ItemDetails
             AccessTools.Field(typeof(ItemContextHandler), "buttonUse"),
             AccessTools.Field(typeof(ItemContextHandler), "buttonEquip"),
             AccessTools.Field(typeof(ItemContextHandler), "buttonActivate"),
+            AccessTools.Field(typeof(ItemContextHandler), "buttonConfigure"),
             AccessTools.Field(typeof(ItemContextHandler), "buttonToggle"),
             AccessTools.Field(typeof(ItemContextHandler), "buttonUnload"),
             AccessTools.Field(typeof(ItemContextHandler), "buttonPin"),
@@ -231,7 +230,7 @@ namespace ItemDetails
                 int row = 0;
                 for (int i = 0; i < buttons.Length; i++)
                 {
-                    if (i == ScanRow && !grid.AttachPos(scan, 0, row++))
+                    if (i == buttons.Length - 1 && !grid.AttachPos(scan, 0, row++))
                         throw new InvalidOperationException("failed to attach scan row");
                     if (!grid.AttachPos(buttons[i], 0, row++))
                         throw new InvalidOperationException("failed to attach native row " + i);

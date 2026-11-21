@@ -141,7 +141,9 @@ public class StoreClientListWanted
 		storeClient.SetWholesale(-25);
 		storeClient.SetWanted(450, LocHelper.GetLocalizedClientName("name_the_butcher"));
 		storeClient.reportImprovesFaction = true;
-		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_wanted2_1")).SetStartAction(() =>
+		SetupButcherSurvivesShot(storeClient);
+		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_wanted2_1")).SetStartAction(delegate
+
 		{
 			if (PlayerStore.Instance.storeClientData.butcherMetDay < 0)
 			{
@@ -202,7 +204,9 @@ public class StoreClientListWanted
 		storeClient.SetWholesale(-20);
 		storeClient.SetWanted(450, LocHelper.GetLocalizedClientName("name_the_butcher"));
 		storeClient.reportImprovesFaction = true;
-		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_wanted2_return_1")).SetEndAction(() =>
+		SetupButcherSurvivesShot(storeClient);
+		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_wanted2_return_1")).SetEndAction(delegate
+
 		{
 			int chance = Math.Min(100, (StoreStation.Instance.dayCounter * 5 + 1) / 2);
 			int num = RollButcherCount(0, 3, chance);
@@ -236,6 +240,7 @@ public class StoreClientListWanted
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "sawyerButcherOffer";
+		StoreClientListStory.SetupSawyer(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_sawyer");
 		storeClient.spriteName = "sawyer";
 		StoreClientFactionSetup.InitBlackMarket(storeClient);
@@ -269,6 +274,29 @@ public class StoreClientListWanted
 			}
 		}
 		return num;
+	}
+
+	private static void SetupButcherSurvivesShot(StoreClient storeClient)
+	{
+		storeClient.survivesShot = true;
+		storeClient.onShotSurvived = delegate
+		{
+			StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+			if (storeClientData.butcherArrestedDay < 0)
+			{
+				storeClientData.butcherArrestedDay = StoreStation.Instance.dayCounter;
+			}
+		};
+		storeClient.shotSurvivedDialogue = delegate
+		{
+			Dialogue dialogue = new Dialogue();
+			dialogue.SetPriority(7);
+			dialogue.SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_wanted2_shot_1", "ARGH! You'll pay for that")).SetEndAction(delegate
+			{
+				PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
+			});
+			return dialogue;
+		};
 	}
 
 	private static void SetButcherArrestDialogue(StoreClient storeClient)
@@ -487,7 +515,6 @@ public class StoreClientListWanted
 		storeClient.clientFaction = "FACTION_BLACK_MARKET";
 		storeClient.reportDegradesFaction = false;
 		storeClient.clientIntent = StoreClient.ClientIntent.BUY;
-		storeClient.nonShootable = true;
 		storeClient.SetWanted(1500, LocHelper.GetLocalizedClientName("name_lou"));
 		storeClient.SetVariety();
 		storeClient.SetBudget(250);
@@ -545,6 +572,8 @@ public class StoreClientListWanted
 		{
 			PlayerStore.Instance.storeClientData.louArrestedDay = StoreStation.Instance.dayCounter;
 		};
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
@@ -594,6 +623,8 @@ public class StoreClientListWanted
 			{
 				PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
 			});
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
@@ -628,6 +659,8 @@ public class StoreClientListWanted
 			{
 				PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
 			});
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
@@ -662,6 +695,8 @@ public class StoreClientListWanted
 			{
 				PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
 			});
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
@@ -670,60 +705,101 @@ public class StoreClientListWanted
 	public static StoreClient CreateLouBoxCollect()
 	{
 		StoreClient storeClient = CreateLouTalkClient("louBoxCollect");
-		string name = storeClient.displayName;
+		string displayName = storeClient.displayName;
 		Dialogue takeBack = new Dialogue();
-		storeClient.mainDialogue.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_collect_1")).SetNextDialogue(takeBack);
+		storeClient.mainDialogue.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_collect_1")).SetNextDialogue(takeBack);
 		bool isDecided = false;
-		takeBack.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_collect_2")).SetStartAction(() =>
+		takeBack.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_collect_2")).SetStartAction(delegate
+
 		{
 			if (!isDecided)
 			{
 				isDecided = true;
 				PlayerStore.Instance.storeClientData.louBoxCollectDay = StoreStation.Instance.dayCounter;
-				takeBack.SetNextDialogue(CreateLouBoxOutcome(name, LouToyBoxHelper.CollectBox()));
+				takeBack.SetNextDialogue(CreateLouBoxOutcome(storeClient, LouToyBoxHelper.CollectBox()));
 			}
 		});
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
 	}
 
-	private static Dialogue CreateLouBoxOutcome(string name, LouToyBoxHelper.Outcome outcome)
+	private static Dialogue CreateLouBoxOutcome(StoreClient storeClient, LouToyBoxHelper.Outcome outcome)
 	{
+		string displayName = storeClient.displayName;
 		Dialogue dialogue = new Dialogue();
-		Dialogue dialogue2;
-		switch (outcome)
+		if (outcome == LouToyBoxHelper.Outcome.Taken)
 		{
-		case LouToyBoxHelper.Outcome.Taken:
-			dialogue2 = dialogue.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_1")).NextDialogue().SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_2"))
+			dialogue.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_1")).NextDialogue().SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_2"))
 				.NextDialogue()
-				.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_3"))
+				.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_3"))
 				.NextDialogue()
-				.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_4"));
-			dialogue2.SetEndAction(() =>
-			{
-				PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
-				LouToyBoxHelper.PlantRealBomb();
-			});
+				.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_taken_4"))
+				.SetEndAction(delegate
+				{
+					PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
+					LouToyBoxHelper.PlantRealBomb();
+				});
+
 			return dialogue;
-		case LouToyBoxHelper.Outcome.Peeked:
-			dialogue2 = dialogue.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_1")).NextDialogue().SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_2"))
-				.NextDialogue()
-				.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_3"))
-				.NextDialogue()
-				.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_4"));
-			break;
-		default:
-			dialogue2 = dialogue.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_untouched_1")).NextDialogue().SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_untouched_2"))
-				.NextDialogue()
-				.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_box_see_you"));
-			break;
 		}
-		dialogue2.SetEndAction(() =>
+		Dialogue dialogue2 = new Dialogue();
+		Dialogue dialogue3 = new Dialogue();
+		if (outcome == LouToyBoxHelper.Outcome.Peeked)
+		{
+			dialogue.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_1")).NextDialogue().SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_2"))
+				.NextDialogue()
+				.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_3"))
+				.SetNextDialogue(dialogue2);
+			dialogue3.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_peeked_4"));
+		}
+		else
+		{
+			dialogue.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_untouched_1")).NextDialogue().SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_untouched_2"))
+				.SetNextDialogue(dialogue2);
+			dialogue3.SetText(displayName, LocHelper.GetLocalizedDialogue("dialog_lou_box_see_you"));
+		}
+		string localizedOrDefault = LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_lou_box_gift", "And good Nutrifruits get a treat. Go on, pick one.");
+		storeClient.SetBarterOffer(CreateLouGift());
+		dialogue2.SetText(displayName, localizedOrDefault).SetEndAction(delegate
+		{
+			storeClient.barterOffer.InstanciateOffer();
+		});
+		storeClient.repeatDialogue = new Dialogue().SetText(displayName, localizedOrDefault);
+		storeClient.acceptDealDialogue = new Dialogue().SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_lou_box_gift_accept", "Ooh, good choice.")).SetNextDialogue(dialogue3);
+		dialogue3.SetEndAction(delegate
+
 		{
 			PlayerStore.Instance.DismissCurrentClient(callNextWhenPossible: false);
 		});
 		return dialogue;
+	}
+
+	private static BarterOffer CreateLouGift()
+	{
+		return BarterOfferList.CreateFreeRewardChoice(LocHelper.GetLocalizedUIOrDefault("ui_lou_reward_body", "Lou's thank-you gift: pick one."), delegate
+		{
+			AddLouGift("turbo_booster_adv", 1);
+		}, delegate
+		{
+			AddLouGift("smuggler_bay", 1);
+		}, delegate
+		{
+			AddLouGift("backpack_small", 1);
+		}, delegate
+		{
+			AddLouGift("module_bay_expansion_kit", 2);
+		});
+	}
+
+	private static void AddLouGift(string id, int count)
+	{
+		for (int i = 0; i < count; i++)
+		{
+			PlayerStore.Instance.AddDirectSellingItemToTableMiddle(ItemFeatureHelper.SetShabby(DirectoryMaster.Item(id, isOwned: false)));
+		}
 	}
 
 	private static StoreClient CreateLouTalkClient(string identifier)
@@ -771,8 +847,9 @@ public class StoreClientListWanted
 			.NextDialogue()
 			.SetText(lou, LocHelper.GetLocalizedDialogue("dialog_lou_disguise_8"))
 			.NextDialogue()
-			.SetText(lou, LocHelper.GetLocalizedDialogue("dialog_lou_disguise_9", 1500))
-			.SetStartAction(() =>
+			.SetText(lou, LocHelper.GetLocalizedDialogue("dialog_lou_disguise_9", StoreClientData.GetLouDemandValue()))
+			.SetStartAction(delegate
+
 			{
 				StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
 				if (storeClientData.louDisguiseDay < 0)
@@ -827,6 +904,8 @@ public class StoreClientListWanted
 			DialogUIManager.Instance.HideChoiceBubble();
 			return DialogUIManager.Instance.StartDialogue(dialogue3);
 		};
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation();
 		return storeClient;
@@ -897,20 +976,21 @@ public class StoreClientListWanted
 			{
 				int louDemandRemaining = StoreClientData.GetLouDemandRemaining();
 				shortLine.SetText(name, LocHelper.GetLocalizedDialogue("dialog_lou_demand_short", louDemandRemaining));
-				int num = Mathf.Min(louDemandRemaining, Mathf.Max(0, PlayerStore.Instance.playerCash));
+				int num2 = Mathf.Min(louDemandRemaining, Mathf.Max(0, PlayerStore.Instance.playerCash));
 				settle();
-				if (PlayerStore.Instance.storeClientData.louDemandGiven + num < 500)
+				if (PlayerStore.Instance.storeClientData.louDemandGiven + num2 < StoreClientData.GetLouDemandMinimum())
+
 				{
 					shortLine.SetNextDialogue(bombed);
 				}
 				else
 				{
-					if (num > 0)
+					if (num2 > 0)
 					{
-						PlayerStore.Instance.ModCash(-num);
+						PlayerStore.Instance.ModCash(-num2);
 					}
 					queueNews();
-					shortLine.SetNextDialogue((num < louDemandRemaining) ? cashAll : cashRest);
+					shortLine.SetNextDialogue((num2 < louDemandRemaining) ? cashAll : cashRest);
 				}
 			}
 		});
@@ -997,6 +1077,8 @@ public class StoreClientListWanted
 				DialogUIManager.Instance.StartDialogue(dialogue3, forcedStart: true);
 			}
 		};
+		storeClient.IsPersonalConsumption = false;
+		LouOperativeHelper.SetupLouShootable(storeClient);
 		storeClient.AddBasicDialog();
 		storeClient.CompleteClientCreation(IgnoreExposeFunc: true);
 		return storeClient;
@@ -1016,6 +1098,7 @@ public class StoreClientListWanted
 		storeClient.clientFaction = "FACTION_LOWER_LEVEL";
 		storeClient.clientIntent = StoreClient.ClientIntent.SELL;
 		storeClient.SetWanted(400, LocHelper.GetLocalizedClientName("name_li_bei_wen"));
+		SetupLiShot(storeClient);
 		storeClient.SetWholesale(50);
 		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_wanted6_1")).NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_wanted6_2"))
 			.NextDialogue()
@@ -1228,6 +1311,22 @@ public class StoreClientListWanted
 		return gameItem;
 	}
 
+	private static void SetupLiShot(StoreClient storeClient)
+	{
+		storeClient.shotCountsAsCapture = true;
+		storeClient.shotCaptureDialogue = delegate
+		{
+			string title = "SEC";
+			Dialogue dialogue = new Dialogue();
+			dialogue.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_li_1", "No augs on this one... hold on. Li Bei Wen? The chemist?")).NextDialogue().SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_li_2", "Oh, you did good, Citizen. That man was dangerous. Very, VERY dangerous."))
+				.NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_li_3", "Hehe, I'll probably get a bonus from the corporate rep for closing this case."))
+				.NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_li_4", "The bounty's yours. We'll take the body."));
+			return dialogue;
+		};
+	}
+
 	private static StoreClient CreateLiReturnClient(string identifier)
 	{
 		StoreClient storeClient = new StoreClient();
@@ -1237,6 +1336,7 @@ public class StoreClientListWanted
 		storeClient.spriteName = "wanted6";
 		storeClient.clientFaction = "FACTION_LOWER_LEVEL";
 		storeClient.SetWanted(400, LocHelper.GetLocalizedClientName("name_li_bei_wen"));
+		SetupLiShot(storeClient);
 		storeClient.customOnArrestDialogue = new Dialogue();
 		storeClient.customOnArrestDialogue.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_wanted6_arrest_client")).NextDialogue().SetText("SEC", LocHelper.GetLocalizedDialogue("dialog_wanted6_arrest_sec"))
 			.SetEndAction(() =>
@@ -1508,6 +1608,16 @@ public class StoreClientListWanted
 		storeClient.arrestable = true;
 		storeClient.SetWanted(300, LocHelper.GetLocalizedClientName("name_leroy"));
 		storeClient.reputationPenalty = 0;
+		if (Difficulty.Rules.impostorTell && StoreReputation.IsPerkUnlocked("SEC_VIP"))
+		{
+			Dialogue dialogue = StoreClientDialogList.SecurityDialogInspectionLastLine();
+			dialogue.SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_wanted9_vip_last_open", "So, uh. Open your cargo hold and step aside. Quickly, before my shift... I mean, before the end of my shift."));
+			storeClient.mainDialogue = new Dialogue();
+			storeClient.mainDialogue.SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_wanted9_vip_1", "Remain calm. Please. Remain... calm.")).NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_wanted9_vip_2", "This is a routine security inspection. A routine one. Very routine."))
+				.NextDialogue()
+				.SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_wanted9_vip_3", "This one is... special. Orders from the top."))
+				.SetNextDialogue(dialogue);
+		}
 		string title = "CLIENT";
 		string title2 = "SEC";
 		storeClient.customOnArrestDialogue = new Dialogue();
@@ -1521,3 +1631,4 @@ public class StoreClientListWanted
 		return storeClient;
 	}
 }
+

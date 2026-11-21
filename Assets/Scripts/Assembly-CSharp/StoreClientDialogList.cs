@@ -550,19 +550,18 @@ public class StoreClientDialogList
 
 	public static Dialogue SecShootoutDialog(int situation)
 	{
-		Dialogue obj = new Dialogue
-		{
-			priority = 7
-		};
+		Dialogue dialogue = new Dialogue();
+		dialogue.priority = 7;
 		string title = "SEC";
-		Dialogue dialogue = obj.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_got_call")).NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_check_aug"))
+		Dialogue dialogue2 = dialogue.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_got_call")).NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_check_aug"))
 			.NextDialogue()
 			.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_ellipsis"))
 			.NextDialogue()
 			.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_ellipsis"));
-		if (situation == 0)
+		switch (situation)
 		{
-			dialogue.NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_good_0")).NextDialogue()
+		case 0:
+			dialogue2.NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_good_0")).NextDialogue()
 				.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_good_1"))
 				.NextDialogue()
 				.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_good_2"))
@@ -571,21 +570,61 @@ public class StoreClientDialogList
 					AugHelper.OnGoodKill();
 					AugHelper.OnShootoutLeave();
 				});
-			return obj;
-		}
-		dialogue.NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_bad_0")).NextDialogue()
-			.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_bad_1"))
-			.NextDialogue()
-			.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_arrest"))
-			.NextDialogue()
-			.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_arrest2"))
-			.NextDialogue()
-			.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_arrest3"))
-			.SetEndAction(() =>
+			break;
+		case 2:
+		{
+			StoreClient shot = AugHelper.GetShotClient()?.GetClientBlueprint();
+			Dialogue dialogue3 = ((shot != null && shot.shotCaptureDialogue != null) ? shot.shotCaptureDialogue() : null);
+			if (dialogue3 == null)
 			{
-				AugHelper.CleanupKill();
+				dialogue3 = SecShotWantedGenericDialog((shot != null) ? shot.realName : "");
+			}
+			Dialogue dialogue4 = dialogue3;
+			for (Dialogue dialogue5 = dialogue3; dialogue5 != null; dialogue5 = dialogue5.nextDialogue)
+			{
+				dialogue5.priority = dialogue.priority;
+				dialogue4 = dialogue5;
+			}
+			dialogue2.SetNextDialogue(dialogue3);
+			dialogue4.SetEndAction(delegate
+			{
+				if (shot != null)
+				{
+					PlayerStore.Instance.OnWantedClientShot(shot);
+				}
+				AugHelper.OnShootoutLeave();
 			});
-		return obj;
+			break;
+		}
+		default:
+			dialogue2.NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_bad_0")).NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_bad_1"))
+				.NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_arrest"))
+				.NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_arrest2"))
+				.NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_arrest3"))
+				.SetEndAction(delegate
+				{
+					AugHelper.CleanupKill();
+				});
+			break;
+		}
+		return dialogue;
+	}
+
+	public static Dialogue SecShotWantedGenericDialog(string wantedName)
+	{
+		string title = "SEC";
+		Dialogue dialogue = new Dialogue();
+		dialogue.SetText(title, LocHelper.GetLocalizedDialogue("sec_shoot_bad_0")).NextDialogue().SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_wanted_1", "Wait. I know this face. {0}, from the wanted list.", wantedName))
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_wanted_2", "That gun is for Augs, Shopkeeper. Point it at a citizen again and we'll have a very different conversation."))
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_wanted_3", "But nobody's going to lose sleep over a dangerous criminal. We'll log it as a capture. The bounty's yours."));
+		return dialogue;
+
 	}
 
 	public static Dialogue MentorShotgunDialog()
@@ -624,3 +663,4 @@ public class StoreClientDialogList
 		return dialogue;
 	}
 }
+

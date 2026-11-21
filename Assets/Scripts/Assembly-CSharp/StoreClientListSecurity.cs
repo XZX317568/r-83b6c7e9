@@ -98,18 +98,13 @@ public class StoreClientListSecurity
 			.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_fine_amount", PlayerStore.Instance.secData.GetFineValue()))
 			.NextDialogue()
 			.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_fine_threat"));
-		if (PlayerStore.Instance.playerCash >= PlayerStore.Instance.secData.GetFineValue())
+		dialogue3.AddChoice(DirectoryMaster.Item("$"), "", "", dialogue, delegate
 		{
-			dialogue3.AddChoice(DirectoryMaster.Item("$"), "", "", dialogue, () =>
-			{
-			});
-		}
-		else
+		}, () => PlayerStore.Instance.playerCash >= PlayerStore.Instance.secData.GetFineValue());
+		dialogue3.AddChoice(DirectoryMaster.Item("$"), "", "", dialogue2, delegate
 		{
-			dialogue3.AddChoice(DirectoryMaster.Item("$"), "", "", dialogue2, () =>
-			{
-			});
-		}
+		}, () => PlayerStore.Instance.playerCash < PlayerStore.Instance.secData.GetFineValue());
+
 	}
 
 	private static void GraftArrestDialogue(StoreClient storeClient)
@@ -147,24 +142,29 @@ public class StoreClientListSecurity
 		storeClient.clientIntent = StoreClient.ClientIntent.DIALOGUE;
 		storeClient.mainDialogue.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_revoke_1")).SetStartAction(() =>
 		{
-			storeClient.mainDialogue.NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_revoke_2")).NextDialogue()
-				.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_revoke_3"))
-				.SetEndAction(() =>
+			bool num = Shotgun.WouldPermitRevocationTakeGun();
+			Dialogue dialogue = storeClient.mainDialogue.NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_revoke_2"));
+			if (num)
+			{
+				dialogue = dialogue.NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_sec_revoke_shotgun", "That includes the shotgun. Hand it over."));
+			}
+			dialogue.NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_revoke_3")).SetEndAction(delegate
+			{
+				if (PermitHelper.IsGunPermitI() && StoreReputation.GetSecReputation() < 0)
+
 				{
-					if (PermitHelper.IsGunPermitI() && StoreReputation.GetSecReputation() < 0)
-					{
-						PermitHelper.OnPermitRevoked(1, "FIREARM");
-					}
-					if (PermitHelper.IsGunPermitII() && StoreReputation.GetSecReputation() < 30)
-					{
-						PermitHelper.OnPermitRevoked(2, "FIREARM");
-					}
-					if (PermitHelper.IsGunPermitIII() && StoreReputation.GetSecReputation() < 60)
-					{
-						PermitHelper.OnPermitRevoked(3, "FIREARM");
-					}
-					DialogUIManager.Instance.CurrentClientLeave();
-				});
+					PermitHelper.OnPermitRevoked(1, "FIREARM");
+				}
+				if (PermitHelper.IsGunPermitII() && StoreReputation.GetSecReputation() < 30)
+				{
+					PermitHelper.OnPermitRevoked(2, "FIREARM");
+				}
+				if (PermitHelper.IsGunPermitIII() && StoreReputation.GetSecReputation() < 60)
+				{
+					PermitHelper.OnPermitRevoked(3, "FIREARM");
+				}
+				DialogUIManager.Instance.CurrentClientLeave();
+			});
 		});
 		storeClient.CompleteSecClient();
 		return storeClient;
@@ -172,25 +172,39 @@ public class StoreClientListSecurity
 
 	public static StoreClient CreateAugAllClearOfficer()
 	{
-		StoreClient storeClient = new StoreClient();
-		storeClient.identifier = "securityOfficerAugAllClear";
-		storeClient.displayName = LocHelper.GetLocalizedClientName("name_security_officer");
-		storeClient.spriteName = SpriteDict.GetRandomSecSpriteName();
-		storeClient.clientFaction = "FACTION_SECURITY";
-		storeClient.dismissable = false;
-		storeClient.clientIntent = StoreClient.ClientIntent.DIALOGUE;
-		storeClient.mainDialogue.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_aug_all_clear_1")).NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_aug_all_clear_2"))
-			.SetEndAction(() =>
+		StoreClient obj = new StoreClient
+		{
+			identifier = "securityOfficerAugAllClear",
+			displayName = LocHelper.GetLocalizedClientName("name_security_officer"),
+			spriteName = SpriteDict.GetRandomSecSpriteName(),
+			clientFaction = "FACTION_SECURITY",
+			dismissable = false,
+			clientIntent = StoreClient.ClientIntent.DIALOGUE
+		};
+		Dialogue gunLine = new Dialogue();
+		obj.mainDialogue.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_aug_all_clear_1")).NextDialogue().SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_aug_all_clear_2"))
+			.SetEndAction(delegate
+
 			{
-				Shotgun.LockShotgun();
+				if (!PermitHelper.IsGunPermitI())
+				{
+					Shotgun.LockShotgun();
+				}
 			})
-			.NextDialogue()
-			.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_aug_all_clear_3"))
-			.SetEndAction(() =>
+			.SetNextDialogue(gunLine);
+		gunLine.SetText("CLIENT", LocHelper.GetLocalizedDialogue("dialog_sec_aug_all_clear_3")).SetStartAction(delegate
+		{
+			if (PermitHelper.IsGunPermitI())
+
 			{
-				DialogUIManager.Instance.CurrentClientLeave();
-			});
-		storeClient.CompleteSecClient();
-		return storeClient;
+				gunLine.SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_sec_aug_all_clear_keep", "Your weapon permit covers the shotgun. Keep it, for self defence."));
+			}
+		}).SetEndAction(delegate
+		{
+			DialogUIManager.Instance.CurrentClientLeave();
+		});
+		obj.CompleteSecClient();
+		return obj;
 	}
 }
+

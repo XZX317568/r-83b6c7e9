@@ -647,6 +647,194 @@ MonoBehaviour:
     m_Key: option_key_menu_back
     m_Metadata:
       m_Items: []
+  - m_Id: 191034611836174336
+    m_Key: credit_localization
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505984
+    m_Key: credit_loc_director
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505985
+    m_Key: credit_community_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505986
+    m_Key: credit_team_mascot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505987
+    m_Key: credit_publishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505988
+    m_Key: credit_pub_ceo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505989
+    m_Key: credit_pub_cfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505990
+    m_Key: credit_pub_exec_assistant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505991
+    m_Key: credit_pub_bizdev_director
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505992
+    m_Key: credit_pub_sales_director
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505993
+    m_Key: credit_pub_head_publishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505994
+    m_Key: credit_pub_exec_producer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505995
+    m_Key: credit_pub_producer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505996
+    m_Key: credit_pub_associate_producer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505997
+    m_Key: credit_pub_senior_marketing_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505998
+    m_Key: credit_pub_marketing_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505999
+    m_Key: credit_pub_head_influencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506000
+    m_Key: credit_pub_senior_influencer_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506001
+    m_Key: credit_pub_senior_community_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506002
+    m_Key: credit_pub_social_media_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506003
+    m_Key: credit_pub_user_acquisition_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506004
+    m_Key: credit_pub_porting_producer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506005
+    m_Key: credit_pub_liveops_producer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506006
+    m_Key: credit_pub_head_dev_services
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506007
+    m_Key: credit_pub_release_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506008
+    m_Key: credit_pub_localization_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506009
+    m_Key: credit_pub_discord_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506010
+    m_Key: credit_pub_support_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506011
+    m_Key: credit_pub_qa_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506012
+    m_Key: credit_pub_head_media
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506013
+    m_Key: credit_pub_media_project_manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506014
+    m_Key: credit_pub_trailer_producer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506015
+    m_Key: credit_pub_video_editor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506016
+    m_Key: credit_pub_graphic_designer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506017
+    m_Key: credit_pub_head_hr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506018
+    m_Key: credit_pub_sysadmin_devops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506019
+    m_Key: option_disable_pop_culture_clients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506020
+    m_Key: option_move_bought_to_inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506021
+    m_Key: option_dialogue_bubble_scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762898788352
+    m_Key: load_damaged_repaired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342784
+    m_Key: load_damaged_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342785
+    m_Key: load_save_damaged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342786
+    m_Key: option_restore_display_after_focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342787
+    m_Key: option_key_secondary_click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342788
+    m_Key: option_key_flip_item_alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197172166419857408
+    m_Key: beta_notice_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197172166486966272
+    m_Key: beta_notice_body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

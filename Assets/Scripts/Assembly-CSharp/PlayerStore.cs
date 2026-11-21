@@ -216,9 +216,19 @@ public class PlayerStore
 
 	public const bool DEV_CONSOLE_FORCE_AVAILABLE = false;
 
-	private const string VERSION_NUMBER = "VERSION 100-Rev6";
+	private const string VERSION_MAJOR = "1";
 
-	public static readonly string VERSION = "VERSION 100-Rev6";
+	private const string VERSION_MINOR = "0";
+
+	private const string VERSION_PATCH = "0";
+
+	private const string VERSION_REVISION = "16";
+
+	public const string GAME_VERSION = "1.0.0.16";
+
+	public const string VERSION_NUMBER = "VERSION 100-Rev16";
+
+	public static readonly string VERSION = "VERSION 100-Rev16";
 
 	public const string BUILD_TYPE_INTERNAL_PLAYTEST = "INTERNAL_PLAYTEST";
 
@@ -658,11 +668,19 @@ public class PlayerStore
 
 	public int nextAugSpawnDay = -1;
 
+	public const int AUG_ALL_CLEAR_DAYS = 50;
+
+	public const int AUG_ALL_CLEAR_PERMIT_DAYS = 25;
+
 	public bool isAfterhoursIntroduced;
 
 	private Dictionary<string, GameItem> saveBags = new Dictionary<string, GameItem>();
 
+	private static string decodeLabel;
+
 	public const int SKIP_INTRO_BURGLARY_GRACE_DAYS = 3;
+
+	public const int SKIP_INTRO_HIDDEN_BURGLARY_GRACE_DAYS = 2;
 
 	public const int PROPERTY_INCREASE_START_DAY = 50;
 
@@ -726,6 +744,28 @@ public class PlayerStore
 			return 12;
 		}
 		return 1;
+	}
+
+	public bool IsAugAllClearDue(int day)
+	{
+		if (StartingPerk.IsAugMenace())
+		{
+			return false;
+		}
+		if (day < GetAugIntroducedDay() + 50 || augPresence > 0)
+		{
+			return false;
+		}
+		if (!hasBusinessPermit)
+		{
+			return false;
+		}
+		int num = ((runStats != null) ? runStats.permitBoughtDay : (-1));
+		if (num >= 0)
+		{
+			return day >= num + 25;
+		}
+		return true;
 	}
 
 	public int GetUniqueID()
@@ -991,27 +1031,35 @@ public class PlayerStore
 		{
 			EmporiumEntry.Instance.SetSmallInv();
 		}
-		LoadPower();
-		StorePoster.LoadStorePoster();
-		Shotgun.LoadShotgun();
+		GuardedLoadStep("power", LoadPower);
+		GuardedLoadStep("store poster", StorePoster.LoadStorePoster);
+		GuardedLoadStep("shotgun", Shotgun.LoadShotgun);
+		if (PCUIManager.Instance != null && PCUIManager.Instance.storePC != null)
+		{
+			GuardedLoadStep("store PC", PCUIManager.Instance.storePC.RefreshState);
+		}
 		ModHook.FireOnGameLoadedNormal();
-		DecodeSaveItem(mainInvJSON, EmporiumEntry.Instance.invElement);
-		DecodeSaveItem(backInvJSON, EmporiumEntry.Instance.backInvinvElement);
-		DecodeSaveItem(hiddenInvJSON, EmporiumEntry.Instance.hiddenElement);
-		DecodeSaveItem(showcaseInvJSON, EmporiumEntry.Instance.showcaseElement);
-		DecodeSaveItem(soldInvJSON, EmporiumEntry.Instance.soldElement);
-		DecodeSaveItem(hirelingInvJSON, EmporiumEntry.Instance.hirelingInv);
-		DecodeSaveItem(vendingMachineInvJSON, EmporiumEntry.Instance.vendingMachineElement);
-		DecodeSaveItem(vendingFountainInvJSON, EmporiumEntry.Instance.vendingFountainElement);
-		DecodeSaveItem(trashcanInvJSON, (GameInventory)EmporiumEntry.Instance.trashcan.contentWindow.child);
-		DecodeSaveItem(docInvJSON, (GameInventory)EmporiumEntry.Instance.dossier.contentWindow.child);
+		DecodeSavedInventory("main inventory", mainInvJSON, EmporiumEntry.Instance.invElement);
+		DecodeSavedInventory("back room", backInvJSON, EmporiumEntry.Instance.backInvinvElement);
+		DecodeSavedInventory("hidden inventory", hiddenInvJSON, EmporiumEntry.Instance.hiddenElement);
+		DecodeSavedInventory("showcase", showcaseInvJSON, EmporiumEntry.Instance.showcaseElement);
+		DecodeSavedInventory("sold items", soldInvJSON, EmporiumEntry.Instance.soldElement);
+		DecodeSavedInventory("hirelings", hirelingInvJSON, EmporiumEntry.Instance.hirelingInv);
+		DecodeSavedInventory("vending machine", vendingMachineInvJSON, EmporiumEntry.Instance.vendingMachineElement);
+		DecodeSavedInventory("vending fountain", vendingFountainInvJSON, EmporiumEntry.Instance.vendingFountainElement);
+		DecodeSavedInventory("trashcan", trashcanInvJSON, (GameInventory)EmporiumEntry.Instance.trashcan.contentWindow.child);
+		DecodeSavedInventory("dossier", docInvJSON, (GameInventory)EmporiumEntry.Instance.dossier.contentWindow.child);
 		if (!string.IsNullOrEmpty(cassettePlayerInvJSON))
 		{
 			EmporiumEntry.Instance.cassettePlayerElement.Expel(EmporiumEntry.Instance.cassettePlayer);
-			DecodeSaveItem(cassettePlayerInvJSON, EmporiumEntry.Instance.cassettePlayerElement);
+			DecodeSavedInventory("cassette player", cassettePlayerInvJSON, EmporiumEntry.Instance.cassettePlayerElement);
 			if (EmporiumEntry.Instance.cassettePlayerElement.childItem != null)
 			{
 				EmporiumEntry.Instance.cassettePlayer = EmporiumEntry.Instance.cassettePlayerElement.childItem;
+			}
+			else
+			{
+				EmporiumEntry.Instance.cassettePlayerElement.UncheckedAccept(EmporiumEntry.Instance.cassettePlayer);
 			}
 		}
 		List<GameItem> allItems = EmporiumEntry.Instance.GetAllItems();
@@ -1029,7 +1077,7 @@ public class PlayerStore
 		}
 		foreach (ItemFeature savedItemFeature in savedItemFeatureList)
 		{
-			if (dictionary.TryGetValue(savedItemFeature.parentItemUniqueId, out var value))
+			if (!(savedItemFeature.category == "restritedMarkUp") && dictionary.TryGetValue(savedItemFeature.parentItemUniqueId, out var value))
 			{
 				value.itemFeatures.Add(savedItemFeature);
 			}
@@ -1063,6 +1111,7 @@ public class PlayerStore
 			EmporiumAnalytics.TrackLoadGame();
 		}
 		PermitHelper.ReapplyPermits();
+		Shotgun.ReturnIfLostWithPermit();
 		ModHook.FireOnGameLoadedLate();
 	}
 
@@ -1075,41 +1124,165 @@ public class PlayerStore
 		return null;
 	}
 
+	private static void GuardedLoadStep(string what, Action step)
+	{
+		try
+		{
+			step();
+		}
+		catch (Exception arg)
+		{
+			Debug.LogError($"[LoadGame] Step '{what}' failed and was skipped: {arg}");
+		}
+	}
+
+	private static void GuardedItemLoadStep(GameItem item, string what, Action step)
+	{
+		try
+		{
+			step();
+		}
+		catch (Exception ex)
+		{
+			Debug.LogError($"[LoadGame] {what} failed for saved item '{item?.identifier}' (uid {item?.uniqueId}), skipped: {ex}");
+		}
+	}
+
+	private void DecodeSavedInventory(string what, string JSON, GameInventory gameInventory)
+	{
+		decodeLabel = what;
+		try
+		{
+			DecodeSaveItem(JSON, gameInventory);
+		}
+		catch (Exception arg)
+		{
+			Debug.LogError($"[LoadGame] Decoding the saved '{what}' failed, its contents are not restored this load: {arg}");
+		}
+		finally
+		{
+			decodeLabel = null;
+		}
+	}
+
 	public void DecodeSaveItem(string JSON, GameInventory gameInventory)
 	{
-		GameItem gameItem = SaveManager.DecodeNodes(JsonUtility.FromJson<SaveState>(JSON).saveItems);
-		foreach (GameItem item2 in GraphUtils.FindAllChildrenType<GameItem>(gameItem))
-		{
-			MachineHelper.LoadUpgrade(item2);
-			SpriteHelper.UpdateWaterContainerSprite(item2);
-			GeneralHelper.LoadLockItem(item2);
-			PlantTraitList.LoadEdibleProduce(item2);
-			PlantTraitList.LoadTasteFeature(item2);
-			GeneralHelper.LoadNonOwnedToolTag(item2);
-			GeneralHelper.LoadHazardousWasteTag(item2);
-			ScavHelper.LoadScavTokenTag(item2);
-			LockHelper.LoadLockedContainer(item2);
-			MachineBrokenHelper.LoadBrokenMachine(item2);
-			MachineHelper.OnLoad(item2);
-			MachineTurboBoosterAdv.LoadTurboBoostEligibleTag(item2);
-			CurrentConverterHelper.OnLoad(item2);
-			if (item2.onLoaded != null)
-			{
-				item2.onLoaded(item2);
-			}
-		}
-		if (gameInventory == null)
+		string text = decodeLabel ?? gameInventory?.GetType().Name ?? "inventory";
+		if (string.IsNullOrEmpty(JSON))
 		{
 			return;
 		}
-		foreach (GraphNodeStorage item3 in gameItem.contentWindow.child.children.ToList())
+		GameItem gameItem2;
+		try
 		{
-			((GameInventory)gameItem.contentWindow.child).Expel((GameItem)item3);
-			GameItem item = item3 as GameItem;
-			gameInventory.UncheckedAccept(item);
-			GraphUtils.DestroyIfUnplaced(item, "load: target inventory refused a saved item");
+			gameItem2 = SaveManager.DecodeNodes(JsonUtility.FromJson<SaveState>(JSON).saveItems);
 		}
-		gameItem.Destroy();
+		catch (Exception arg)
+		{
+			Debug.LogError($"[LoadGame] Could not decode the saved '{text}', its contents are not restored this load: {arg}");
+			return;
+		}
+		if (gameItem2 == null)
+		{
+			Debug.LogError("[LoadGame] Saved '" + text + "' decoded to nothing, its contents are not restored this load");
+			return;
+		}
+		try
+		{
+			foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(gameItem2))
+			{
+				GuardedItemLoadStep(item, "module bay upgrade", delegate
+				{
+					MachineHelper.LoadUpgrade(item);
+				});
+				GuardedItemLoadStep(item, "water container sprite", delegate
+				{
+					SpriteHelper.UpdateWaterContainerSprite(item);
+				});
+				GuardedItemLoadStep(item, "lock item", delegate
+				{
+					GeneralHelper.LoadLockItem(item);
+				});
+				GuardedItemLoadStep(item, "edible produce", delegate
+				{
+					PlantTraitList.LoadEdibleProduce(item);
+				});
+				GuardedItemLoadStep(item, "taste feature", delegate
+				{
+					PlantTraitList.LoadTasteFeature(item);
+				});
+				GuardedItemLoadStep(item, "non-owned tool tag", delegate
+				{
+					GeneralHelper.LoadNonOwnedToolTag(item);
+				});
+				GuardedItemLoadStep(item, "important story item tag", delegate
+				{
+					GeneralHelper.LoadImportantStoryItemTag(item);
+				});
+				GuardedItemLoadStep(item, "hazardous waste tag", delegate
+				{
+					GeneralHelper.LoadHazardousWasteTag(item);
+				});
+				GuardedItemLoadStep(item, "scav token tag", delegate
+				{
+					ScavHelper.LoadScavTokenTag(item);
+				});
+				GuardedItemLoadStep(item, "locked container", delegate
+				{
+					LockHelper.LoadLockedContainer(item);
+				});
+				GuardedItemLoadStep(item, "broken machine", delegate
+				{
+					MachineBrokenHelper.LoadBrokenMachine(item);
+				});
+				GuardedItemLoadStep(item, "machine load", delegate
+				{
+					MachineHelper.OnLoad(item);
+				});
+				GuardedItemLoadStep(item, "turbo boost eligible tag", delegate
+				{
+					MachineTurboBoosterAdv.LoadTurboBoostEligibleTag(item);
+				});
+				GuardedItemLoadStep(item, "current converter load", delegate
+				{
+					CurrentConverterHelper.OnLoad(item);
+				});
+				if (item.onLoaded != null)
+				{
+					GuardedItemLoadStep(item, "onLoaded", delegate
+					{
+						item.onLoaded(item);
+					});
+				}
+			}
+			if (gameInventory == null)
+			{
+				return;
+			}
+			GameInventory carrier = gameItem2.contentWindow?.child as GameInventory;
+			if (carrier == null)
+			{
+				Debug.LogError("[LoadGame] Saved '" + text + "' has no carrier inventory, its contents are not restored this load");
+				return;
+			}
+			foreach (GraphNodeStorage item2 in carrier.children.ToList())
+			{
+				GameItem gameItem = item2 as GameItem;
+				if (gameItem != null)
+				{
+					GuardedItemLoadStep(gameItem, "placing in " + text, delegate
+					{
+						carrier.Expel(gameItem);
+						gameInventory.UncheckedAccept(gameItem);
+						GraphUtils.DestroyIfUnplaced(gameItem, "load: target inventory refused a saved item");
+					});
+				}
+			}
+		}
+		finally
+		{
+			GuardedLoadStep("destroy decode carrier of " + text, gameItem2.Destroy);
+		}
 	}
 
 	public void AlwayCall()
@@ -1187,6 +1360,7 @@ public class PlayerStore
 
 	public void BeginDay()
 	{
+		StallWatchdog.Crumb("begin day");
 		StoreStation.Instance.StartDay();
 		Instance.dayUntilRent--;
 		VendingMachineHelper.SettleMislabelledSales();
@@ -1194,6 +1368,7 @@ public class PlayerStore
 		secData.OnNewDay();
 		AfterhourEvents.OnNewDay();
 		commissaryData.OnNewDay();
+		ShareholderHelper.AnnounceDividends();
 	}
 
 	public void UpdateServiceCost()
@@ -1297,6 +1472,7 @@ public class PlayerStore
 
 	public void GetNextClient()
 	{
+		storeClientManager.HoldBackQueuedPopCultureClients();
 		if (storeClientManager.clientStack.Count != 0)
 		{
 			StoreClient storeClient = storeClientManager.clientStack[0];
@@ -1305,6 +1481,7 @@ public class PlayerStore
 			storeClientManager.TrackClientVisit(storeClient);
 			RunStats.OnCustomerArrived(storeClient);
 			NegociationUIManager.Instance.currentNegociatedItem = null;
+			StallWatchdog.Crumb("client " + storeClient.identifier);
 			currentClientInstance = StoreClientInstance.CreateClientInstance(storeClient);
 		}
 	}
@@ -1484,81 +1661,13 @@ public class PlayerStore
 
 	public void ExecuteGameOver(string ending = "rent")
 	{
-		EmporiumAnalytics.TrackGameOver(ending);
+		GameEnding gameEnding = GameEnding.Get(ending) ?? GameEnding.Get("rent");
+		EmporiumAnalytics.TrackGameOver(gameEnding.IsMod ? ("mod:" + ending) : ending);
 		RunStats.OnRunEnded(StoreStation.Instance.dayCounter, GetTotalEstimatedValue(), playerCash);
 		GameOverUIManager.Instance.SetEnding(ending);
-		if (ending.Equals("rent"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_rent_reason"), LocHelper.GetLocalizedMechanic("mech_end_rent_desc"));
-		}
-		else if (ending.Equals("arrest"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_arrest_reason"), LocHelper.GetLocalizedMechanic("mech_end_arrest_desc"));
-		}
-		else if (ending.Equals("execution"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_execution_reason"), LocHelper.GetLocalizedMechanic("mech_end_execution_desc"));
-		}
-		else if (ending.Equals("buyout"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_buyout_reason"), LocHelper.GetLocalizedMechanic("mech_end_buyout_desc"), showContinuePlay: true);
-		}
-		else if (ending.Equals("buyout_mortgage"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_buyout_reason"), LocHelper.GetLocalizedMechanic("mech_end_buyout_mortgage_desc"), showContinuePlay: true);
-		}
-		else if (ending.Equals("repo"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_repo_reason"), LocHelper.GetLocalizedMechanic("mech_end_repo_desc"));
-		}
-		else if (ending.Equals("mob"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_mob_reason"), LocHelper.GetLocalizedMechanic("mech_end_mob_desc"));
-		}
-		else if (ending.Equals("sec"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_sec_reason"), LocHelper.GetLocalizedMechanic("mech_end_sec_desc"));
-		}
-		else if (ending.Equals("hitman"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_hitman_reason"), LocHelper.GetLocalizedMechanic("mech_end_hitman_desc"));
-		}
-		else if (ending.Equals("sentinel"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_sentinel_reason"), LocHelper.GetLocalizedMechanic("mech_end_sentinel_desc"));
-		}
-		else if (ending.Equals("bombed"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_bombed_reason"), LocHelper.GetLocalizedMechanic("mech_end_bombed_desc"));
-		}
-		else if (ending.Equals("lou_bombed"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_bombed_reason"), LocHelper.GetLocalizedMechanic("mech_end_lou_bombed_desc"));
-		}
-		else if (ending.Equals("lou_bombed_debt"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_bombed_reason"), LocHelper.GetLocalizedMechanic("mech_end_lou_debt_desc"));
-		}
-		else if (ending.Equals("cartel_retired"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_cartel_retired_reason"), LocHelper.GetLocalizedMechanic("mech_end_cartel_retired_desc"));
-		}
-		else if (ending.Equals("vendor_permit"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_vendor_permit_reason"), LocHelper.GetLocalizedMechanic("mech_end_vendor_permit_desc"));
-		}
-		else if (ending.Equals("aug"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_aug_reason"), LocHelper.GetLocalizedMechanic("mech_end_aug_desc"));
-		}
-		else if (ending.Equals("reactor"))
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_reactor_reason"), LocHelper.GetLocalizedMechanic("mech_end_reactor_desc"));
-		}
-		else
-		{
-			GameOverUIManager.Instance.DisplayUI(LocHelper.GetLocalizedMechanic("mech_end_rent_reason"), LocHelper.GetLocalizedMechanic("mech_end_rent_desc"));
-		}
+		gameEnding.RunOnTriggered();
+		ModHook.FireOnGameOver(ending);
+		GameOverUIManager.Instance.DisplayUI(gameEnding.GetTitle(), gameEnding.GetDescription(), gameEnding.victory);
 	}
 
 	public int GetRentValue()
@@ -1626,6 +1735,7 @@ public class PlayerStore
 	public void RemoveNotOwnedItemFromTable()
 	{
 		EmporiumEntry.Instance.DeselectDragItem(nonOwnedOnly: true);
+		StockPageHelper.Clear();
 		for (int num = EmporiumEntry.Instance.frontInvinvElement.childItems.Count - 1; num >= 0; num--)
 		{
 			if (!GeneralHelper.IsItemOwned(EmporiumEntry.Instance.frontInvinvElement.childItems[num]))
@@ -1646,6 +1756,7 @@ public class PlayerStore
 
 	public void EndDay()
 	{
+		StallWatchdog.Crumb("end day");
 		storeState = StoreState.CLOSED;
 		Debug.Log("Ending Day");
 		storeClientManager.DismissClientStack();
@@ -1663,6 +1774,7 @@ public class PlayerStore
 		RunStats.OnDayEnded(StoreStation.Instance.dayCounter, GetTotalEstimatedValue(), playerCash);
 		ModHook.FireOnGoingSleepEarly();
 		Instance.projectorAttractivenessBonus = 0;
+		CurrentConverterHelper.DrawReactorEnergyForNight();
 		ReactorHelper.OnNight();
 		UpdatePowerState();
 		CurrentConverterHelper.isNightCycle = true;
@@ -1695,6 +1807,7 @@ public class PlayerStore
 		HandleVandalism();
 		HandleButcherHunting();
 		LouBombHelper.OnNight();
+		LouOperativeHelper.OnNight();
 		UseCountHelper.OnNight();
 		HandleInspectionEarlyWarning();
 		HandleWantedPersonVistedCheck();
@@ -1874,7 +1987,7 @@ public class PlayerStore
 		{
 			int num = StoreStation.Instance.dayCounter + 1;
 			int augIntroducedDay = GetAugIntroducedDay();
-			if ((StartingPerk.IsAugMenace() || (num != augIntroducedDay + 1 && num != augIntroducedDay + 6)) && (num < augIntroducedDay + 50 || augPresence > 0 || StartingPerk.IsAugMenace()) && num >= nextAugSpawnDay)
+			if ((StartingPerk.IsAugMenace() || (num != augIntroducedDay + 1 && num != augIntroducedDay + 6)) && !IsAugAllClearDue(num) && num >= nextAugSpawnDay)
 			{
 				NightLog.AugIncoming();
 			}
@@ -1978,7 +2091,18 @@ public class PlayerStore
 		{
 			return true;
 		}
-		return GraphUtils.FindParentType(item, (GameItem parent) => parent.IsID("smuggler_bay_mod")) != null;
+		if (GraphUtils.FindParentType(item, (GameItem parent) => parent.IsID("smuggler_bay_mod"), (GameItem _) => true) != null)
+		{
+			return true;
+		}
+		foreach (GameItem item2 in GraphUtils.FindAllChildrenType<GameItem>(item))
+		{
+			if (item2.IsID("smuggler_bay_mod"))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public void UpdatePowerState()
@@ -2022,19 +2146,23 @@ public class PlayerStore
 
 	public void HandleInsurance()
 	{
+		bool flag = isSecurityAlarmActive;
+		isSecurityAlarmActive = false;
+		if (flag)
+		{
+			MachineAlarm.Operate(MachineAlarm.FindAlarmeItem());
+		}
 		if (!StoreService.GetInsuranceService().unlocked)
 		{
 			return;
 		}
-		if (skipIntro && StoreStation.Instance.dayCounter < startingDay + 3)
+		int num = startingDay + 3;
+		if (skipIntro && StoreStation.Instance.dayCounter < num)
 		{
-			NightLog.BurglaryGrace(startingDay + 3 - StoreStation.Instance.dayCounter);
+			NightLog.BurglaryGrace(num - 1 - StoreStation.Instance.dayCounter);
 			return;
 		}
-		if (isSecurityAlarmActive)
-		{
-			MachineAlarm.Operate(MachineAlarm.FindAlarmeItem());
-		}
+		bool flag2 = skipIntro && StoreStation.Instance.dayCounter < num + 2;
 		if (StoreService.GetCartelProtectionService().isUsing)
 		{
 			NightLog.CartelProtectionActive();
@@ -2049,57 +2177,53 @@ public class PlayerStore
 			{
 				dayWithoutInsurance++;
 				NightLog.InsuranceUnpaid(dayWithoutInsurance);
-				int num = 33;
+				int num2 = 33;
 				if (StoreReputation.IsPerkUnlocked("LLTARGET"))
 				{
-					num += 33;
+					num2 += 33;
 				}
 				if (StoreReputation.IsPerkUnlocked("SEC_PROTECTION"))
 				{
-					num -= 16;
+					num2 -= 16;
 				}
 				if (StoreReputation.IsPerkUnlocked("SEC_VIP"))
 				{
-					num = -100000;
+					num2 = -100000;
 				}
-				if (RNG.Roll(num + dayWithoutInsurance * 5))
+				if (flag2 || !RNG.Roll(num2 + dayWithoutInsurance * 5))
 				{
-					if (isSecurityAlarmActive && RNG.Roll(MachineAlarm.GetAlarmeStopRate() + 1))
+					return;
+				}
+				if (flag && RNG.Roll(MachineAlarm.GetAlarmeStopRate() + 1))
+				{
+					NightLog.BurglaryAlarmStopped();
+					return;
+				}
+				GameItem randomBurglaryEligibleItem = GetRandomBurglaryEligibleItem();
+				if (randomBurglaryEligibleItem != null)
+				{
+					if (flag)
 					{
-						NightLog.BurglaryAlarmStopped();
+						NightLog.BurglaryAlarmFailed(randomBurglaryEligibleItem.GetDisplayName());
 					}
 					else
 					{
-						GameItem randomBurglaryEligibleItem = GetRandomBurglaryEligibleItem();
-						if (randomBurglaryEligibleItem != null)
-						{
-							if (isSecurityAlarmActive)
-							{
-								NightLog.BurglaryAlarmFailed(randomBurglaryEligibleItem.GetDisplayName());
-							}
-							else
-							{
-								NightLog.BurglaryNoAlarm(randomBurglaryEligibleItem.GetDisplayName());
-							}
-							StealItem(randomBurglaryEligibleItem);
-						}
+						NightLog.BurglaryNoAlarm(randomBurglaryEligibleItem.GetDisplayName());
 					}
+					StealItem(randomBurglaryEligibleItem);
 				}
+				return;
 			}
-			else
+			dayWithoutInsurance = 0;
+			NightLog.InsurancePaid();
+			if (RNG.Roll(6))
 			{
-				dayWithoutInsurance = 0;
-				NightLog.InsurancePaid();
-				if (RNG.Roll(6))
+				GameItem randomBurglaryEligibleItem2 = GetRandomBurglaryEligibleItem();
+				if (randomBurglaryEligibleItem2 != null)
 				{
-					GameItem randomBurglaryEligibleItem2 = GetRandomBurglaryEligibleItem();
-					if (randomBurglaryEligibleItem2 != null)
-					{
-						NightLog.BurglaryInsured(randomBurglaryEligibleItem2.GetDisplayName());
-					}
+					NightLog.BurglaryInsured(randomBurglaryEligibleItem2.GetDisplayName());
 				}
 			}
-			isSecurityAlarmActive = false;
 		}
 	}
 
@@ -2229,6 +2353,10 @@ public class PlayerStore
 			return false;
 		}
 		if (gameItem.IsTag("IMPORTANT_TAG"))
+		{
+			return false;
+		}
+		if (LouToyBoxHelper.IsInsideLouBox(gameItem))
 		{
 			return false;
 		}
@@ -2488,7 +2616,7 @@ public class PlayerStore
 
 	public bool TryAddDirectSellingItemToTable(string identifier, bool isOwend = false, bool isStolen = false, bool ignorePerk = false, int forcedHeat = 0)
 	{
-		if (EmporiumEntry.Instance != null && EmporiumEntry.Instance.frontInvinvElement != null && !EmporiumEntry.Instance.frontInvinvElement.CanTakeAnything())
+		if (EmporiumEntry.Instance != null && EmporiumEntry.Instance.frontInvinvElement != null && !EmporiumEntry.Instance.frontInvinvElement.CanTakeAnything() && !StockPageHelper.IsPagingFor(isOwend))
 		{
 			GraphUtils.ReportUnplaced(identifier, 1, "front counter full, offer skipped");
 			return false;
@@ -2523,7 +2651,14 @@ public class PlayerStore
 		{
 			StolenHelper.InitStolenItem(gameItem, forcedHeat);
 		}
-		if (!GraphUtils.TryAcceptAllOrDestroy(EmporiumEntry.Instance.frontInvinvElement, gameItem, "front counter full"))
+		if (StockPageHelper.IsPagingFor(isOwend))
+		{
+			if (!StockPageHelper.PlaceOrHold(gameItem))
+			{
+				return false;
+			}
+		}
+		else if (!GraphUtils.TryAcceptAllOrDestroy(EmporiumEntry.Instance.frontInvinvElement, gameItem, "front counter full"))
 		{
 			return false;
 		}
@@ -2573,6 +2708,10 @@ public class PlayerStore
 			return false;
 		}
 		StoreClient clientBlueprint = instance.currentClientInstance.GetClientBlueprint();
+		if (ItemPinHelper.IsPinned(gameItem))
+		{
+			return false;
+		}
 		if (!clientBlueprint.IsClientBuyingThisItem(gameItem))
 		{
 			return false;
@@ -2604,32 +2743,44 @@ public class PlayerStore
 
 	public void BuyItemFromTable()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
 		if (EmporiumEntry.Instance.backInvinvElement.childItems.Count != 0 && CanBuyItemFromTable())
 		{
 			BuyItem(currentNegociatedItem);
 		}
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void BuyItem(GameItem item)
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
 		instance.currentClientInstance.GetClientBlueprint();
 		int num = 0;
 		num += (int)item.GetNegociatedValue();
 		OnItemBought(item, num);
 		playerCash -= num;
-		if (MapUIManager.Instance.isOutside)
-		{
-			GraphUtils.TryAcceptAll(EmporiumEntry.Instance.afterhourInventory, item);
-		}
-		else
-		{
-			GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, item);
-		}
+		MoveDealItemToInventory(item);
 		if (item.IsRootedInBackInv() && (item.parentInventory == null || item.parentInventory.GetParentItem() == null))
 		{
 			item.RemoveFeatureRelatedToEvent();
 			ItemFeatureList.RemovePerfumeFeatures(item);
 			item.OnAddedToWeightedArea(ignoreOnItemAddedToWeighted: true);
+		}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+}
+
+	public void MoveDealItemToInventory(GameItem item)
+	{
+		if (EmporiumOption.MoveBoughtItemsToInventory)
+		{
+			if (MapUIManager.Instance.isOutside)
+			{
+				GraphUtils.TryAcceptAll(EmporiumEntry.Instance.afterhourInventory, item);
+			}
+			else
+			{
+				GraphUtils.TryAcceptAll(EmporiumEntry.Instance.invElement, item);
+			}
 		}
 	}
 
@@ -2675,6 +2826,7 @@ public class PlayerStore
 
 	public void SellItem(GameItem item)
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
 		StoreClient storeClient = null;
 		if (instance.currentClientInstance != null)
 		{
@@ -2710,10 +2862,12 @@ public class PlayerStore
 			StoreReputation.OnItemTraded(storeClient.clientFaction, value, num, storeClient, isPlayerSold: true, item);
 		}
 		int boughtFor = (item.IsTag("BOUGHT_PRICE_TAG") ? item.GetTagReadonly("BOUGHT_PRICE_TAG").GetInt() : 0);
+		StallWatchdog.Crumb("sold " + item.identifier + " for " + num);
 		RunStats.OnItemSold(item, num, boughtFor, storeClient);
 		GeneralHelper.SetItemOwned(item, own: false);
 		SoldItem.TrackItem(item, storeClient, num);
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void PerformOnSoldCheck(GameItem item, StoreClient currentClient)
 	{
@@ -2738,6 +2892,9 @@ public class PlayerStore
 
 	public void SellItemFromTable()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
+		try // [BUNDLED-MOD-HOOK]
+		{
 		if (EmporiumEntry.Instance.backInvinvElement.childItems.Count == 0 || TryReinspectBeforeSale(currentNegociatedItem))
 		{
 			return;
@@ -2767,7 +2924,12 @@ public class PlayerStore
 		{
 			NegociationUIManager.Instance.OpenConfirmPanel();
 		}
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+		}}
 
 	public bool TryReinspectBeforeSale(GameItem item)
 	{
@@ -2878,7 +3040,7 @@ public class PlayerStore
 		}
 		if (GetCurrentClientIntent() == StoreClient.ClientIntent.BUY)
 		{
-			if (GeneralHelper.IsItemOwned(gameItem) && currentClientInstance.GetClientBlueprint().IsClientBuyingThisItem(gameItem))
+			if (GeneralHelper.IsItemOwned(gameItem) && !ItemPinHelper.IsPinned(gameItem) && currentClientInstance.GetClientBlueprint().IsClientBuyingThisItem(gameItem))
 			{
 				NegociationUIManager.Instance.OpenUI();
 			}
@@ -2949,7 +3111,11 @@ public class PlayerStore
 	public void PlacedItemForSelling(GameItem targetItem)
 	{
 		StoreClient clientBlueprint = currentClientInstance.GetClientBlueprint();
-		if (currentClientInstance.GetClientBlueprint().isRequireVariety && currentClientInstance.GetClientBlueprint().IsItemInVarietyList(targetItem))
+		if (ItemPinHelper.IsPinned(targetItem))
+		{
+			NegociationUIManager.Instance.UpdateUI(targetItem);
+		}
+		else if (currentClientInstance.GetClientBlueprint().isRequireVariety && currentClientInstance.GetClientBlueprint().IsItemInVarietyList(targetItem))
 		{
 			NegociationUIManager.Instance.UpdateUI(targetItem);
 			DialogUIManager.Instance.StartDialogue(StoreClientDialogList.CreateAlreadyBoughtDialog(clientBlueprint.displayName));
@@ -3015,6 +3181,30 @@ public class PlayerStore
 		}
 	}
 
+	public void OnCounterItemPinChanged(GameItem item, bool pinned)
+	{
+		if (item == null || EmporiumEntry.Instance == null || NegociationUIManager.Instance == null || item.parentInventory != EmporiumEntry.Instance.backInvinvElement)
+		{
+			return;
+		}
+		if (pinned || currentClientInstance == null)
+		{
+			NegociationUIManager.Instance.RefreshUI();
+			return;
+		}
+		currentNegociatedItem = item;
+		StoreClient.ClientIntent clientIntent = currentClientInstance.GetClientBlueprint().clientIntent;
+		if (GeneralHelper.IsItemOwned(item) && (clientIntent == StoreClient.ClientIntent.BUY || clientIntent == StoreClient.ClientIntent.SELLNBUY))
+		{
+			PlacedItemForSelling(item);
+		}
+		else
+		{
+			NegociationUIManager.Instance.UpdateUI(item);
+		}
+		HandleAutoNegoUIDisplay(item);
+	}
+
 	public void OnWeightedAreaChanged()
 	{
 		NegociationUIManager.Instance.ClearUI();
@@ -3026,6 +3216,10 @@ public class PlayerStore
 		if (EmporiumEntry.Instance.backInvinvElement.childItems.Count >= 1)
 		{
 			GameItem gameItem = currentNegociatedItem;
+			if (gameItem == null || gameItem.parentInventory != EmporiumEntry.Instance.backInvinvElement)
+			{
+				gameItem = (currentNegociatedItem = EmporiumEntry.Instance.backInvinvElement.childItems.Last());
+			}
 			StoreClient.ClientIntent clientIntent = currentClientInstance.GetClientBlueprint().clientIntent;
 			if (GeneralHelper.IsItemOwned(gameItem) && (clientIntent == StoreClient.ClientIntent.BUY || clientIntent == StoreClient.ClientIntent.SELLNBUY))
 			{
@@ -3101,6 +3295,8 @@ public class PlayerStore
 
 	public void AcceptBarter()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(barter: true); // [BUNDLED-MOD-HOOK]
+		List<GameItem> list = EmporiumEntry.Instance.frontInvinvElement.childItems.Where((GameItem item) => !GeneralHelper.IsItemOwned(item)).ToList();
 		currentClientInstance.GetClientBlueprint().CompleteBusiness();
 		currentClientInstance.GetClientBlueprint().barterOffer.OnBarterAccepted();
 		EmporiumEntry.Instance.TransferOwnershipFrontInv();
@@ -3111,7 +3307,12 @@ public class PlayerStore
 			item.RemoveFeatureRelatedToEvent();
 			item.RemoveFeatureTemporaryBuying();
 		}
-	}
+		foreach (GameItem item2 in list)
+		{
+			MoveDealItemToInventory(item2);
+		}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void OnItemsSold(List<GameItem> gameItems)
 	{
@@ -3247,6 +3448,17 @@ public class PlayerStore
 						dictionary["WATER"] = num;
 					}
 				}
+				if (item2.Equals("ENERGY_CELL") && !item.IsGameItemType("MATERIAL") && typesToInclude.Contains("MATERIAL"))
+				{
+					if (dictionary.ContainsKey("MATERIAL"))
+					{
+						dictionary["MATERIAL"] += num;
+					}
+					else
+					{
+						dictionary["MATERIAL"] = num;
+					}
+				}
 			}
 		}
 		return dictionary.OrderByDescending((KeyValuePair<string, int> kv) => kv.Value).ToList();
@@ -3303,6 +3515,81 @@ public class PlayerStore
 		return result;
 	}
 
+	public void ApplyReportFactionChange(StoreClient storeClient)
+	{
+		if (storeClient.reportImprovesFaction)
+		{
+			StoreReputation.ModReputation(storeClient.clientFaction, Math.Abs(storeClient.reputationPenalty));
+		}
+		else if (storeClient.reportDegradesFaction)
+		{
+			StoreReputation.ModReputation(storeClient.clientFaction, -Math.Abs(storeClient.reputationPenalty));
+		}
+	}
+
+	public void GrantWantedCaptureReward(StoreClient storeClient, bool isShot = false)
+	{
+		int reportReward = storeClient.reportReward;
+		reportReward = StartingPerkContent.HandleReportRewardConvict(reportReward);
+		reportReward = StartingPerkContent.HandleReportRewardModelCitizen(reportReward);
+		playerCash += reportReward;
+		StoreReputation.ModSecReputation(StartingPerkContent.HandleReportRewardModelCitizen(StartingPerkContent.HandleReportRewardConvict(5)));
+		GameItem gameItem = DirectoryMaster.Item("sec_slip");
+		NegociationUIManager.Instance.audioSourceCashRegister.Play();
+		wantedStatus[storeClient.wantedPosterId] = 1;
+		if (WantedUIManager.Instance.gameObject.activeSelf)
+		{
+			WantedUIManager.Instance.OnArrested(storeClient.wantedPosterId);
+		}
+		AchievementTracker.Instance.CheckModelCitizen();
+		string body = (isShot ? LocHelper.GetLocalizedMechanicOrDefault("mech_report_shot_wanted_body", "{0} Credits has been added to your account. {1} was neutralized at your counter and logged as a capture.", reportReward, storeClient.realName) : LocHelper.GetLocalizedMechanic("mech_report_wanted_body", reportReward, storeClient.realName));
+		body += "\n\n";
+		body += LocHelper.GetLocalizedMechanic("mech_report_rep_improved");
+		gameItem.ModifyTag("title", delegate(TagState state)
+		{
+			state.Enable().SetString(LocHelper.GetLocalizedMechanic("mech_report_title"));
+		});
+		gameItem.ModifyTag("body", delegate(TagState state)
+		{
+			state.Enable().SetString(body);
+		});
+		Instance.AddDirectSellingItemToTable(gameItem, isOwend: true);
+	}
+
+	public void OnWantedClientShot(StoreClient storeClient)
+	{
+		ApplyReportFactionChange(storeClient);
+		if (storeClient.onCaptureAction != null)
+		{
+			storeClient.onCaptureAction();
+		}
+		GrantWantedCaptureReward(storeClient, isShot: true);
+	}
+
+	public void CloseWantedPoster(StoreClient storeClient)
+	{
+		if (storeClient != null && storeClient.isWanted && !storeClient.isStealthWanted && (!wantedStatus.TryGetValue(storeClient.wantedPosterId, out var value) || value != 1))
+		{
+			wantedStatus[storeClient.wantedPosterId] = 1;
+			if (WantedUIManager.Instance.gameObject.activeSelf)
+			{
+				WantedUIManager.Instance.OnArrested(storeClient.wantedPosterId);
+			}
+		}
+	}
+
+	public void CloseWantedPoster(string posterId)
+	{
+		if (!string.IsNullOrEmpty(posterId) && (!wantedStatus.TryGetValue(posterId, out var value) || value != 1))
+		{
+			wantedStatus[posterId] = 1;
+			if (WantedUIManager.Instance.gameObject.activeSelf)
+			{
+				WantedUIManager.Instance.OnArrested(posterId);
+			}
+		}
+	}
+
 	public void OnCustomerReported()
 	{
 		if (currentClientInstance == null || StoreUIManager.Instance.isShot)
@@ -3348,14 +3635,9 @@ public class PlayerStore
 			return;
 		}
 		DialogUIManager.Instance.StartDialogue(StoreClientDialogList.ClientAlarmInitialReactionDialog());
-		bool flag = !storeClient.isWanted && (storeClient.IsSellingContraband() || storeClient.IsSellingStolen());
-		if (!flag && storeClient.reportImprovesFaction)
+		if (storeClient.isWanted || (!storeClient.IsSellingContraband() && !storeClient.IsSellingStolen()))
 		{
-			StoreReputation.ModReputation(storeClient.clientFaction, Math.Abs(storeClient.reputationPenalty));
-		}
-		else if (!flag && storeClient.reportDegradesFaction)
-		{
-			StoreReputation.ModReputation(storeClient.clientFaction, -Math.Abs(storeClient.reputationPenalty));
+			ApplyReportFactionChange(storeClient);
 		}
 		string reportTitle = LocHelper.GetLocalizedMechanic("mech_report_title");
 		if (storeClient.isWanted)
@@ -3367,31 +3649,8 @@ public class PlayerStore
 			}
 			onSecAlarmLeftAction = () =>
 			{
-				int reportReward = storeClient.reportReward;
-				reportReward = StartingPerkContent.HandleReportRewardConvict(reportReward);
-				reportReward = StartingPerkContent.HandleReportRewardModelCitizen(reportReward);
-				playerCash += reportReward;
-				StoreReputation.ModSecReputation(StartingPerkContent.HandleReportRewardModelCitizen(StartingPerkContent.HandleReportRewardConvict(5)));
-				GameItem gameItem = DirectoryMaster.Item("sec_slip");
-				NegociationUIManager.Instance.audioSourceCashRegister.Play();
-				wantedStatus[storeClient.wantedPosterId] = 1;
-				if (WantedUIManager.Instance.gameObject.activeSelf)
-				{
-					WantedUIManager.Instance.OnArrested(storeClient.wantedPosterId);
-				}
-				AchievementTracker.Instance.CheckModelCitizen();
-				string body = LocHelper.GetLocalizedMechanic("mech_report_wanted_body", reportReward, storeClient.realName);
-				body += "\n\n";
-				body += LocHelper.GetLocalizedMechanic("mech_report_rep_improved");
-				gameItem.ModifyTag("title", (TagState state) =>
-				{
-					state.Enable().SetString(reportTitle);
-				});
-				gameItem.ModifyTag("body", (TagState state) =>
-				{
-					state.Enable().SetString(body);
-				});
-				Instance.AddDirectSellingItemToTable(gameItem, isOwend: true);
+				GrantWantedCaptureReward(storeClient);
+
 			};
 			if (storeClient.onCaptureAction != null)
 			{
@@ -3449,8 +3708,10 @@ public class PlayerStore
 
 	public Action CreateStolenReportReward(StoreClient storeClient, bool degradeFaction)
 	{
-		int rewardAmount = ContrabandHelper.GetReportReward(EmporiumEntry.Instance.GetAllNonOwnedItem());
-		int contrabandLevel = ContrabandHelper.GetHighestContrabandLevelInt(EmporiumEntry.Instance.GetAllNonOwnedItem());
+		List<GameItem> allNonOwnedItem = EmporiumEntry.Instance.GetAllNonOwnedItem();
+		allNonOwnedItem.AddRange(StockPageHelper.GetHeldItems(storeClient));
+		int rewardAmount = ContrabandHelper.GetReportReward(allNonOwnedItem);
+		int contrabandLevel = ContrabandHelper.GetHighestContrabandLevelInt(allNonOwnedItem);
 		rewardAmount += 50;
 		rewardAmount = StartingPerkContent.HandleReportRewardConvict(rewardAmount);
 		rewardAmount = StartingPerkContent.HandleReportRewardModelCitizen(rewardAmount);
@@ -3903,6 +4164,30 @@ public class PlayerStore
 		RunStats.OnMortgagePayment(mortgageWeeklyPayment, playerCash);
 	}
 
+	public int GetMortgagePayoffAmount()
+	{
+		if (!isPayingMortgage)
+		{
+			return 0;
+		}
+		return Math.Max(0, mortgageWeekLeft) * mortgageWeeklyPayment;
+	}
+
+	public void PayOffMortgage()
+	{
+		if (isPayingMortgage)
+		{
+			dayUntilRent = 7;
+			EmporiumAudioPlayer.Instance.PlayRegister();
+			while (mortgageWeekLeft > 0)
+			{
+				mortgageWeekLeft--;
+				playerCash -= mortgageWeeklyPayment;
+				RunStats.OnMortgagePayment(mortgageWeeklyPayment, playerCash);
+			}
+		}
+	}
+
 	public void CheckCrime()
 	{
 		secData.dirtyWaterTracker -= 5;
@@ -4095,3 +4380,4 @@ public class PlayerStore
 		return 85 * Difficulty.Rules.appraisalJoinCostMultiplier;
 	}
 }
+

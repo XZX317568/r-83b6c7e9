@@ -41,6 +41,8 @@ public class StoreClientUniqueList
 
 	private const float CASE_GOLD_WAIT_MAX = 2f;
 
+	public const int ELEANOR4_CREDITS_GIFT = 50;
+
 	public const string ELEANOR_SCAV_SPRITE = "eleanor_scav";
 
 	public const int ELEANOR_SCAV_WHOLESALE = 30;
@@ -51,9 +53,9 @@ public class StoreClientUniqueList
 
 	public const string ELEANOR_UNCLE_SPRITE = "maleBM5";
 
-	public const int ELEANOR_GIFT_PURIFIER_DURABILITY = 75;
+	public const int ELEANOR_GIFT_PURIFIER_DURABILITY = 175;
 
-	public const int ELEANOR_GIFT_PERFUME_USES = 3;
+	public const int ELEANOR_GIFT_PERFUME_USES = 5;
 
 	public const int SERPICO_BOUNTY = 300;
 
@@ -698,7 +700,7 @@ public class StoreClientUniqueList
 		storeClient.allDoneDialogue = openingScene;
 		storeClient.tryInterceptDismiss = () =>
 		{
-			if (sceneStarted)
+			if (sceneStarted || StoreUIManager.Instance.isShot || PlayerStore.Instance.isClientBeingArrested)
 			{
 				return false;
 			}
@@ -727,6 +729,8 @@ public class StoreClientUniqueList
 		{
 			if (tryBegin())
 			{
+				storeClient.nonShootable = true;
+				storeClient.arrestable = false;
 				storeClient.clientBuyingTagList.Clear();
 				storeClient.clientBuyingIdList.Clear();
 				storeClient.SetBudget(0);
@@ -873,9 +877,9 @@ public class StoreClientUniqueList
 		DialogUIManager.Instance.StartDialogue(dialogue, forcedStart: true);
 		bool StillHere()
 		{
-			if (owner != null)
+			if (owner != null && PlayerStore.Instance.currentClientInstance == owner && !StoreUIManager.Instance.isShot)
 			{
-				return PlayerStore.Instance.currentClientInstance == owner;
+				return !PlayerStore.Instance.isClientBeingArrested;
 			}
 			return false;
 		}
@@ -1291,11 +1295,23 @@ public class StoreClientUniqueList
 		return storeClient;
 	}
 
+	private static void SetupEleanor(StoreClient storeClient)
+	{
+		storeClient.nonShootable = false;
+		storeClient.forceShootable = true;
+		storeClient.holsterResumesDialogue = true;
+		storeClient.unholsterDialogue = () => new Dialogue().SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_gun_drawn", "Whoa, you are scaring me..."));
+		storeClient.onShotDead = delegate
+		{
+			PlayerStore.GetStoreClientData().isEleanorDead = true;
+		};
+	}
+
 	public static StoreClient EleanorIntro()
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "eleanorIntro";
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = SpriteDict.GetUniqueEleanorNormal();
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
@@ -1325,7 +1341,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "eleanor2";
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = SpriteDict.GetUniqueEleanorNormal();
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
@@ -1358,7 +1374,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "eleanor3";
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = SpriteDict.GetUniqueEleanorNoJewel();
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
@@ -1392,15 +1408,33 @@ public class StoreClientUniqueList
 
 	public static StoreClient Eleanor4()
 	{
-		StoreClient storeClient = new StoreClient();
-		storeClient.identifier = "eleanor4";
-		storeClient.nonShootable = true;
+		StoreClient storeClient = new StoreClient
+		{
+			identifier = "eleanor4"
+		};
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = SpriteDict.GetUniqueEleanorSad();
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
 		storeClient.clientIntent = StoreClient.ClientIntent.BUY;
 		storeClient.SetBudget(0);
 		storeClient.isBargainAvailable = false;
+		bool isCreditsGiven = false;
+		Action choiceAction = delegate
+		{
+			if (!isCreditsGiven && PlayerStore.Instance.GetCash() >= 50)
+			{
+				isCreditsGiven = true;
+				PlayerStore.Instance.ModCash(-50);
+				PlayerStore.Instance.storeClientData.eleanorHelpedTimes++;
+			}
+		};
+		Dialogue dialogue = new Dialogue();
+		dialogue.SetText("PLAYER", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor4_choice_credits", "[Give her {0} Credits]", 50)).NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_accept"))
+			.SetEndAction(delegate
+			{
+				DialogUIManager.Instance.CurrentClientLeave(0f);
+			});
 		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_1")).NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_2"))
 			.NextDialogue()
 			.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_3"))
@@ -1418,9 +1452,16 @@ public class StoreClientUniqueList
 			.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_9"))
 			.SetEndAction(() =>
 			{
-			});
+			})
+			.AddChoice(DirectoryMaster.Item("$"), "no choice", "", dialogue, choiceAction, () => PlayerStore.Instance.GetCash() >= 50);
 		storeClient.tradeReputationMultiplier = 2.0;
-		storeClient.acceptDealDialogue = new Dialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_accept")).SetEndAction(() =>
+		storeClient.acceptDealDialogue = new Dialogue();
+		storeClient.acceptDealDialogue.SetPriority(6);
+		storeClient.acceptDealDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_eleanor4_accept")).SetStartAction(delegate
+		{
+			DialogUIManager.Instance.HideChoiceBubble();
+		}).SetEndAction(delegate
+
 		{
 			PlayerStore.Instance.storeClientData.eleanorHelpedTimes++;
 			DialogUIManager.Instance.CurrentClientLeave(0f);
@@ -1428,7 +1469,7 @@ public class StoreClientUniqueList
 		storeClient.clientBuyingTagList.Add("FOOD");
 		storeClient.clientBuyingTagList.Add("TREAT");
 		storeClient.clientBuyingTagList.Add("BREVAGE");
-		AddEleanorCrateTrap(storeClient);
+		AddEleanorCrateTrap(storeClient, 4);
 		storeClient.CompleteClientCreation();
 		return storeClient;
 	}
@@ -1437,7 +1478,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "eleanor5";
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = "eleanor_scav";
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
@@ -1473,7 +1514,7 @@ public class StoreClientUniqueList
 				PlayerStore.Instance.AddDirectSellingItemToTable(ItemSpawner.SpawnFromTable("materialTable"));
 				PlayerStore.Instance.AddDirectSellingItemToTable(ItemSpawner.SpawnFromTable("materialTable"));
 			});
-		AddEleanorCrateTrap(storeClient);
+		AddEleanorCrateTrap(storeClient, 5);
 		storeClient.OnDismiss = ClearEleanorCrateHeat;
 		storeClient.CompleteClientCreation();
 		return storeClient;
@@ -1540,11 +1581,11 @@ public class StoreClientUniqueList
 	{
 		StoreClient obj = new StoreClient
 		{
-			identifier = "eleanor7",
-			nonShootable = true,
-			displayName = LocHelper.GetLocalizedClientName("name_eleanor"),
-			spriteName = "eleanor_scav"
+			identifier = "eleanor7"
 		};
+		SetupEleanor(obj);
+		obj.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
+		obj.spriteName = "eleanor_scav";
 		StoreClientFactionSetup.InitUpperLevelCitizen(obj);
 		obj.clientIntent = StoreClient.ClientIntent.DIALOGUE;
 		obj.dismissable = false;
@@ -1631,11 +1672,11 @@ public class StoreClientUniqueList
 	{
 		StoreClient obj = new StoreClient
 		{
-			identifier = "eleanor8",
-			nonShootable = true,
-			displayName = LocHelper.GetLocalizedClientName("name_eleanor"),
-			spriteName = "eleanor_scav"
+			identifier = "eleanor8"
 		};
+		SetupEleanor(obj);
+		obj.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
+		obj.spriteName = "eleanor_scav";
 		StoreClientFactionSetup.InitUpperLevelCitizen(obj);
 		obj.clientIntent = StoreClient.ClientIntent.DIALOGUE;
 		obj.dismissable = false;
@@ -1704,7 +1745,7 @@ public class StoreClientUniqueList
 		StoreClient storeClient = new StoreClient();
 		bool num = PlayerStore.Instance.storeClientData.eleanorDriveChoice == 2;
 		storeClient.identifier = "eleanor9";
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		string name = storeClient.displayName;
 		Action startAction = () =>
@@ -1824,7 +1865,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = identifier;
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = "eleanor_scav";
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
@@ -1989,20 +2030,21 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "eleanorWarned";
-		storeClient.nonShootable = true;
+		SetupEleanor(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
 		storeClient.spriteName = SpriteDict.GetUniqueEleanorNoJewel();
 		StoreClientFactionSetup.InitUpperLevelCitizen(storeClient);
 		string displayName = storeClient.displayName;
 		BarterOffer barterOffer = BarterOfferList.CreateFreeRewardChoice(LocHelper.GetLocalizedUI("ui_eleanor_reward_body"), () =>
 		{
-			GameItem gameItem = DirectoryMaster.Item("portable_water_purifier");
-			DurabilityHelper.SetDurability(gameItem, 75, DurabilityHelper.GetMaxDurability(gameItem), DurabilityHelper.GetMaxDurability(gameItem));
-			PlayerStore.Instance.AddDirectSellingItemToTableMiddle(gameItem);
-		}, () =>
+			GameItem gameItem2 = DirectoryMaster.Item("portable_water_purifier");
+			DurabilityHelper.SetDurability(gameItem2, 175, DurabilityHelper.GetMaxDurability(gameItem2), DurabilityHelper.GetMaxDurability(gameItem2));
+			PlayerStore.Instance.AddDirectSellingItemToTableMiddle(gameItem2);
+		}, delegate
+
 		{
 			GameItem gameItem = DirectoryMaster.Item("pheromone_perfume");
-			UseCountHelper.SetCurrentUseCount(gameItem, 3);
+			UseCountHelper.SetCurrentUseCount(gameItem, 5);
 			PlayerStore.Instance.AddDirectSellingItemToTableMiddle(gameItem);
 		});
 		storeClient.SetBarterOffer(barterOffer);
@@ -2036,7 +2078,7 @@ public class StoreClientUniqueList
 		return storeClient;
 	}
 
-	private static void AddEleanorCrateTrap(StoreClient eleanor)
+	private static void AddEleanorCrateTrap(StoreClient eleanor, int visit)
 	{
 		bool isSprung = false;
 		StoreClient storeClient = eleanor;
@@ -2059,7 +2101,10 @@ public class StoreClientUniqueList
 						eleanor.customOnArrestDialogue = CreateEleanorArrest(item);
 						if (PlayerStore.Instance.ArrestCurrentClientForStolenGoods())
 						{
-							PlayerStore.Instance.storeClientData.eleanorArrested = true;
+							StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+							storeClientData.eleanorArrested = true;
+							storeClientData.eleanorArrestDay = StoreStation.Instance.dayCounter;
+							storeClientData.eleanorArrestVisit = visit;
 						}
 						else
 						{
@@ -2090,6 +2135,101 @@ public class StoreClientUniqueList
 				StoreUIManager.Instance.OnArrestDialoguePlayed();
 			});
 		return dialogue;
+	}
+
+	public static StoreClient CreateEleanorBailOfficer()
+	{
+		StoreClient storeClient = new StoreClient();
+		storeClient.identifier = "eleanorBailOfficer";
+		storeClient.displayName = LocHelper.GetLocalizedClientName("name_security_officer");
+		storeClient.spriteName = SpriteDict.GetRandomSecSpriteName();
+		StoreClientFactionSetup.InitSecurity(storeClient);
+		storeClient.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+		storeClient.dismissable = false;
+		storeClient.arrestable = false;
+		storeClient.nonShootable = true;
+		string displayName = storeClient.displayName;
+		Action endAction = delegate
+		{
+			DialogUIManager.Instance.CurrentClientLeave();
+		};
+		Action<int> choose = delegate(int choice)
+		{
+			StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+			if (storeClientData.eleanorBailChoice == 0)
+			{
+				storeClientData.eleanorBailChoice = choice;
+				storeClientData.eleanorBailDay = StoreStation.Instance.dayCounter;
+			}
+		};
+		Action choiceAction = delegate
+		{
+			if (PlayerStore.Instance.storeClientData.eleanorBailChoice == 0 && PlayerStore.Instance.GetCash() >= 500)
+			{
+				PlayerStore.Instance.ModCash(-500);
+				choose(1);
+			}
+		};
+		Dialogue dialogue = new Dialogue();
+		dialogue.SetText("PLAYER", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_choice_pay", "[Pay her bail ({0} Credits)]", 500)).NextDialogue().SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_paid", "Paid in full. She'll be out by tomorrow."))
+			.SetEndAction(endAction);
+		Dialogue dialogue2 = new Dialogue();
+		dialogue2.SetText("PLAYER", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_choice_vouch", "[Vouch for her ({0} Security rep+)]", 40)).NextDialogue().SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_vouched", "Ok, you've done a few favors for us. We will let this slide."))
+			.SetEndAction(endAction);
+		Dialogue dialogue3 = new Dialogue();
+		dialogue3.SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_georgio_loan_choice_decline")).NextDialogue().SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_declined", "Suit yourself. She stays where she is."))
+			.SetEndAction(endAction);
+		storeClient.mainDialogue.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_1", "Shopkeeper. A word about the girl we picked up here, Eleanor.")).NextDialogue().SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_2", "She swears someone set her up. She says you might be willing to post her bail."))
+			.NextDialogue()
+			.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_bail_3", "Bail is set at {0} Credits.", 500))
+			.AddChoice(DirectoryMaster.Item("$"), "no choice", "", dialogue, choiceAction, () => PlayerStore.Instance.GetCash() >= 500)
+			.AddChoice(DirectoryMaster.Item("$"), "no choice", "", dialogue2, delegate
+			{
+				choose(2);
+			}, () => StoreReputation.GetSecReputation() >= 40)
+			.AddChoice(DirectoryMaster.Item("$"), "no choice", "", dialogue3, delegate
+			{
+				choose(3);
+			});
+		storeClient.CompleteClientCreation();
+		return storeClient;
+	}
+
+	public static StoreClient EleanorFreed()
+	{
+		StoreClient obj = new StoreClient
+		{
+			identifier = "eleanorFreed"
+		};
+		SetupEleanor(obj);
+		obj.displayName = LocHelper.GetLocalizedClientName("name_eleanor");
+		obj.spriteName = SpriteDict.GetUniqueEleanorSad();
+		StoreClientFactionSetup.InitUpperLevelCitizen(obj);
+		obj.clientIntent = StoreClient.ClientIntent.DIALOGUE;
+		obj.dismissable = false;
+		obj.arrestable = false;
+		string displayName = obj.displayName;
+		obj.mainDialogue.SetStartAction(delegate
+		{
+			StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+			if (storeClientData.eleanorFreedVisitDay < 0)
+			{
+				storeClientData.eleanorFreedVisitDay = StoreStation.Instance.dayCounter;
+				storeClientData.eleanorArrested = false;
+				storeClientData.eleanorHelpedTimes++;
+			}
+		}).SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_freed_1", "Security let me go. They said it was thanks to you.")).NextDialogue()
+			.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_freed_2", "That crate wasn't mine and I don't have an uncle."))
+			.NextDialogue()
+			.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_freed_3", "Someone wanted me behind bars, just like my mother."))
+			.NextDialogue()
+			.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_eleanor_freed_4", "I won't forget this. Thank you."))
+			.SetEndAction(delegate
+			{
+				DialogUIManager.Instance.CurrentClientLeave();
+			});
+		obj.CompleteClientCreation();
+		return obj;
 	}
 
 	public static StoreClient Serpico1()
@@ -2220,7 +2360,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "serpico6";
-		storeClient.nonShootable = true;
+		SerpicoStoryline.SetupShootable(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_serpico");
 		storeClient.spriteName = "serpico";
 		StoreClientFactionSetup.InitLowerLevelCitizen(storeClient);
@@ -2270,7 +2410,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "serpico7";
-		storeClient.nonShootable = true;
+		SerpicoStoryline.SetupShootable(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_serpico");
 		storeClient.spriteName = "serpico_scav";
 		StoreClientFactionSetup.InitLowerLevelCitizen(storeClient);
@@ -2667,6 +2807,7 @@ public class StoreClientUniqueList
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "sawyer_grandpa_cheng";
+		StoreClientListStory.SetupSawyer(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_sawyer");
 		storeClient.spriteName = "sawyer";
 		StoreClientFactionSetup.InitLowerLevelCitizen(storeClient);
@@ -2773,3 +2914,4 @@ public class StoreClientUniqueList
 		return storeClient;
 	}
 }
+

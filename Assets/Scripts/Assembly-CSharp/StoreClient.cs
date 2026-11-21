@@ -159,6 +159,24 @@ public class StoreClient
 
 	public Func<bool> tryInterceptReport;
 
+	public bool holsterResumesDialogue;
+
+	public Func<Dialogue> unholsterDialogue;
+
+	public bool shotCountsAsCapture;
+
+	public Func<Dialogue> shotCaptureDialogue;
+
+	public bool survivesShot;
+
+	public Func<Dialogue> shotSurvivedDialogue;
+
+	public bool forceShootable;
+
+	public Action onShotDead;
+
+	public Action onShotSurvived;
+
 	public List<string> clientNegociationCheck;
 
 	public string clientFaction = "NONE";
@@ -302,6 +320,11 @@ public class StoreClient
 		{
 			isBusinessComplete = true;
 		}
+	}
+
+	public void ReopenBusiness()
+	{
+		isBusinessComplete = false;
 	}
 
 	public double GetTradeRepMultiplier(bool isPlayerSold)
@@ -906,38 +929,75 @@ public class StoreClient
 	public void SetVariety()
 	{
 		isRequireVariety = true;
-		onItemAddedToWeighted = (Action<GameItem>)Delegate.Combine(onItemAddedToWeighted, (Action<GameItem>)((GameItem item) =>
+		onItemAddedToCounters = (Action<GameItem>)Delegate.Combine(onItemAddedToCounters, (Action<GameItem>)delegate(GameItem item)
+
 		{
 			if (GeneralHelper.IsItemOwned(item))
 			{
 				item.AddItemFeature(ItemFeatureList.VarietyBuyerBonus());
 			}
-		}));
-		onItemRemovedToWeighted = (Action<GameItem>)Delegate.Combine(onItemRemovedToWeighted, (Action<GameItem>)((GameItem item) =>
+		});
+		onItemRemovedToCounters = (Action<GameItem>)Delegate.Combine(onItemRemovedToCounters, (Action<GameItem>)delegate(GameItem item)
+
 		{
 			if (GeneralHelper.IsItemOwned(item))
 			{
 				item.itemFeatures.Remove(item.FindItemFeatureByID("varietyBuyerBonus"));
 			}
-		}));
+		});
+		StampOwnedCounterItems(ItemFeatureList.VarietyBuyerBonus);
+
 	}
 
 	public void SetTourist()
 	{
-		onItemAddedToWeighted = (Action<GameItem>)Delegate.Combine(onItemAddedToWeighted, (Action<GameItem>)((GameItem item) =>
+		onItemAddedToCounters = (Action<GameItem>)Delegate.Combine(onItemAddedToCounters, (Action<GameItem>)delegate(GameItem item)
+
 		{
 			if (GeneralHelper.IsItemOwned(item))
 			{
 				item.AddItemFeature(ItemFeatureList.TouristTax());
 			}
-		}));
-		onItemRemovedToWeighted = (Action<GameItem>)Delegate.Combine(onItemRemovedToWeighted, (Action<GameItem>)((GameItem item) =>
+		});
+		onItemRemovedToCounters = (Action<GameItem>)Delegate.Combine(onItemRemovedToCounters, (Action<GameItem>)delegate(GameItem item)
+
 		{
 			if (GeneralHelper.IsItemOwned(item))
 			{
 				item.itemFeatures.Remove(item.FindItemFeatureByID("touristTax"));
 			}
-		}));
+		});
+		StampOwnedCounterItems(ItemFeatureList.TouristTax);
+	}
+
+	private void StampOwnedCounterItems(Func<ItemFeature> feature)
+	{
+		if (PlayerStore.Instance == null || PlayerStore.Instance.currentClientInstance == null || PlayerStore.Instance.currentClientInstance.GetClientBlueprint() != this || EmporiumEntry.Instance == null)
+		{
+			return;
+		}
+		bool flag = false;
+		foreach (GameItem childItem in EmporiumEntry.Instance.backInvinvElement.childItems)
+		{
+			if (GeneralHelper.IsItemOwned(childItem))
+			{
+				childItem.AddItemFeature(feature());
+				flag = true;
+			}
+		}
+		foreach (GameItem childItem2 in EmporiumEntry.Instance.frontInvinvElement.childItems)
+		{
+			if (GeneralHelper.IsItemOwned(childItem2))
+			{
+				childItem2.AddItemFeature(feature());
+				flag = true;
+			}
+		}
+		if (flag)
+		{
+			PlayerStore.Instance.OnWeightedAreaChanged();
+		}
+
 	}
 
 	public void SetBudget(int budget)
@@ -1162,6 +1222,13 @@ public class StoreClient
 				return true;
 			}
 		}
+		foreach (GameItem heldItem in StockPageHelper.GetHeldItems(this))
+		{
+			if (ContrabandHelper.IsSeriousContraband(heldItem))
+			{
+				return true;
+			}
+		}
 		return false;
 	}
 
@@ -1170,6 +1237,13 @@ public class StoreClient
 		foreach (GameItem item in EmporiumEntry.Instance.GetAllNonOwnedItem())
 		{
 			if (StolenHelper.IsStolenItem(item))
+			{
+				return true;
+			}
+		}
+		foreach (GameItem heldItem in StockPageHelper.GetHeldItems(this))
+		{
+			if (StolenHelper.IsStolenItem(heldItem))
 			{
 				return true;
 			}
@@ -1252,3 +1326,4 @@ public class StoreClient
 		return clientFaction.Equals(faction);
 	}
 }
+

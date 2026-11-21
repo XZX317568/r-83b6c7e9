@@ -11,7 +11,7 @@ public class StoreMagnifyingWindow : MonoBehaviour
 	{
 		if (StoreUIManager.Instance.isMagnifyingMode)
 		{
-			if (Input.GetMouseButtonDown(1))
+			if (KeyBindHelper.GetKeyDown("secondary_click"))
 			{
 				StoreUIManager.Instance.ExitMagnifyingMode();
 			}

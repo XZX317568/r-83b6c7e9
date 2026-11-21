@@ -30,6 +30,22 @@ public class EventListUnique
 		return obj;
 	}
 
+	public static StoreEvent CreateLouWarehouseShootout()
+	{
+		StoreEvent obj = new StoreEvent
+		{
+			identifier = "louWarehouseShootout",
+			newsName = LocHelper.GetLocalizedMechanicOrDefault("event_lou_warehouse_news", "Shootout in the Lower Levels")
+		};
+		obj.displayName = obj.newsName;
+		obj.newsDescription = LocHelper.GetLocalizedMechanicOrDefault("event_lou_warehouse_desc", "Residents of the Lower Levels reported sustained gunfire from an abandoned warehouse in the old freight district last night. Security found the building rigged with tripwires and, inside, the bodies of several heavily armed individuals in plain clothes, none carrying station identification. Nobody has come forward to claim them.");
+		obj.duration = 1;
+		obj.importance = 8;
+		obj.eventArea = StoreEvent.EventArea.ALL;
+		obj.eventType = StoreEvent.EventType.COSMETIC;
+		return obj;
+	}
+
 	public static StoreEvent CreateEleanorLeakNews()
 	{
 		StoreEvent obj = new StoreEvent

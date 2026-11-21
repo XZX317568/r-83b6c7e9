@@ -56,6 +56,8 @@ public static class PriceHelper
 
 	public const int BANDAGE_PRICE = 8;
 
+	public const int SMALL_BOTTLED_WATER = 4;
+
 	public const int BOTTLED_WATER = 5;
 
 	public const int LARGE_BOTTLED_WATER = 9;

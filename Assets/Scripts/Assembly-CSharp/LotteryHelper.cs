@@ -7,6 +7,8 @@ public class LotteryHelper
 {
 	public const string GAMBLERS_COIN_ID = "gamblers_coin";
 
+	public const string GAMBLERS_COIN_TAG = "GAMBLERS_COIN_TAG";
+
 	public const int GAMBLERS_COIN_LUCK = 5;
 
 	public const float GAMBLERS_COIN_SCRATCH_RADIUS_MULTIPLIER = 1.33f;
@@ -57,7 +59,24 @@ public class LotteryHelper
 		{
 			return false;
 		}
-		return GraphUtils.FindAllChildrenType<GameItem>(EmporiumEntry.Instance.invWindow).Exists((GameItem item) => item.identifier == "gamblers_coin" && GeneralHelper.IsItemOwned(item));
+		if (GraphUtils.FindAllChildrenType<GameItem>(EmporiumEntry.Instance.invWindow).Exists(IsOwnedCoin))
+		{
+			return true;
+		}
+		if (EmporiumEntry.Instance.dossier != null)
+		{
+			return GraphUtils.FindAllChildrenType<GameItem>(EmporiumEntry.Instance.dossier).Exists(IsOwnedCoin);
+		}
+		return false;
+	}
+
+	private static bool IsOwnedCoin(GameItem item)
+	{
+		if (item.identifier == "gamblers_coin")
+		{
+			return GeneralHelper.IsItemOwned(item);
+		}
+		return false;
 	}
 
 	public static int GetCarriedLuckBonus()

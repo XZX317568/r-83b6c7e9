@@ -34,11 +34,9 @@ public class ItemSelectHandler : EmptyActionHandler, Cancelable
 
 	private GameItem lastItem;
 
-	public override List<KeyCode> keyListeners => new KeyCode[2]
-	{
-		key,
-		KeyCode.Mouse1
-	}.ToList();
+	public override List<KeyCode> keyListeners => new KeyCode[2] { key, secondaryKey }.ToList();
+
+	public KeyCode secondaryKey => KeyBindHelper.Get("secondary_click");
 
 	public bool IsEquipped => isEquipped;
 
@@ -120,6 +118,21 @@ public class ItemSelectHandler : EmptyActionHandler, Cancelable
 			}
 		}
 		highlightedMayNodes.Clear();
+	}
+
+	private void TrackMayHighlight(List<TreeNodeRender> nodes)
+	{
+		if (nodes == null)
+		{
+			return;
+		}
+		foreach (TreeNodeRender node in nodes)
+		{
+			if (!highlightedMayNodes.Contains(node))
+			{
+				highlightedMayNodes.Add(node);
+			}
+		}
 	}
 
 	private void ShowEquipCursor(GameItem item)
@@ -252,7 +265,7 @@ public class ItemSelectHandler : EmptyActionHandler, Cancelable
 
 	protected override void OnEventPress(ISet<KeyCode> keysPressed)
 	{
-		if (keysPressed.Contains(KeyCode.Mouse1))
+		if (keysPressed.Contains(secondaryKey))
 		{
 			if (isEquipped)
 			{
@@ -345,11 +358,11 @@ public class ItemSelectHandler : EmptyActionHandler, Cancelable
 			{
 				if (lastItem != null && gameItem.MayTarget(lastItem))
 				{
-					lastItem.parentInventory?.HighlightSlot(lastItem.GetIncompleteSlotInInventory(), RenderHandler.BackgroundColor.Blue, doReplace: true);
+					TrackMayHighlight(lastItem.parentInventory?.HighlightSlot(lastItem.GetIncompleteSlotInInventory(), RenderHandler.BackgroundColor.Blue, doReplace: true));
 				}
 				if (gameItem2 != null && gameItem.MayTarget(gameItem2))
 				{
-					gameItem2.parentInventory?.HighlightSlot(gameItem2.GetIncompleteSlotInInventory(), gameItem.CanTarget(gameItem2) ? RenderHandler.BackgroundColor.Green : RenderHandler.BackgroundColor.Red, doReplace: true);
+					TrackMayHighlight(gameItem2.parentInventory?.HighlightSlot(gameItem2.GetIncompleteSlotInInventory(), gameItem.CanTarget(gameItem2) ? RenderHandler.BackgroundColor.Green : RenderHandler.BackgroundColor.Red, doReplace: true));
 				}
 			}
 			lastItem = gameItem2;
@@ -417,6 +430,7 @@ public class ItemSelectHandler : EmptyActionHandler, Cancelable
 		}
 		currentItem = null;
 		ClearMayHighlights();
+		lastItem = null;
 		isEquipped = false;
 		HideEquipCursor();
 	}

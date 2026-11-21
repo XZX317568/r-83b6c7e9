@@ -778,17 +778,24 @@ public class ModuleDirectory : ItemDirectory
 	{
 		GameItem gameItem = Empty().SetSpriteAndShape("Items/items_module", "long_module3");
 		gameItem.name = LocHelper.GetLocalizedOrDefault("Item", "item_printer_module_cnc_name", "Computer Numerical Control Module");
-		gameItem.shortDescription = LocHelper.GetLocalizedOrDefault("Item", "item_printer_module_cnc_desc", "A module that allows the printer to use gun frame and gun part chips, together with the Metal Printing Module.");
+		gameItem.shortDescription = LocHelper.GetLocalizedOrDefault("Item", "item_printer_module_cnc_desc", "A module that allows the printer to use gun frame and gun part chips, together with the Metal Printer Module.");
 		gameItem.unitValue = 400L;
 		gameItem.SetGameItemType("PRINTER_MODULE");
 		gameItem.onSlotAddItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotAddItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem item, GameInventory inventory, SlotMarker _) =>
 		{
-			inventory.GetParentItem()?.EnableTag("CNC Module");
+			if (MachineHelper.IsModuleBay(inventory))
+			{
+				inventory.GetParentItem().EnableTag("CNC Module");
+			}
 		}));
-		gameItem.onSlotRemoveItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotRemoveItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem item, GameInventory inventory, SlotMarker _) =>
+		gameItem.onSlotRemoveItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotRemoveItemFunc, (Action<GameItem, GameInventory, SlotMarker>)delegate(GameItem item, GameInventory inventory, SlotMarker _)
 		{
-			inventory.GetParentItem()?.DisableTag("CNC Module");
-		}));
+			if (MachineHelper.IsModuleBay(inventory))
+			{
+				inventory.GetParentItem().DisableTag("CNC Module");
+			}
+		});
+
 		ModuleHelper.InitModuleItem(gameItem, "MODULE_TYPE_PRINTER", -25, -25, 0, isShipModule: true, LocHelper.GetLocalizedOrDefault("Item", "module_effect_cnc", "Computer Numerical Control"));
 		return gameItem;
 	}
@@ -802,12 +809,19 @@ public class ModuleDirectory : ItemDirectory
 		gameItem.SetGameItemType("PRINTER_MODULE");
 		gameItem.onSlotAddItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotAddItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem item, GameInventory inventory, SlotMarker _) =>
 		{
-			inventory.GetParentItem()?.EnableTag("Metal Printing Module");
+			if (MachineHelper.IsModuleBay(inventory))
+			{
+				inventory.GetParentItem().EnableTag("Metal Printing Module");
+			}
 		}));
-		gameItem.onSlotRemoveItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotRemoveItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem item, GameInventory inventory, SlotMarker _) =>
+		gameItem.onSlotRemoveItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotRemoveItemFunc, (Action<GameItem, GameInventory, SlotMarker>)delegate(GameItem item, GameInventory inventory, SlotMarker _)
 		{
-			inventory.GetParentItem()?.DisableTag("Metal Printing Module");
-		}));
+			if (MachineHelper.IsModuleBay(inventory))
+			{
+				inventory.GetParentItem().DisableTag("Metal Printing Module");
+			}
+		});
+
 		ModuleHelper.InitModuleItem(gameItem, "MODULE_TYPE_PRINTER", 0, -50, 0, isShipModule: true, LocHelper.GetLocalizedItem("module_effect_metal_printing"));
 		return gameItem;
 	}
@@ -1028,3 +1042,4 @@ public class ModuleDirectory : ItemDirectory
 		return gameItem;
 	}
 }
+

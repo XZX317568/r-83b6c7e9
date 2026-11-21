@@ -74,23 +74,28 @@ public class BarterOffer
 	public void InstanciateOffer()
 	{
 		StoreClient storeClient = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
-		if (storeClient != null && (ownerClient == null || storeClient == ownerClient))
+		if (storeClient == null || (ownerClient != null && storeClient != ownerClient))
 		{
-			if (UseOfferSets())
+			return;
+		}
+		if (UseOfferSets())
+		{
+			currentSetIndex = 0;
+			ShowCurrentSet();
+			PlayerStore.Instance.currentClientInstance.GetClientBlueprint().isIntroduced = true;
+			if (isFreeReward)
 			{
-				currentSetIndex = 0;
-				ShowCurrentSet();
-				PlayerStore.Instance.currentClientInstance.GetClientBlueprint().isIntroduced = true;
+				NegociationUIManager.Instance.OpenUI();
 			}
-			else if (onInstance != null)
-			{
-				onInstance();
-				PlayerStore.Instance.currentClientInstance.GetClientBlueprint().isIntroduced = true;
-			}
-			else
-			{
-				Debug.Log("Warning, BarterOffer.onInstance was Null");
-			}
+		}
+		else if (onInstance != null)
+		{
+			onInstance();
+			PlayerStore.Instance.currentClientInstance.GetClientBlueprint().isIntroduced = true;
+		}
+		else
+		{
+			Debug.Log("Warning, BarterOffer.onInstance was Null");
 		}
 	}
 

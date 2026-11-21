@@ -672,6 +672,7 @@ public class AmenitiesItemDirectory : ItemDirectory
 		gameItem.shortDescription = LocHelper.GetLocalizedItem("item_self_refilling_perfume_desc");
 		AudioHelper.InitGlass(gameItem);
 		InitNeuroactivePerfumeSpray(gameItem);
+		gameItem.EnableTag("IMPORTANT_TAG");
 		UseCountHelper.InitUseCountItem(gameItem, 5, transferable: true, destroyOnEmpty: false);
 		UseCountHelper.InitAutoRefill(gameItem, 3);
 		return gameItem;

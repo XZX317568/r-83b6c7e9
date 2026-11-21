@@ -797,7 +797,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401866
-    m_Localized: " Le commerce d'[Objets volés] est illégal, donc risqué. Plus le taux de danger d'un objet est élevé, plus il y a de chances que le service de sécurité le reconnaisse en cas d'inspection. Les vendeurs proposent des rabais en fonction des risques associés à leurs marchandises.\n Le taux de danger diminue peu à peu au fil du temps."
+    m_Localized: " Le commerce d'[Objets volés] est illégal, donc risqué. Plus le taux de danger d'un objet est élevé, plus il y a de chances que le service de sécurité le reconnaisse en cas d'inspection. Les vendeurs proposent des rabais en fonction des risques associés à leurs marchandises.\nLe taux de danger diminue peu à peu au fil du temps."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401867
@@ -841,7 +841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401877
-    m_Localized: " As-tu remarqué la vitrine qui se trouve à gauche de ton volet roulant ? Elle joue un rôle capital dans la vie de ta boutique.\n Chaque jour, les articles que tu places en vitrine attireront un client intéressé par le type d'objet exposé.\n Par exemple, si tu exposes plusieurs articles de type [Nourriture] et un seul article de type [Santé] bas de gamme, un client passera acheter de quoi manger après l'ouverture du volet.\n Sa classe sociale sera déterminée par la valeur totale des objets exposés.\n Tu peux améliorer ta vitrine pour attirer davantage d'acheteurs.\n\n <b>N'oublie pas de la préparer avant d'ouvrir !</b>\n Ah, et évite d'exposer de la contrebande. Sauf si tu as envie de te faire arrêter, bien sûr."
+    m_Localized: " As-tu remarqué la vitrine qui se trouve à gauche de ton volet roulant ? Elle joue un rôle capital dans la vie de ta boutique.\nChaque jour, les articles que tu places en vitrine attireront un client intéressé par le type d'objet exposé.\n Par exemple, si tu exposes plusieurs articles de type [Nourriture] et un seul article de type [Santé] bas de gamme, un client passera acheter de quoi manger après l'ouverture du volet.\n Sa classe sociale sera déterminée par la valeur totale des objets exposés.\nTu peux améliorer ta vitrine pour attirer davantage d'acheteurs.\n\n <b>N'oublie pas de la préparer avant d'ouvrir !</b>\n Ah, et évite d'exposer de la contrebande. Sauf si tu as envie de te faire arrêter, bien sûr."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401878
@@ -857,7 +857,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401881
-    m_Localized: " Certains articles sont décrits comme analysables.\n Fais glisser ta loupe sur l'un d'entre eux pour ouvrir la fenêtre de vérification.\n Si tu constates un problème, sélectionne-le dans la liste du bas pour le signaler au client.\n <b>Un seul défaut suffit pour déterminer que l'article est une contrefaçon !</b>\n\n Si ton signalement est correct, le revendeur ajustera le prix en conséquence. Si tu te trompes, ta réputation en pâtira et ton interlocuteur décidera peut-être d'aller voir la concurrence."
+    m_Localized: " Certains articles sont décrits comme analysables.\n Fais glisser ta loupe sur l'un d'entre eux pour ouvrir la fenêtre de vérification.\nSi tu constates un problème, sélectionne-le dans la liste du bas pour le signaler au client.\n <b>Un seul défaut suffit pour déterminer que l'article est une contrefaçon !</b>\n\n Si ton signalement est correct, le revendeur ajustera le prix en conséquence. Si tu te trompes, ta réputation en pâtira et ton interlocuteur décidera peut-être d'aller voir la concurrence."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401882
@@ -897,7 +897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401891
-    m_Localized: " \n Noms de code utilisés dans les demandes du marché :\n Prochaine opération = fête d'anniversaire\n Injecteur d'Oxymore = boisson fraîche\n Raid = pendaison de crémaillère\n Planque = jardin\n Carte d'accès = cadeau de bienvenue\n Sauvetage en urgence = départ en vacances\n Sûr(e)/Sécurisé(e) = fertile\n Urgence absolue = en dernière minute\n"
+    m_Localized: " \n Noms de code utilisés dans les demandes du marché :\nProchaine opération = fête d'anniversaire\n Injecteur d'Oxymore = boisson fraîche\n Raid = pendaison de crémaillère\n Planque = jardin\n Carte d'accès = cadeau de bienvenue\n Sauvetage en urgence = départ en vacances\nSûr(e)/Sécurisé(e) = fertile\n Urgence absolue = en dernière minute\n"
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401892
@@ -3114,6 +3114,126 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 188903740813688840
     m_Localized: 'Le mod {0} a été arrêté par le jeu sur cet ordinateur. Motif : {1}. Cette version ne peut plus être activée.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: 'Cadeau de remerciement de Lou : choisissez-en un.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: Les personnages inspirés de la pop culture, comme le Fan de caisses et le Touriste gastronome, ne viennent plus en boutique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: Les objets achetés ou obtenus par troc vont directement dans votre inventaire. Désactivé, ils restent sur le comptoir. Les objets qui ne rentrent pas restent toujours sur le comptoir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: 'Pas installé depuis le Workshop Steam : impossible de vérifier sa date de publication et ses évaluations.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: Recherche de la date de publication et des évaluations dans le Workshop...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: 'Le Workshop n''a pas répondu : date de publication et évaluations inconnues.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: Publié pour la première fois sur le Workshop le {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: il y a moins d'une heure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: il y a 1 heure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: il y a {0} heures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: il y a 1 jour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: il y a {0} jours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: il y a {0} semaines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: il y a {0} mois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: il y a 1 an
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: il y a {0} ans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 'Nombre d''utilisateurs l''ayant évalué : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: Ce mod ne peut pas être activé.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: Copiez le journal et envoyez-le à l'auteur du mod, ou joignez-le à un rapport de bug.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: Copier le journal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: Copié
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 'POTENTIELLEMENT DANGEREUX : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: Taille des bulles de dialogue, des noms et des choix de réponse dans la boutique et au téléphone. 100 % correspond à la taille normale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: 'Le mod {0} demande une autorisation pour les fonctionnalités suivantes :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: Un mod possédant ces autorisations peut faire sur votre ordinateur tout ce que vous pourriez y faire vous-même. N'activez que des mods dont vous jugez l'auteur digne de confiance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: N'activez que des mods dont vous jugez l'auteur digne de confiance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: Quand le jeu revient d'un Alt-Tab dans une petite fenêtre au lieu du plein écran, il repasse dans le mode plein écran que vous avez choisi. Désactivez cette option si l'écran reste noir après un Alt-Tab, par exemple sous Linux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: Au moins un objet doit rester autorisé.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: Commerçant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: Prouver au service en ligne de ce mod que vous possédez le jeu
     m_Metadata:
       m_Items: []
   references:

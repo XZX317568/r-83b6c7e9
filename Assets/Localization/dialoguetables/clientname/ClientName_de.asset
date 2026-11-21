@@ -782,6 +782,10 @@ MonoBehaviour:
     m_Localized: Hypertech-Schmuggler
     m_Metadata:
       m_Items: []
+  - m_Id: 189734698179411968
+    m_Localized: Agent der Republik
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

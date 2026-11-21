@@ -110,11 +110,15 @@ public static class AppraisalItemRegistry
 
 	public static bool CanBlock(AppraisalItemType type, int rank)
 	{
-		if (type.unlockRank <= rank)
+		if (type.unlockRank > rank)
 		{
-			return type.unlockRank < GetNewestUnlockRank(rank);
+			return false;
 		}
-		return false;
+		if (rank >= 3)
+		{
+			return true;
+		}
+		return type.unlockRank < GetNewestUnlockRank(rank);
 	}
 
 	public static bool IsBlocked(AppraisalItemType type, int rank)
@@ -127,10 +131,23 @@ public static class AppraisalItemRegistry
 		return false;
 	}
 
+	public static bool IsLastAllowed(AppraisalItemType type, int rank)
+	{
+		if (IsBlocked(type, rank))
+		{
+			return false;
+		}
+		return GetUnlocked(rank).Count((AppraisalItemType t) => !IsBlocked(t, rank)) <= 1;
+	}
+
 	public static List<AppraisalItemType> GetPool(int rank)
 	{
-		return (from t in GetUnlocked(rank)
-			where !IsBlocked(t, rank)
-			select t).ToList();
+		List<AppraisalItemType> unlocked = GetUnlocked(rank);
+		List<AppraisalItemType> list = unlocked.Where((AppraisalItemType t) => !IsBlocked(t, rank)).ToList();
+		if (list.Count <= 0)
+		{
+			return unlocked;
+		}
+		return list;
 	}
 }

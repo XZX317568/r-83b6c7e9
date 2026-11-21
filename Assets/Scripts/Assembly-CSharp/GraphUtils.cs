@@ -5,13 +5,25 @@ using System.Text;
 
 public class GraphUtils
 {
+	private static class CollectScratch<T>
+	{
+		[ThreadStatic]
+		public static Queue<GraphNodeStorage> queue;
+
+		[ThreadStatic]
+		public static HashSet<T> seen;
+
+		[ThreadStatic]
+		public static bool busy;
+	}
+
 	private static readonly Dictionary<(string identifier, string context), int> unplacedCounts = new Dictionary<(string, string), int>();
 
 	private static bool unplacedFlushScheduled;
 
 	public static void EmporiumTryAdd(GraphNodeStorage currentNode, GameItem item)
 	{
-		if (item != null && !TryAddInto(currentNode, item) && (!(MapUIManager.Instance != null) || !MapUIManager.Instance.isOutside || item.parentInventory == EmporiumEntry.Instance.afterhourInventory || !TryAddInto(EmporiumEntry.Instance.afterhourWindow, item)) && !TryAddInto(EmporiumEntry.Instance.backInvinvElement, item) && !TryAddInto(EmporiumEntry.Instance.invElement, item) && !TryAddInto(EmporiumEntry.Instance.showcaseElement, item) && !TryAddInto(EmporiumEntry.Instance.frontInvinvElement, item))
+		if (item != null && !TryAddInto(currentNode, item) && (!(currentNode is GameInventory grid) || !HopperHelper.TryRouteOverflow(grid, item)) && (!(MapUIManager.Instance != null) || !MapUIManager.Instance.isOutside || item.parentInventory == EmporiumEntry.Instance.afterhourInventory || !TryAddInto(EmporiumEntry.Instance.afterhourWindow, item)) && !TryAddInto(EmporiumEntry.Instance.backInvinvElement, item) && !TryAddInto(EmporiumEntry.Instance.invElement, item) && !TryAddInto(EmporiumEntry.Instance.showcaseElement, item) && !TryAddInto(EmporiumEntry.Instance.frontInvinvElement, item))
 		{
 			DestroyIfUnplaced(item, "EmporiumTryAdd: every store inventory is full");
 		}
@@ -624,6 +636,44 @@ public class GraphUtils
 			}
 		}
 		return hashSet.ToList();
+	}
+
+	public static void CollectAllChildrenType<T>(GraphNodeStorage currentNode, List<T> results)
+	{
+		if (currentNode == null || results == null)
+		{
+			return;
+		}
+		if (CollectScratch<T>.busy)
+		{
+			results.AddRange(FindAllChildrenType<T>(currentNode));
+			return;
+		}
+		Queue<GraphNodeStorage> queue = CollectScratch<T>.queue ?? (CollectScratch<T>.queue = new Queue<GraphNodeStorage>());
+		HashSet<T> hashSet = CollectScratch<T>.seen ?? (CollectScratch<T>.seen = new HashSet<T>());
+		CollectScratch<T>.busy = true;
+		try
+		{
+			queue.Enqueue(currentNode);
+			while (queue.Count > 0)
+			{
+				GraphNodeStorage graphNodeStorage = queue.Dequeue();
+				if (graphNodeStorage != currentNode && graphNodeStorage is T item && hashSet.Add(item))
+				{
+					results.Add(item);
+				}
+				foreach (GraphNodeStorage child in graphNodeStorage.children)
+				{
+					queue.Enqueue(child);
+				}
+			}
+		}
+		finally
+		{
+			queue.Clear();
+			hashSet.Clear();
+			CollectScratch<T>.busy = false;
+		}
 	}
 
 	public static bool CanInsertToActiveContainer(PixelWindow parentWindow, GameItem newItem, PixelWindow compareWindow)

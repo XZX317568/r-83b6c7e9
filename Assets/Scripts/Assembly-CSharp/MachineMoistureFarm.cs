@@ -237,6 +237,13 @@ public class MachineMoistureFarm
 	public static void Fill(string quality, GameItem container, int volume)
 	{
 		GameItem gameItem = ItemSpawner.Spawn("water_jug");
+		if (volume > gameItem.GetTagReadonly("LIQUID_CONTAINER_CAPACITY").GetInt())
+		{
+			gameItem.ModifyTag("LIQUID_CONTAINER_CAPACITY", delegate(TagState state)
+			{
+				state.Enable().SetInt(volume);
+			});
+		}
 		if (quality.Equals("Gutterflow"))
 		{
 			WaterHelper.AddGutterflow(gameItem, volume);

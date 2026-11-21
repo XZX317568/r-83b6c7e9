@@ -17,6 +17,10 @@
       <method name=".ctor" />
       <method name="GetEstimatePrecision" />
     </type>
+    <type fullname="BargainUIManager" preserve="nothing">
+      <method name=".ctor" />
+      <field name="follower" />
+    </type>
     <type fullname="ChemicalHelper" preserve="nothing">
       <method name=".ctor" />
       <method name="DissolveInto" />
@@ -222,6 +226,11 @@
       <field name="publicDisplay" />
       <field name="reason" />
       <field name="value" />
+    </type>
+    <type fullname="NegociationUIManager" preserve="nothing">
+      <method name=".ctor" />
+      <field name="frame" />
+      <method name="RefreshBargainControl" />
     </type>
     <type fullname="NetworkUpgrade" preserve="nothing">
       <method name=".ctor" />
@@ -618,11 +627,17 @@
       <field name="caseEnjoyerReturnDay" />
       <field name="caseEnjoyerReturned" />
       <field name="caseEnjoyerVisited" />
+      <field name="dividendAnnouncedDay" />
+      <field name="eleanorArrestDay" />
+      <field name="eleanorArrestVisit" />
       <field name="eleanorArrested" />
+      <field name="eleanorBailChoice" />
+      <field name="eleanorBailDay" />
       <field name="eleanorChoiceDay" />
       <field name="eleanorConclusionDay" />
       <field name="eleanorDriveChoice" />
       <field name="eleanorDriveVisitDay" />
+      <field name="eleanorFreedVisitDay" />
       <field name="eleanorFund" />
       <field name="eleanorHelpedTimes" />
       <field name="eleanorPlanDay" />
@@ -638,17 +653,29 @@
       <field name="isButcherHuntOver" />
       <field name="isButcherReportWarningDone" />
       <field name="isButcherVandalismDone" />
+      <field name="isEleanorDead" />
       <field name="isJacksonIntroduced" />
       <field name="isJohnSmithReturnQueued" />
       <field name="isJohnSmithVandalVisitPending" />
       <field name="isJohnSmithVandalismDone" />
       <field name="isJuanMet" />
       <field name="isJuanReportPleaDone" />
+      <field name="isLandlordVendingDeclinedForGood" />
+      <field name="isLouAmmoLeft" />
       <field name="isLouBombPlaced" />
       <field name="isLouBombVisitPending" />
       <field name="isLouBoxNotPlaced" />
+      <field name="isLouLockerReissued" />
+      <field name="isLouLockerShort" />
+      <field name="isLouOperativeQuestioned" />
+      <field name="isLouOperativeRewardGiven" />
+      <field name="isLouOperativeSuspicionApplied" />
+      <field name="isLouThankYouGiven" />
+      <field name="isLouTransmitterGiven" />
+      <field name="isLouTrapWon" />
       <field name="isModuleIntroduced" />
       <field name="isSawyerButcherOfferDone" />
+      <field name="isSawyerDead" />
       <field name="jacksonInvestment" />
       <field name="jamesBaileyMetDay" />
       <field name="johnSmithMetDay" />
@@ -662,14 +689,22 @@
       <field name="louBoughtItemIds" />
       <field name="louBoxCollectDay" />
       <field name="louBoxDropDay" />
+      <field name="louCapturedDay" />
       <field name="louDemandDay" />
       <field name="louDemandGiven" />
       <field name="louDisguiseDay" />
       <field name="louEligibleDay" />
       <field name="louFirstVisitDay" />
+      <field name="louLockerDay" />
+      <field name="louLockerPaidDay" />
       <field name="louMetDay" />
       <field name="louMorningDay" />
+      <field name="louOperativeMetDay" />
+      <field name="louOperativeSprite" />
+      <field name="louRevealDay" />
+      <field name="louShotDay" />
       <field name="louTestMode" />
+      <field name="louTrapDay" />
       <field name="lunAddictionLevel" />
       <field name="nuclearWasteDumped" />
       <field name="nuclearWasteLeftOnCounter" />
@@ -677,10 +712,14 @@
       <field name="officerLunArrested" />
       <field name="scalperFirstVisitDay" />
       <field name="serpicoDocumentChoice" />
+      <field name="serpicoFoodExtraDayLastDay" />
+      <field name="serpicoFoodExtraDays" />
       <field name="serpicoFoodKcal" />
       <field name="serpicoLetterDelivered" />
       <field name="serpicoReported" />
       <field name="serpicoTestStartDay" />
+      <field name="storylineAnchors" />
+      <field name="storylineAnchorsSeeded" />
       <field name="vendorPermitIntroSeen" />
     </type>
     <type fullname="StoreClientManager" preserve="nothing">
@@ -868,6 +907,10 @@
     <type fullname="WaterHelper" preserve="nothing">
       <method name=".ctor" />
       <method name="PurifyToBaseWater" />
+    </type>
+    <type fullname="ZoomFollower" preserve="nothing">
+      <method name=".ctor" />
+      <field name="baseLocalOffset" />
     </type>
   </assembly>
   <assembly fullname="Assembly-CSharp-firstpass">

@@ -73,11 +73,19 @@ public class EmporiumEntry : MonoBehaviour
 
 	public int canvasHeight = -1;
 
+	private bool leaveStoreSnapshotTaken;
+
+	private readonly HashSet<GameObject> leaveStorePanels = new HashSet<GameObject>();
+
+	private readonly List<(PixelWindow window, Vector2 position)> leaveStoreWindows = new List<(PixelWindow, Vector2)>();
+
 	private const int FIXTURE_UID_DOSSIER = -101;
 
 	private const int FIXTURE_UID_TRASHCAN = -102;
 
 	private const int FIXTURE_UID_CASSETTE = -103;
+
+	private int lastAllItemsCount;
 
 	public float targetAspect = 1.7777778f;
 
@@ -661,8 +669,74 @@ public class EmporiumEntry : MonoBehaviour
 		canvasHeight = num2;
 	}
 
+	public void RestoreStoreUIAfterReturn()
+	{
+		if (!leaveStoreSnapshotTaken)
+		{
+			return;
+		}
+		leaveStoreSnapshotTaken = false;
+		foreach (GameObject leaveStorePanel in leaveStorePanels)
+		{
+			if (!(leaveStorePanel == null) && !leaveStorePanel.activeSelf && (!(NegociationUIManager.Instance != null) || !(leaveStorePanel == NegociationUIManager.Instance.uiObject)) && (!(PhoneUIManager.Instance != null) || !(leaveStorePanel == PhoneUIManager.Instance.phonePanel)) && (!(EndOfDayUIManager.Instance != null) || !(leaveStorePanel == EndOfDayUIManager.Instance.UI)) && (!(StoreUIManager.Instance != null) || !(leaveStorePanel == StoreUIManager.Instance.backgroundBlocking)) && (!(StoreUIManager.Instance != null) || !(StoreUIManager.Instance.blackscreen != null) || !(leaveStorePanel == StoreUIManager.Instance.blackscreen.gameObject)) && (!(MapUIManager.Instance != null) || !MapUIManager.Instance.IsAfterhourPanel(leaveStorePanel)))
+			{
+				leaveStorePanel.SetActive(value: true);
+			}
+		}
+		leaveStorePanels.Clear();
+		foreach (var (pixelWindow, anchoredPosition) in leaveStoreWindows)
+		{
+			if (pixelWindow == null || pixelWindow.handler == null || pixelWindow.IsVisible())
+			{
+				continue;
+			}
+			bool flag = false;
+			foreach (GameItem parentItem in pixelWindow.parentItems)
+			{
+				if (parentItem is GameItemElement gameItemElement && gameItemElement.IsDestroyed())
+				{
+					flag = true;
+				}
+			}
+			if (!flag)
+			{
+				pixelWindow.Show();
+				pixelWindow.rectTransform.anchoredPosition = anchoredPosition;
+				pixelWindow.FixBounds();
+			}
+		}
+		leaveStoreWindows.Clear();
+	}
+
 	public void OnLeaveStore()
 	{
+		bool recording = !leaveStoreSnapshotTaken;
+		if (recording)
+		{
+			leaveStoreSnapshotTaken = true;
+			leaveStorePanels.Clear();
+			leaveStoreWindows.Clear();
+			if (PaperUIManager.Instance != null && PaperUIManager.Instance.paperUIGroup != null)
+			{
+				foreach (Transform item in PaperUIManager.Instance.paperUIGroup.transform)
+				{
+					if (item.gameObject.activeSelf)
+					{
+						leaveStorePanels.Add(item.gameObject);
+					}
+				}
+			}
+			if (WindowsHandler.current != null && WindowsHandler.current.visibleWindows != null)
+			{
+				foreach (PixelWindow visibleWindow in WindowsHandler.current.visibleWindows)
+				{
+					if (visibleWindow != null && visibleWindow.canMove && visibleWindow.handler != null)
+					{
+						leaveStoreWindows.Add((visibleWindow, visibleWindow.rectTransform.anchoredPosition));
+					}
+				}
+			}
+		}
 		ModHook.FireOnLeavingStoreEarly();
 		if (TutorialUIManager.Instance != null)
 		{
@@ -765,9 +839,10 @@ public class EmporiumEntry : MonoBehaviour
 			WildNetworkUI.Close();
 		}
 		StoreUI[] array = UnityEngine.Object.FindObjectsOfType<StoreUI>();
-		for (int num = 0; num < array.Length; num++)
+		foreach (StoreUI storeUI in array)
 		{
-			SweepClose(array[num].gameObject);
+			SweepClose(storeUI.gameObject, UnderPlayerCanvas(storeUI.transform));
+
 		}
 		UIDragHandler[] array2 = UnityEngine.Object.FindObjectsOfType<UIDragHandler>();
 		foreach (UIDragHandler uIDragHandler in array2)
@@ -775,7 +850,7 @@ public class EmporiumEntry : MonoBehaviour
 			Transform parent = uIDragHandler.transform.parent;
 			if (parent != null && (parent.GetComponent<Canvas>() != null || parent == LetterboxManager.DockRoot))
 			{
-				SweepClose(uIDragHandler.gameObject);
+				SweepClose(uIDragHandler.gameObject, remember: true);
 			}
 		}
 		foreach (GameItem allItem in GetAllItems())
@@ -789,6 +864,7 @@ public class EmporiumEntry : MonoBehaviour
 				allItem.examineWindow.Hide();
 			}
 		}
+		LouOperativeHelper.OnLeaveStore();
 		ClearFrontInv();
 		storeInteractables.SetActive(value: false);
 		storePhysical.SetActive(value: false);
@@ -796,16 +872,20 @@ public class EmporiumEntry : MonoBehaviour
 		StoreUIManager.Instance.storeCreditDisplay.creditDisplayText.gameObject.SetActive(value: false);
 		StoreUIManager.Instance.clientCounter.SetActive(value: false);
 		ModHook.FireOnLeavingStoreLate();
-		static void CloseIfOpen(GameObject panel, Action close)
+		void CloseIfOpen(GameObject panel, Action close)
 		{
 			if (panel != null && panel.activeSelf)
 			{
+				if (recording)
+				{
+					leaveStorePanels.Add(panel);
+				}
 				close();
 			}
 		}
-		static void SweepClose(GameObject panel)
+		void SweepClose(GameObject panel, bool remember)
 		{
-			if (!(panel == null) && panel.activeSelf && (!(MapUIManager.Instance != null) || !MapUIManager.Instance.IsAfterhourPanel(panel)) && (!(StoreUIManager.Instance != null) || !(panel == StoreUIManager.Instance.darknessPanel)) && (!(StoreUIManager.Instance != null) || !(StoreUIManager.Instance.escapeUIManager != null) || !(StoreUIManager.Instance.escapeUIManager.menuPanel != null) || !panel.transform.IsChildOf(StoreUIManager.Instance.escapeUIManager.menuPanel.transform)))
+			if (!(panel == null) && panel.activeSelf && (!(MapUIManager.Instance != null) || !MapUIManager.Instance.IsAfterhourPanel(panel)) && (!(StoreUIManager.Instance != null) || !(panel == StoreUIManager.Instance.darknessPanel)) && (!(StoreUIManager.Instance != null) || !(StoreUIManager.Instance.blackscreen != null) || !(panel == StoreUIManager.Instance.blackscreen.gameObject)) && (!(StoreUIManager.Instance != null) || !(StoreUIManager.Instance.escapeUIManager != null) || !(StoreUIManager.Instance.escapeUIManager.menuPanel != null) || !panel.transform.IsChildOf(StoreUIManager.Instance.escapeUIManager.menuPanel.transform)))
 			{
 				if (NegociationUIManager.Instance != null && panel == NegociationUIManager.Instance.uiObject)
 				{
@@ -813,9 +893,25 @@ public class EmporiumEntry : MonoBehaviour
 				}
 				else
 				{
+					if (recording && remember)
+					{
+						leaveStorePanels.Add(panel);
+					}
 					panel.SetActive(value: false);
 				}
 			}
+		}
+		static bool UnderPlayerCanvas(Transform t)
+		{
+			if (PaperUIManager.Instance != null && PaperUIManager.Instance.paperUIGroup != null && t.IsChildOf(PaperUIManager.Instance.paperUIGroup.transform))
+			{
+				return true;
+			}
+			if (LetterboxManager.DockRoot != null && t.IsChildOf(LetterboxManager.DockRoot))
+			{
+				return true;
+			}
+			return false;
 		}
 	}
 
@@ -1160,91 +1256,41 @@ public class EmporiumEntry : MonoBehaviour
 		return list;
 	}
 
+	private static void CollectOwnedItems(GraphNodeStorage root, List<GameItem> gameItems)
+	{
+		int count = gameItems.Count;
+		GraphUtils.CollectAllChildrenType(root, gameItems);
+		int num = count;
+		for (int i = count; i < gameItems.Count; i++)
+		{
+			GameItem gameItem = gameItems[i];
+			if (GeneralHelper.IsItemOwned(gameItem))
+			{
+				gameItems[num++] = gameItem;
+			}
+		}
+		gameItems.RemoveRange(num, gameItems.Count - num);
+	}
+
 	public List<GameItem> GetAllOwnedItems(bool isBurglary = false, bool includeAfterhour = true)
 	{
-		List<GameItem> list = new List<GameItem>();
-		foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(invElement))
-		{
-			if (GeneralHelper.IsItemOwned(item))
-			{
-				list.Add(item);
-			}
-		}
-		foreach (GameItem item2 in GraphUtils.FindAllChildrenType<GameItem>(backInvinvElement))
-		{
-			if (GeneralHelper.IsItemOwned(item2))
-			{
-				list.Add(item2);
-			}
-		}
-		foreach (GameItem item3 in GraphUtils.FindAllChildrenType<GameItem>(backInvinvElementCounter))
-		{
-			if (GeneralHelper.IsItemOwned(item3))
-			{
-				list.Add(item3);
-			}
-		}
-		foreach (GameItem item4 in GraphUtils.FindAllChildrenType<GameItem>(frontInvinvElement))
-		{
-			if (GeneralHelper.IsItemOwned(item4))
-			{
-				list.Add(item4);
-			}
-		}
-		foreach (GameItem item5 in GraphUtils.FindAllChildrenType<GameItem>(docInvElement))
-		{
-			if (GeneralHelper.IsItemOwned(item5))
-			{
-				list.Add(item5);
-			}
-		}
-		foreach (GameItem item6 in GraphUtils.FindAllChildrenType<GameItem>(showcaseElement))
-		{
-			if (GeneralHelper.IsItemOwned(item6))
-			{
-				list.Add(item6);
-			}
-		}
-		foreach (GameItem item7 in GraphUtils.FindAllChildrenType<GameItem>(trashInvElement))
-		{
-			if (GeneralHelper.IsItemOwned(item7))
-			{
-				list.Add(item7);
-			}
-		}
-		foreach (GameItem item8 in GraphUtils.FindAllChildrenType<GameItem>(vendingFountainElement))
-		{
-			if (GeneralHelper.IsItemOwned(item8))
-			{
-				list.Add(item8);
-			}
-		}
-		foreach (GameItem item9 in GraphUtils.FindAllChildrenType<GameItem>(vendingMachineElement))
-		{
-			if (GeneralHelper.IsItemOwned(item9))
-			{
-				list.Add(item9);
-			}
-		}
+		List<GameItem> list = new List<GameItem>(lastAllItemsCount);
+		CollectOwnedItems(invElement, list);
+		CollectOwnedItems(backInvinvElement, list);
+		CollectOwnedItems(backInvinvElementCounter, list);
+		CollectOwnedItems(frontInvinvElement, list);
+		CollectOwnedItems(docInvElement, list);
+		CollectOwnedItems(showcaseElement, list);
+		CollectOwnedItems(trashInvElement, list);
+		CollectOwnedItems(vendingFountainElement, list);
+		CollectOwnedItems(vendingMachineElement, list);
 		if (includeAfterhour)
 		{
-			foreach (GameItem item10 in GraphUtils.FindAllChildrenType<GameItem>(afterhourWindow))
-			{
-				if (GeneralHelper.IsItemOwned(item10))
-				{
-					list.Add(item10);
-				}
-			}
+			CollectOwnedItems(afterhourWindow, list);
 		}
 		if (!isBurglary)
 		{
-			foreach (GameItem item11 in GraphUtils.FindAllChildrenType<GameItem>(hiddenElement))
-			{
-				if (GeneralHelper.IsItemOwned(item11))
-				{
-					list.Add(item11);
-				}
-			}
+			CollectOwnedItems(hiddenElement, list);
 		}
 		return list;
 	}
@@ -1323,47 +1369,18 @@ public class EmporiumEntry : MonoBehaviour
 
 	public List<GameItem> GetAllItems()
 	{
-		List<GameItem> list = new List<GameItem>();
-		foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(invElement))
-		{
-			list.Add(item);
-		}
-		foreach (GameItem item2 in GraphUtils.FindAllChildrenType<GameItem>(backInvinvElement))
-		{
-			list.Add(item2);
-		}
-		foreach (GameItem item3 in GraphUtils.FindAllChildrenType<GameItem>(frontInvinvElement))
-		{
-			list.Add(item3);
-		}
-		foreach (GameItem item4 in GraphUtils.FindAllChildrenType<GameItem>(docInvElement))
-		{
-			list.Add(item4);
-		}
-		foreach (GameItem item5 in GraphUtils.FindAllChildrenType<GameItem>(showcaseElement))
-		{
-			list.Add(item5);
-		}
-		foreach (GameItem item6 in GraphUtils.FindAllChildrenType<GameItem>(trashInvElement))
-		{
-			list.Add(item6);
-		}
-		foreach (GameItem item7 in GraphUtils.FindAllChildrenType<GameItem>(hiddenElement))
-		{
-			list.Add(item7);
-		}
-		foreach (GameItem item8 in GraphUtils.FindAllChildrenType<GameItem>(afterhourWindow))
-		{
-			list.Add(item8);
-		}
-		foreach (GameItem item9 in GraphUtils.FindAllChildrenType<GameItem>(vendingFountainElement))
-		{
-			list.Add(item9);
-		}
-		foreach (GameItem item10 in GraphUtils.FindAllChildrenType<GameItem>(vendingMachineElement))
-		{
-			list.Add(item10);
-		}
+		List<GameItem> list = new List<GameItem>(lastAllItemsCount);
+		GraphUtils.CollectAllChildrenType(invElement, list);
+		GraphUtils.CollectAllChildrenType(backInvinvElement, list);
+		GraphUtils.CollectAllChildrenType(frontInvinvElement, list);
+		GraphUtils.CollectAllChildrenType(docInvElement, list);
+		GraphUtils.CollectAllChildrenType(showcaseElement, list);
+		GraphUtils.CollectAllChildrenType(trashInvElement, list);
+		GraphUtils.CollectAllChildrenType(hiddenElement, list);
+		GraphUtils.CollectAllChildrenType(afterhourWindow, list);
+		GraphUtils.CollectAllChildrenType(vendingFountainElement, list);
+		GraphUtils.CollectAllChildrenType(vendingMachineElement, list);
+		lastAllItemsCount = list.Count;
 		return list;
 	}
 
@@ -1374,22 +1391,22 @@ public class EmporiumEntry : MonoBehaviour
 
 	public void TransferOwnedItemBackToInv()
 	{
-		foreach (GameItem childItem in backInvinvElement.childItems)
+		foreach (GameItem item in new List<GameItem>(backInvinvElement.childItems))
 		{
-			if (GeneralHelper.IsItemOwned(childItem))
+			if (GeneralHelper.IsItemOwned(item) && !ItemPinHelper.IsPinned(item))
 			{
-				GraphUtils.TryAcceptAll(invElement, childItem);
+				GraphUtils.TryAcceptAll(invElement, item);
 			}
 		}
 	}
 
 	public void TransferOwnedItemFrontToInv()
 	{
-		foreach (GameItem childItem in frontInvinvElement.childItems)
+		foreach (GameItem item in new List<GameItem>(frontInvinvElement.childItems))
 		{
-			if (GeneralHelper.IsItemOwned(childItem))
+			if (GeneralHelper.IsItemOwned(item) && !ItemPinHelper.IsPinned(item))
 			{
-				GraphUtils.TryAcceptAll(invElement, childItem);
+				GraphUtils.TryAcceptAll(invElement, item);
 			}
 		}
 	}
@@ -1401,6 +1418,7 @@ public class EmporiumEntry : MonoBehaviour
 			return;
 		}
 		Instance.DeselectDragItem(nonOwnedOnly: true);
+		StockPageHelper.Clear();
 		Debug.Log("Cleaned up non owned items");
 		foreach (GameItem childItem in frontInvinvElement.childItems)
 		{
@@ -1515,6 +1533,8 @@ public class EmporiumEntry : MonoBehaviour
 		{
 			allItem.RemoveTemporaryClientFeature();
 			allItem.RemoveFeatureTemporarySelling();
+			allItem.RemoveContrabandFeature();
+			allItem.RemoveRestrictedFeature();
 		}
 	}
 
@@ -1901,3 +1921,4 @@ public class EmporiumEntry : MonoBehaviour
 		WindowsHandler.HideAllMovable();
 	}
 }
+

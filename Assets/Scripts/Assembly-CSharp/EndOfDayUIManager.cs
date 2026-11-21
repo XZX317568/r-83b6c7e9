@@ -142,7 +142,7 @@ public class EndOfDayUIManager : MonoBehaviour
 		}
 	}
 
-	public void CloseUI()
+	public void CloseUI(bool restorePaperUI = true)
 	{
 		TutorialUIManager.Instance.DisableNightlyServiceTutorial();
 		if (UI != null)
@@ -150,6 +150,10 @@ public class EndOfDayUIManager : MonoBehaviour
 			UI.SetActive(value: false);
 		}
 		StoreUIManager.Instance.DisableBackingBlock();
+		if (restorePaperUI && PaperUIManager.Instance != null)
+		{
+			PaperUIManager.Instance.RestorePaperUIClosedForSleep(morning: false);
+		}
 	}
 
 	public void OnCloseButtonClick()
@@ -251,7 +255,7 @@ public class EndOfDayUIManager : MonoBehaviour
 			PlayerStore.Instance.lockShutterButtonFlag = 0;
 			StoreUIManager.Instance.CloseAllUI();
 			EmporiumAudioPlayer.Instance.Play();
-			CloseUI();
+			CloseUI(restorePaperUI: false);
 			PlayerStore.Instance.EndNight();
 			StoreStation.Instance.storeEventManager.OnDayEnd();
 			PlayerStore.Instance.storeState = PlayerStore.StoreState.MORNING;
@@ -276,6 +280,10 @@ public class EndOfDayUIManager : MonoBehaviour
 		{
 			if (!GameOverUIManager.Instance.uiPanel.activeSelf)
 			{
+				if (PaperUIManager.Instance != null)
+				{
+					PaperUIManager.Instance.RestorePaperUIClosedForSleep(morning: true);
+				}
 				StartOfDayUIManager.Instance.OpenUI();
 			}
 			stopwatch.Stop();

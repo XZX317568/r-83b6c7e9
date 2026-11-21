@@ -33,6 +33,7 @@ public class ToolDirectory : ItemDirectory
 		Add("sign_household", () => CreateHouseholdSign());
 		Add("sign_material", () => CreateMaterialSign());
 		Add("sign_ruined_machine", () => CreateRuinedMachineSign());
+		Add("sign_out_of_stock", () => CreateOutOfStockSign());
 		Add("sign_firearm", () => CreateFirearmSign());
 		Add("sign_firearm_heavy", () => CreateHeavyFirearmSign());
 		Add("sign_berry", () => CreateBerrySign());
@@ -252,6 +253,13 @@ public class ToolDirectory : ItemDirectory
 		gameItem.unitValue = 100L;
 		gameItem.EnableTag("IMPORTANT_TAG");
 		ShowcaseHelper.InitShowcaseSpecialItem(gameItem, "MACHINE");
+		return gameItem;
+	}
+
+	private GameItem CreateOutOfStockSign()
+	{
+		GameItem gameItem = Empty().SetSpriteAndShape("Items/items_sign", "out_of_stock_sign");
+		OutOfStockSignHelper.InitSign(gameItem);
 		return gameItem;
 	}
 

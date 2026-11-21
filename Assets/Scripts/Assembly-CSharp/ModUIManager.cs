@@ -134,13 +134,14 @@ public class ModUIManager : MonoBehaviour
 		panel.SetActive(value: true);
 		ModWorkshop.RequestDetails(from m in ModLoader.Mods.Where(IsWorkshopMod)
 			select m.WorkshopId);
-		Canvas componentInParent = panel.GetComponentInParent<Canvas>();
-		ModWarningUI.ShowIfNeeded((componentInParent != null) ? componentInParent.rootCanvas.transform : null);
+		ModWarningUI.ShowIfNeeded(DialogRoot());
 	}
 
 	public void ClosePanel()
 	{
 		ModWarningUI.Close();
+		ModEnablePromptUI.Close();
+		ModRefusalUI.Close();
 		panel.SetActive(value: false);
 	}
 
@@ -148,6 +149,12 @@ public class ModUIManager : MonoBehaviour
 	{
 		if (panel == null || !panel.activeInHierarchy || !KeyBindHelper.GetBackDown() || StoreUIManager.IsTextFieldFocused() || ModWarningUI.IsOpen)
 		{
+			return;
+		}
+		if (ModEnablePromptUI.IsOpen || ModRefusalUI.IsOpen)
+		{
+			ModEnablePromptUI.Close();
+			ModRefusalUI.Close();
 			return;
 		}
 		ConfirmPanelUIManager confirmPanelUIManager = ((MainMenuUIController.Instance != null) ? MainMenuUIController.Instance.confirmPanelUIManager : null);
@@ -599,11 +606,11 @@ public class ModUIManager : MonoBehaviour
 		ApplyPreview(mod);
 		if (mod == null)
 		{
-			handle.Get("detail_name")?.SetText("");
+			ScriptFontSwap.Apply(handle.Get("detail_name")?.text, "");
 			handle.Get("detail_author")?.SetText("");
 			handle.Get("detail_version")?.SetText("");
 			handle.Get("detail_game_versions")?.SetText("");
-			handle.Get("detail_description")?.SetText("");
+			ScriptFontSwap.Apply(handle.Get("detail_description")?.text, "");
 			handle.Get("activate")?.SetText(LocHelper.GetLocalizedUI("ui_mods_activate"))?.SetInteractable(interactable: false);
 			handle.Get("settings")?.SetInteractable(interactable: false);
 			handle.Get("detail_override")?.SetVisible(visible: false);
@@ -618,11 +625,16 @@ public class ModUIManager : MonoBehaviour
 			return;
 		}
 		ModManifest manifest = mod.Manifest;
-		handle.Get("detail_name")?.SetText(manifest.Name).SetTextColor(Color.white);
+		CustomUIElement customUIElement = handle.Get("detail_name");
+		if (customUIElement != null)
+		{
+			ScriptFontSwap.Apply(customUIElement.text, manifest.Name);
+			customUIElement.SetTextColor(Color.white);
+		}
 		handle.Get("detail_author")?.SetText(InfoLine("ui_mods_author", manifest.Author));
 		handle.Get("detail_version")?.SetText(InfoLine("ui_mods_mod_version", manifest.ModVersion));
 		handle.Get("detail_game_versions")?.SetText(InfoLine("ui_mods_game_versions", FormatGameVersions(manifest)));
-		handle.Get("detail_description")?.SetText(manifest.Description);
+		ScriptFontSwap.Apply(handle.Get("detail_description")?.text, manifest.Description);
 		handle.Get("activate")?.SetText(LocHelper.GetLocalizedUI(IsActive(mod) ? "ui_mods_deactivate" : "ui_mods_activate"))?.SetInteractable(interactable: true);
 		handle.Get("settings")?.SetInteractable(ModHasSettings(manifest.ID));
 		bool flag = !IsWorkshopMod(mod) && mod.ShadowedWorkshopId != 0;
@@ -641,7 +653,8 @@ public class ModUIManager : MonoBehaviour
 			bool flag3 = IsActive(loadedMod) && loadedMod.LoadError == null;
 			customUIBuilder.BeginRow(8f, TextAnchor.MiddleLeft);
 			customUIBuilder.AddImage((loadedMod != null && IsWorkshopMod(loadedMod)) ? instance.spriteSteam : instance.spriteFile, 20f, 20f);
-			customUIBuilder.AddLabel((loadedMod != null) ? loadedMod.Manifest.Name : prerequisiteID);
+			customUIBuilder.AddLabel("");
+			ScriptFontSwap.Apply(customUIBuilder.Last?.text, (loadedMod != null) ? loadedMod.Manifest.Name : prerequisiteID);
 			customUIBuilder.AddFlexibleSpace();
 			customUIBuilder.AddImage(flag3 ? instance.spriteGreenCheck : instance.spriteRedXMark, 20f, 20f);
 			customUIBuilder.End();
@@ -710,13 +723,13 @@ public class ModUIManager : MonoBehaviour
 		}
 	}
 
-	private static string FormatDate(DateTime? utc)
+	internal static string FormatDate(DateTime? utc)
 	{
 		if (!utc.HasValue)
 		{
 			return "-";
 		}
-		return utc.Value.ToLocalTime().ToString("d");
+		return LocHelper.FormatShortDate(utc.Value.ToLocalTime());
 	}
 
 	private static string TrustIssue(LoadedMod mod)
@@ -736,28 +749,37 @@ public class ModUIManager : MonoBehaviour
 	{
 		ModEnableCheck check = ModLoader.CheckEnable(mod);
 		ConfirmPanelUIManager confirmPanelUIManager = ((MainMenuUIController.Instance != null) ? MainMenuUIController.Instance.confirmPanelUIManager : null);
+		string modLabel = ModLoader.GetModLabel(mod.Manifest);
 		if (check.Refusal != null)
 		{
-			if (confirmPanelUIManager != null)
+			if (!ModRefusalUI.Show(DialogRoot(), modLabel, check.Refusal, ModRefusalUI.BuildLog(check)))
 			{
-				confirmPanelUIManager.OpenPanel(check.Refusal, null, null, hideNoButton: true);
-			}
-			else
-			{
-				Debug.LogWarning("[ModUI] " + check.Refusal);
+				if (confirmPanelUIManager != null)
+				{
+					confirmPanelUIManager.OpenPanel(check.Refusal, null, null, hideNoButton: true);
+				}
+				else
+				{
+					Debug.LogWarning("[ModUI] " + check.Refusal);
+				}
 			}
 			RefreshRowIssues();
 			ShowMod(mod);
 		}
 		else if (check.NeedsPrompt)
 		{
-			if (confirmPanelUIManager == null)
+			ulong publishedFileId = (IsWorkshopMod(mod) ? mod.WorkshopId : 0);
+			if (!ModEnablePromptUI.Show(DialogRoot(), modLabel, check.PromptCapabilities, publishedFileId, Approve))
 			{
-				Debug.LogWarning("[ModUI] Cannot enable '" + mod.Manifest.ID + "': it declares capabilities and there is no confirm panel to ask the player.");
-				return;
+				if (confirmPanelUIManager == null)
+				{
+					Debug.LogWarning("[ModUI] Cannot enable '" + mod.Manifest.ID + "': it declares capabilities and there is no dialog to ask the player.");
+				}
+				else
+				{
+					confirmPanelUIManager.OpenPanel(EnablePromptText(modLabel, check.PromptCapabilities), Approve);
+				}
 			}
-			string localizedUIOrDefault = LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_prompt", "{0} asks for these capabilities:\n{1}\n\nA mod with these capabilities can do anything on this computer that you can. Only enable mods from authors you trust. Enable it?", ModLoader.GetModLabel(mod.Manifest), ModCapability.FormatList(mod.Manifest.Capabilities));
-			confirmPanelUIManager.OpenPanel(localizedUIOrDefault, Approve);
 		}
 		else
 		{
@@ -768,6 +790,21 @@ public class ModUIManager : MonoBehaviour
 			ModLoader.ApproveAndEnable(mod, check);
 			onApproved?.Invoke();
 		}
+	}
+
+	private Transform DialogRoot()
+	{
+		Canvas canvas = ((panel != null) ? panel.GetComponentInParent<Canvas>() : null);
+		if (!(canvas != null))
+		{
+			return null;
+		}
+		return canvas.rootCanvas.transform;
+	}
+
+	public static string EnablePromptText(string modLabel, IEnumerable<string> capabilities)
+	{
+		return LocHelper.GetLocalizedUIOrDefault("ui_mods_enable_prompt", "{0} asks for these capabilities:\n{1}\n\nA mod with these capabilities can do anything on this computer that you can. Only enable mods from authors you trust. Enable it?", modLabel, ModEnablePromptUI.FormatCapabilities(capabilities));
 	}
 
 	private void MoveRow(Row row, bool active)
@@ -787,7 +824,7 @@ public class ModUIManager : MonoBehaviour
 		LoadedMod mod = ((selectedModID != null) ? ModLoader.Mods.Find((LoadedMod m) => m.Manifest.ID == selectedModID) : null);
 		if (mod != null)
 		{
-			BeginEnable(mod, () =>
+			BeginEnable(mod, delegate
 			{
 				RefreshNotes();
 				RefreshRowIssues();
@@ -835,32 +872,47 @@ public class ModUIManager : MonoBehaviour
 		{
 			return "-";
 		}
-		return string.Join("  ", manifest.GameVersions.Select((string v) => "<color=" + (VersionMatchesGame(v) ? "#4CBF6A" : "#D9483F") + ">" + v + "</color>"));
+		return string.Join("  ", manifest.GameVersions.Select((string v) => "<color=" + GameVersionColor(v) + ">" + v + "</color>"));
 	}
 
 	private static bool VersionMatchesGame(string version)
 	{
-		string text = NormalizeVersion(version);
-		string text2 = NormalizeVersion(Application.version);
-		if (text.Length == 0 || text2.Length == 0)
-		{
-			return false;
-		}
-		if (!(text == text2) && !text.StartsWith(text2 + "."))
-		{
-			return text2.StartsWith(text + ".");
-		}
-		return true;
+		return ModGameVersion.Check(version) == ModGameVersion.Match.Yes;
 	}
 
 	private static string NormalizeVersion(string version)
 	{
-		return new string((version ?? "").Trim().TakeWhile((char c) => char.IsDigit(c) || c == '.').ToArray()).TrimEnd('.');
+		return string.Join(".", ModGameVersion.Parse(version));
+	}
+
+	private static string GameVersionColor(string entry)
+	{
+		return ModGameVersion.Check(entry) switch
+		{
+			ModGameVersion.Match.Yes => "#4CBF6A", 
+			ModGameVersion.Match.Legacy => "#D9D9D9", 
+			_ => "#D9483F", 
+		};
 	}
 
 	private static bool ModHasSettings(string modID)
 	{
 		return ModConfig.HasSettings(modID);
+	}
+
+	private static List<string> DeprecatedCapabilities(LoadedMod mod)
+	{
+		HashSet<string> hashSet = new HashSet<string>(mod.Manifest.Capabilities.Where(ModCapability.IsDeprecated));
+		if (mod.LastScan != null)
+		{
+			hashSet.UnionWith(mod.LastScan.DeprecatedCapabilities);
+		}
+		ModTrustRecord modTrustRecord = mod.TrustRecord ?? ModTrust.Get(mod.Manifest.ID);
+		if (modTrustRecord != null)
+		{
+			hashSet.UnionWith(modTrustRecord.detected.Where(ModCapability.IsDeprecated));
+		}
+		return ModCapability.Order(hashSet).ToList();
 	}
 
 	private static string GetModIssue(LoadedMod mod)
@@ -879,6 +931,11 @@ public class ModUIManager : MonoBehaviour
 		{
 			list.Add(LocHelper.GetLocalizedUIOrDefault("ui_mods_issue_unlisted_dll", "{0} is in the mod folder but not listed in its manifest and was not loaded", unlistedDll));
 		}
+		List<string> list2 = DeprecatedCapabilities(mod);
+		if (list2.Count > 0)
+		{
+			list.Add(LocHelper.GetLocalizedUIOrDefault("ui_mods_issue_deprecated_capability", "Uses capabilities the next game update refuses ({0}). The mod author needs to update it.", string.Join(", ", list2.Select(ModCapability.DisplayName))));
+		}
 		foreach (string prerequisiteID in mod.Manifest.Prerequisites)
 		{
 			LoadedMod loadedMod = ModLoader.Mods.Find((LoadedMod m) => m.Manifest.ID == prerequisiteID);
@@ -895,9 +952,9 @@ public class ModUIManager : MonoBehaviour
 				list.Add(LoadErrorLine(loadedMod));
 			}
 		}
-		if (mod.Manifest.GameVersions.Count > 0 && !mod.Manifest.GameVersions.Any(VersionMatchesGame))
+		if (ModGameVersion.NeedsWarning(mod.Manifest.GameVersions))
 		{
-			list.Add(LocHelper.GetLocalizedUI("ui_mods_issue_version", Application.version));
+			list.Add(LocHelper.GetLocalizedUI("ui_mods_issue_version", ModGameVersion.Current));
 		}
 		if (list.Count <= 0)
 		{
@@ -1064,7 +1121,7 @@ public class ModUIManager : MonoBehaviour
 		}
 		if (!IsActive(loadedMod))
 		{
-			BeginEnable(loadedMod, () =>
+			BeginEnable(loadedMod, delegate
 			{
 				MoveRow(row, active: true);
 			});
@@ -1175,7 +1232,7 @@ public class ModUIManager : MonoBehaviour
 		string body = (IsWorkshopMod(mod) ? LocHelper.GetLocalizedUI("ui_mods_unsubscribe_confirm", ModLoader.GetModLabel(mod.Manifest)) : LocHelper.GetLocalizedUI("ui_mods_unsubscribe_shadowed_confirm", ModLoader.GetModLabel(mod.Manifest)));
 		if (MainMenuUIController.Instance != null && MainMenuUIController.Instance.confirmPanelUIManager != null)
 		{
-			MainMenuUIController.Instance.confirmPanelUIManager.OpenPanel(body, () =>
+			MainMenuUIController.Instance.confirmPanelUIManager.OpenPanel(body, delegate
 			{
 				UnsubscribeMod(mod);
 			});
@@ -1191,7 +1248,7 @@ public class ModUIManager : MonoBehaviour
 		string modID = mod.Manifest.ID;
 		if (!IsWorkshopMod(mod))
 		{
-			ModWorkshop.Unsubscribe(mod.ShadowedWorkshopId, (bool ok) =>
+			ModWorkshop.Unsubscribe(mod.ShadowedWorkshopId, delegate(bool ok)
 			{
 				if (ok && !(this == null))
 				{
@@ -1204,7 +1261,7 @@ public class ModUIManager : MonoBehaviour
 			});
 			return;
 		}
-		ModWorkshop.Unsubscribe(mod.WorkshopId, (bool ok) =>
+		ModWorkshop.Unsubscribe(mod.WorkshopId, delegate(bool ok)
 		{
 			if (ok && !(this == null))
 			{
@@ -1273,6 +1330,7 @@ public class ModUIManager : MonoBehaviour
 		}
 	}
 
+	[ModRestricted("process-start", "opens a folder with the shell")]
 	public void OpenModFolder()
 	{
 		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;

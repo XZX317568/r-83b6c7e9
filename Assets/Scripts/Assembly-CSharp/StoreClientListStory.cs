@@ -1,7 +1,10 @@
+using System;
 using System.Linq;
 
 public class StoreClientListStory
 {
+	public const int SAWYER_SHOT_BM_PENALTY = 50;
+
 	public static StoreClient CreateMentorAfterhours()
 	{
 		return new StoreClient
@@ -180,10 +183,25 @@ public class StoreClientListStory
 		return storeClient;
 	}
 
+	public static void SetupSawyer(StoreClient storeClient)
+	{
+		storeClient.forceShootable = true;
+		storeClient.onShotDead = delegate
+		{
+			PlayerStore.Instance.storeClientData.isSawyerDead = true;
+			StoreReputation.ModBMReputation(-50);
+			PlayerStore.Instance.exchangeManager.isExchangeUnlocked = false;
+			StoreService janitorialService = StoreService.GetJanitorialService();
+			janitorialService.unlocked = false;
+			janitorialService.isUsing = false;
+		};
+	}
+
 	public static StoreClient CreateJanitorIntroduction()
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "janitorIntroduction";
+		SetupSawyer(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_sawyer");
 		storeClient.spriteName = "sawyer";
 		StoreClientFactionSetup.InitBlackMarket(storeClient);
@@ -219,6 +237,7 @@ public class StoreClientListStory
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "janitorUEIntroduction";
+		SetupSawyer(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_sawyer");
 		storeClient.spriteName = "sawyer";
 		StoreClientFactionSetup.InitBlackMarket(storeClient);
@@ -259,6 +278,7 @@ public class StoreClientListStory
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "janitorUEIntroductionFence";
+		SetupSawyer(storeClient);
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_sawyer");
 		storeClient.spriteName = "sawyer";
 		StoreClientFactionSetup.InitBlackMarket(storeClient);
@@ -841,11 +861,11 @@ public class StoreClientListStory
 			.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_appraisal_board_intro_7"))
 			.SetStartAction(() =>
 			{
-				if (PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetAppraisalJoinCost())
+				if (!lastDialogue.choices.Exists(((GameItem, Dialogue, Action) c) => c.Item2 == option1))
 				{
 					lastDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", option1, () =>
 					{
-					});
+					}, () => PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetAppraisalJoinCost());
 				}
 			})
 			.nextDialogue = lastDialogue;
@@ -910,11 +930,11 @@ public class StoreClientListStory
 		storeClient.mainDialogue.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_appraisal_board2_intro_1")).NextDialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_appraisal_board2_intro_2"))
 			.SetStartAction(() =>
 			{
-				if (PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetAppraisalJoinCost())
+				if (!lastDialogue.choices.Exists(((GameItem, Dialogue, Action) c) => c.Item2 == option1))
 				{
 					lastDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", option1, () =>
 					{
-					});
+					}, () => PlayerStore.Instance.playerCash >= PlayerStore.Instance.GetAppraisalJoinCost());
 				}
 			})
 			.nextDialogue = lastDialogue;

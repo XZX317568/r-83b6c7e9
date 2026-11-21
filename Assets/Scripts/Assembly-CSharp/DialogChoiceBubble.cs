@@ -132,6 +132,11 @@ public class DialogChoiceBubble : MonoBehaviour
 		}
 	}
 
+
+	private const float RECHECK_INTERVAL = 0.2f;
+
+	private float nextRecheck;
+
 	public void OnDialogChoiceClick()
 	{
 		if (isInteractable)
@@ -196,7 +201,26 @@ public class DialogChoiceBubble : MonoBehaviour
 	{
 	}
 
+	private void OnEnable()
+	{
+		nextRecheck = 0f;
+	}
+
 	private void Update()
 	{
+		if (Time.unscaledTime < nextRecheck)
+		{
+			return;
+		}
+		nextRecheck = Time.unscaledTime + 0.2f;
+		Dialogue dialogue = ((type != 0) ? ((DialoguePhoneUIManager.Instance != null) ? DialoguePhoneUIManager.Instance.GetCurrentDialog() : null) : ((DialogUIManager.Instance != null) ? DialogUIManager.Instance.GetCurrentDialog() : null));
+		if (dialogue != null && index < dialogue.choices.Count)
+		{
+			bool flag = dialogue.IsChoiceEnabledAt(index);
+			if (flag != isInteractable)
+			{
+				SetInteractable(flag);
+			}
+		}
 	}
 }

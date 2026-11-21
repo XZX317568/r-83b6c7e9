@@ -31,9 +31,9 @@ public class ItemMultiSelectHandler : EmptyActionHandler, Cancelable
 
 	private Vector3 pressPosition;
 
-	private PixelWindow bandWindow;
-
 	private GameInventory bandInventory;
+
+	private bool bandLocksOnTouch;
 
 	private readonly List<GameItemElement> selectedItems = new List<GameItemElement>();
 
@@ -124,8 +124,9 @@ public class ItemMultiSelectHandler : EmptyActionHandler, Cancelable
 		if (state == State.Idle && !StoreUIManager.Instance.hoveringStoreUI && !UIDragHandler.isDraggingAnyUI && RenderHandler.RaycastElement<GameItemElement>(mousePosition) == null && !IsPointerOverDragSurface(mousePosition))
 		{
 			pressPosition = mousePosition;
-			bandInventory = RenderHandler.RaycastFindParentElement<GameInventory>(mousePosition);
-			bandWindow = RenderHandler.RaycastFindParentElement<PixelWindow>(mousePosition);
+			GameInventory gameInventory = RenderHandler.RaycastFindParentElement<GameInventory>(mousePosition);
+			bandInventory = (IsGrid(gameInventory) ? gameInventory : null);
+			bandLocksOnTouch = bandInventory == null;
 			state = State.PendingBand;
 		}
 	}
@@ -138,8 +139,8 @@ public class ItemMultiSelectHandler : EmptyActionHandler, Cancelable
 			switch (state)
 			{
 			case State.PendingBand:
-				bandWindow = null;
 				bandInventory = null;
+				bandLocksOnTouch = false;
 				state = State.Idle;
 				break;
 			case State.Banding:
@@ -216,8 +217,8 @@ public class ItemMultiSelectHandler : EmptyActionHandler, Cancelable
 		ClearSelection();
 		HideBand();
 		ClearDropTarget();
-		bandWindow = null;
 		bandInventory = null;
+		bandLocksOnTouch = false;
 		pressPosition = Vector3.zero;
 		state = State.Idle;
 	}
@@ -471,32 +472,85 @@ public class ItemMultiSelectHandler : EmptyActionHandler, Cancelable
 		return false;
 	}
 
-	private List<GameItemElement> ComputeBandItems(Rect bandRect)
+	private static bool IsGrid(GameInventory inventory)
 	{
-		List<GameItemElement> list = new List<GameItemElement>();
-		List<GameItem> list2 = new List<GameItem>();
-		bool flag = false;
-		GraphNodeStorage graphNodeStorage = bandWindow;
-		if (graphNodeStorage != null)
+		if (!(inventory is GameGridInventory))
 		{
-			list2.AddRange(GraphUtils.FindChildrenType<GameItem>(graphNodeStorage));
+			return inventory is GameGridScrollableInventory;
 		}
-		else if (bandInventory != null)
+		return true;
+	}
+
+	private GameInventory FindFirstGridTouched(Rect bandRect, Vector2 mousePosition)
+	{
+		GameInventory result = null;
+		float num = float.MaxValue;
+		Vector2 vector = pressPosition;
+		foreach (PixelWindow visibleWindow in WindowsHandler.current.visibleWindows)
 		{
-			list2.AddRange(bandInventory.childItems);
-		}
-		else
-		{
-			flag = true;
-			foreach (PixelWindow visibleWindow in WindowsHandler.current.visibleWindows)
+			if (visibleWindow == null)
 			{
-				if (visibleWindow != null)
+				continue;
+			}
+			foreach (GameInventory item in GraphUtils.FindChildrenType<GameInventory>(visibleWindow))
+			{
+				if (!IsGrid(item) || !(item is PixelElement pixelElement) || pixelElement.handler == null || !pixelElement.handler.gameObject.activeInHierarchy)
 				{
-					list2.AddRange(GraphUtils.FindChildrenType<GameItem>(visibleWindow));
+					continue;
+				}
+				Rect elementWorldRect = GetElementWorldRect(pixelElement);
+				if (elementWorldRect.width <= 0f || elementWorldRect.height <= 0f)
+				{
+					continue;
+				}
+				float num2 = Mathf.Max(bandRect.xMin, elementWorldRect.xMin);
+				float num3 = Mathf.Max(bandRect.yMin, elementWorldRect.yMin);
+				float num4 = Mathf.Min(bandRect.xMax, elementWorldRect.xMax);
+				float num5 = Mathf.Min(bandRect.yMax, elementWorldRect.yMax);
+				if (num4 <= num2 || num5 <= num3)
+				{
+					continue;
+				}
+				float num6 = Mathf.Min(1f, (num4 - num2) / 2f);
+				float num7 = Mathf.Min(1f, (num5 - num3) / 2f);
+				Rect rect = Rect.MinMaxRect(num2 + num6, num3 + num7, num4 - num6, num5 - num7);
+				if (IsGridOnTopAt(item, ClampToRect(vector, rect)) || IsGridOnTopAt(item, ClampToRect(mousePosition, rect)) || IsGridOnTopAt(item, rect.center))
+				{
+					float sqrMagnitude = (ClampToRect(vector, elementWorldRect) - vector).sqrMagnitude;
+					if (sqrMagnitude < num)
+					{
+						result = item;
+						num = sqrMagnitude;
+					}
 				}
 			}
 		}
-		foreach (GameItem item in list2)
+		return result;
+	}
+
+	private static Vector2 ClampToRect(Vector2 point, Rect rect)
+	{
+		return new Vector2(Mathf.Clamp(point.x, rect.xMin, rect.xMax), Mathf.Clamp(point.y, rect.yMin, rect.yMax));
+	}
+
+	private static bool IsGridOnTopAt(GameInventory grid, Vector2 screenPosition)
+	{
+		return RenderHandler.RaycastFindParentElement<GameInventory>(screenPosition) == grid;
+	}
+
+	private List<GameItemElement> ComputeBandItems(Rect bandRect)
+	{
+		List<GameItemElement> list = new List<GameItemElement>();
+		if (bandInventory == null && bandLocksOnTouch)
+		{
+			bandInventory = FindFirstGridTouched(bandRect, Input.mousePosition);
+		}
+		if (bandInventory == null)
+		{
+			return list;
+		}
+		bool flag = bandLocksOnTouch;
+		foreach (GameItem item in new List<GameItem>(bandInventory.childItems))
 		{
 			if (item is GameItemElement gameItemElement && !gameItemElement.IsDestroyed() && gameItemElement.parentInventory != null && !gameItemElement.isDebugMenu && gameItemElement.MayRemove() && gameItemElement.MaxNumRemove() >= 1 && !ItemPinHelper.IsPinned(gameItemElement) && !(gameItemElement.handler == null) && gameItemElement.handler.gameObject.activeInHierarchy)
 			{
@@ -519,8 +573,8 @@ public class ItemMultiSelectHandler : EmptyActionHandler, Cancelable
 	private void FinalizeBand()
 	{
 		HideBand();
-		bandWindow = null;
 		bandInventory = null;
+		bandLocksOnTouch = false;
 		if (selectedItems.Count == 0)
 		{
 			ClearSelection();

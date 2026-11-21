@@ -249,8 +249,8 @@
             "sourceGuid": "4b861f2e44008c94998c957f80625f65",
             "width": 4096,
             "height": 4096,
-            "glyphs": 1917,
-            "characters": 1918,
+            "glyphs": 1937,
+            "characters": 1938,
             "atlases": [
                 "Assets/Texture2D/NotoSansSC-VariableFont_wght Atlas.png [4096x4096, Alpha8]",
                 "Assets/Texture2D/NotoSansSC-VariableFont_wght Atlas 1.png [4096x4096, Alpha8]"
@@ -458,8 +458,8 @@
             "sourceGuid": "7ec7fe9a0abc6eb41a07ca32c17686d7",
             "width": 4096,
             "height": 4096,
-            "glyphs": 773,
-            "characters": 773,
+            "glyphs": 779,
+            "characters": 779,
             "atlases": [
                 "Assets/Texture2D/WDXLLubrifontSC-Regular SDF Atlas.png [4096x4096, Alpha8]"
             ],

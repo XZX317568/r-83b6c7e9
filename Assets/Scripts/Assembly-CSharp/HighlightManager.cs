@@ -19,10 +19,15 @@ public class HighlightManager
 
 	public void Clear()
 	{
-		highlightedThisNodes.ForEach((TreeNodeRender n) =>
+		foreach (TreeNodeRender highlightedThisNode in highlightedThisNodes)
+
 		{
-			n.image.enabled = false;
-		});
+			if (highlightedThisNode != null && highlightedThisNode.image != null)
+			{
+				highlightedThisNode.image.enabled = false;
+			}
+		}
 		highlightedThisNodes.Clear();
 	}
 }
+

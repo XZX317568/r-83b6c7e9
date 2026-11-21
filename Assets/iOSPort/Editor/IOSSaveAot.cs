@@ -182,6 +182,9 @@ public static class IOSSaveAot
         (typeof(LoadGameUI), new string[0], new string[0], new[] { "BoundPlate" }),
         (typeof(OverlayHandler), new[] { "tooltipWindow" }, new string[0], new string[0]),
         (typeof(ScratchInput), new[] { "mask", "brushMaterialInstance" }, new string[0], new[] { "DrawPixel" }),
+        (typeof(BargainUIManager), new[] { "follower" }, new string[0], new string[0]),
+        (typeof(ZoomFollower), new[] { "baseLocalOffset" }, new string[0], new string[0]),
+        (typeof(NegociationUIManager), new[] { "frame" }, new string[0], new[] { "RefreshBargainControl" }),
     };
 
     private static void PreserveModReflection(Inventory inventory)

@@ -30,11 +30,12 @@ public class MachineRecharger
 		{
 			if (PlayerStore.Instance.isPowerOn)
 			{
+				bool flag = NetworkUpgrade.IsCommercialPowerUnlocked() || ReactorHelper.IsPowerOutputDoubled();
 				foreach (GameItem childItem in itemInventory.childItems)
 				{
 					if (childItem.IsTag("power_source_item"))
 					{
-						if (NetworkUpgrade.IsCommercialPowerUnlocked())
+						if (flag)
 						{
 							PowerHelper.ChargeBattery(childItem, 6);
 						}

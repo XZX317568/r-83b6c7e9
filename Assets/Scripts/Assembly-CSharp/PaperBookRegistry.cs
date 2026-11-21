@@ -131,18 +131,6 @@ public static class PaperBookRegistry
 		}
 	}
 
-	public static void AllowBookRoot(string folder)
-	{
-		if (!string.IsNullOrEmpty(folder))
-		{
-			string fullPath = Path.GetFullPath(folder);
-			if (!extraBookRoots.Contains(fullPath))
-			{
-				extraBookRoots.Add(fullPath);
-			}
-		}
-	}
-
 	public static int LoadFolder(string modId, string folder)
 	{
 		if (string.IsNullOrEmpty(folder) || !System.IO.Directory.Exists(folder))
@@ -171,6 +159,11 @@ public static class PaperBookRegistry
 
 	public static Entry LoadFile(string modId, string file)
 	{
+		if (!IsAllowedBookPath(modId, file))
+		{
+			Debug.LogError("[PaperUI] '" + modId + "': refusing to read '" + file + "', outside the mod folders or not a .json file");
+			return null;
+		}
 		string json;
 		try
 		{
@@ -456,6 +449,30 @@ public static class PaperBookRegistry
 		}
 	}
 
+	private static string GetAllowedEntryPath(Entry entry, string action)
+	{
+		string path = entry.path;
+		string modId = entry.modId;
+		string text;
+		try
+		{
+			text = Path.GetFullPath(path);
+		}
+		catch
+		{
+			text = null;
+		}
+		if (text != null && IsAllowedBookPath(modId, text))
+		{
+			return text;
+		}
+		if (action != null)
+		{
+			Debug.LogError("[PaperUI] Book '" + entry.bookId + "' of '" + modId + "': refusing to " + action + " '" + path + "', outside the mod folders or not a .json file");
+		}
+		return null;
+	}
+
 	private static bool IsUnder(string fullPath, string root)
 	{
 		string value = Path.GetFullPath(root).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
@@ -468,31 +485,41 @@ public static class PaperBookRegistry
 		{
 			return false;
 		}
+		string allowedEntryPath = GetAllowedEntryPath(entry, "write");
+		if (allowedEntryPath == null)
+		{
+			return false;
+		}
 		try
 		{
-			string directoryName = Path.GetDirectoryName(entry.path);
+			string directoryName = Path.GetDirectoryName(allowedEntryPath);
 			if (!string.IsNullOrEmpty(directoryName) && !System.IO.Directory.Exists(directoryName))
 			{
 				System.IO.Directory.CreateDirectory(directoryName);
 			}
-			File.WriteAllText(entry.path, PaperJson.Serialize(entry.data));
-			entry.lastWrite = File.GetLastWriteTimeUtc(entry.path);
+			File.WriteAllText(allowedEntryPath, PaperJson.Serialize(entry.data));
+			entry.lastWrite = File.GetLastWriteTimeUtc(allowedEntryPath);
 			return true;
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("[PaperUI] Cannot write " + entry.path + ": " + ex.Message);
+			Debug.LogError("[PaperUI] Cannot write " + allowedEntryPath + ": " + ex.Message);
 			return false;
 		}
 	}
 
 	public static bool HasChangedOnDisk(Entry entry)
 	{
-		if (entry == null || !entry.IsFileBacked || !File.Exists(entry.path))
+		if (entry == null || !entry.IsFileBacked)
 		{
 			return false;
 		}
-		return File.GetLastWriteTimeUtc(entry.path) != entry.lastWrite;
+		string allowedEntryPath = GetAllowedEntryPath(entry, null);
+		if (allowedEntryPath == null || !File.Exists(allowedEntryPath))
+		{
+			return false;
+		}
+		return File.GetLastWriteTimeUtc(allowedEntryPath) != entry.lastWrite;
 	}
 
 	public static bool ReloadFromDisk(Entry entry, bool force = false)
@@ -505,34 +532,40 @@ public static class PaperBookRegistry
 		{
 			return false;
 		}
-		if (!File.Exists(entry.path))
+		string modId = entry.modId;
+		string allowedEntryPath = GetAllowedEntryPath(entry, "read");
+		if (allowedEntryPath == null)
 		{
-			Debug.LogWarning("[PaperUI] " + entry.path + " is gone; keeping the loaded book");
+			return false;
+		}
+		if (!File.Exists(allowedEntryPath))
+		{
+			Debug.LogWarning("[PaperUI] " + allowedEntryPath + " is gone; keeping the loaded book");
 			entry.lastWrite = DateTime.MinValue;
 			return false;
 		}
 		string json;
 		try
 		{
-			json = File.ReadAllText(entry.path);
+			json = File.ReadAllText(allowedEntryPath);
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("[PaperUI] Cannot read " + entry.path + ": " + ex.Message);
+			Debug.LogError("[PaperUI] Cannot read " + allowedEntryPath + ": " + ex.Message);
 			return false;
 		}
-		entry.lastWrite = File.GetLastWriteTimeUtc(entry.path);
-		PaperBookData paperBookData = PaperJson.ParseBook(json, Path.GetFileName(entry.path));
+		entry.lastWrite = File.GetLastWriteTimeUtc(allowedEntryPath);
+		PaperBookData paperBookData = PaperJson.ParseBook(json, Path.GetFileName(allowedEntryPath));
 		if (paperBookData == null)
 		{
 			return false;
 		}
 		if (!string.IsNullOrEmpty(paperBookData.id) && paperBookData.id != entry.bookId)
 		{
-			Debug.LogWarning("[PaperUI] " + Path.GetFileName(entry.path) + ": the id changed to '" + paperBookData.id + "'; the book keeps '" + entry.bookId + "' (rename the file to rename the book)");
+			Debug.LogWarning("[PaperUI] " + Path.GetFileName(allowedEntryPath) + ": the id changed to '" + paperBookData.id + "'; the book keeps '" + entry.bookId + "' (rename the file to rename the book)");
 		}
 		paperBookData.id = entry.bookId;
-		return Register(entry.modId, paperBookData, entry.path) != null;
+		return Register(modId, paperBookData, allowedEntryPath) != null;
 	}
 
 	public static void RefreshItem(Entry entry)

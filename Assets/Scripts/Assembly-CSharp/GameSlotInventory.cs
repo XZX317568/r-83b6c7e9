@@ -486,7 +486,7 @@ public class GameSlotInventory : GameInventory, PixelElement, TooltipListener
 			item = item,
 			inventory = this,
 			itemGridShape = item.modifiedShape,
-			index = childItems.IndexOf(item)
+			index = ((currentItem == null || !EqualityComparer<GameItem>.Default.Equals(currentItem, item)) ? (-1) : 0)
 		};
 	}
 
@@ -525,9 +525,6 @@ public class GameSlotInventory : GameInventory, PixelElement, TooltipListener
 		{
 			PlayerStore.Instance.OnWeightedAreaChanged();
 		}
-		item.Validate();
-		Validate();
-		item.ValidateShapeState();
 		if (stealUI && item.child is PixelWindow pixelWindow)
 		{
 			stolenUI = pixelWindow.childElement;
@@ -535,9 +532,7 @@ public class GameSlotInventory : GameInventory, PixelElement, TooltipListener
 			stolenUI?.handler?.rectTransform?.SetParent(stolenInner.rectTransform, worldPositionStays: false);
 			pixelWindow.Lock();
 		}
-		item.Validate();
-		Validate();
-		OverlayHandler.current.UpdateInventoryStateUI();
+		item.ValidateShapeState();
 		return true;
 	}
 

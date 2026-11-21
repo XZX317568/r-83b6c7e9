@@ -59,6 +59,10 @@ public class StoreClientMono : MonoBehaviour, IClickable
 
 	private static readonly int SolidColorId = Shader.PropertyToID("_SolidColor");
 
+	private float leaveTimeScale = 1f;
+
+	public const float LIMP_TIME_SCALE = 0.45f;
+
 	private bool walkingIn;
 
 	public static StoreClientMono Instance { get; private set; }
@@ -136,6 +140,27 @@ public class StoreClientMono : MonoBehaviour, IClickable
 		}
 	}
 
+	public void SetLimpOnLeave(float timeScale = 0.45f)
+	{
+		leaveTimeScale = timeScale;
+	}
+
+	private void ApplyLeaveTimeScale(DOTweenPath path)
+	{
+		if (path != null && path.tween != null)
+		{
+			path.tween.timeScale = leaveTimeScale;
+		}
+	}
+
+	public void FreezeIdle()
+	{
+		if (idleAnimator != null)
+		{
+			idleAnimator.Freeze();
+		}
+	}
+
 	public void StartLeavingStore()
 	{
 		if (dOTweenPath != null)
@@ -147,6 +172,7 @@ public class StoreClientMono : MonoBehaviour, IClickable
 				fadeMode = FadeMode.MainPath;
 			}
 			dOTweenPath.DOPlayBackwards();
+			ApplyLeaveTimeScale(dOTweenPath);
 		}
 	}
 
@@ -163,6 +189,7 @@ public class StoreClientMono : MonoBehaviour, IClickable
 			}
 			pathRight.DORestart();
 			pathRight.DOPlay();
+			ApplyLeaveTimeScale(pathRight);
 		}
 	}
 
@@ -178,6 +205,9 @@ public class StoreClientMono : MonoBehaviour, IClickable
 		}
 		walkingIn = true;
 		ignoreOnLeftFlag = true;
+		leaveTimeScale = 1f;
+		ApplyLeaveTimeScale(pathRight);
+		ApplyLeaveTimeScale(dOTweenPath);
 		pathRight.DORewind();
 		dOTweenPath.DORestart();
 		dOTweenPath.tween?.Goto(0f);

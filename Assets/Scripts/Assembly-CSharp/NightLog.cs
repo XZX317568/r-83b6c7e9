@@ -140,6 +140,11 @@ public class NightLog
 
 	public static void BurglaryGrace(int nightsLeft)
 	{
+		if (nightsLeft <= 0)
+		{
+			PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanicOrDefault("mech_nightlog_burglary_grace_over", "Burglars left your new shop alone one last time: the grace period is over."), "cc7755");
+			return;
+		}
 		PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanic("mech_nightlog_burglary_grace", nightsLeft));
 	}
 
@@ -156,6 +161,11 @@ public class NightLog
 	public static void BurglaryNoAlarm(string itemName)
 	{
 		PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanic("mech_nightlog_burglary_no_alarm", itemName), "9c3738");
+	}
+
+	public static void AlarmNoPower(int energyUsage)
+	{
+		PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanicOrDefault("mech_nightlog_alarm_no_power", "The security alarm did not arm: its cell cannot supply the {0} kJ it draws per night.", energyUsage), "cc7755");
 	}
 
 	public static void InsurancePaid()

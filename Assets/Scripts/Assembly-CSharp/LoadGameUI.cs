@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
@@ -83,9 +84,11 @@ public static class LoadGameUI
 	{
 		if (window != null && window.IsAlive)
 		{
+			SaveFiles.RepairDamagedRuns();
 			window.Show();
 			RebuildList();
 			ExpandMostRecent();
+			ShowRepairNotice(null);
 			return;
 		}
 		if (CustomUIManager.Instance == null)
@@ -136,12 +139,51 @@ public static class LoadGameUI
 		{
 			RefreshVisible();
 		});
+		SaveFiles.RepairDamagedRuns();
 		entries.Clear();
 		entries.AddRange(SaveUIManager.GetOrderedSlotIds());
 		ExpandMostRecent();
 		RebuildList();
 		window.Show();
 		ScrollToTop();
+		ShowRepairNotice(null);
+	}
+
+	private static string BuildRepairNotice()
+	{
+		List<SaveFiles.RepairResult> list = SaveFiles.TakeRecentRepairs();
+		if (list.Count == 0)
+		{
+			return null;
+		}
+		StringBuilder stringBuilder = new StringBuilder();
+		foreach (SaveFiles.RepairResult item in list)
+		{
+			if (stringBuilder.Length > 0)
+			{
+				stringBuilder.Append("\n\n");
+			}
+			string text = (string.IsNullOrEmpty(item.runName) ? ("#" + item.slotId) : item.runName);
+			if (item.promotedDay >= 0)
+			{
+				stringBuilder.Append(LocHelper.GetLocalizedOrDefault("MainMenu", "load_damaged_repaired", "The latest save of {0} was damaged (the computer shut down while it was being written) and has been moved aside. The run continues from day {1}.", text, item.promotedDay));
+			}
+			else
+			{
+				stringBuilder.Append(LocHelper.GetLocalizedOrDefault("MainMenu", "load_damaged_lost", "The save of {0} was damaged (the computer shut down while it was being written) and no earlier day is left. Its files have been moved aside in the save folder, not deleted.", text));
+			}
+		}
+		return stringBuilder.ToString();
+	}
+
+	private static void ShowRepairNotice(string before)
+	{
+		string text = BuildRepairNotice();
+		if (text != null || before != null)
+		{
+			string body = ((before == null) ? text : ((text == null) ? before : (before + "\n\n" + text)));
+			ShowDialog(LocHelper.GetLocalizedMainMenu("load_game"), body, null, showCancel: false);
+		}
 	}
 
 	private static void ExpandMostRecent()
@@ -541,7 +583,8 @@ public static class LoadGameUI
 		}
 		NewGameUIElements.PlayClick();
 		SavePreviewData data = SaveUIManager.GetPreview(slotId);
-		if (!File.Exists(SaveFiles.AbsolutePath(file ?? SaveFiles.Slot(slotId))))
+		string text = file ?? SaveFiles.Slot(slotId);
+		if (!File.Exists(SaveFiles.AbsolutePath(text)))
 		{
 			if (file == null)
 			{
@@ -555,7 +598,24 @@ public static class LoadGameUI
 			ShowDialog(LocHelper.GetLocalizedMainMenu("load_game"), LocHelper.GetLocalizedOrDefault("MainMenu", "load_save_missing", "Save file not found. The entry has been removed."), null, showCancel: false);
 			return;
 		}
-		Action action = () =>
+		if (!SaveFiles.IsSaveFileIntact(SaveFiles.AbsolutePath(text), out var reason))
+		{
+			Debug.LogError("[LoadGameUI] " + text + " is damaged (" + reason + ") and will not be loaded");
+			if (file == null)
+			{
+				SaveFiles.RepairDamagedRun(slotId, null);
+			}
+			else
+			{
+				SaveFiles.QuarantineFile(file);
+			}
+			SetExpanded(-1, null);
+			RebuildList();
+			ShowRepairNotice((file == null) ? null : LocHelper.GetLocalizedOrDefault("MainMenu", "load_save_damaged", "This save file is damaged (the computer shut down while it was being written) and cannot be loaded. It has been moved aside in the save folder."));
+			return;
+		}
+		Action action = delegate
+
 		{
 			LoadSlot(slotId, file);
 		};
@@ -647,10 +707,10 @@ public static class LoadGameUI
 		{
 			NewGameUIElements.PlayClick();
 			List<int> list = SaveFiles.ScanAndRegisterOrphans();
+			SaveFiles.RepairDamagedRuns();
 			Debug.Log("[LoadGameUI] Discover registered " + list.Count + " save file(s)");
 			RebuildList();
-			string body = ((list.Count == 0) ? LocHelper.GetLocalizedOrDefault("MainMenu", "load_discover_none", "No new save file was found in the save folder.") : LocHelper.GetLocalizedOrDefault("MainMenu", "load_discover_found", "{0} save file(s) added to the list.", list.Count));
-			ShowDialog(LocHelper.GetLocalizedMainMenu("load_game"), body, null, showCancel: false);
+			ShowRepairNotice((list.Count == 0) ? LocHelper.GetLocalizedOrDefault("MainMenu", "load_discover_none", "No new save file was found in the save folder.") : LocHelper.GetLocalizedOrDefault("MainMenu", "load_discover_found", "{0} save file(s) added to the list.", list.Count));
 		}
 	}
 
@@ -738,3 +798,4 @@ public static class LoadGameUI
 		HideDialog();
 	}
 }
+

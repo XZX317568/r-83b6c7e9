@@ -19,6 +19,8 @@ public static class CustomUIDebugPanel
 
 		public bool developerOnly;
 
+		public string source;
+
 		public string search = "";
 
 		public readonly List<(Entry entry, CustomUIElement element)> buttons = new List<(Entry, CustomUIElement)>();
@@ -75,10 +77,14 @@ public static class CustomUIDebugPanel
 
 	public const string CATEGORY_STORY_ELEANOR = "Eleanor";
 
-	private static readonly string[] CATEGORIES = new string[12]
+	public const string CATEGORY_STORY_SERPICO = "Serpico";
+
+	public const string CATEGORY_STORY_DAYS = "Story Days";
+
+	private static readonly List<string> CATEGORIES = new List<string>
 	{
 		"Store", "Command", "Spawn", "Special", "Modding", "Scene", "Kits", "Items", "Customers", "Butcher",
-		"Lou", "Eleanor"
+		"Lou", "Eleanor", "Serpico", "Story Days"
 	};
 
 	private static readonly PanelDef MAIN_PANEL = new PanelDef
@@ -109,12 +115,18 @@ public static class CustomUIDebugPanel
 	{
 		id = "debug_panel_story",
 		title = "Story Debug Panel",
-		categories = new string[3] { "Butcher", "Lou", "Eleanor" },
+		categories = new string[4] { "Butcher", "Lou", "Eleanor", "Serpico" },
 		searchable = true,
 		developerOnly = true
 	};
 
-	private static readonly PanelDef[] PANELS = new PanelDef[4] { MAIN_PANEL, MODDING_PANEL, MARKETING_PANEL, STORY_PANEL };
+	private static readonly List<PanelDef> PANELS = new List<PanelDef> { MAIN_PANEL, MODDING_PANEL, MARKETING_PANEL, STORY_PANEL };
+
+	private const string MOD_WINDOW_ID_PREFIX = "debug_panel:";
+
+	public const int MAX_PANEL_CATEGORIES = 6;
+
+	private static readonly Dictionary<string, string> categoryLabels = new Dictionary<string, string>();
 
 	private const float COLUMN_WIDTH = 190f;
 
@@ -201,7 +213,11 @@ public static class CustomUIDebugPanel
 		{
 			category = (DevTools.IsFullEnabled ? "Scene" : "Special");
 		}
-		if (Array.IndexOf(CATEGORIES, category) < 0)
+		if (!CATEGORIES.Contains(category) && !string.IsNullOrEmpty(source) && CATEGORIES.Contains(ModCategoryId(source, category)))
+		{
+			category = ModCategoryId(source, category);
+		}
+		if (!CATEGORIES.Contains(category))
 		{
 			Debug.LogWarning("[CustomUI] Debug panel: unknown category '" + category + "' for '" + name + "', using Special");
 			category = "Special";
@@ -228,11 +244,166 @@ public static class CustomUIDebugPanel
 			return 0;
 		}
 		int num = entries.RemoveAll((Entry e) => e.source == source);
-		if (num > 0)
+		List<PanelDef> list = PANELS.FindAll((PanelDef p) => p.source == source);
+		foreach (PanelDef item in list)
+		{
+			RemovePanelCore(item, null);
+		}
+		if (num > 0 || list.Count > 0)
 		{
 			RebuildIfOpen();
 		}
 		return num;
+	}
+
+	private static string ModCategoryId(string source, string category)
+	{
+		return source + ":" + category;
+	}
+
+	private static string ModWindowId(string source, string id)
+	{
+		return "debug_panel:" + source + ":" + id;
+	}
+
+	private static string CategoryLabel(string category)
+	{
+		if (!categoryLabels.TryGetValue(category, out var value))
+		{
+			return category;
+		}
+		return value;
+	}
+
+	public static bool AddPanel(string id, string title, string[] categories, string source, bool searchable = true)
+	{
+		if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(id))
+		{
+			Debug.LogError("[CustomUI] Debug panel: AddPanel needs a source (the mod id) and a panel id");
+			return false;
+		}
+		string windowId = ModWindowId(source, id);
+		PanelDef panelDef = PANELS.Find((PanelDef p) => p.id == windowId);
+		List<string> list = new List<string>();
+		string[] array = categories ?? new string[0];
+		for (int i = 0; i < array.Length; i++)
+		{
+			string text = (array[i] ?? "").Trim();
+			if (text.Length == 0 || list.Contains(text))
+			{
+				continue;
+			}
+			string text2 = ModCategoryId(source, text);
+			bool flag = text == "Marketing" || (CATEGORIES.Contains(text) && !categoryLabels.ContainsKey(text));
+			bool flag2 = CATEGORIES.Contains(text2) && (panelDef == null || Array.IndexOf(panelDef.categories, text2) < 0);
+			if (flag || flag2)
+			{
+				Debug.LogWarning("[CustomUI] Debug panel '" + id + "' of '" + source + "': category '" + text + "' is " + (flag ? "a built-in column" : "already a column of another panel of this mod") + ", skipped");
+			}
+			else
+			{
+				if (list.Count >= 6)
+				{
+					Debug.LogWarning($"[CustomUI] Debug panel '{id}' of '{source}': more than {6} categories, '{text}' and the rest are skipped");
+					break;
+				}
+				list.Add(text);
+			}
+		}
+		if (list.Count == 0)
+		{
+			Debug.LogError("[CustomUI] Debug panel '" + id + "' of '" + source + "': no usable category, panel not registered");
+			return false;
+		}
+		PanelDef panelDef2 = new PanelDef
+		{
+			id = windowId,
+			title = (string.IsNullOrEmpty(title) ? id : title),
+			categories = list.ConvertAll((string n) => ModCategoryId(source, n)).ToArray(),
+			searchable = searchable,
+			source = source
+		};
+		bool flag3 = false;
+		if (panelDef != null)
+		{
+			CustomUIWindow customUIWindow = ((CustomUIManager.Instance != null) ? CustomUIManager.Instance.GetWindow(panelDef.id) : null);
+			flag3 = customUIWindow != null && customUIWindow.IsAlive && customUIWindow.IsVisible;
+			panelDef2.search = panelDef.search;
+			RemovePanelCore(panelDef, panelDef2.categories);
+		}
+		PANELS.Add(panelDef2);
+		for (int j = 0; j < list.Count; j++)
+		{
+			if (!CATEGORIES.Contains(panelDef2.categories[j]))
+			{
+				CATEGORIES.Add(panelDef2.categories[j]);
+			}
+			categoryLabels[panelDef2.categories[j]] = list[j];
+		}
+		RebuildIfOpen();
+		if (flag3)
+		{
+			Open(panelDef2);
+		}
+		return true;
+	}
+
+	public static bool RemovePanel(string id, string source)
+	{
+		if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(id))
+		{
+			return false;
+		}
+		PanelDef panelDef = PANELS.Find((PanelDef p) => p.source == source && p.id == ModWindowId(source, id));
+		if (panelDef == null)
+		{
+			return false;
+		}
+		RemovePanelCore(panelDef, null);
+		RebuildIfOpen();
+		return true;
+	}
+
+	public static bool OpenPanel(string id, string source)
+	{
+		if (!DevTools.IsEnabled)
+		{
+			return false;
+		}
+		if (string.IsNullOrEmpty(source) || string.IsNullOrEmpty(id) || CustomUIManager.Instance == null)
+		{
+			return false;
+		}
+		PanelDef panelDef = PANELS.Find((PanelDef p) => p.source == source && p.id == ModWindowId(source, id));
+		if (panelDef == null)
+		{
+			return false;
+		}
+		OpenSubPanel(panelDef);
+		return true;
+	}
+
+	private static void RemovePanelCore(PanelDef panel, string[] keepCategories)
+	{
+		if (panel == null || panel.source == null)
+		{
+			return;
+		}
+		if (CustomUIManager.Instance != null)
+		{
+			CustomUIManager.Instance.CloseWindow(panel.id);
+		}
+		string[] categories = panel.categories;
+		foreach (string category in categories)
+		{
+			if (keepCategories == null || Array.IndexOf(keepCategories, category) < 0)
+			{
+				CATEGORIES.Remove(category);
+				categoryLabels.Remove(category);
+				entries.RemoveAll((Entry e) => e.category == category);
+			}
+		}
+		PANELS.Remove(panel);
 	}
 
 	private static void RebuildIfOpen()
@@ -241,8 +412,8 @@ public static class CustomUIDebugPanel
 		{
 			return;
 		}
-		PanelDef[] pANELS = PANELS;
-		foreach (PanelDef panelDef in pANELS)
+		PanelDef[] array = PANELS.ToArray();
+		foreach (PanelDef panelDef in array)
 		{
 			CustomUIWindow window = CustomUIManager.Instance.GetWindow(panelDef.id);
 			if (window != null && window.IsAlive)
@@ -266,7 +437,7 @@ public static class CustomUIDebugPanel
 		registered = true;
 		registering = true;
 		Add("Store", "Set Credit to 0", DebugPanel.SetCreditToZero);
-		Add("Store", "Add 500 Credit", () =>
+		Add("Store", "Add 500 Credit", delegate
 		{
 			PlayerStore.Instance.ModCash(500);
 		});
@@ -277,25 +448,30 @@ public static class CustomUIDebugPanel
 		Add("Store", "Buy Store + Deed (Keep Playing)", DebugBuyStoreWithDeed, tall: false, null, "Buys the store with cash at today's price (credits are topped up first if short), puts the deed on the counter and queues what follows the deed (Joe Wild's visit, in the editor), without the ending screen. Ends a running mortgage. Skips the buyout achievements.");
 		Add("Store", "Ending: Instant Buyout (Win)", DebugBuyoutEnding, tall: false, null, "Buys the store with cash at today's price (credits are topped up first if short) and ends the run with the buyout ending, to test the game over screen and the run summary. Skips the buyout achievements.");
 		Add("Store", "Ending: Arrested (Loss)", DebugArrestEnding, tall: false, null, "Ends the run with the arrest ending, to test the game over screen and the run summary.");
-		Add("Command", "Toggle Dev Mode", () =>
+		Add("Command", "Toggle Dev Mode", delegate
 		{
 			PlayerStore.Instance.devMode = !PlayerStore.Instance.devMode;
 			Debug.Log("Dev Mode: " + PlayerStore.Instance.devMode);
 		}, tall: true);
 		Add("Command", "Toggle Verbose Log", VerboseLog.Toggle, tall: false, null, "Shows the game's Debug.Log output (console, Player.log and GameLog files). Off every session by default; warnings and errors always show, and so do mods' own log lines.");
 		Add("Command", "Skip Night (Machines Only)", DebugPanel.SkipNightMachine, tall: true);
+		Add("Command", "Unlock Shotgun", delegate
+		{
+			Shotgun.Unlock();
+			UnityEngine.Debug.Log("[Shotgun] Unlocked: " + PlayerStore.Instance.isShootingUnlocked);
+		});
 		Add("Command", "Force Clear Inv", DebugPanel.ClearMainInv);
 		Add("Command", "Force Clear Trashcan", DebugPanel.ForceClearTrashcan);
 		Add("Command", "Open Wild UI", DebugPanel.OpenWildUI);
-		Add("Command", "Queue Basic Gun Order (LL)", () =>
+		Add("Command", "Queue Basic Gun Order (LL)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListGun.CreateLLGunBuyer());
 		});
-		Add("Command", "Queue Mid Gun Order (Merc)", () =>
+		Add("Command", "Queue Mid Gun Order (Merc)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListGun.CreateMercGunBuyer());
 		});
-		Add("Command", "Queue High Gun Order (UL)", () =>
+		Add("Command", "Queue High Gun Order (UL)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListGun.CreateULBuyer());
 		});
@@ -315,30 +491,22 @@ public static class CustomUIDebugPanel
 			Add("Special", "Marketing Panel", OpenMarketingPanel, tall: true);
 			Add("Special", "Story Panel", OpenStoryPanel, tall: true);
 		}
-		Add("Modding", "Back to Debug Panel", () =>
+		Add("Modding", "Back to Debug Panel", delegate
 		{
 			BackToMain(MODDING_PANEL);
 		});
 		Add("Modding", "Paper Editor", PaperEditor.ToggleWindow, tall: true);
-		Add("Modding", "Reload Mod Books", () =>
+		Add("Modding", "Reload Mod Books", delegate
 		{
-			int num = PaperBookRegistry.ReloadAll();
-			UnityEngine.Debug.Log($"[PaperUI] Reload: {num} book(s) changed");
+			int num3 = PaperBookRegistry.ReloadAll();
+			UnityEngine.Debug.Log($"[PaperUI] Reload: {num3} book(s) changed");
 		});
 		Add("Modding", "Close Paper Books", PaperBookRegistry.CloseAll);
-		Add("Modding", "Open Mods Folder", () =>
-		{
-			if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
-			if (!System.IO.Directory.Exists(ModLoader.ModsPath))
-			{
-				System.IO.Directory.CreateDirectory(ModLoader.ModsPath);
-			}
-			ProbablyStolen.Port.PortPlatform.OpenUrl("file:///" + Path.GetFullPath(ModLoader.ModsPath).Replace('\\', '/'));
-		});
+		Add("Modding", "Open Mods Folder", OpenModsFolder);
 		Add("Modding", "Sprite Viewer", CustomUIDebugWindows.OpenSpriteDictViewer);
-		Add("Modding", "Paper Sprite Picker", () =>
+		Add("Modding", "Paper Sprite Picker", delegate
 		{
-			PaperEditorSpritePicker.Open(null, "Vanilla paper sprites (click copies the key)", (string key) =>
+			PaperEditorSpritePicker.Open(null, "Vanilla paper sprites (click copies the key)", delegate(string key)
 			{
 				GUIUtility.systemCopyBuffer = key;
 				UnityEngine.Debug.Log("[PaperUI] Copied sprite key '" + key + "'");
@@ -349,119 +517,190 @@ public static class CustomUIDebugPanel
 			registering = false;
 			return;
 		}
-		Add("Butcher", "Back to Debug Panel", () =>
+		Add("Butcher", "Back to Debug Panel", delegate
 		{
 			BackToMain(STORY_PANEL);
 		}, tall: true);
-		Add("Butcher", "Toggle Butcher Test Mode", () =>
+		Add("Butcher", "Toggle Butcher Test Mode", delegate
 		{
 			StoreClientData.butcherTestMode = !StoreClientData.butcherTestMode;
 			UnityEngine.Debug.Log("[Butcher] Test mode: " + (StoreClientData.butcherTestMode ? "ON, every step comes the next day" : "OFF"));
 		});
-		Add("Butcher", "Queue The Butcher", () =>
+		Add("Butcher", "Queue The Butcher", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateWanted2());
 		});
-		Add("Lou", "Toggle Lou Test Mode", () =>
+		Add("Lou", "Toggle Lou Test Mode", delegate
 		{
 			StoreClientData.louTestMode = !StoreClientData.louTestMode;
 			UnityEngine.Debug.Log("[Lou] Test mode: " + (StoreClientData.louTestMode ? "ON, every step comes the next day" : "OFF"));
 		});
-		Add("Lou", "Plant Bomb", () =>
+		Add("Lou", "Plant Bomb", delegate
 		{
 			LouBombHelper.PlantBomb();
 			LouBombHelper.QueueVisit(PlayerStore.Instance.storeClientManager);
 		});
-		Add("Lou", "Drop Box Of Toys", () =>
+		Add("Lou", "Drop Box Of Toys", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateLouBoxDrop());
 		});
-		Add("Lou", "Collect Box Of Toys", () =>
+		Add("Lou", "Collect Box Of Toys", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateLouBoxCollect());
 		});
-		Add("Lou", "Disguise Visit", () =>
+		Add("Lou", "Disguise Visit", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateLouDisguise());
 		});
-		Add("Lou", "Collect Demand", () =>
+		Add("Lou", "Collect Demand", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateLouDemandCollect());
 		});
-		Add("Eleanor", "1 Intro", () =>
+		Add("Lou", "First Visit", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateWanted5());
+		});
+		Add("Lou", "Morning Visit (Boo)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientListWanted.CreateWanted5Morning());
+		});
+		Add("Lou", "Operative: Intro (Report)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(LouOperativeHelper.CreateOperativeIntro(isShotPath: false));
+		});
+		Add("Lou", "Operative: Intro (Shot)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(LouOperativeHelper.CreateOperativeIntro(isShotPath: true));
+		});
+		Add("Lou", "Operative: Reward", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(LouOperativeHelper.CreateOperativeReward());
+		});
+		Add("Lou", "Operative: Trap Failed", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(LouOperativeHelper.CreateOperativeTrapFailed());
+		});
+		Add("Lou", "Operative: Questioning", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(LouOperativeHelper.CreateOperativeQuestioning());
+		});
+		Add("Lou", "Spawn Transmitter", delegate
+		{
+			PlayerStore.Instance.AddDirectSellingItemToTable("republic_transmitter", isOwend: true);
+		});
+		Add("Lou", "Spawn Etched Round", delegate
+		{
+			PlayerStore.Instance.AddDirectSellingItemToTable("lou_etched_round", isOwend: true);
+		});
+		Add("Lou", "Give Locker + Letter", LouOperativeHelper.DebugGiveLocker);
+		Add("Lou", "Give Thank-You + Kit", LouOperativeHelper.DebugGiveThankYou);
+		Add("Lou", "Mark Shot Today", delegate
+		{
+			LouOperativeHelper.OnLouShot();
+			UnityEngine.Debug.Log("[Lou] " + LouOperativeHelper.DebugDescribe());
+		});
+		Add("Lou", "Mark Captured Today", delegate
+		{
+			PlayerStore.Instance.storeClientData.louCapturedDay = StoreStation.Instance.dayCounter;
+			PlayerStore.Instance.CloseWantedPoster("wanted5");
+			UnityEngine.Debug.Log("[Lou] " + LouOperativeHelper.DebugDescribe());
+		});
+		Add("Lou", "Log State", delegate
+		{
+			UnityEngine.Debug.Log("[Lou] " + LouOperativeHelper.DebugDescribe());
+		});
+		Add("Lou", "Reset Story", delegate
+		{
+			LouOperativeHelper.DebugResetStory();
+			UnityEngine.Debug.Log("[Lou] Story reset: never met, no operative, no shot; her items removed");
+		});
+		Add("Eleanor", "1 Intro", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.EleanorIntro());
 		});
-		Add("Eleanor", "2", () =>
+		Add("Eleanor", "2", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor2());
 		});
-		Add("Eleanor", "3", () =>
+		Add("Eleanor", "3", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor3());
 		});
-		Add("Eleanor", "Uncle (Crate)", () =>
+		Add("Eleanor", "Uncle (Crate)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.CreateEleanorUncle());
 		});
-		Add("Eleanor", "Warned (Uncle Reported)", () =>
+		Add("Eleanor", "Warned (Uncle Reported)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.EleanorWarned());
 		});
-		Add("Eleanor", "4", () =>
+		Add("Eleanor", "4", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor4());
 		});
-		Add("Eleanor", "5", () =>
+		Add("Eleanor", "5", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor5());
 		});
-		Add("Eleanor", "6 (Plan)", () =>
+		Add("Eleanor", "Bail Officer", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.CreateEleanorBailOfficer());
+		});
+		Add("Eleanor", "Freed (Thank You)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.EleanorFreed());
+		});
+		Add("Eleanor", "6 (Plan)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor6());
 		});
-		Add("Eleanor", "Scavenging Visit", () =>
+		Add("Eleanor", "Scavenging Visit", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.EleanorScav());
 		});
-		Add("Eleanor", "7 (Data Drive)", () =>
+		Add("Eleanor", "7 (Data Drive)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor7());
 		});
-		Add("Eleanor", "Thug's Threat", () =>
+		Add("Eleanor", "Thug's Threat", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.CreateEleanorThreat());
 		});
-		Add("Eleanor", "8 (Choice)", () =>
+		Add("Eleanor", "8 (Choice)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor8());
 		});
-		Add("Eleanor", "9 (Conclusion)", () =>
+		Add("Eleanor", "9 (Conclusion)", delegate
 		{
 			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Eleanor9());
 		});
-		Add("Eleanor", "Free Nutrifruit Now", () =>
+		Add("Eleanor", "Free Nutrifruit Now", delegate
 		{
 			PlantList.FreeNutrifruit();
 		});
-		Add("Eleanor", "Savings +200", () =>
+		Add("Eleanor", "Savings +200", delegate
 		{
 			StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
-			bool num = storeClientData.eleanorSavings < 800;
+			bool num2 = storeClientData.eleanorSavings < 800;
 			storeClientData.eleanorSavings += 200;
-			if (num && storeClientData.eleanorSavings >= 800)
+			if (num2 && storeClientData.eleanorSavings >= 800)
 			{
 				storeClientData.eleanorSavingsDoneDay = StoreStation.Instance.dayCounter;
 			}
 			UnityEngine.Debug.Log("[Eleanor] Savings: " + PlayerStore.Instance.storeClientData.eleanorSavings + " / " + 800);
 		});
-		Add("Eleanor", "Spawn Crate", () =>
+		Add("Eleanor", "Spawn Crate", delegate
 		{
 			PlayerStore.Instance.AddDirectSellingItemToTableMiddle(DirectoryMaster.Item("luxury_supply_crate"), isOwend: true);
 		});
-		Add("Eleanor", "Reset Story", () =>
+		Add("Eleanor", "Reset Story", delegate
 		{
 			PlayerStore.Instance.storeClientData.eleanorArrested = false;
+			PlayerStore.Instance.storeClientData.eleanorArrestDay = -1;
+			PlayerStore.Instance.storeClientData.eleanorArrestVisit = 0;
+			PlayerStore.Instance.storeClientData.eleanorBailChoice = 0;
+			PlayerStore.Instance.storeClientData.eleanorBailDay = -1;
+			PlayerStore.Instance.storeClientData.eleanorFreedVisitDay = -1;
 			PlayerStore.Instance.storeClientData.eleanorHelpedTimes = 0;
 			PlayerStore.Instance.storeClientData.eleanorSavings = 0;
 			PlayerStore.Instance.storeClientData.eleanorPlanDay = -1;
@@ -476,7 +715,82 @@ public static class CustomUIDebugPanel
 			PlayerStore.Instance.storeClientData.eleanorConclusionDay = -1;
 			UnityEngine.Debug.Log("[Eleanor] Story reset: not arrested, never helped, no savings, plan not started");
 		});
-		Add("Scene", "Back to Debug Panel", () =>
+		Add("Story Days", "Log Anchors", delegate
+		{
+			UnityEngine.Debug.Log("[StorylineSchedule] " + StorylineSchedule.Describe());
+		});
+		string[] array = new string[5] { "georgio", "lun", "eleanor", "nellis", "serpico" };
+		foreach (string text in array)
+		{
+			string id = text;
+			Add("Story Days", "Re-anchor " + id, delegate
+			{
+				int num = StorylineSchedule.DebugReanchor(id, StoreStation.Instance.dayCounter);
+				UnityEngine.Debug.Log("[StorylineSchedule] " + id + " re-anchored on day " + num + " (today " + StoreStation.Instance.dayCounter + ")");
+			});
+		}
+		Add("Serpico", "Toggle Serpico Test Mode", delegate
+		{
+			UnityEngine.Debug.Log("[Serpico] " + SerpicoStoryline.TestMode(SerpicoStoryline.IsTestMode ? "off" : "on"));
+		});
+		Add("Serpico", "1 (Cadet)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Serpico1());
+		});
+		Add("Serpico", "3", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Serpico3());
+		});
+		Add("Serpico", "4", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Serpico4());
+		});
+		Add("Serpico", "5 (Officer Warning)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Serpico5());
+		});
+		Add("Serpico", "6 (Flees)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Serpico6());
+		});
+		Add("Serpico", "Georgio's Letter", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(SerpicoStoryline.DebugGeorgioLetter());
+		});
+		Add("Serpico", "Feed Him (2000 kcal)", delegate
+		{
+			SerpicoStoryline.DebugFeed();
+			UnityEngine.Debug.Log("[Serpico] Fed: " + 2000 + " kcal");
+		});
+		Add("Serpico", "Officer Back (Bounty)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(SerpicoStoryline.DebugOfficerReturn());
+		});
+		Add("Serpico", "7 (Document)", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(StoreClientUniqueList.Serpico7());
+		});
+		Add("Serpico", "Ending: Revolution", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(SerpicoStoryline.DebugConclusion(1));
+		});
+		Add("Serpico", "Ending: Black Market", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(SerpicoStoryline.DebugConclusion(2));
+		});
+		Add("Serpico", "Ending: Security", delegate
+		{
+			PlayerStore.Instance.storeClientManager.AddNextClient(SerpicoStoryline.DebugConclusion(3));
+		});
+		Add("Serpico", "Article: Found Dead", SerpicoStoryline.DebugDeathNews);
+		Add("Serpico", "Article: Revolution", SerpicoStoryline.DebugRevolutionNews);
+		Add("Serpico", "Article: Security", SerpicoStoryline.DebugSecurityNews);
+		Add("Serpico", "Reset Story", delegate
+		{
+			SerpicoStoryline.ResetProgress();
+			UnityEngine.Debug.Log("[Serpico] Story reset: not reported, no letter, not fed, no document choice");
+		});
+		Add("Scene", "Back to Debug Panel", delegate
 		{
 			BackToMain(MARKETING_PANEL);
 		}, tall: true);
@@ -624,13 +938,13 @@ public static class CustomUIDebugPanel
 
 	private static void HideDebugWindows()
 	{
-		if (!(CustomUIManager.Instance == null))
+		if (CustomUIManager.Instance == null)
 		{
-			PanelDef[] pANELS = PANELS;
-			foreach (PanelDef panelDef in pANELS)
-			{
-				CustomUIManager.Instance.GetWindow(panelDef.id)?.Hide();
-			}
+			return;
+		}
+		foreach (PanelDef pANEL in PANELS)
+		{
+			CustomUIManager.Instance.GetWindow(pANEL.id)?.Hide();
 		}
 	}
 
@@ -678,7 +992,7 @@ public static class CustomUIDebugPanel
 		}
 		RegisterFunctions();
 		CustomUIWindow window = CustomUIManager.Instance.GetWindow(panel.id);
-		Vector2? vector = ((window != null && window.IsAlive) ? new Vector2?(window.Rect.anchoredPosition) : ((Vector2?)null));
+		Vector2? vector = ((window != null && window.IsAlive) ? new Vector2?(window.Rect.anchoredPosition) : null);
 		CustomUIBuilder customUIBuilder = CustomUIManager.Instance.CreateWindow(panel.id, panel.title, "rear").SetSize(WindowWidth(panel), WindowHeight(panel)).SetDraggable(draggable: true)
 			.SetCloseOnEscape();
 		panel.buttons.Clear();
@@ -774,7 +1088,7 @@ public static class CustomUIDebugPanel
 	private static void BuildCategoryColumn(CustomUIBuilder builder, PanelDef panel, string category)
 	{
 		builder.BeginColumn();
-		builder.AddLabel("<b>" + category + "</b>");
+		builder.AddLabel("<b>" + CategoryLabel(category) + "</b>");
 		builder.Last?.SetPreferredSize(190f, 20f);
 		if (builder.Last != null && builder.Last.text != null)
 		{
@@ -783,32 +1097,47 @@ public static class CustomUIDebugPanel
 		builder.BeginScroll(480f);
 		ConfigureScroll(builder.CurrentContainer);
 		int num = 0;
+		if (panel == MAIN_PANEL && category == "Special")
+		{
+			foreach (PanelDef pANEL in PANELS)
+			{
+				if (pANEL.source != null)
+				{
+					PanelDef target = pANEL;
+					AddEntryButton(builder, panel, new Entry
+					{
+						category = category,
+						name = pANEL.title,
+						action = delegate
+						{
+							OpenSubPanel(target);
+						},
+						tall = true,
+						source = pANEL.source
+					});
+					num++;
+				}
+			}
+		}
+		if (panel.source != null && category == panel.categories[0])
+		{
+			AddEntryButton(builder, panel, new Entry
+			{
+				category = category,
+				name = "Back to Debug Panel",
+				action = delegate
+				{
+					BackToMain(panel);
+				}
+			});
+			num++;
+		}
 		foreach (Entry entry in entries)
 		{
 			if (!(entry.category != category))
 			{
 				num++;
-				Entry captured = entry;
-				builder.AddButton(entry.name, () =>
-				{
-					Run(captured);
-				});
-				StyleButton(builder.Last, entry.tall);
-				panel.buttons.Add((entry, builder.Last));
-				string text = entry.info;
-				if (!string.IsNullOrEmpty(entry.info))
-				{
-					AddInfoBadge(builder.Last);
-				}
-				if (!string.IsNullOrEmpty(entry.source))
-				{
-					string text2 = "Added by mod '" + entry.source + "'";
-					text = (string.IsNullOrEmpty(text) ? text2 : (text + "\n\n" + text2));
-				}
-				if (!string.IsNullOrEmpty(text))
-				{
-					builder.WithTooltip(text);
-				}
+				AddEntryButton(builder, panel, entry);
 			}
 		}
 		if (num == 0)
@@ -819,10 +1148,34 @@ public static class CustomUIDebugPanel
 		builder.End();
 	}
 
+	private static void AddEntryButton(CustomUIBuilder builder, PanelDef panel, Entry entry)
+	{
+		builder.AddButton(entry.name, delegate
+		{
+			Run(entry);
+		});
+		StyleButton(builder.Last, entry.tall);
+		panel.buttons.Add((entry, builder.Last));
+		string text = entry.info;
+		if (!string.IsNullOrEmpty(entry.info))
+		{
+			AddInfoBadge(builder.Last);
+		}
+		if (!string.IsNullOrEmpty(entry.source))
+		{
+			string text2 = "Added by mod '" + entry.source + "'";
+			text = (string.IsNullOrEmpty(text) ? text2 : (text + "\n\n" + text2));
+		}
+		if (!string.IsNullOrEmpty(text))
+		{
+			builder.WithTooltip(text);
+		}
+	}
+
 	private static void BuildSearchBar(CustomUIBuilder builder, PanelDef panel)
 	{
 		builder.BeginRow();
-		builder.AddInput("search buttons...", panel.search, null, null, (string value) =>
+		builder.AddInput("search buttons...", panel.search, null, null, delegate(string value)
 		{
 			panel.search = value ?? "";
 			ApplySearch(panel);
@@ -1025,5 +1378,16 @@ public static class CustomUIDebugPanel
 				gameObject.SetActive(!gameObject.activeSelf);
 			}
 		}
+	}
+
+	[ModRestricted("process-start", "opens a folder with the shell")]
+	private static void OpenModsFolder()
+	{
+		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
+		if (!System.IO.Directory.Exists(ModLoader.ModsPath))
+		{
+			System.IO.Directory.CreateDirectory(ModLoader.ModsPath);
+		}
+		ProbablyStolen.Port.PortPlatform.OpenUrl("file:///" + Path.GetFullPath(ModLoader.ModsPath).Replace('\\', '/'));
 	}
 }

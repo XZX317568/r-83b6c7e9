@@ -70,6 +70,8 @@ public class DifficultyRules
 
 	public bool augGameOverAtFullPresence;
 
+	public int louDemandValue;
+
 	public bool wildBailout;
 
 	public bool wildReminders;
@@ -77,6 +79,8 @@ public class DifficultyRules
 	public bool displayCaseTip;
 
 	public bool eventEndCountdown;
+
+	public bool impostorTell;
 
 	public DifficultyRules Clone()
 	{

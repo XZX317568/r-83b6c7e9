@@ -119,6 +119,10 @@ public class StoreReputation
 	{
 		amount = math.clamp(amount, -200.0, 200.0);
 		UpdateReputation();
+		if (amount >= 200.0 && AchievementTracker.Instance != null)
+		{
+			AchievementTracker.Instance.CheckPerfectMediator();
+		}
 	}
 
 	public static bool IsPerkUnlocked(string perkId)
@@ -215,6 +219,9 @@ public class StoreReputation
 
 	public static void OnItemTraded(string factionId, int value, int originalValue, StoreClient storeClient, bool isPlayerSold, GameItem gameItem)
 	{
+		ProbablyStolen.Port.BundledMods.ReputationPop.Hook.OnItemTradedPrefix(factionId, out var __port_rep_before); // [BUNDLED-MOD-HOOK]
+		try // [BUNDLED-MOD-HOOK]
+		{
 		value = math.abs(value);
 		if (Difficulty.Rules.tradeFavorRate > 0f)
 		{
@@ -252,7 +259,12 @@ public class StoreReputation
 			}
 			storeReputation.ModReputation((double)value / 400.0);
 		}
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.ReputationPop.Hook.OnItemTradedPostfix(factionId, __port_rep_before); // [BUNDLED-MOD-HOOK]
+		}}
 
 	public static void InitReputation()
 	{
@@ -434,7 +446,6 @@ public class StoreReputation
 				}
 			}
 		}
-		AchievementTracker.Instance.CheckPerfectMediator();
 	}
 
 	public static void ModReputationRaw(string factionId, int value, bool notify = true)
@@ -454,7 +465,6 @@ public class StoreReputation
 				}
 			}
 		}
-		AchievementTracker.Instance.CheckPerfectMediator();
 	}
 
 	public void ModReputationRaw(double modValue)

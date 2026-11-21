@@ -63,6 +63,14 @@ public class MachineAlarm
 					machine.SetSpriteAndShape("Items/items_tool", "alarm_system");
 				}
 			}
+			else
+			{
+				machine.SetSpriteAndShape("Items/items_tool", "alarm_system");
+				if (CurrentConverterHelper.isNightCycle)
+				{
+					NightLog.AlarmNoPower(machinePowerUsage);
+				}
+			}
 			MachineHelper.OnMachineActioned(machine, itemInventoryModule);
 		};
 		machine.onCycleEndSlotItemFunc = (GameItem gameItem, GameInventory parentInventory, SlotMarker slot) =>

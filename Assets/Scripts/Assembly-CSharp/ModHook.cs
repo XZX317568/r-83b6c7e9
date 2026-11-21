@@ -83,6 +83,8 @@ public class ModHook : MonoBehaviour
 
 	public static event Action<string> OnDifficultyApplied;
 
+	public static event Action<string> OnGameOver;
+
 	public static event Action<string> OnAfterhourArriveEarly;
 
 	public static event Action<string> OnAfterhourArriveLate;
@@ -104,6 +106,38 @@ public class ModHook : MonoBehaviour
 		}
 		Instance = this;
 		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+	}
+
+	internal static int RemoveHandlersOf(ICollection<Assembly> assemblies)
+	{
+		if (assemblies == null || assemblies.Count == 0)
+		{
+			return 0;
+		}
+		int num = 0;
+		FieldInfo[] fields = typeof(ModHook).GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+		foreach (FieldInfo fieldInfo in fields)
+		{
+			if (!typeof(Delegate).IsAssignableFrom(fieldInfo.FieldType) || !(fieldInfo.GetValue(null) is Delegate @delegate))
+			{
+				continue;
+			}
+			Delegate delegate2 = @delegate;
+			Delegate[] invocationList = @delegate.GetInvocationList();
+			foreach (Delegate delegate3 in invocationList)
+			{
+				if ((delegate3.Method?.DeclaringType != null && assemblies.Contains(delegate3.Method.DeclaringType.Assembly)) || (delegate3.Target != null && assemblies.Contains(delegate3.Target.GetType().Assembly)))
+				{
+					delegate2 = Delegate.Remove(delegate2, delegate3);
+					num++;
+				}
+			}
+			if ((object)delegate2 != @delegate)
+			{
+				fieldInfo.SetValue(null, delegate2);
+			}
+		}
+		return num;
 	}
 
 	private static void SafeInvoke(string hookName, Action handlers)
@@ -396,6 +430,11 @@ public class ModHook : MonoBehaviour
 	internal static void FireOnDifficultyApplied(string difficultyId)
 	{
 		SafeInvoke("OnDifficultyApplied", OnDifficultyApplied, difficultyId);
+	}
+
+	internal static void FireOnGameOver(string endingId)
+	{
+		SafeInvoke("OnGameOver", ModHook.OnGameOver, endingId);
 	}
 
 	internal static void FireOnAfterhourArriveEarly(string locationId)

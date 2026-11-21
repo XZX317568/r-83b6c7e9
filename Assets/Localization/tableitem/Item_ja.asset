@@ -691,7 +691,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: ステンレス鋼のナイフ。子供や腹黒い人の手の届かないところに置くように。
+    m_Localized: ステンレス鋼のナイフ。子供や上層世界の腹黒い主婦の手の届かないところに置くように。
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -3912,6 +3912,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: 包帯を使って巻けば、ガラスの刃物になる。包帯は消費されない。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: 共和国の発信機
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: 共和国の工作員から渡された小さな発信機。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: ルーが持ち去る物の中に隠そう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: 夜のうちにカウンターに残されていた、一発の弾丸。薬莢には「{0}」と刻まれている。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: ルーのロッカー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: 空っぽで、鍵もかかっておらず、待っている。中身を入れて、閉店時に店頭のカウンターに置いておこう。
     m_Metadata:
       m_Items: []
   references:

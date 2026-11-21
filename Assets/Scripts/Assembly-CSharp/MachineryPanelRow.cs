@@ -334,27 +334,50 @@ public class MachineryPanelRow : PixelElement, MachineryStorageOwner, GraphNodeS
 	public SlotMarker TryFindOneValidInventorySlot(GameItem item)
 	{
 		List<GraphNodeStorage> list = children;
+		List<GraphNodeStorage> list2 = new List<GraphNodeStorage>();
+		foreach (MachineryPanel panel in panels)
+		{
+			MachineryContainerUtils.CollectSelectedTabStorage(panel, list2);
+		}
 		if (!searchUsingPriority)
 		{
-			for (int num = list.Count - 1; num >= 0; num--)
+			foreach (GraphNodeStorage item2 in list2)
 			{
-				SlotMarker slotMarker = list[num]?.TryFindOneValidInventorySlot(item);
+				SlotMarker slotMarker = item2?.TryFindOneValidInventorySlot(item);
 				if (slotMarker != null && slotMarker.numTransfer > 0)
 				{
 					return slotMarker;
 				}
 			}
+			for (int num = list.Count - 1; num >= 0; num--)
+			{
+				if (!list2.Contains(list[num]))
+				{
+					SlotMarker slotMarker2 = list[num]?.TryFindOneValidInventorySlot(item);
+					if (slotMarker2 != null && slotMarker2.numTransfer > 0)
+					{
+						return slotMarker2;
+					}
+				}
+			}
 			return null;
 		}
-		SlotMarker slotMarker2 = null;
-		foreach (GraphNodeStorage item2 in list)
+		SlotMarker slotMarker3 = null;
+		bool flag = false;
+		foreach (GraphNodeStorage item3 in list)
 		{
-			SlotMarker slotMarker3 = item2?.TryFindOneValidInventorySlot(item);
-			if (slotMarker3 != null && slotMarker3.numTransfer > 0 && slotMarker3.priority >= (slotMarker2?.priority ?? int.MinValue))
+			SlotMarker slotMarker4 = item3?.TryFindOneValidInventorySlot(item);
+			if (slotMarker4 != null && slotMarker4.numTransfer > 0)
 			{
-				slotMarker2 = slotMarker3;
+				bool flag2 = list2.Contains(item3);
+				int num2 = slotMarker3?.priority ?? int.MinValue;
+				if (slotMarker4.priority > num2 || (slotMarker4.priority == num2 && (flag2 || !flag)))
+				{
+					slotMarker3 = slotMarker4;
+					flag = flag2;
+				}
 			}
 		}
-		return slotMarker2;
+		return slotMarker3;
 	}
 }

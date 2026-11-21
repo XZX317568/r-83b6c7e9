@@ -135,7 +135,7 @@ public class InputActionManager : MonoBehaviour
 			{
 				tempKeysReleased.Add(keyListener);
 			}
-			if (GetMouseKeyDown(keyListener))
+			if (!KeyBindHelper.SuppressHotkeys && GetMouseKeyDown(keyListener))
 			{
 				tempKeysPressed.Add(keyListener);
 			}

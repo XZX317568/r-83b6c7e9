@@ -34,6 +34,8 @@ public class EmporiumOption : MonoBehaviour
 
 	public bool fpsCapWhileMinimized;
 
+	public bool restoreDisplayAfterFocus = true;
+
 	public bool enableFpsCap = true;
 
 	public bool instantDismissCustomer;
@@ -54,7 +56,11 @@ public class EmporiumOption : MonoBehaviour
 
 	public bool autoOpenNegotiationUI = true;
 
+	public bool moveBoughtItemsToInventory = true;
+
 	public bool newspaperToTrash;
+
+	public bool disablePopCultureClients;
 
 	public bool singleClickChoice = true;
 
@@ -67,6 +73,14 @@ public class EmporiumOption : MonoBehaviour
 	public const int SAVE_HISTORY_DAYS_MAX = 10;
 
 	public int saveHistoryDays = 3;
+
+	public const float DIALOG_BUBBLE_SCALE_MIN = 0.5f;
+
+	public const float DIALOG_BUBBLE_SCALE_MAX = 1.5f;
+
+	public const float DIALOG_BUBBLE_SCALE_STEP = 0.1f;
+
+	public float dialogBubbleScale = 1f;
 
 	private const string FPS_CAP_IS_VSYNC_KEY = "fpsCapIsVsync";
 
@@ -93,6 +107,18 @@ public class EmporiumOption : MonoBehaviour
 				return Mathf.Clamp(Instance.saveHistoryDays, 1, 10);
 			}
 			return 3;
+		}
+	}
+
+	public static float DialogBubbleScale
+	{
+		get
+		{
+			if (!(Instance == null))
+			{
+				return Mathf.Clamp(Instance.dialogBubbleScale, 0.5f, 1.5f);
+			}
+			return 1f;
 		}
 	}
 
@@ -144,6 +170,18 @@ public class EmporiumOption : MonoBehaviour
 		}
 	}
 
+	public static bool MoveBoughtItemsToInventory
+	{
+		get
+		{
+			if (!(Instance == null))
+			{
+				return Instance.moveBoughtItemsToInventory;
+			}
+			return true;
+		}
+	}
+
 	public static bool NewspaperToTrash
 	{
 		get
@@ -151,6 +189,18 @@ public class EmporiumOption : MonoBehaviour
 			if (Instance != null)
 			{
 				return Instance.newspaperToTrash;
+			}
+			return false;
+		}
+	}
+
+	public static bool DisablePopCultureClients
+	{
+		get
+		{
+			if (Instance != null)
+			{
+				return Instance.disablePopCultureClients;
 			}
 			return false;
 		}
@@ -215,6 +265,18 @@ public class EmporiumOption : MonoBehaviour
 			Instance = this;
 		}
 		Object.DontDestroyOnLoad(base.gameObject);
+	}
+
+	public void ApplyDialogBubbleScale()
+	{
+		if (DialogUIManager.Instance != null)
+		{
+			DialogUIManager.Instance.ApplyBubbleScale();
+		}
+		if (DialoguePhoneUIManager.Instance != null)
+		{
+			DialoguePhoneUIManager.Instance.ApplyBubbleScale();
+		}
 	}
 
 	private void Start()
@@ -324,6 +386,14 @@ public class EmporiumOption : MonoBehaviour
 		{
 			autoNextDialog = true;
 		}
+		if (ES3.KeyExists("dialogBubbleScale"))
+		{
+			dialogBubbleScale = ES3.Load<float>("dialogBubbleScale");
+		}
+		else
+		{
+			dialogBubbleScale = 1f;
+		}
 		if (ES3.KeyExists("autoCallNext"))
 		{
 			autoCallNext = ES3.Load<bool>("autoCallNext");
@@ -355,6 +425,14 @@ public class EmporiumOption : MonoBehaviour
 		else
 		{
 			fpsCapWhileMinimized = false;
+		}
+		if (ES3.KeyExists("restoreDisplayAfterFocus"))
+		{
+			restoreDisplayAfterFocus = ES3.Load<bool>("restoreDisplayAfterFocus");
+		}
+		else
+		{
+			restoreDisplayAfterFocus = true;
 		}
 		if (ES3.KeyExists("enableFpsCap"))
 		{
@@ -440,6 +518,14 @@ public class EmporiumOption : MonoBehaviour
 		{
 			autoOpenNegotiationUI = true;
 		}
+		if (ES3.KeyExists("moveBoughtItemsToInventory"))
+		{
+			moveBoughtItemsToInventory = ES3.Load<bool>("moveBoughtItemsToInventory");
+		}
+		else
+		{
+			moveBoughtItemsToInventory = true;
+		}
 		if (ES3.KeyExists("newspaperToTrash"))
 		{
 			newspaperToTrash = ES3.Load<bool>("newspaperToTrash");
@@ -447,6 +533,14 @@ public class EmporiumOption : MonoBehaviour
 		else
 		{
 			newspaperToTrash = false;
+		}
+		if (ES3.KeyExists("disablePopCultureClients"))
+		{
+			disablePopCultureClients = ES3.Load<bool>("disablePopCultureClients");
+		}
+		else
+		{
+			disablePopCultureClients = false;
 		}
 		if (ES3.KeyExists("singleClickChoice"))
 		{
@@ -567,6 +661,7 @@ public class EmporiumOption : MonoBehaviour
 	private void OnApplicationFocus(bool hasFocus)
 	{
 		appHasFocus = hasFocus;
+		StallWatchdog.Crumb("focus " + hasFocus + " at " + Screen.width + "x" + Screen.height);
 		if (!Application.isEditor)
 		{
 			ApplyFpsCap();
@@ -600,7 +695,7 @@ public class EmporiumOption : MonoBehaviour
 			stable = 0;
 		}
 		recoveringDisplay = false;
-		if (!appHasFocus || fullscreenMode == 2)
+		if (!appHasFocus || fullscreenMode == 2 || ModWindowControl.IsHeld)
 		{
 			yield break;
 		}
@@ -612,11 +707,16 @@ public class EmporiumOption : MonoBehaviour
 				ApplyPixelPerfectCamera();
 			}
 		}
+		else if (Screen.fullScreenMode != FullScreenMode.Windowed || !restoreDisplayAfterFocus)
+		{
+			Debug.Log("[Display] " + Screen.width + "x" + Screen.height + " " + Screen.fullScreenMode.ToString() + " after focus, configured " + targetW + "x" + targetH + ", left alone" + (restoreDisplayAfterFocus ? "" : " (restore option off)"));
+		}
 		else if (!(Time.unscaledTime - lastDisplayRecovery < 3f))
 		{
 			lastDisplayRecovery = Time.unscaledTime;
 			FullScreenMode fullScreenMode = ConfiguredFullScreenMode();
 			Debug.Log("[Display] Restoring " + targetW + "x" + targetH + " " + fullScreenMode.ToString() + " after focus (was " + Screen.width + "x" + Screen.height + " " + Screen.fullScreenMode.ToString() + ")");
+			StallWatchdog.Crumb("display restore " + targetW + "x" + targetH + " " + fullScreenMode);
 			Screen.SetResolution(targetW, targetH, fullScreenMode);
 			ApplyPixelPerfectCamera(pixelPerfect);
 			StartCoroutine(WaitForResolutionThenAdjust(targetW, targetH));
@@ -674,6 +774,7 @@ public class EmporiumOption : MonoBehaviour
 			FullScreenMode fullScreenMode = ConfiguredFullScreenMode();
 			ResolveTargetDisplay(out var targetW, out var targetH, out var pixelPerfect);
 			Debug.Log(targetW + "x" + targetH);
+			StallWatchdog.Crumb("display apply " + targetW + "x" + targetH + " " + fullScreenMode);
 			Screen.SetResolution(targetW, targetH, fullScreenMode);
 			ApplyPixelPerfectCamera(pixelPerfect);
 			StartCoroutine(WaitForResolutionThenAdjust(targetW, targetH));
@@ -687,6 +788,7 @@ public class EmporiumOption : MonoBehaviour
 		}
 		ApplyMusicVolume();
 		ApplyBackgroundVolume();
+		ApplyDialogBubbleScale();
 		if (StoreUIManager.Instance != null)
 		{
 			StoreUIManager.Instance.dialogSpeed = dialogSpeed * 2f + 0.2f;
@@ -701,8 +803,10 @@ public class EmporiumOption : MonoBehaviour
 		ES3.Save("dialogVolume", dialogVolume);
 		ES3.Save("enableTypewriterEffect", enableTypewriterEffect);
 		ES3.Save("autoNextDialog", autoNextDialog);
+		ES3.Save("dialogBubbleScale", dialogBubbleScale);
 		ES3.Save("autoCallNext", autoCallNext);
 		ES3.Save("fpsCapWhileMinimized", fpsCapWhileMinimized);
+		ES3.Save("restoreDisplayAfterFocus", restoreDisplayAfterFocus);
 		ES3.Save("enableFpsCap", enableFpsCap);
 		ES3.Save("fpsCapIsVsync", value: true);
 		ES3.Save("instantDismissCustomer", instantDismissCustomer);
@@ -714,7 +818,9 @@ public class EmporiumOption : MonoBehaviour
 		ES3.Save("singleClickInteract", singleClickInteract);
 		ES3.Save("singleClickActivate", singleClickActivate);
 		ES3.Save("autoOpenNegotiationUI", autoOpenNegotiationUI);
+		ES3.Save("moveBoughtItemsToInventory", moveBoughtItemsToInventory);
 		ES3.Save("newspaperToTrash", newspaperToTrash);
+		ES3.Save("disablePopCultureClients", disablePopCultureClients);
 		ES3.Save("singleClickChoice", singleClickChoice);
 		ES3.Save("saveHistoryDays", saveHistoryDays);
 		ES3.Save("showModSourceInTooltip", showModSourceInTooltip);

@@ -262,6 +262,24 @@ public static class AppraisalRankHelper
 		return AppraisalItemRegistry.GetUnlockedAt(toRank).Count > 0;
 	}
 
+	public static void SetRank(int rank)
+	{
+		rank = Mathf.Clamp(rank, 0, 3);
+		PlayerStore.Instance.isAppraisalIntroduced = true;
+		PlayerStore.Instance.appraiserLevel = rank;
+		PlayerStore.Instance.appraisalProgress = 0.0;
+		PlayerStore.Instance.appraisalPromotionDay = -1;
+		PlayerStore.Instance.appraisalPromotionDeclined = false;
+		ReplaceCertificate(rank);
+		foreach (AppraisalItemType item in AppraisalItemRegistry.GetUnlocked(rank))
+		{
+			if (!string.IsNullOrEmpty(item.guideItemId) && EmporiumEntry.Instance.GetItemCountById(item.guideItemId) <= 0)
+			{
+				PlayerStore.Instance.AddDirectSellingItemToTable(item.guideItemId, isOwend: true);
+			}
+		}
+	}
+
 	public static void DeclinePromotionForNow()
 	{
 		PlayerStore.Instance.appraisalPromotionDay = StoreStation.Instance.dayCounter + 7;

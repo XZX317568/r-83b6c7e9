@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 82272727956504579
-    m_Localized: '{0}% mniejsze szanse na urazy'
+    m_Localized: '{0}% większe szanse na urazy'
     m_Metadata:
       m_Items: []
   - m_Id: 82272727956504580
@@ -6264,6 +6264,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89359339031252992
     m_Localized: 'Maksymalna czystość: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366424240128
+    m_Localized: 'Jedzenie daje Serpico jeszcze jeden dzień. Pozostałe noce na dostarczenie reszty: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Localized: Georgio zostawił dla Serpico skrzynkę Pożywnowoców na Wysypisku.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Localized: 'Alarm się nie uzbroił: jego ogniwo nie jest w stanie dostarczyć {0} kJ, które zużywa co noc.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Localized: Twoje ciało nosi trwałe ślady choroby. Jeszcze nie jest to groźne, ale już nie minie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Localized: Twoje ciało nie zniesie kolejnego pominiętego zastrzyku. Jeszcze jeden spóźniony zastrzyk cię zabije.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Localized: ZA MAŁO ENERGII
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Localized: Kolor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Localized: Konfiguruj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Localized: 'Na twoje konto {0:plural:wpłynął {} kredyt|wpłynęły {} kredyty|wpłynęło {} kredytów}. {1}: zneutralizowano przy twojej ladzie, zapisano jako ujęcie.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Localized: Owocku. To zabolało. Nie jestem zła, jestem POD WRAŻENIEM. Ale dziewczyna ma wydatki. Napełnij tę szafkę towarem za {0:plural:{} kredyt|{} kredyty|{} kredytów} i zostaw ją na frontowej ladzie przy zamknięciu. Masz {1:plural:{} noc|{} noce|{} nocy}. Następnej nocy cały sklep wylatuje w powietrze. Całuski.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Localized: Owocku! Dałeś radę. Wiedziałam, że cię na to stać. Drobiazg dla sklepu. Całuski.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Localized: Strzelanina na Niższych Poziomach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Localized: Wczoraj w nocy mieszkańcy Niższych Poziomów zgłosili długotrwałą strzelaninę w opuszczonym magazynie w starej dzielnicy towarowej. Ochrona zastała budynek naszpikowany drutami-pułapkami, a w środku ciała kilku ciężko uzbrojonych osób w cywilnych ubraniach, żadna z nich nie miała dokumentów stacji. Nikt nie zgłosił się po ciała.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Localized: '{0} / {1} kredytów w towarze, których zażądała Lou.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Localized: '{0:plural:Została {} noc|Zostały {} noce|Zostało {} nocy}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Localized: 'Owocku. Moja szafka już zniknęła? Co za niedbalstwo. Masz drugą, układ ten sam: towar za {0:plural:{} kredyt|{} kredyty|{} kredytów}, na frontowej ladzie przy zamknięciu, {1:plural:{} noc|{} noce|{} nocy}. Trzeciej nie będzie. Całuski.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Localized: Zdezelowany system hydroponiczny
     m_Metadata:
       m_Items: []
   references:

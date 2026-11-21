@@ -395,7 +395,7 @@ public class VendingMachineHelper
 		Dictionary<string, int> dictionary = new Dictionary<string, int>();
 		foreach (GameItem contentItem in contentItems)
 		{
-			if (GetVendingPrice(contentItem) <= 0)
+			if (GetVendingPrice(contentItem) <= 0 || HopperHelper.IsHopper(contentItem))
 			{
 				continue;
 			}

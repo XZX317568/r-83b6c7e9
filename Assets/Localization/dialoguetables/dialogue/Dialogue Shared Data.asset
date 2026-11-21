@@ -9807,6 +9807,394 @@ MonoBehaviour:
     m_Key: dialog_water_buyer_filter_inside
     m_Metadata:
       m_Items: []
+  - m_Id: 92499267755491328
+    m_Key: dialog_lou_box_gift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491329
+    m_Key: dialog_lou_box_gift_accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491330
+    m_Key: dialog_georgio_serpico_food_favor_choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491331
+    m_Key: dialog_georgio_serpico_food_favor_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491332
+    m_Key: dialog_eleanor4_choice_credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491333
+    m_Key: dialog_eleanor_bail_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491334
+    m_Key: dialog_eleanor_bail_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491335
+    m_Key: dialog_eleanor_bail_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491336
+    m_Key: dialog_eleanor_bail_choice_pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491337
+    m_Key: dialog_eleanor_bail_choice_vouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491338
+    m_Key: dialog_eleanor_bail_paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491339
+    m_Key: dialog_eleanor_bail_vouched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491340
+    m_Key: dialog_eleanor_bail_declined
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491341
+    m_Key: dialog_eleanor_freed_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491342
+    m_Key: dialog_eleanor_freed_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491343
+    m_Key: dialog_eleanor_freed_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491344
+    m_Key: dialog_eleanor_freed_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341568
+    m_Key: dialog_georgio_serpico_food_offer_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341569
+    m_Key: dialog_georgio_serpico_food_offer_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341570
+    m_Key: dialog_georgio_serpico_food_unable_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341571
+    m_Key: dialog_georgio_serpico_food_unable_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341572
+    m_Key: dialog_georgio_serpico_food_unable_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341573
+    m_Key: dialog_georgio_serpico_food_accept_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341574
+    m_Key: dialog_georgio_serpico_food_accept_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341575
+    m_Key: dialog_georgio_serpico_food_decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341576
+    m_Key: dialog_georgio_serpico_food_unable_decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676211060736
+    m_Key: dialog_serpico_gun_drawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420864
+    m_Key: sec_shoot_serpico_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420865
+    m_Key: sec_shoot_serpico_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420866
+    m_Key: sec_shoot_serpico_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420867
+    m_Key: sec_shoot_serpico_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420868
+    m_Key: sec_shoot_serpico_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420869
+    m_Key: dialog_serpico_end_rev_arrest_client_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420870
+    m_Key: dialog_serpico_end_rev_arrest_sec_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420871
+    m_Key: dialog_serpico_end_rev_arrest_client_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420872
+    m_Key: dialog_serpico_end_rev_arrest_sec_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420873
+    m_Key: dialog_serpico_end_rev_arrest_sec_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420874
+    m_Key: dialog_serpico_end_bm_arrest_client_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420875
+    m_Key: dialog_serpico_end_bm_arrest_sec_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420876
+    m_Key: dialog_serpico_end_bm_arrest_sec_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420877
+    m_Key: sec_shoot_li_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420878
+    m_Key: sec_shoot_li_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420879
+    m_Key: sec_shoot_li_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420880
+    m_Key: sec_shoot_li_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420881
+    m_Key: sec_shoot_wanted_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420882
+    m_Key: sec_shoot_wanted_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420883
+    m_Key: sec_shoot_wanted_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420884
+    m_Key: dialog_wanted2_shot_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420885
+    m_Key: dialog_eleanor_gun_drawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420886
+    m_Key: dialog_wanted9_vip_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420887
+    m_Key: dialog_wanted9_vip_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420888
+    m_Key: dialog_wanted9_vip_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420889
+    m_Key: dialog_wanted9_vip_last_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420890
+    m_Key: dialog_sec_revoke_shotgun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420891
+    m_Key: dialog_sec_aug_all_clear_keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420892
+    m_Key: dialog_lou_gun_drawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420893
+    m_Key: dialog_lou_shot_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420894
+    m_Key: dialog_lou_reveal_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420895
+    m_Key: dialog_lou_reveal_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420896
+    m_Key: dialog_lou_reveal_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420897
+    m_Key: dialog_lou_reveal_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420898
+    m_Key: dialog_lou_reveal_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420899
+    m_Key: dialog_lou_reveal_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420900
+    m_Key: dialog_lou_trap_wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420901
+    m_Key: dialog_lou_trap_choice_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420902
+    m_Key: dialog_lou_trap_more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420903
+    m_Key: dialog_lou_trap_enough_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420904
+    m_Key: dialog_lou_trap_enough_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420905
+    m_Key: dialog_lou_trap_short_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420906
+    m_Key: dialog_lou_trap_short_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420907
+    m_Key: dialog_lou_operative_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420908
+    m_Key: dialog_lou_operative_rep_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420909
+    m_Key: dialog_lou_operative_rep_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420910
+    m_Key: dialog_lou_operative_rep_3b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420911
+    m_Key: dialog_lou_operative_rep_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420912
+    m_Key: dialog_lou_operative_rep_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420913
+    m_Key: dialog_lou_operative_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420914
+    m_Key: dialog_lou_operative_rep_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420915
+    m_Key: dialog_lou_operative_shot_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420916
+    m_Key: dialog_lou_operative_shot_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420917
+    m_Key: dialog_lou_operative_cooperate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420918
+    m_Key: dialog_lou_operative_shot_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420919
+    m_Key: dialog_lou_operative_shot_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420920
+    m_Key: dialog_lou_operative_reward_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420921
+    m_Key: dialog_lou_operative_reward_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420922
+    m_Key: dialog_lou_operative_reward_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420923
+    m_Key: dialog_lou_operative_fail_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420924
+    m_Key: dialog_lou_operative_fail_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420925
+    m_Key: dialog_lou_operative_fail_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420926
+    m_Key: dialog_lou_operative_fail_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420927
+    m_Key: dialog_lou_operative_ask_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420928
+    m_Key: dialog_lou_operative_ask_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420929
+    m_Key: dialog_lou_operative_ask_2b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420930
+    m_Key: dialog_lou_operative_ask_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378955673600
+    m_Key: dialog_lou_trap_credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378997616640
+    m_Key: dialog_lou_trap_choice_pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98640014674280448
+    m_Key: dialog_loan_shark_collect_player_payoff
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

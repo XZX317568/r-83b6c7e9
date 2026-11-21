@@ -103,6 +103,8 @@ public class PaperUIManager : MonoBehaviour
 
 	public GameObject augIdGuide;
 
+	private readonly List<GameObject> closedForSleep = new List<GameObject>();
+
 	public static PaperUIManager Instance { get; private set; }
 
 	private void Awake()
@@ -568,6 +570,31 @@ public class PaperUIManager : MonoBehaviour
 		{
 			item.gameObject.SetActive(value: false);
 		}
+	}
+
+	public void CloseAllPaperUIForSleep()
+	{
+		closedForSleep.Clear();
+		foreach (Transform item in paperUIGroup.transform)
+		{
+			if (item.gameObject.activeSelf)
+			{
+				closedForSleep.Add(item.gameObject);
+			}
+		}
+		CloseAllPaperUI();
+	}
+
+	public void RestorePaperUIClosedForSleep(bool morning)
+	{
+		foreach (GameObject item in closedForSleep)
+		{
+			if (!(item == null) && !item.activeSelf && (!(EndOfDayUIManager.Instance != null) || !(item == EndOfDayUIManager.Instance.UI)) && (!(StoreUIManager.Instance != null) || !(item == StoreUIManager.Instance.backgroundBlocking)) && (!morning || ((!(NotebookUIManager.Instance != null) || !(item == NotebookUIManager.Instance.panelObject)) && (!(NewsUIManager.Instance != null) || !(item == NewsUIManager.Instance.uiGameObject)) && (!(NegociationUIManager.Instance != null) || !(item == NegociationUIManager.Instance.uiObject)))))
+			{
+				item.SetActive(value: true);
+			}
+		}
+		closedForSleep.Clear();
 	}
 
 	public void OpenLotteryInfo()

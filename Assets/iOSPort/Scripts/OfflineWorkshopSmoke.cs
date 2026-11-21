@@ -34,8 +34,8 @@ namespace ProbablyStolen.Port
             var menu = MainMenuUIController.Instance;
             if (menu.welcomePanel.activeSelf) menu.CloseWelcomePanel();
             var mod = ItemDetails.StaticPort.Mod;
-            Require(mod != null && ModLoader.Mods.Count == 2 && ModLoader.Mods.All(m => m.LoadError == null),
-                "Two real bundled author mods registered, no external assemblies");
+            Require(mod != null && ModLoader.Mods.Count == 7 && ModLoader.Mods.All(m => m.LoadError == null),
+                "Seven real bundled mods registered, no external assemblies");
             var config = ModConfig.Find(ItemDetails.StaticPort.Id);
             Require(config != null && config.Entries.Count == 23, "All 23 original settings registered");
             if (restart)
@@ -104,6 +104,7 @@ namespace ProbablyStolen.Port
             if (!mod.IsEnabled) ModLoader.SetModEnabled(ItemDetails.StaticPort.Id, true);
             if (!SmartInventoryArrange.StaticPort.Enabled) ModLoader.SetModEnabled(SmartInventoryArrange.StaticPort.Id, true);
             yield return Ready();
+            yield return OfflineBundledModsSmoke.Menu(output, restart);
         }
 
         private static IEnumerator TapToggle(Toggle toggle)
@@ -215,7 +216,7 @@ namespace ProbablyStolen.Port
         }
 
         // The author scan row is the only Item Details feature that rebuilds a native grid
-        // (1x7 -> 1x8), so it needs its own production-path touch regression.
+        // (Rev16 native 1x8 -> 1x9 with the scan row), so it needs its own production-path touch regression.
         private static int MenuHeightPixels(PixelWindow window)
             => window?.childElement is GridPixelElement grid ? grid.heightPixels : -1;
 
@@ -271,8 +272,8 @@ namespace ProbablyStolen.Port
             var window = ContextMenuWindow();
             Require(window != null && window.IsVisible(), "Long press opens the native item context menu");
             var grid = window.childElement as GridPixelElement;
-            Require(grid != null && grid.gridHeight == 8,
-                "Author scan row extends the native menu to 1x8; grid=" + (grid == null ? "null" : grid.gridWidth + "x" + grid.gridHeight));
+            Require(grid != null && grid.gridHeight == 9,
+                "Author scan row extends the native 1x8 menu to 1x9; grid=" + (grid == null ? "null" : grid.gridWidth + "x" + grid.gridHeight));
             var row = ScanRow(window);
             Require(row != null && row.activeInHierarchy, "Scan row is shown while the matching device is owned");
             Vector2 rowPoint = OfflineTouchSmoke.Center((RectTransform)row.transform);
@@ -348,6 +349,79 @@ namespace ProbablyStolen.Port
             yield return new WaitForSecondsRealtime(1);
         }
 
+        // The scratch ticket is the only vanilla feature that is driven by a sustained
+        // touch drag: every move paints the brush shader into a 56x56 mask RenderTexture
+        // and the game reveals the symbol once 75% of the centre 32x32 is scratched.
+        private static IEnumerator ScratcherTicket(string output, bool restart)
+        {
+            var ui = ScratcherUIManager.Instance;
+            Require(ui != null && ui.scratchInputs != null && ui.scratchInputs.Count == 3,
+                "Vanilla scratcher UI exposes three scratch slots");
+            int ownedBefore = EmporiumEntry.Instance.GetAllOwnedItems().Count;
+            var card = (GameItemElement)DirectoryMaster.Item("scratcher");
+            Require(card.IsTag("SCRATCHER_TAG") && !ScratcherHelper.IsAnySymbolScratched(card),
+                "Fresh ticket starts unscratched");
+            Require(GraphUtils.TryAcceptAll(EmporiumEntry.Instance.frontInvinvElement, card) == 0,
+                "Ticket placed on the front counter; " + DescribePlacement(card));
+            yield return OfflineTouchSmoke.Frame();
+            // The production activation callback is what the context-menu "激活" row runs;
+            // it falls through to OpenUI because a fresh ticket cannot be redeemed yet.
+            card.onActivateSlotItemFunc(card, card.parentInventory,
+                card.parentInventory.GetIncompleteItemInventorySlot(card));
+            yield return new WaitForSecondsRealtime(.5f);
+            Require(ui.ui.activeSelf && ReferenceEquals(ui.currentActiveScratcherItem, card),
+                "Production activation opens the scratch UI for that ticket");
+            var slot = ui.scratchInputs[0];
+            var rect = (RectTransform)slot.transform;
+            Vector2 center = OfflineTouchSmoke.Center(rect);
+            // The item tooltip from the double-tap fixture still sits above the modal and
+            // would hide the covered ticket in the screenshot: move the pointer off the item
+            // (a tap on empty wall, outside the ticket) before capturing the "not yet scratched"
+            // state. The scratch modal swallows it; no store action runs.
+            Vector2 away = new Vector2(Screen.width * .88f, Screen.height * .12f);
+            yield return OfflineTouchSmoke.Frame(new PortContact(80, away, TouchPhase.Began));
+            yield return OfflineTouchSmoke.Frame(new PortContact(80, away, TouchPhase.Ended));
+            yield return new WaitForSecondsRealtime(.4f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-scratch-before-" + (restart ? "restart" : "first") + ".png"));
+            yield return new WaitForEndOfFrame();
+            // Only the centre 32x32 of the mask is counted, so paint exactly that box:
+            // nine rows, spaced four mask pixels apart, twelve steps per row.
+            float halfW = rect.rect.width * 16f / 56f;
+            float halfH = rect.rect.height * 16f / 56f;
+            const int rows = 9;
+            int passes = 0;
+            yield return OfflineTouchSmoke.Frame(new PortContact(81, center + new Vector2(-halfW, halfH), TouchPhase.Began));
+            while (card.GetTagReadonly("SCRATCHER_STATE1").GetInt() != 1 && passes < 4)
+            {
+                for (int row = 0; row < rows; row++)
+                {
+                    float y = halfH - 2f * halfH * row / (rows - 1);
+                    for (int i = 0; i <= 12; i++)
+                    {
+                        float x = -halfW + 2f * halfW * i / 12f;
+                        yield return OfflineTouchSmoke.Frame(new PortContact(81, center + new Vector2(x, y), TouchPhase.Moved));
+                    }
+                }
+                passes++;
+            }
+            yield return OfflineTouchSmoke.Frame(new PortContact(81, center, TouchPhase.Ended));
+            yield return new WaitForSecondsRealtime(.3f);
+            Require(card.GetTagReadonly("SCRATCHER_STATE1").GetInt() == 1,
+                "Real touch drag scratches the first symbol through the brush mask; sweeps=" + passes);
+            Require(card.GetTagReadonly("SCRATCHER_STATE2").GetInt() == 0 && card.GetTagReadonly("SCRATCHER_STATE3").GetInt() == 0,
+                "Scratching one slot leaves the other two covered");
+            ScreenCapture.CaptureScreenshot(Path.Combine(output, "workshop-scratch-after-" + (restart ? "restart" : "first") + ".png"));
+            yield return new WaitForEndOfFrame();
+            ui.CloseUI();
+            yield return new WaitForSecondsRealtime(.3f);
+            Require(!ui.ui.activeSelf, "Scratch UI closes back to the store");
+            if (card.parentInventory != null) card.parentInventory.Expel(card);
+            card.Destroy();
+            yield return new WaitForSecondsRealtime(.3f);
+            Require(EmporiumEntry.Instance.GetAllOwnedItems().Count == ownedBefore,
+                "Scratch fixture leaves no item behind in the production inventories");
+        }
+
         internal static IEnumerator Game(string output, bool restart)
         {
             yield return Ready();
@@ -356,6 +430,7 @@ namespace ProbablyStolen.Port
             // End-of-day load hides the front counter. Present the unsaved fixture
             // through its normal window API before testing real pointer hit/hover.
             EmporiumEntry.Instance.ShowFrontWindow();
+            yield return OfflineBundledModsSmoke.Game(output);
             yield return OfflineSmartArrangeSmoke.Run(output, restart);
             var stamp = (GameItemElement)DirectoryMaster.Create<GameItem>("food_stamp");
             stamp.AddItemFeature(ItemFeatureList.StampFakeAuthenticity());
@@ -433,6 +508,7 @@ namespace ProbablyStolen.Port
             InspectionUIManager.Instance.CloseUI();
             yield return new WaitForSecondsRealtime(.2f);
             yield return ScanMenu(output, restart);
+            yield return ScratcherTicket(output, restart);
             stamp.parentInventory.Expel(stamp); // Confrontation uses the original unowned-item contract.
             config.Get("show_result_prefill").ApplyBoxed(true);
             InspectionUIManager.Instance.OnInspectItem(stamp);
@@ -447,6 +523,7 @@ namespace ProbablyStolen.Port
             config.Save();
             // First process leaves off + auth off; second verifies cold startup then restores on + auth on.
             ModLoader.SetModEnabled(ItemDetails.StaticPort.Id, restart);
+            OfflineBundledModsSmoke.Finish(restart);
             if (restart) yield return Ready();
             UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale =
                 UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.GetLocale("zh");

@@ -23,6 +23,22 @@ public static class LouToyBoxHelper
 
 	public const string LOU_DEBT_ENDING = "lou_bombed_debt";
 
+	public static bool IsInsideLouBox(GameItem item)
+	{
+		GameItem gameItem = item?.parentInventory?.GetParentItem();
+		int num = 0;
+		while (gameItem != null && num < 32)
+		{
+			if (gameItem.IsTag("LOU_TOY_BOX_TAG") || gameItem.IsTag("LOU_LOCKER_TAG"))
+			{
+				return true;
+			}
+			gameItem = gameItem.parentInventory?.GetParentItem();
+			num++;
+		}
+		return false;
+	}
+
 	public static GameItem CreateOldOrders()
 	{
 		GameItem gameItem = ItemDirectory.CreateEmptyItem().SetSpriteAndShape("Items/items_misc", "aug_id_guide");
@@ -104,6 +120,7 @@ public static class LouToyBoxHelper
 		int num = gameItem.GetTagReadonly("LOU_TOY_COUNT_INT").GetInt();
 		int count = GraphUtils.FindChildrenType(gameItem, (GameItem item) => item.IsTag("LOU_TOY_TAG"), (GameItem _) => true).Count;
 		bool flag = gameItem.IsTag("OPENED_TAG");
+		LouOperativeHelper.TryCaptureThroughContainer(gameItem);
 		foreach (GameItem item in GraphUtils.FindChildrenType(gameItem, (GameItem item) => !item.IsTag("LOU_TOY_TAG")))
 		{
 			GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.frontInvinvElement, item);

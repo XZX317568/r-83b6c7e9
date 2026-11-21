@@ -61,16 +61,7 @@ public class StartingPerkElement : MonoBehaviour, IPointerEnterHandler, IEventSy
 
 	private void Start()
 	{
-		if (StartingPerkIconLoader.perkIcons.ContainsKey(perk.id))
-		{
-			StartingPerkIconLoader.perkIcons.TryGetValue(perk.id, out var value);
-			icon.sprite = value;
-		}
-		else
-		{
-			StartingPerkIconLoader.perkIcons.TryGetValue("default", out var value2);
-			icon.sprite = value2;
-		}
+		icon.sprite = StartingPerkIconLoader.GetIcon(perk);
 		if (perk.type == StartingPerk.StartingPerkType.POSITIVE)
 		{
 			icon.color = PerkUIController.Instance.green;

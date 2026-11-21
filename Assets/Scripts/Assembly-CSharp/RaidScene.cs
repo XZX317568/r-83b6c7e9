@@ -285,11 +285,11 @@ public class RaidScene
 
 	public void Validate(bool force = true)
 	{
-		Debug.Log("Validated From RaidScene");
 		if (!isActive)
 		{
 			return;
 		}
+		Debug.Log("Validated From RaidScene");
 		RectTransform component = RenderHandler.current.windowUICanvasObject.GetComponent<RectTransform>();
 		int num = (int)component.sizeDelta.x;
 		int num2 = (int)component.sizeDelta.y;

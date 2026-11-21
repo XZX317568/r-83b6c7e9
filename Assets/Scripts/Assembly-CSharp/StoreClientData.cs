@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,6 +13,12 @@ public class StoreClientData
 	public const int NELLIS_STORYLINE_STARTING_DAY = 21;
 
 	public const int SERPICO_STORYLINE_STARTING_DAY = 40;
+
+	[ES3Serializable]
+	public Dictionary<string, int> storylineAnchors = new Dictionary<string, int>();
+
+	[ES3Serializable]
+	public bool storylineAnchorsSeeded;
 
 	[ES3Serializable]
 	public int scalperFirstVisitDay = -1;
@@ -52,6 +59,15 @@ public class StoreClientData
 
 	[ES3Serializable]
 	public bool isButcherReportWarningDone;
+
+	[ES3Serializable]
+	public bool isSawyerDead;
+
+	[ES3Serializable]
+	public bool isLandlordVendingDeclinedForGood;
+
+	[ES3Serializable]
+	public bool isEleanorDead;
 
 	public const int BUTCHER_RETURN_INTERVAL = 7;
 
@@ -107,6 +123,60 @@ public class StoreClientData
 	[ES3Serializable]
 	public int louArrestedDay = -1;
 
+	[ES3Serializable]
+	public int louShotDay = -1;
+
+	[ES3Serializable]
+	public int louOperativeMetDay = -1;
+
+	[ES3Serializable]
+	public string louOperativeSprite = "";
+
+	[ES3Serializable]
+	public bool isLouTransmitterGiven;
+
+	[ES3Serializable]
+	public bool isLouAmmoLeft;
+
+	[ES3Serializable]
+	public int louLockerDay = -1;
+
+	[ES3Serializable]
+	public bool isLouLockerShort;
+
+	[ES3Serializable]
+	public int louLockerPaidDay = -1;
+
+	[ES3Serializable]
+	public int louCapturedDay = -1;
+
+	[ES3Serializable]
+	public bool isLouOperativeRewardGiven;
+
+	[ES3Serializable]
+	public bool isLouOperativeSuspicionApplied;
+
+	[ES3Serializable]
+	public bool isLouOperativeQuestioned;
+
+	[ES3Serializable]
+	public int louRevealDay = -1;
+
+	[ES3Serializable]
+	public int louTrapDay = -1;
+
+	[ES3Serializable]
+	public bool isLouTrapWon;
+
+	[ES3Serializable]
+	public bool isLouThankYouGiven;
+
+	[ES3Serializable]
+	public bool isLouLockerReissued;
+
+	[ES3Serializable]
+	public int dividendAnnouncedDay = -1;
+
 	public static bool louTestMode;
 
 	[ES3Serializable]
@@ -114,7 +184,7 @@ public class StoreClientData
 
 	public const int LOU_BOX_DROP_DELAY = 4;
 
-	public const int LOU_BOX_COLLECT_DELAY = 3;
+	public const int LOU_BOX_COLLECT_DELAY = 1;
 
 	[ES3Serializable]
 	public List<string> louBoughtItemIds = new List<string>();
@@ -141,8 +211,7 @@ public class StoreClientData
 
 	public const int LOU_DEMAND_DELAY = 7;
 
-	public const int LOU_DEMAND_VALUE = 1500;
-
+	[Obsolete("The minimum is half her demand, which scales with difficulty: use GetLouDemandMinimum()")]
 	public const int LOU_DEMAND_MINIMUM = 500;
 
 	[ES3Serializable]
@@ -198,6 +267,37 @@ public class StoreClientData
 
 	[ES3Serializable]
 	public bool eleanorArrested;
+
+	public const int ELEANOR_BAIL_OFFICER_DELAY = 2;
+
+	public const int ELEANOR_FREED_DELAY = 1;
+
+	public const int ELEANOR_BAIL_COST = 500;
+
+	public const int ELEANOR_BAIL_SEC_REP_REQUIRED = 40;
+
+	public const int ELEANOR_BAIL_NONE = 0;
+
+	public const int ELEANOR_BAIL_PAID = 1;
+
+	public const int ELEANOR_BAIL_VOUCHED = 2;
+
+	public const int ELEANOR_BAIL_DECLINED = 3;
+
+	[ES3Serializable]
+	public int eleanorArrestDay = -1;
+
+	[ES3Serializable]
+	public int eleanorArrestVisit;
+
+	[ES3Serializable]
+	public int eleanorBailChoice;
+
+	[ES3Serializable]
+	public int eleanorBailDay = -1;
+
+	[ES3Serializable]
+	public int eleanorFreedVisitDay = -1;
 
 	public const int ELEANOR_WARNED_RETURN_DELAY = 3;
 
@@ -301,6 +401,12 @@ public class StoreClientData
 	public int serpicoFoodKcal;
 
 	[ES3Serializable]
+	public int serpicoFoodExtraDays;
+
+	[ES3Serializable]
+	public int serpicoFoodExtraDayLastDay = -1;
+
+	[ES3Serializable]
 	public int serpicoDocumentChoice;
 
 	[ES3Serializable]
@@ -385,6 +491,10 @@ public class StoreClientData
 		{
 			return false;
 		}
+		if (PlayerStore.Instance.storeClientData.butcherArrestedDay >= 0)
+		{
+			return false;
+		}
 		return !IsButcherCaptured();
 	}
 
@@ -460,6 +570,10 @@ public class StoreClientData
 	public static bool CanLouMorningVisit(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (LouOperativeHelper.IsLouGamesStopped())
+		{
+			return false;
+		}
 		if (storeClientData.louArrestedDay >= 0 && storeClientData.louMorningDay < 0)
 		{
 			return day >= storeClientData.louArrestedDay + LouDelay(3);
@@ -470,6 +584,10 @@ public class StoreClientData
 	public static bool CanLouDropBox(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (LouOperativeHelper.IsLouGamesStopped())
+		{
+			return false;
+		}
 		if (storeClientData.louBombVisitDay >= 0 && storeClientData.louBoxDropDay < 0)
 		{
 			return day >= storeClientData.louBombVisitDay + LouDelay(4);
@@ -480,9 +598,13 @@ public class StoreClientData
 	public static bool CanLouCollectBox(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (LouOperativeHelper.IsLouGamesStopped())
+		{
+			return false;
+		}
 		if (storeClientData.louBoxDropDay >= 0 && storeClientData.louBoxCollectDay < 0)
 		{
-			return day >= storeClientData.louBoxDropDay + LouDelay(3);
+			return day >= storeClientData.louBoxDropDay + LouDelay(1);
 		}
 		return false;
 	}
@@ -490,6 +612,10 @@ public class StoreClientData
 	public static bool CanLouDisguise(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (LouOperativeHelper.IsLouGamesStopped())
+		{
+			return false;
+		}
 		if (storeClientData.louBoxCollectDay >= 0 && storeClientData.louDisguiseDay < 0)
 		{
 			return day >= storeClientData.louBoxCollectDay + LouDelay(4);
@@ -500,6 +626,10 @@ public class StoreClientData
 	public static bool CanLouCollectDemand(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (LouOperativeHelper.IsLouGamesStopped())
+		{
+			return false;
+		}
 		if (storeClientData.louDisguiseDay >= 0 && storeClientData.louDemandDay < 0)
 		{
 			return day >= storeClientData.louDisguiseDay + LouDelay(7);
@@ -507,9 +637,19 @@ public class StoreClientData
 		return false;
 	}
 
+	public static int GetLouDemandValue()
+	{
+		return Difficulty.Rules.louDemandValue;
+	}
+
+	public static int GetLouDemandMinimum()
+	{
+		return GetLouDemandValue() / 2;
+	}
+
 	public static int GetLouDemandRemaining()
 	{
-		return Mathf.Max(0, 1500 - PlayerStore.Instance.storeClientData.louDemandGiven);
+		return Mathf.Max(0, GetLouDemandValue() - PlayerStore.Instance.storeClientData.louDemandGiven);
 	}
 
 	public static bool CanBaileyReturn(int day)
@@ -541,7 +681,45 @@ public class StoreClientData
 		{
 			return false;
 		}
+		if (PlayerStore.Instance.wantedStatus.TryGetValue("wanted8", out var value) && value == 1)
+		{
+			return false;
+		}
 		return storeClientData.johnSmithReportedDay < 0;
+	}
+
+	public static void MigrateEleanorBail(int day)
+	{
+		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (storeClientData.eleanorArrested && storeClientData.eleanorArrestDay < 0)
+		{
+			storeClientData.eleanorArrestDay = day;
+			if (storeClientData.eleanorArrestVisit == 0)
+			{
+				storeClientData.eleanorArrestVisit = 5;
+			}
+			Debug.Log("[Eleanor] Arrest from before the bail update anchored on day " + day + ": the bail officer comes in " + 2 + " days");
+		}
+	}
+
+	public static bool CanEleanorBailOfficerVisit(int day)
+	{
+		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (storeClientData.eleanorArrested && storeClientData.eleanorArrestDay >= 0 && storeClientData.eleanorBailChoice == 0)
+		{
+			return day >= storeClientData.eleanorArrestDay + 2;
+		}
+		return false;
+	}
+
+	public static bool CanEleanorFreedVisit(int day)
+	{
+		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if ((storeClientData.eleanorBailChoice == 1 || storeClientData.eleanorBailChoice == 2) && storeClientData.eleanorFreedVisitDay < 0)
+		{
+			return day >= storeClientData.eleanorBailDay + 1;
+		}
+		return false;
 	}
 
 	public static int GetEleanorVisit4Day()
@@ -549,7 +727,7 @@ public class StoreClientData
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
 		if (!storeClientData.eleanorUncleReported)
 		{
-			return 29;
+			return StorylineSchedule.StartDay("eleanor") + 6;
 		}
 		if (storeClientData.eleanorWarnedDay >= 0)
 		{
@@ -560,6 +738,15 @@ public class StoreClientData
 
 	public static int GetEleanorVisit5Day()
 	{
+		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (storeClientData.eleanorArrestVisit == 4)
+		{
+			if (storeClientData.eleanorFreedVisitDay >= 0)
+			{
+				return storeClientData.eleanorFreedVisitDay + 2;
+			}
+			return -1;
+		}
 		int eleanorVisit4Day = GetEleanorVisit4Day();
 		if (eleanorVisit4Day >= 0)
 		{
@@ -568,12 +755,22 @@ public class StoreClientData
 		return -1;
 	}
 
+	public static int GetEleanorPlanBaseDay()
+	{
+		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
+		if (storeClientData.eleanorArrestVisit == 5)
+		{
+			return storeClientData.eleanorFreedVisitDay;
+		}
+		return GetEleanorVisit5Day();
+	}
+
 	public static bool CanEleanorWarnedVisit(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
 		if (storeClientData.eleanorUncleReported && storeClientData.eleanorWarnedDay < 0 && !storeClientData.eleanorArrested)
 		{
-			return day >= 29;
+			return day >= StorylineSchedule.StartDay("eleanor") + 6;
 		}
 		return false;
 	}
@@ -586,10 +783,10 @@ public class StoreClientData
 	public static bool CanEleanorPlanVisit(int day)
 	{
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
-		int eleanorVisit5Day = GetEleanorVisit5Day();
-		if (storeClientData.eleanorPlanDay < 0 && storeClientData.eleanorHelpedTimes > 0 && !storeClientData.eleanorArrested && eleanorVisit5Day >= 0)
+		int eleanorPlanBaseDay = GetEleanorPlanBaseDay();
+		if (storeClientData.eleanorPlanDay < 0 && storeClientData.eleanorHelpedTimes > 0 && !storeClientData.eleanorArrested && eleanorPlanBaseDay >= 0)
 		{
-			return day >= eleanorVisit5Day + 4;
+			return day >= eleanorPlanBaseDay + 4;
 		}
 		return false;
 	}

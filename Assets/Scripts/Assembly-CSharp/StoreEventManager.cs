@@ -27,6 +27,14 @@ public class StoreEventManager
 
 	public const int DAY_UNTIL_NORMAL_EVENT_SPAWN = 5;
 
+	private List<StoreEvent> pricingEvents;
+
+	private int pricingEventsFrame = -1;
+
+	private int pricingEventsVersion = -1;
+
+	private int activeEventsVersion;
+
 	[ES3NonSerializable]
 	public static List<StoreEventBlueprint> normalEventBlueprints = new List<StoreEventBlueprint>
 	{
@@ -79,6 +87,18 @@ public class StoreEventManager
 		activeEvents = activeEvents.OrderByDescending((StoreEvent item) => item.importance).ToList();
 	}
 
+	public IReadOnlyList<StoreEvent> GetActiveEventsForPricing()
+	{
+		int frameCount = Time.frameCount;
+		if (pricingEvents == null || pricingEventsFrame != frameCount || pricingEventsVersion != activeEventsVersion)
+		{
+			pricingEvents = GetActiveEvents();
+			pricingEventsFrame = frameCount;
+			pricingEventsVersion = activeEventsVersion;
+		}
+		return pricingEvents;
+	}
+
 	public StoreEventManager()
 	{
 		activeEvents = new List<StoreEvent>();
@@ -97,7 +117,8 @@ public class StoreEventManager
 		}
 		QueueEvent();
 		CheckBlackOutEvent();
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.OnDayStart(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void CheckBlackOutEvent(bool noLog = false)
 	{
@@ -127,7 +148,7 @@ public class StoreEventManager
 	{
 		foreach (StoreEvent activeEvent in activeEvents)
 		{
-			if (activeEvent.identifier.Equals("stationWideBlackout") || activeEvent.identifier.Equals("powerShortage"))
+			if (activeEvent.identifier.Equals("stationWideBlackout"))
 			{
 				return true;
 			}
@@ -150,6 +171,7 @@ public class StoreEventManager
 		{
 			storeEvent.OnEventRemove();
 			activeEvents.Remove(storeEvent);
+			activeEventsVersion++;
 		}
 	}
 
@@ -217,6 +239,7 @@ public class StoreEventManager
 		Debug.Log("Activating Event: " + storeEvent.newsName);
 		storeEvent.OnEventActive();
 		activeEvents.Add(storeEvent);
+		activeEventsVersion++;
 		ApplyCooldown(storeEvent, storeEvent.duration + storeEvent.cooldown);
 	}
 

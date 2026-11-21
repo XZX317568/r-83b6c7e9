@@ -13,6 +13,8 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 
 	private static readonly HashSet<string> warnedMisalignedSprites = new HashSet<string>();
 
+	private static double inheritedDealFactor = 1.0;
+
 	public const string CONTENT_TABS_STRING = "CONTENT_TABS_STRING";
 
 	public List<GraphNodeStorage> parents
@@ -192,33 +194,58 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		itemTypes = new List<string>();
 		base.onSlotAddItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(base.onSlotAddItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem _, GameInventory _, SlotMarker _) =>
 		{
-			if (IsRootedInBackInv())
+			if (!IsRootedInBackInv())
 			{
-				if (PlayerStore.Instance.currentClientInstance != null && parentInventory?.GetParentItem() == null)
+				RemoveTemporaryClientFeature();
+				RemoveContrabandFeature();
+				RemoveRestrictedFeature();
+				bool flag = parentInventory?.GetParentItem() != null;
+				if (flag)
 				{
-					StoreClient clientBlueprint = PlayerStore.Instance.currentClientInstance.GetClientBlueprint();
-					foreach (string item in clientBlueprint.clientItemFeatureBuying)
-					{
-						AddItemFeature(ItemFeatureList.SpecialFeature[item]());
-					}
-					if (clientBlueprint.chargesContrabandMarkup)
-					{
-						ContrabandHelper.ApplyContrabandFeature(this);
-					}
+					RemoveFeatureTemporaryBuying();
 				}
-				else if (IsInsideContainerPlacedForSelling())
+				{
+					foreach (GameItem item in GraphUtils.FindAllChildrenType<GameItem>(this))
+					{
+						item.RemoveTemporaryClientFeature();
+						item.RemoveContrabandFeature();
+						item.RemoveRestrictedFeature();
+						if (flag)
+						{
+							item.RemoveFeatureTemporaryBuying();
+						}
+					}
+					return;
+				}
+			}
+			if (PlayerStore.Instance.currentClientInstance != null && parentInventory?.GetParentItem() == null)
+			{
+				StoreClient clientBlueprint = PlayerStore.Instance.currentClientInstance.GetClientBlueprint();
+				foreach (string item2 in clientBlueprint.clientItemFeatureBuying)
+				{
+					AddItemFeature(ItemFeatureList.SpecialFeature[item2]());
+				}
+				if (clientBlueprint.chargesContrabandMarkup)
 				{
 					ContrabandHelper.ApplyContrabandFeature(this);
-					ApplyContrabandFeatureToChildren();
 				}
-				return;
 			}
-			RemoveTemporaryClientFeature();
-			RemoveContrabandFeature();
-			foreach (GameItem item2 in GraphUtils.FindAllChildrenType<GameItem>(this))
+			else if (IsInsideContainerPlacedForSelling())
 			{
-				item2.RemoveTemporaryClientFeature();
-				item2.RemoveContrabandFeature();
+				ContrabandHelper.ApplyContrabandFeature(this);
+				ApplyContrabandFeatureToChildren();
+				PermitHelper.ApplyRestrictedFeature(this);
+				ApplyRestrictedFeatureToChildren();
+			}
+			if (parentInventory?.GetParentItem() != null)
+			{
+				RemoveTemporaryClientFeature();
+				RemoveFeatureTemporaryBuying();
+				foreach (GameItem item3 in GraphUtils.FindAllChildrenType<GameItem>(this))
+				{
+					item3.RemoveTemporaryClientFeature();
+					item3.RemoveFeatureTemporaryBuying();
+				}
 			}
 		}));
 	}
@@ -300,6 +327,7 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		gameItem.mayToggleSlotItemFunc = base.mayToggleSlotItemFunc;
 		gameItem.canToggleSlotItemFunc = base.canToggleSlotItemFunc;
 		gameItem.onToggleSlotItemFunc = base.onToggleSlotItemFunc;
+		gameItem.onConfigureSlotItemFunc = base.onConfigureSlotItemFunc;
 		gameItem.onUnloadChildItemFunc = base.onUnloadChildItemFunc;
 		gameItem.soundActivate = soundActivate;
 		gameItem.soundContainerOpen = soundContainerOpen;
@@ -484,6 +512,22 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		contentWindow = window;
 		contentWindow?.AddParent(this);
 		return this;
+	}
+
+	protected void DestroyContentWindow()
+	{
+		PixelWindow pixelWindow = contentWindow;
+		if (pixelWindow == null)
+		{
+			return;
+		}
+		foreach (GameItem item in GraphUtils.FindChildrenType<GameItem>(pixelWindow))
+		{
+			item.Destroy();
+		}
+		pixelWindow.RemoveParent(this);
+		contentWindow = null;
+		pixelWindow.Destroy();
 	}
 
 	public GameItem SetExamineWindow(PixelWindow window)
@@ -675,6 +719,60 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		return modifiedState.GetTag(tagName).Clone();
 	}
 
+	public int ReadTagInt(string tagName)
+	{
+		if (!modifiedState.TryGetTag(tagName, out var tagState))
+		{
+			return 0;
+		}
+		return tagState.valueInt;
+	}
+
+	public long ReadTagLong(string tagName)
+	{
+		if (!modifiedState.TryGetTag(tagName, out var tagState))
+		{
+			return 0L;
+		}
+		return tagState.valueLong;
+	}
+
+	public float ReadTagFloat(string tagName)
+	{
+		if (!modifiedState.TryGetTag(tagName, out var tagState))
+		{
+			return 0f;
+		}
+		return tagState.valueFloat;
+	}
+
+	public double ReadTagDouble(string tagName)
+	{
+		if (!modifiedState.TryGetTag(tagName, out var tagState))
+		{
+			return 0.0;
+		}
+		return tagState.valueDouble;
+	}
+
+	public bool ReadTagBool(string tagName)
+	{
+		if (modifiedState.TryGetTag(tagName, out var tagState))
+		{
+			return tagState.valueBool;
+		}
+		return false;
+	}
+
+	public string ReadTagString(string tagName)
+	{
+		if (!modifiedState.TryGetTag(tagName, out var tagState))
+		{
+			return "";
+		}
+		return tagState.valueString ?? "";
+	}
+
 	public GameItem ModifyTag(string tagName, Action<TagState> action, bool skipValidate = false)
 	{
 		if (action != null)
@@ -823,6 +921,38 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		}
 	}
 
+	public bool MayConfigureSlotItem()
+	{
+		if (parentInventory == null)
+		{
+			return false;
+		}
+		if (IsTag("CONFIGURE_TAG"))
+		{
+			return base.onConfigureSlotItemFunc != null;
+		}
+		return false;
+	}
+
+	public bool CanConfigureSlotItem()
+	{
+		if (MayConfigureSlotItem())
+		{
+			return GeneralHelper.IsItemEffectivelyOwned(this);
+		}
+		return false;
+	}
+
+	public void ConfigureSlotItem()
+	{
+		if (parentInventory != null)
+		{
+			SlotMarker incompleteItemInventorySlot = parentInventory.GetIncompleteItemInventorySlot(this);
+			StallWatchdog.Crumb("configure " + identifier);
+			base.onConfigureSlotItemFunc?.Invoke(this, parentInventory, incompleteItemInventorySlot);
+		}
+	}
+
 	public bool MayActivateSlotItem()
 	{
 		if (forceDisableActivate)
@@ -878,6 +1008,7 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		if (parentInventory != null)
 		{
 			SlotMarker incompleteItemInventorySlot = parentInventory.GetIncompleteItemInventorySlot(this);
+			StallWatchdog.Crumb("activate " + identifier);
 			base.onActivateSlotItemFunc?.Invoke(this, parentInventory, incompleteItemInventorySlot);
 			parentInventory?.onActivateSlotItemFunc?.Invoke(this, parentInventory, incompleteItemInventorySlot);
 			AudioManager.Instance.TryPlayOne(soundActivate);
@@ -1672,7 +1803,7 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 	{
 		foreach (ItemFeature itemFeature in itemFeatures)
 		{
-			if (!itemFeature.isDisabled && (!skipEventFeatures || itemFeature.featureType != ItemFeature.FeatureType.Event))
+			if (!itemFeature.isDisabled && (!skipEventFeatures || itemFeature.featureType != ItemFeature.FeatureType.Event) && (!WaterHelper.IsShellWearFeature(itemFeature) || WaterHelper.GetContainerPrice(this) <= 0))
 			{
 				switch (itemFeature.GetValueStage())
 				{
@@ -1697,6 +1828,44 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		return (long)Math.Round(((num + (double)marketScaledValue) * num2 + (double)miscValue) * finalFactor);
 	}
 
+	private long ComposeItemValue(long totalBaseValue, long innateMult, long marketMult, long eventMult, double finalFactor, int miscValue)
+	{
+		int containerSalePrice = WaterHelper.GetContainerSalePrice(this);
+		if (eventMult == 0L || containerSalePrice <= 0 || WaterHelper.IsEmpty(this))
+		{
+			return ComposeStagedValue(totalBaseValue, innateMult, marketMult, finalFactor, miscValue, containerSalePrice);
+		}
+		return (long)Math.Round((Math.Max(0.0, (double)totalBaseValue * (1.0 + (double)innateMult / 100.0)) * Math.Max(0.0, 1.0 + (double)marketMult / 100.0) + (double)containerSalePrice * Math.Max(0.0, 1.0 + (double)(marketMult - eventMult) / 100.0) + (double)miscValue) * finalFactor);
+	}
+
+	private long GetStampedEventMarketMod()
+	{
+		long num = 0L;
+		for (int i = 0; i < itemFeatures.Count; i++)
+		{
+			ItemFeature itemFeature = itemFeatures[i];
+			if (!itemFeature.isDisabled && itemFeature.featureType == ItemFeature.FeatureType.Event && itemFeature.GetValueStage() == ItemFeature.ValueStage.Market)
+			{
+				num += itemFeature.GetCurrentValueMod();
+			}
+		}
+		return num;
+	}
+
+	private double GetOwnDealFactor()
+	{
+		double num = 1.0;
+		for (int i = 0; i < itemFeatures.Count; i++)
+		{
+			ItemFeature itemFeature = itemFeatures[i];
+			if (!itemFeature.isDisabled && itemFeature.GetValueStage() == ItemFeature.ValueStage.Final)
+			{
+				num *= Math.Max(0.0, 1.0 + (double)itemFeature.GetCurrentValueMod() / 100.0);
+			}
+		}
+		return num;
+	}
+
 	public long GetNegociatedValue()
 	{
 		long complexeItemValue = GetComplexeItemValue();
@@ -1706,7 +1875,8 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		double finalFactor = 1.0;
 		AccumulateFeatureStages(ref innateMult, ref marketMult, ref finalFactor);
 		int itemMiscValue = GetItemMiscValue(useMarkup: true);
-		long finalValue = ComposeStagedValue(totalBaseValue, innateMult, marketMult, finalFactor, itemMiscValue, WaterHelper.GetContainerPrice(this));
+		int num = (int)lateUnitValue;
+		long finalValue = ComposeItemValue(totalBaseValue, innateMult, marketMult, GetStampedEventMarketMod(), finalFactor, num) + (itemMiscValue - num);
 		if (DebugPanel.Instance != null && DebugPanel.Instance.debugPricePanel.activeSelf)
 		{
 			DebugPanel.Instance.priceDebugTMP2.text = "NegociatedValue\nbase " + totalBaseValue + ", innate " + innateMult + "%, market " + marketMult + "%, misc " + itemMiscValue + ", deal x" + finalFactor.ToString("0.00") + " = " + finalValue;
@@ -1730,7 +1900,8 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 
 	public long GetCurrentValue(bool useRetailMarkup = false, bool withChild = true, bool includeEvents = true, bool forceMarkup = false, long extraMarketMod = 0L)
 	{
-		List<StoreEvent> activeEvents = StoreStation.Instance.storeEventManager.GetActiveEvents();
+		double num = inheritedDealFactor;
+		inheritedDealFactor = 1.0;
 		long complexeItemValue = GetComplexeItemValue();
 		long totalBaseValue = unitValue + complexeItemValue;
 		long innateMult = 0L;
@@ -1738,25 +1909,31 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		double finalFactor = 1.0;
 		if (includeEvents)
 		{
-			foreach (StoreEvent item in activeEvents)
+			IReadOnlyList<StoreEvent> activeEventsForPricing = StoreStation.Instance.storeEventManager.GetActiveEventsForPricing();
+			for (int i = 0; i < activeEventsForPricing.Count; i++)
 			{
-				for (int i = 0; i < item.negociationDatas.Count; i++)
+				StoreEvent storeEvent = activeEventsForPricing[i];
+				for (int j = 0; j < storeEvent.negociationDatas.Count; j++)
 				{
-					if (IsTag(item.negociationDatas[i].itemType))
+					if (IsTag(storeEvent.negociationDatas[j].itemType))
 					{
-						marketMult += item.negociationDatas[i].value;
+						marketMult += storeEvent.negociationDatas[j].value;
 					}
 				}
 			}
 		}
+		long eventMult = marketMult;
 		AccumulateFeatureStages(ref innateMult, ref marketMult, ref finalFactor, skipEventFeatures: true);
-		if (((IsApplyMarkUp() & useRetailMarkup) | forceMarkup) && FindItemFeatureByID("retailMarkUp") == null)
+		finalFactor *= num;
+		if (((useRetailMarkup && IsApplyMarkUp()) || forceMarkup) && FindItemFeatureByID("retailMarkUp") == null)
+
 		{
 			marketMult += PlayerStore.Instance.retailMarkup;
 		}
 		marketMult += extraMarketMod;
 		int itemMiscValue = GetItemMiscValue(useRetailMarkup, withChild, includeEvents, forceMarkup);
-		long finalValue = ComposeStagedValue(totalBaseValue, innateMult, marketMult, finalFactor, itemMiscValue, WaterHelper.GetContainerPrice(this));
+		int num2 = (int)lateUnitValue;
+		long finalValue = ComposeItemValue(totalBaseValue, innateMult, marketMult, eventMult, finalFactor, num2) + (itemMiscValue - num2);
 		if (DebugPanel.Instance != null && DebugPanel.Instance.debugPricePanel.activeSelf)
 		{
 			DebugPanel.Instance.priceDebugTMP.text = "CurrentValue\nbase " + totalBaseValue + ", innate " + innateMult + "%, market " + marketMult + "%, misc " + itemMiscValue + ", deal x" + finalFactor.ToString("0.00") + " = " + finalValue;
@@ -1810,9 +1987,10 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 					}
 				}
 			}
+			long eventMult = marketMult;
 			item.AccumulateFeatureStages(ref innateMult, ref marketMult, ref finalFactor, skipEventFeatures: true);
 			int miscValue = (int)item.lateUnitValue;
-			num += CheckValueSafe(ComposeStagedValue(totalBaseValue, innateMult, marketMult, finalFactor, miscValue, WaterHelper.GetContainerPrice(item)));
+			num += CheckValueSafe(item.ComposeItemValue(totalBaseValue, innateMult, marketMult, eventMult, finalFactor, miscValue));
 		}
 		return num;
 	}
@@ -1851,12 +2029,21 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 	{
 		long num = 0L;
 		long extraMarketMod = (inheritClientMods ? GetInheritableClientMarketMod() : 0);
-		foreach (GameItem item in FindAllChildItems())
+		double num2 = (inheritClientMods ? GetOwnDealFactor() : 1.0);
+		try
 		{
-			if (!item.IsTag("ITEM_BEHIND_LOCK_TAG"))
+			foreach (GameItem item in FindAllChildItems())
 			{
-				num += item.GetCurrentValue(useMarkup, withChild: false, includeEvents, forceMarkup, extraMarketMod);
+				if (!item.IsTag("ITEM_BEHIND_LOCK_TAG"))
+				{
+					inheritedDealFactor = num2;
+					num += item.GetCurrentValue(useMarkup, withChild: false, includeEvents, forceMarkup, extraMarketMod);
+				}
 			}
+		}
+		finally
+		{
+			inheritedDealFactor = 1.0;
 		}
 		return (int)num;
 	}
@@ -1892,6 +2079,27 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		foreach (GameItem item in FindAllChildItems())
 		{
 			item.RemoveContrabandFeature();
+		}
+	}
+
+	public void ApplyRestrictedFeatureToChildren()
+	{
+		foreach (GameItem item in FindAllChildItems())
+		{
+			PermitHelper.ApplyRestrictedFeature(item);
+		}
+	}
+
+	public void RemoveRestrictedFeature()
+	{
+		itemFeatures.RemoveAll((ItemFeature feature) => feature.category == "restritedMarkUp");
+	}
+
+	public void RemoveRestrictedFeatureFromChildren()
+	{
+		foreach (GameItem item in FindAllChildItems())
+		{
+			item.RemoveRestrictedFeature();
 		}
 	}
 
@@ -2085,6 +2293,7 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 				ContrabandHelper.ApplyContrabandFeature(this);
 				ApplyContrabandFeatureToChildren();
 				PermitHelper.ApplyRestrictedFeature(this);
+				ApplyRestrictedFeatureToChildren();
 			}
 			if (!GeneralHelper.IsItemOwned(this) && (clientIntent == StoreClient.ClientIntent.SELL || clientIntent == StoreClient.ClientIntent.SELLNBUY))
 			{
@@ -2149,8 +2358,13 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 				{
 					itemFeatures.RemoveAt(num);
 				}
+				else if (itemFeatures[num].category == "restritedMarkUp")
+				{
+					itemFeatures.RemoveAt(num);
+				}
 			}
 			RemoveContrabandFeatureFromChildren();
+			RemoveRestrictedFeatureFromChildren();
 		}
 		if (PlayerStore.Instance.currentClientInstance != null)
 		{
@@ -2555,3 +2769,4 @@ public abstract class GameItem : GameItemFunc, GraphNodeStorage, DirectoryEntry,
 		return num;
 	}
 }
+

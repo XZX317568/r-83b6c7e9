@@ -121,7 +121,7 @@ public class MainMenuUIController : MonoBehaviour
 
 	public GameObject playtestEndedPanel;
 
-	private static readonly (string code, string label)[] LOCALE_DROPDOWN = new (string, string)[8]
+	private static readonly (string code, string label)[] LOCALE_DROPDOWN = new(string, string)[8]
 	{
 		("en", "English"),
 		("zh", "Simplified Chinese"),
@@ -171,6 +171,7 @@ public class MainMenuUIController : MonoBehaviour
 		PreLoadLocalizationTable();
 		HandleLocaleDropdown();
 		HandleWelcomePanel();
+		BetaNotice.ShowOnLaunch();
 		if (NewGameData.Instance.isShowcase)
 		{
 			creditButton.SetActive(value: false);
@@ -235,11 +236,11 @@ public class MainMenuUIController : MonoBehaviour
 		{
 			NewGameSpecializationUI.Hide();
 			darknessOverlay2.gameObject.SetActive(value: true);
-			confirmPanelUIManager.OpenPanel(LocHelper.GetLocalizedMainMenu("first_run_confirm"), () =>
+			confirmPanelUIManager.OpenPanel(LocHelper.GetLocalizedMainMenu("first_run_confirm"), delegate
 			{
 				darknessOverlay2.gameObject.SetActive(value: false);
 				OpenPerkStepFromScenario();
-			}, () =>
+			}, delegate
 			{
 				darknessOverlay2.gameObject.SetActive(value: false);
 				NewGameSpecializationUI.Open();
@@ -287,12 +288,12 @@ public class MainMenuUIController : MonoBehaviour
 		if (NewGameData.Instance.startType != NewGameData.StartType.APPRENTICE && ES3.Load("totalRunCount", "saves_index.es3", 0) == 0)
 		{
 			darknessOverlay2.gameObject.SetActive(value: true);
-			confirmPanelUIManager.OpenPanel(LocHelper.GetLocalizedMainMenu("first_run_confirm"), () =>
+			confirmPanelUIManager.OpenPanel(LocHelper.GetLocalizedMainMenu("first_run_confirm"), delegate
 			{
 				darknessOverlay2.gameObject.SetActive(value: false);
 				newGamePanel.SetActive(value: false);
 				OpenPerkInterface();
-			}, () =>
+			}, delegate
 			{
 				skipToggle.isOn = false;
 				darknessOverlay2.gameObject.SetActive(value: false);
@@ -328,7 +329,7 @@ public class MainMenuUIController : MonoBehaviour
 	{
 		NewGameData.Instance.skipIntro = NewGameData.Instance.skipIntro || skipIntroLock.activeSelf || skipToggle.isOn;
 		OnAnyButtonClick();
-		StartBlackscreenSequence(playFullSequence: false, () =>
+		StartBlackscreenSequence(playFullSequence: false, delegate
 		{
 			EmporiumEntry.sceneLoadStartTime = Time.realtimeSinceStartup;
 			SceneManager.LoadScene("InventoryScene", LoadSceneMode.Single);
@@ -645,13 +646,13 @@ public class MainMenuUIController : MonoBehaviour
 	private IEnumerator BlackScreenSequence(bool playFullSequence = true, Action actionDuringBlack = null, Action actionAfterBlack = null, float waitTime = 0.25f, float sequenceTime = 0.2f)
 	{
 		blackscreen.gameObject.SetActive(value: true);
-		Color color = new Color(41f / 255f, 2f / 15f, 52f / 255f, 0f);
+		Color color = new Color(0.16078432f, 2f / 15f, 0.20392157f, 0f);
 		blackscreen.color = color;
-		float t = 0f;
-		while (t < sequenceTime)
+		float t2 = 0f;
+		while (t2 < sequenceTime)
 		{
-			t += Time.deltaTime;
-			color.a = Mathf.Clamp01(t / sequenceTime);
+			t2 += Time.deltaTime;
+			color.a = Mathf.Clamp01(t2 / sequenceTime);
 			blackscreen.color = color;
 			yield return null;
 		}
@@ -659,11 +660,11 @@ public class MainMenuUIController : MonoBehaviour
 		if (playFullSequence)
 		{
 			yield return new WaitForSeconds(waitTime);
-			t = 0f;
-			while (t < sequenceTime)
+			t2 = 0f;
+			while (t2 < sequenceTime)
 			{
-				t += Time.deltaTime;
-				color.a = Mathf.Clamp01(1f - t / sequenceTime);
+				t2 += Time.deltaTime;
+				color.a = Mathf.Clamp01(1f - t2 / sequenceTime);
 				blackscreen.color = color;
 				yield return null;
 			}
@@ -679,10 +680,10 @@ public class MainMenuUIController : MonoBehaviour
 		if (skipToggle.isOn && ES3.Load("totalRunCount", "saves_index.es3", 0) == 0)
 		{
 			darknessOverlay2.gameObject.SetActive(value: true);
-			confirmPanelUIManager.OpenPanel(LocHelper.GetLocalizedMainMenu("skip_intro_first_run_confirm"), () =>
+			confirmPanelUIManager.OpenPanel(LocHelper.GetLocalizedMainMenu("skip_intro_first_run_confirm"), delegate
 			{
 				darknessOverlay2.gameObject.SetActive(value: false);
-			}, () =>
+			}, delegate
 			{
 				skipToggle.isOn = false;
 				darknessOverlay2.gameObject.SetActive(value: false);
@@ -756,15 +757,7 @@ public class MainMenuUIController : MonoBehaviour
 
 	public void HandleWelcomePanel()
 	{
-		if (ES3.KeyExists("welcomeVersion"))
-		{
-			if (!ES3.Load<string>("welcomeVersion").Equals(PlayerStore.VERSION) && !NewGameData.Instance.isShowcase)
-			{
-				OpenWelcomePanel();
-				ES3.Save("welcomeVersion", PlayerStore.VERSION);
-			}
-		}
-		else
+		if (!ES3.KeyExists("welcomeVersion"))
 		{
 			if (!NewGameData.Instance.isShowcase)
 			{

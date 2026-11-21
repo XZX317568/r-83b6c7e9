@@ -1,0 +1,453 @@
+Mono path[0] = 'D:/Documents/深空当铺/ios-port/build/windows-smoke/ProbablyStolenSmoke_Data/Managed'
+Mono config path = 'D:/Documents/深空当铺/ios-port/build/windows-smoke/MonoBleedingEdge/etc'
+[Physics::Module] Initialized MultithreadedJobDispatcher with {0} workers.
+Initialize engine version: 2021.3.45f2 (88f88f591b2e)
+[Subsystems] Discovering subsystems at path D:/Documents/深空当铺/ios-port/build/windows-smoke/ProbablyStolenSmoke_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 5060 (ID=0x2d05)
+    Vendor:   NVIDIA
+    VRAM:     7895 MB
+    Driver:   32.0.16.1714
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.123 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.914200 ms
+[iOSPort] 20261121-rev16-1 Offline build: Steam, dynamic DLL mods, analytics and external links disabled. Save domain: ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke
+[ModLoader] 2 mod(s) enabled
+[Item Details / 物品详情]: Item Details / 物品详情 v0.7.5 initialized.
+[Item Details / 物品详情]: Subscribe ok (static port)
+[智能排列 / Smart Arrange]: 智能排列 / Smart Arrange v1.0.1 initialized; algorithm ported from SmartInventoryArrange v3.17.10 (MIT).
+[智能排列 / Smart Arrange]: Smart arrange enabled; menu attaches on next context open.
+[BargainPanelLeft] Init: bargain_panel_left v1.1.0
+[声望增加显示 / Reputation Pop]: Reputation Pop initialized.
+[物品名称常显 / Show Item Names]: initialised (v2.4.10)
+[DevTools] Developer tools disabled: no dev.txt next to the executable (D:\Documents\深空当铺\ios-port\build\windows-smoke\dev.txt).
+[AchievementTracker] SteamManager.Initialized = False
+[Item Details / 物品详情]: AppraisalTitlePatch ok (static port)
+[Item Details / 物品详情]: ResultPrefill ok (static port)
+[Item Details / 物品详情]: CustomerAlertTicker ok (static port)
+[Item Details / 物品详情]: CustomerHistory ok (static port)
+[Item Details / 物品详情]: LabelImpact ok (static port)
+[Item Details / 物品详情]: DoubleClickInspect ok (static port)
+[Item Details / 物品详情]: ContextMenuScan ok (static port)
+[Item Details / 物品详情]: TooltipPipeline ok (static port)
+[Item Details / 物品详情]: MachineBattery ok (static port)
+[Item Details / 物品详情]: ProbeDestroyGuard ok (static port)
+[Item Details / 物品详情]: WaterWarmup ok (static port)
+[Item Details / 物品详情]: ConfigSectionRefresh ok (static port)
+[Item Details / 物品详情]: TypeBadge ok (static port)
+[Item Details / 物品详情]: ContentsGrid ok (static port)
+[Item Details / 物品详情]: ProgressBarStyle ok (static port)
+[Item Details / 物品详情]: ManufacturerInline ok (static port)
+[Item Details / 物品详情]: ItemNameLabel ok (static port)
+[Item Details / 物品详情]: WaterStaticLocalizationFix ok (static port)
+[Item Details / 物品详情]: unsubscribed
+[Item Details / 物品详情]: Subscribe ok (static port)
+[Item Details / 物品详情]: AppraisalTitlePatch ok (static port)
+[Item Details / 物品详情]: ResultPrefill ok (static port)
+[Item Details / 物品详情]: CustomerAlertTicker ok (static port)
+[Item Details / 物品详情]: CustomerHistory ok (static port)
+[Item Details / 物品详情]: LabelImpact ok (static port)
+[Item Details / 物品详情]: DoubleClickInspect ok (static port)
+[Item Details / 物品详情]: ContextMenuScan ok (static port)
+[Item Details / 物品详情]: TooltipPipeline ok (static port)
+[Item Details / 物品详情]: MachineBattery ok (static port)
+[Item Details / 物品详情]: ProbeDestroyGuard ok (static port)
+[Item Details / 物品详情]: WaterWarmup ok (static port)
+[Item Details / 物品详情]: ConfigSectionRefresh ok (static port)
+[Item Details / 物品详情]: TypeBadge ok (static port)
+[Item Details / 物品详情]: ContentsGrid ok (static port)
+[Item Details / 物品详情]: ProgressBarStyle ok (static port)
+[Item Details / 物品详情]: ManufacturerInline ok (static port)
+[Item Details / 物品详情]: ItemNameLabel ok (static port)
+[Item Details / 物品详情]: WaterStaticLocalizationFix ok (static port)
+[BargainPanelLeft] Enabled.
+[BargainPanelLeft] Disabled.
+[交易显示增强 / Enhanced Trade Display]: [抄价] 更好的交易显示 v1.0 已启用。
+[交易显示增强 / Enhanced Trade Display]: [抄价] 更好的交易显示 已停用。
+Unloading 6 Unused Serialized files (Serialized files now loaded: 4)
+UnloadTime: 4.535300 ms
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Invalid sprite entry. Ensure all keys and sprites are assigned.
+Duplicate key detected: retired_farmer. Entry skipped.
+Duplicate key detected: retired_farmer. Entry skipped.
+Unloading 83 unused Assets to reduce memory usage. Loaded Objects now: 25244.
+Total: 9.778400 ms (FindLiveObjects: 0.726300 ms CreateObjectMapping: 0.301200 ms MarkObjects: 8.528100 ms  DeleteObjects: 0.222200 ms)
+
+[智能排列 / Smart Arrange]: Smart arrange menu injected: nativeGrid=1x5, expandedGrid=1x7, window=135x135
+[智能排列 / Smart Arrange]: Smart arrange context reset observed
+[BargainPanelLeft] Enabled.
+[BargainPanelLeft] Panel docked left at x=74 (tablet x=550, baseline flipped=True).
+[BargainPanelLeft] Panel docked left at x=74 (tablet x=550, baseline flipped=True).
+[BargainPanelLeft] Disabled.
+[物品名称常显 / Show Item Names]: [FONT] initial=NotoSansSC-VariableFont_wght atlas=Dynamic
+[物品名称常显 / Show Item Names]: [SIZE] label scale=1.00 font=7.00 lines=2 plate=16.0x19.5
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSansSC-VariableFont_wght ok=1 atlas=Dynamic tex=4096x4096 atlases=2 glyphs=1955 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=MaShanZheng-Regular SDF ok=0 atlas=Dynamic tex=4096x4096 atlases=1 glyphs=113 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSansJP-VariableFont_wght ok=0 atlas=Dynamic tex=4096x4096 atlases=1 glyphs=797 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=YujiBoku-Regular SDF ok=0 atlas=Dynamic tex=4096x4096 atlases=1 glyphs=18 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=WDXLLubrifontJPN-Regular-Dynamic ok=0 atlas=Dynamic tex=4096x4096 atlases=1 glyphs=240 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSansKR-VariableFont_wght ok=0 atlas=Dynamic tex=4096x4096 atlases=1 glyphs=99 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSans-Medium SDF ok=0 atlas=Static tex=4096x4096 atlases=1 glyphs=1831 mat=1 missing=水食物模组材料能量电池酒精工具识别卡医疗品日用品化学用品
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSans-VariableFont_wdth,wght SDF ok=0 atlas=Static tex=1024x1024 atlases=1 glyphs=1087 mat=1 missing=水食物模组材料能量电池酒精工具识别卡医疗品日用品化学用品
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSans-Bold SDF ok=0 atlas=Static tex=4096x4096 atlases=1 glyphs=1831 mat=1 missing=水食物模组材料能量电池酒精工具识别卡医疗品日用品化学用品
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=NotoSerif-VariableFont_wdth,wght SDF ok=0 atlas=Static tex=1024x1024 atlases=1 glyphs=1087 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=RubikMonoOne-Regular SDF ok=0 atlas=Static tex=4096x4096 atlases=1 glyphs=441 mat=1 missing=-
+[物品名称常显 / Show Item Names]: [FONT-PROBE] font=WDXLLubrifontSC-Regular SDF ok=0 atlas=Dynamic tex=4096x4096 atlases=1 glyphs=786 mat=1 missing=材量池具识卡医疗
+[物品名称常显 / Show Item Names]: [FONT] static copy: NotoSansSC-VariableFont_wght → NotoSansSC-VariableFont_wght#static
+[物品名称常显 / Show Item Names]: [FONT] role=0 picked=NotoSansSC-VariableFont_wght#static src=cn atlas=Static
+[物品名称常显 / Show Item Names]: first label drawn: '名称测试' rect 16x32 grid 16 active=True img=False tmp=True font=True size=(16, 19.5)
+[物品名称常显 / Show Item Names]: [FONT] role=0 picked=NotoSansSC-VariableFont_wght#static src=cache atlas=Static
+[物品名称常显 / Show Item Names]: [FITS-LATE] text=名称测试 chars=5 verts=16 lines=2 vis0=1 size=7.0 font=NotoSansSC-VariableFont_wght#static rect=14.0x19.5 alpha=1.00 on=1 heal=0
+[物品名称常显 / Show Item Names]: [FITS-LATE] text=名称测试 chars=5 verts=16 lines=2 vis0=1 size=7.0 font=NotoSansSC-VariableFont_wght#static rect=14.0x19.5 alpha=1.00 on=1 heal=0
+[交易显示增强 / Enhanced Trade Display]: [抄价] 更好的交易显示 v1.0 已启用。
+[交易显示增强 / Enhanced Trade Display]: [抄价] 更好的交易显示 已停用。
+[智能排列 / Smart Arrange]: （上一条日志重复 3 次，已合并）
+[智能排列 / Smart Arrange]: Smart arrange menu injected: nativeGrid=1x5, expandedGrid=1x7, window=135x135
+[智能排列 / Smart Arrange]: Smart arrange TriggerButton observed: current=True
+[智能排列 / Smart Arrange]: Smart arrange button triggered: mode=smart
+[智能排列 / Smart Arrange]: Smart arrange snapshot guard passed: stage=capture-complete, members=4, temperatureRebased=0, changedFields=0
+[智能排列 / Smart Arrange]: Smart arrange mode: requested=smart, keepFixedItems=False, preservedFixedItems=0
+[智能排列 / Smart Arrange]: ERROR: Smart arrange snapshot cancelled: System.UnauthorizedAccessException: Cannot write or delete in the data folder of 'smart_inventory_arrange' from code that belongs to no mod: an installed mod's data folder is read-only to others
+  at ModHelper.RequireOwnDataFolder (System.String modId) [0x00045] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 
+  at ModHelper.WriteModDataFileText (System.String modId, System.String relativePath, System.String text) [0x00000] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 
+  at SmartInventoryArrange.ModRuntime.WriteText (System.String relativePath, System.String text, System.Boolean append) [0x00030] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 
+  at SmartInventoryArrange.InventoryTransaction.WriteDiagnosticSnapshot () [0x00278] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 
+  at SmartInventoryArrange.ModEntry.Run (GameGridInventory inventory, System.Boolean preserveFixedItems) [0x0005b] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 
+[智能排列 / Smart Arrange]: Smart arrange context reset observed
+[ModLoader] The mod loader object was destroyed; blocks and tripwire hits can no longer stop mods this session.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [0-1.0 KB]: 5783 frames, [1.0 KB-2.0 KB]: 4524 frames, [2.0 KB-4.0 KB]: 20 frames, [4.0 KB-8.0 KB]: 329 frames, [8.0 KB-16.0 KB]: 323 frames, [16.0 KB-32.0 KB]: 21 frames, [32.0 KB-64.0 KB]: 7 frames, [64.0 KB-128.0 KB]: 3 frames, [128.0 KB-256.0 KB]: 2 frames, [0.5 MB-1.0 MB]: 1 frames, [2.0 MB-4.0 MB]: 1 frames, [4.0 MB-8.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 5.5 MB
+      Peak Allocated Bytes 5.5 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 302 B
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 0.5 MB
+      Peak Allocated Bytes 428.6 KB
+      Overflow Count 98
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 36.0 KB
+      Peak Allocated Bytes 34.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 69.9 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 8
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 20
+      Initial Block Size 64.0 KB
+      Current Block Size 92.0 KB
+      Peak Allocated Bytes 91.6 KB
+      Overflow Count 3
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 48.0 KB
+      Peak Allocated Bytes 47.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_UnityGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 7.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 36.0 KB
+      Peak Allocated Bytes 32.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 48.0 KB
+      Peak Allocated Bytes 47.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 36.0 KB
+      Peak Allocated Bytes 32.0 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 74.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 3901
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 9 Subsections = 9216 buckets. Failed count: 3484
+        32B: 19 Subsections = 9728 buckets. Failed count: 38842
+        48B: 29 Subsections = 9898 buckets. Failed count: 7824
+        64B: 128 Subsections = 32768 buckets. Failed count: 2549
+        80B: 31 Subsections = 6348 buckets. Failed count: 8511
+        96B: 8 Subsections = 1365 buckets. Failed count: 4237
+        112B: 17 Subsections = 2486 buckets. Failed count: 61590
+        128B: 15 Subsections = 1920 buckets. Failed count: 30843
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 5362 frames, [16.0 MB-32.0 MB]: 5653 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 29.4 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 6157 frames, [128.0 MB-256.0 MB]: 4858 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 182.6 MB
+      Peak Large allocation bytes 134.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 2
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 4
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 2
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 9 Subsections = 9216 buckets. Failed count: 3484
+        32B: 19 Subsections = 9728 buckets. Failed count: 38842
+        48B: 29 Subsections = 9898 buckets. Failed count: 7824
+        64B: 128 Subsections = 32768 buckets. Failed count: 2549
+        80B: 31 Subsections = 6348 buckets. Failed count: 8511
+        96B: 8 Subsections = 1365 buckets. Failed count: 4237
+        112B: 17 Subsections = 2486 buckets. Failed count: 61590
+        128B: 15 Subsections = 1920 buckets. Failed count: 30843
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [64.0 KB-128.0 KB]: 3320 frames, [128.0 KB-256.0 KB]: 1 frames, [256.0 KB-0.5 MB]: 1729 frames, [0.5 MB-1.0 MB]: 333 frames, [8.0 MB-16.0 MB]: 5632 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 13.5 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [128.0 MB-256.0 MB]: 11015 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 228.8 MB
+      Peak Large allocation bytes 176.0 MB
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 31
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 9 Subsections = 9216 buckets. Failed count: 3484
+        32B: 19 Subsections = 9728 buckets. Failed count: 38842
+        48B: 29 Subsections = 9898 buckets. Failed count: 7824
+        64B: 128 Subsections = 32768 buckets. Failed count: 2549
+        80B: 31 Subsections = 6348 buckets. Failed count: 8511
+        96B: 8 Subsections = 1365 buckets. Failed count: 4237
+        112B: 17 Subsections = 2486 buckets. Failed count: 61590
+        128B: 15 Subsections = 1920 buckets. Failed count: 30843
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [2.0 MB-4.0 MB]: 6157 frames, [4.0 MB-8.0 MB]: 4858 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 2
+      Peak Allocated memory 4.9 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 11015 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 10
+      Peak Allocated memory 106.6 MB
+      Peak Large allocation bytes 80.3 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 9 Subsections = 9216 buckets. Failed count: 3484
+        32B: 19 Subsections = 9728 buckets. Failed count: 38842
+        48B: 29 Subsections = 9898 buckets. Failed count: 7824
+        64B: 128 Subsections = 32768 buckets. Failed count: 2549
+        80B: 31 Subsections = 6348 buckets. Failed count: 8511
+        96B: 8 Subsections = 1365 buckets. Failed count: 4237
+        112B: 17 Subsections = 2486 buckets. Failed count: 61590
+        128B: 15 Subsections = 1920 buckets. Failed count: 30843
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [8.0 KB-16.0 KB]: 11015 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 15.7 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [32.0 KB-64.0 KB]: 6157 frames, [64.0 KB-128.0 KB]: 4858 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 65.3 KB
+      Peak Large allocation bytes 0 B

@@ -40,6 +40,8 @@ public class DialoguePhoneUIManager : MonoBehaviour
 
 	private Dialogue displayingUncompletedDialog;
 
+	private readonly DialogBubbleScaler bubbleScaler = new DialogBubbleScaler();
+
 	public static DialoguePhoneUIManager Instance { get; private set; }
 
 	private void Awake()
@@ -156,6 +158,31 @@ public class DialoguePhoneUIManager : MonoBehaviour
 
 	private void Start()
 	{
+		bubbleScaler.Register(clientBubble);
+		bubbleScaler.Register(clientNameBubble, clientBubble);
+		bubbleScaler.Register(playerBubble);
+		for (int i = 0; i < dialogChoiceBubbles.Count; i++)
+		{
+			bubbleScaler.Register(dialogChoiceBubbles[i], (i == 0) ? null : dialogChoiceBubbles[0]);
+		}
+		ApplyBubbleScale();
+		DialogBubbleClickAdvance.Attach(clientBubble.gameObject, OnBubbleClicked);
+		DialogBubbleClickAdvance.Attach(playerBubble.gameObject, OnBubbleClicked);
+		DialogBubbleClickAdvance.Attach(clientNameBubble, OnBubbleClicked);
+	}
+
+	public void ApplyBubbleScale()
+	{
+		bubbleScaler.Apply();
+	}
+
+	private void OnBubbleClicked()
+	{
+		if (TutorialUIManager.Instance != null)
+		{
+			TutorialUIManager.Instance.DismissAdvanceDialogHint();
+		}
+		OnAdvancePressed();
 	}
 
 	private void Update()
@@ -335,7 +362,11 @@ public class DialoguePhoneUIManager : MonoBehaviour
 
 	public void DisplayChoice()
 	{
-		for (int i = 0; i < currentDialog.choices.Count; i++)
+		if (currentDialog.choices.Count > dialogChoiceBubbles.Count)
+		{
+			UnityEngine.Debug.LogError("[Dialogue] " + currentDialog.choices.Count + " choices on a line, only " + dialogChoiceBubbles.Count + " choice bubbles in the scene: the last ones are not shown");
+		}
+		for (int i = 0; i < currentDialog.choices.Count && i < dialogChoiceBubbles.Count; i++)
 		{
 			dialogChoiceBubbles[i].gameObject.SetActive(value: true);
 			LocGenderHelper.ResolveDialogueLine(currentDialog.choices[i].Item2, LocGenderHelper.LocGender.Neutral);

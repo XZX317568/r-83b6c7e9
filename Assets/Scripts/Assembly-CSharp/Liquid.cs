@@ -493,9 +493,9 @@ public class Liquid
 
 	public static string GetCurrentPartFromId(string identifier)
 	{
-		if (LiquidDict.ContainsKey(identifier))
+		if (LiquidDict.TryGetValue(identifier, out var value))
 		{
-			return LiquidDict[identifier].currentPart;
+			return value.currentPart;
 		}
 		Debug.LogError("Liquid with identifier " + identifier + " not found.");
 		return null;
@@ -503,9 +503,9 @@ public class Liquid
 
 	public static Liquid GetLiquidFromId(string identifier)
 	{
-		if (LiquidDict.ContainsKey(identifier))
+		if (LiquidDict.TryGetValue(identifier, out var value))
 		{
-			return LiquidDict[identifier];
+			return value;
 		}
 		Debug.LogError("Liquid with identifier " + identifier + " not found.");
 		return null;

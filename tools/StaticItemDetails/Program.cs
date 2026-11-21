@@ -10,6 +10,27 @@ if (args.Length == 3 && args[1] == "--verify-originals")
     HookWeaver.VerifyOriginals(root, args[2]);
     return;
 }
+if (args.Length == 3 && args[1] == "--verify-originals-rev16")
+{
+    HookWeaver.VerifyOriginalsRev16(root, args[2]);
+    return;
+}
+if (args.Length == 4 && args[1] == "--test-swap")
+{
+    // Anti-test: verify that a/b variable swap is detected (not normalized away)
+    var leftTree = CSharpSyntaxTree.ParseText(File.ReadAllText(args[2]));
+    var rightTree = CSharpSyntaxTree.ParseText(File.ReadAllText(args[3]));
+    var leftMethod = leftTree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().First();
+    var rightMethod = rightTree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().First();
+    var leftNorm = HookWeaver.PositionalNormalizer.Normalize(leftMethod.Body!).NormalizeWhitespace().ToFullString();
+    var rightNorm = HookWeaver.PositionalNormalizer.Normalize(rightMethod.Body!).NormalizeWhitespace().ToFullString();
+    Console.WriteLine("left normalized:\n" + leftNorm);
+    Console.WriteLine("right normalized:\n" + rightNorm);
+    if (leftNorm == rightNorm)
+        throw new Exception("TEST FAILED: variable swap was normalized away (binding lost)");
+    Console.WriteLine("TEST PASSED: swap detected (a/b binding preserved)");
+    return;
+}
 var source = Path.Combine(root, "ThirdPartySources", "ItemDetails", "src");
 var output = Path.Combine(root, "Assets", "iOSPort", "ItemDetails", "Generated");
 var generated = new List<string>();
@@ -66,8 +87,28 @@ sealed class StaticRewriter : CSharpSyntaxRewriter
             .WithMembers(SyntaxFactory.List(n.Members.Select(m => (MemberDeclarationSyntax)Visit(m)!)))
             .WithLeadingTrivia(n.GetLeadingTrivia());
 
-    public override SyntaxNode? VisitFieldDeclaration(FieldDeclarationSyntax n) =>
-        n.Declaration.Variables.Any(v => v.Identifier.Text == "_harmony") ? null : base.VisitFieldDeclaration(n);
+    public override SyntaxNode? VisitFieldDeclaration(FieldDeclarationSyntax n)
+    {
+        if (n.Declaration.Variables.Any(v => v.Identifier.Text == "_harmony")) return null;
+        string owner = n.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault()?.Identifier.Text ?? "";
+        if (owner == "ContextMenuScan")
+        {
+            var id = n.Declaration.Variables.FirstOrDefault()?.Identifier.Text;
+            if (id == "ScanRow") return null; // Rev16 context menu grew a row; position is derived from buttonPin instead.
+            if (id == "ButtonFields")
+            {
+                var init = n.Declaration.Variables[0].Initializer?.Value as InitializerExpressionSyntax;
+                if (init != null && !init.Expressions.Any(e => e.ToString().Contains("buttonConfigure")))
+                {
+                    var configure = SyntaxFactory.ParseExpression("AccessTools.Field(typeof(ItemContextHandler), \"buttonConfigure\")");
+                    int idx = init.Expressions.IndexOf(init.Expressions.First(e => e.ToString().Contains("buttonToggle")));
+                    if (idx >= 0)
+                        n = n.ReplaceNode(init, init.WithExpressions(init.Expressions.Insert(idx, configure)));
+                }
+            }
+        }
+        return base.VisitFieldDeclaration(n);
+    }
 
     public override SyntaxNode? VisitTryStatement(TryStatementSyntax n) =>
         n.Block.ToString().Contains("_harmony?.UnpatchAll") ? null : base.VisitTryStatement(n);
@@ -150,6 +191,16 @@ sealed class StaticRewriter : CSharpSyntaxRewriter
         if (n.Expression.ToString() == "ModHelper.ReadModFileText")
             return n.WithExpression(SyntaxFactory.ParseExpression("StaticPort.ReadBundledText"));
         return base.VisitInvocationExpression(n);
+    }
+    public override SyntaxNode? VisitBinaryExpression(BinaryExpressionSyntax n)
+    {
+        // Rev16 ItemContextHandler adds 「配置」 before 「切换」; insert the scan row before
+        // 「固定」（buttonPin，恒为末行）rather than a hard-coded row index.
+        if (n.IsKind(SyntaxKind.EqualsExpression) &&
+            n.Ancestors().OfType<TypeDeclarationSyntax>().FirstOrDefault()?.Identifier.Text == "ContextMenuScan" &&
+            n.Right.ToString() == "ScanRow")
+            return n.WithRight(SyntaxFactory.ParseExpression("buttons.Length - 1"));
+        return base.VisitBinaryExpression(n);
     }
     public override SyntaxNode? VisitVariableDeclaration(VariableDeclarationSyntax n)
     {

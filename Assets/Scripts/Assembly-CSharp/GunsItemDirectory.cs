@@ -18,6 +18,7 @@ public class GunsItemDirectory : ItemDirectory
 		Add("heavy_pistol_ammo", () => HeavyPistolRound());
 		Add("heavy_pistol_ammo_p", () => HeavyPistolRoundPenetration());
 		Add("heavy_pistol_ammo_nl", () => HeavyPistolRoundNonLethal());
+		Add("lou_etched_round", () => LouOperativeHelper.InitEtchedRound(HeavyPistolRound()));
 		Add("tazer", () => Tazer());
 		Add("handmade_pistol_frame", () => CreateHandmadePistolFrame());
 		Add("heavy_handmade_pistol_frame", () => CreateHeavyHandmadePistolFrame());

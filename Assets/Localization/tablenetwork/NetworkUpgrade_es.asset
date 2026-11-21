@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916362
-    m_Localized: Wild te presentará a un inventarista anónimo de una farmacia de los niveles superiores, lo que te dará acceso inmediato y contante a medicamentos legales y difíciles de conseguir. Obtendrás la tarjeta de contacto del proveedor.
+    m_Localized: Wild te presentará a un inventarista anónimo de una farmacia de los niveles superiores, lo que te dará acceso inmediato y constante a medicamentos legales y difíciles de conseguir. Obtendrás la tarjeta de contacto del proveedor.
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916363
@@ -207,7 +207,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916384
-    m_Localized: Tras pinchar la red eléctrica, te proveerá un panel solar externo de alguien que (probablemente) no lo necesita. El servicio eléctrico nocturno ahora es gratis.
+    m_Localized: Tras pinchar la red eléctrica, te proveerá un panel solar externo de alguien que (probablemente) no lo necesita. El servicio eléctrico nocturno ahora es gratis. Los convertidores de corriente se siguen cobrando, ya que el panel no produce lo suficiente para hacerlos funcionar, pero cuestan un 15 % menos. Los apagones ya no afectan a tu tienda ni a tus convertidores de corriente.
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916385
@@ -279,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110671
-    m_Localized: Wild negociará por ti para conseguirte una licencia de venta de armas de fuego que suele estar reservada a los mercaderes infranivelenses, lo que te permitirá vender legalmente munición y armas de contrabando menor. La licencia solo se te entregará cuando consigas al menos {0} puntos de reputación con Seguridad.
+    m_Localized: Wild negociará por ti para conseguirte una licencia de venta de armas de fuego que suele estar reservada a los mercaderes infranivelenses, lo que te permitirá vender legalmente munición y armas de contrabando menor. La licencia se te entregará cuando alcances {0} puntos de reputación con Seguridad y se revocará si baja de 0. Seguridad te deja conservar una escopeta para defensa propia, una vez que la hayas conseguido.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110672
@@ -476,6 +476,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 93775592042577931
     m_Localized: Wild pone a su mejor equipo a cuidar tu tienda. Los testigos olvidan, las pruebas desaparecen y el nivel de sospecha sobre ti baja aún más rápido cada noche. La tarifa nocturna aumenta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291312619520
+    m_Localized: Electricidad ajena II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Localized: 'El equipo de Wild empalma un conjunto solar más grande a tu línea. Ahora asume parte de la carga de tus convertidores de corriente: mantenerlos en marcha cuesta un {0}% menos.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Localized: Electricidad ajena III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Localized: El equipo de Wild te engancha un tejado entero de paneles. Mantener tus convertidores de corriente en marcha cuesta ahora un {0}% menos en total.
     m_Metadata:
       m_Items: []
   references:

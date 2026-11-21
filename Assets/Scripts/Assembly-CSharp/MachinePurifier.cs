@@ -13,7 +13,7 @@ public class MachinePurifier
 
 	public const double REMOVAL_MULTIPLIER = 1.25;
 
-	public const int BASE_MAX_PURITY = 9900;
+	public const int BASE_MAX_PURITY = 9901;
 
 	private static readonly (int purity, double bonus)[] DIRT_BONUS_CURVE = new (int, double)[6]
 	{
@@ -169,7 +169,7 @@ public class MachinePurifier
 		}
 		if (bonusQuality >= 100)
 		{
-			return 0.1;
+			return 0.09;
 		}
 		if (bonusQuality >= 75)
 		{
@@ -211,7 +211,7 @@ public class MachinePurifier
 
 	public static int GetMaxPurityCap(int bonusQuality)
 	{
-		return 10000 - (int)Math.Round(100.0 * GetPurityMult(bonusQuality));
+		return 10000 - (int)Math.Round(99.0 * GetPurityMult(bonusQuality));
 	}
 
 	private static int RemoveLargestFirst(GameItem container, int cap, long budget)

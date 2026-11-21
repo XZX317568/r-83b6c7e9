@@ -445,6 +445,10 @@ namespace ES3Internal
 			char c;
 			while (!IsQuotationMark(c = (char)baseReader.Read()))
 			{
+				if (IsEndOfStream(c))
+				{
+					throw new FormatException("Reached end of stream while trying to read string literal.");
+				}
 				if (c == '\\')
 				{
 					c = (char)baseReader.Read();

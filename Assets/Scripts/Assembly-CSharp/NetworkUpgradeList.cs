@@ -47,6 +47,16 @@ public class NetworkUpgradeList
 
 	public const int POWER_HIJACK_COST = 300;
 
+	public const int POWER_HIJACK2_COST = 600;
+
+	public const int POWER_HIJACK3_COST = 1000;
+
+	public const int POWER_HIJACK1_CONVERTER_DISCOUNT = 15;
+
+	public const int POWER_HIJACK2_CONVERTER_DISCOUNT = 25;
+
+	public const int POWER_HIJACK3_CONVERTER_DISCOUNT = 50;
+
 	public const int COMMERCIAL_POWER_COST = 350;
 
 	public const int SHOWCASE_I_COST = 200;
@@ -339,6 +349,7 @@ public class NetworkUpgradeList
 			() =>
 			{
 				GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.backInvinvElement, DirectoryMaster.Item("sign_firearm"));
+				Shotgun.ReturnIfLost();
 			}
 		},
 		{
@@ -784,6 +795,32 @@ public class NetworkUpgradeList
 			subtitle = "Service",
 			cost = 300,
 			state = 1
+		};
+	}
+
+	public static NetworkUpgrade CreatePowerHijack2()
+	{
+		return new NetworkUpgrade("POWER_HIJACK2")
+		{
+			subtitle = "Service",
+			cost = 600,
+			state = 1,
+			prerequisite = { "POWER_HIJACK" },
+			titleProvider = () => LocHelper.GetLocalizedOrDefault("NetworkUpgrade", "network_POWER_HIJACK2_title", "Power Line Hijack II"),
+			descriptionProvider = () => LocHelper.GetLocalizedOrDefault("NetworkUpgrade", "network_POWER_HIJACK2_desc", "Wild's crew splices a bigger solar array into your line. It now carries part of your Current Converters' load: they cost {0}% less to run.", 25)
+		};
+	}
+
+	public static NetworkUpgrade CreatePowerHijack3()
+	{
+		return new NetworkUpgrade("POWER_HIJACK3")
+		{
+			subtitle = "Service",
+			cost = 1000,
+			state = 1,
+			prerequisite = { "POWER_HIJACK2" },
+			titleProvider = () => LocHelper.GetLocalizedOrDefault("NetworkUpgrade", "network_POWER_HIJACK3_title", "Power Line Hijack III"),
+			descriptionProvider = () => LocHelper.GetLocalizedOrDefault("NetworkUpgrade", "network_POWER_HIJACK3_desc", "Wild's crew taps a whole rooftop of panels for you. Your Current Converters now cost {0}% less to run in total.", 50)
 		};
 	}
 

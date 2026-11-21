@@ -650,6 +650,186 @@ MonoBehaviour:
     m_Localized: Escape (дополнительная клавиша)
     m_Metadata:
       m_Items: []
+  - m_Id: 191034611836174336
+    m_Localized: Локализация
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505984
+    m_Localized: Директор и руководитель проекта
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505985
+    m_Localized: Комьюнити-менеджер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505986
+    m_Localized: Талисман команды
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505987
+    m_Localized: Издатель
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505988
+    m_Localized: Генеральный директор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505989
+    m_Localized: Финансовый директор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505990
+    m_Localized: Помощник руководителя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505991
+    m_Localized: Директор по развитию бизнеса и партнёрскому лицензированию
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505992
+    m_Localized: Директор по продажам
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505993
+    m_Localized: Руководитель издательского направления
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505994
+    m_Localized: Исполнительный продюсер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505995
+    m_Localized: Продюсер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505996
+    m_Localized: Ассоциированный продюсер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505997
+    m_Localized: Старший менеджер по маркетингу
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505998
+    m_Localized: Менеджер по маркетингу
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505999
+    m_Localized: Руководитель отдела работы с блогерами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506000
+    m_Localized: Старший менеджер по работе с блогерами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506001
+    m_Localized: Старший комьюнити-менеджер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506002
+    m_Localized: SMM-менеджер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506003
+    m_Localized: Менеджер по привлечению пользователей
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506004
+    m_Localized: Продюсер портирования
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506005
+    m_Localized: Продюсер LiveOps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506006
+    m_Localized: Руководитель отдела услуг разработки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506007
+    m_Localized: Релиз-менеджер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506008
+    m_Localized: Менеджер по локализации
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506009
+    m_Localized: Менеджер Discord-сервера
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506010
+    m_Localized: Менеджер службы поддержки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506011
+    m_Localized: QA-менеджер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506012
+    m_Localized: Руководитель медиапроизводства
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506013
+    m_Localized: Менеджер медиапроектов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506014
+    m_Localized: Продюсер трейлеров
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506015
+    m_Localized: Видеомонтажёр
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506016
+    m_Localized: Графический дизайнер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506017
+    m_Localized: HR-директор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506018
+    m_Localized: Системный администратор / DevOps-инженер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506019
+    m_Localized: Отключить персонажей из поп-культуры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506020
+    m_Localized: Перемещать купленное в инвентарь
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506021
+    m_Localized: Размер облачков диалога
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762898788352
+    m_Localized: Последнее сохранение «{0}» было повреждено (компьютер выключился во время записи) и отложено в сторону. Игра продолжится с дня {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342784
+    m_Localized: Сохранение «{0}» было повреждено (компьютер выключился во время записи), и более раннего дня не осталось. Его файлы отложены в сторону в папке сохранений, а не удалены.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342785
+    m_Localized: Этот файл сохранения повреждён (компьютер выключился во время записи) и не может быть загружен. Он отложен в сторону в папке сохранений.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342786
+    m_Localized: Восстанавливать режим экрана после Alt-Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342787
+    m_Localized: Меню предмета, отмена (правая кнопка мыши)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342788
+    m_Localized: Перевернуть предмет (дополнительная клавиша)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

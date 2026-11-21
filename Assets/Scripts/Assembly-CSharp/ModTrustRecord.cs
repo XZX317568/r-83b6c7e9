@@ -17,6 +17,8 @@ public class ModTrustRecord
 
 	public string combinedHash;
 
+	public string folderHash;
+
 	public List<string> declared = new List<string>();
 
 	public List<string> detected = new List<string>();

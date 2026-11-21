@@ -155,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916384
-    m_Localized: Your power will be supplied by a external solar panel owned by someone who (probably) doesn't need it. The nightly Power Service is now free.
+    m_Localized: Your power will be supplied by an external solar panel owned by someone who (probably) doesn't need it. The nightly Power Service is now free. Current Converters are still billed, since the solar panel's output is not enough to run them, but they cost 15% less. Blackouts no longer affect your store or your Current Converters.
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916385
@@ -167,19 +167,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110656
-    m_Localized: Showcase Expansion I
+    m_Localized: Display Case Expansion I
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110657
-    m_Localized: Your showcase will be expanded to allow more items to be displayed. {0} more customers will be visiting to buy items from the Display Case per day.
+    m_Localized: Your Display Case will be expanded to allow more items to be displayed. {0} more customers will be visiting to buy items from the Display Case per day.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110658
-    m_Localized: Showcase Expansion II
+    m_Localized: Display Case Expansion II
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110659
-    m_Localized: Your showcase will be expanded even more. {0} additional customers will be visiting to buy item from the Display Case per day.
+    m_Localized: Your Display Case will be expanded even more. {0} additional customers will be visiting to buy items from the Display Case per day.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110660
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110671
-    m_Localized: Wild will negotiate on your behalf to secure you a firearms permit usually reserved for Lower Level Merchants, allowing you to legally trade low level contraband firearms and ammunition. The permit will only be delivered after reaching at least {0} Security Reputation.
+    m_Localized: Wild will negotiate on your behalf to secure you a firearms permit usually reserved for Lower Level Merchants, allowing you to legally trade low level contraband firearms and ammunition. The permit is delivered once you reach {0} Security Reputation and revoked if it drops below 0. Security lets you keep a shotgun for self defence, once you acquired it.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110672
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86607919089238022
-    m_Localized: A vending machine will be immediately installed in the store. Allowing goods to be sold during the night.
+    m_Localized: A vending machine will be immediately installed outside the store. Allowing goods to be sold during the night.
     m_Metadata:
       m_Items: []
   - m_Id: 86607919089238023
@@ -379,7 +379,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86607919089238024
-    m_Localized: A vending fountain will be immediately installed in the store. Allowing water to be sold during the night.
+    m_Localized: A vending fountain will be immediately installed outside the store. Allowing water to be sold during the night.
     m_Metadata:
       m_Items: []
   - m_Id: 86607919089238025
@@ -476,6 +476,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 93775592042577931
     m_Localized: Wild puts his best crew on your store. Witnesses forget, evidence disappears, and your suspected crime level drops even faster each night. The nightly fee increases.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291312619520
+    m_Localized: Power Line Hijack II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Localized: 'Wild''s crew splices a bigger solar array into your line. It now carries part of your Current Converters'' load: they cost {0}% less to run.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Localized: Power Line Hijack III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Localized: Wild's crew taps a whole rooftop of panels for you. Your Current Converters now cost {0}% less to run in total.
     m_Metadata:
       m_Items: []
   references:

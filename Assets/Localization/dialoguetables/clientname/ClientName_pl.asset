@@ -782,6 +782,10 @@ MonoBehaviour:
     m_Localized: Przemytnik Hypertechu
     m_Metadata:
       m_Items: []
+  - m_Id: 189734698179411968
+    m_Localized: Agent Republiki
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

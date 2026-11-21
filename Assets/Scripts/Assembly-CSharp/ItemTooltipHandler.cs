@@ -1,5 +1,6 @@
 using Input = ProbablyStolen.Port.PortInput;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
 
@@ -20,6 +21,24 @@ public class ItemTooltipHandler : EmptyActionHandler
 	private bool advanced;
 
 	private TooltipListener currentTooltipListener;
+
+	private const double HOLD_MIN_BUILD_MS = 1.0;
+
+	private const float HOLD_BUILD_TIME_FACTOR = 20f;
+
+	private const float HOLD_MAX_SECONDS = 0.25f;
+
+	private RichText heldTooltip;
+
+	private TooltipListener heldListener;
+
+	private bool heldAdvanced;
+
+	private float heldUntil;
+
+	private int noHoldUntilFrame = -1;
+
+	private readonly Stopwatch buildWatch = new Stopwatch();
 
 	public override List<KeyCode> keyListeners => new KeyCode[1] { key }.ToList();
 
@@ -77,17 +96,12 @@ public class ItemTooltipHandler : EmptyActionHandler
 			{
 				maxCharWidth = 120;
 			}
-			if (advanced)
-			{
-				OverlayHandler.current.ShowTooltip(Input.mousePosition, tooltipTranslation, tooltipListener.GetTooltipAdvanced(), maxCharWidth);
-			}
-			else
-			{
-				OverlayHandler.current.ShowTooltip(Input.mousePosition, tooltipTranslation, tooltipListener.GetTooltip(), maxCharWidth);
-			}
+			OverlayHandler.current.ShowTooltip(Input.mousePosition, tooltipTranslation, BuildOrReuseTooltip(tooltipListener), maxCharWidth);
 		}
 		else
 		{
+			heldTooltip = null;
+			heldListener = null;
 			OverlayHandler.current.HideTooltip();
 		}
 		currentTooltipListener = tooltipListener;
@@ -101,5 +115,37 @@ public class ItemTooltipHandler : EmptyActionHandler
 			OverlayHandler.current.HideTooltip();
 		}
 		currentTooltipListener = null;
+		heldTooltip = null;
+		heldListener = null;
+	}
+
+	private RichText BuildOrReuseTooltip(TooltipListener listener)
+	{
+		if (Input.anyKeyDown || Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1) || Input.mouseScrollDelta.y != 0f)
+		{
+			noHoldUntilFrame = Time.frameCount + 1;
+		}
+		float realtimeSinceStartup = Time.realtimeSinceStartup;
+		if (heldTooltip != null && heldListener == listener && heldAdvanced == advanced && realtimeSinceStartup < heldUntil && Time.frameCount > noHoldUntilFrame)
+		{
+			return heldTooltip;
+		}
+		buildWatch.Restart();
+		RichText richText = (advanced ? listener.GetTooltipAdvanced() : listener.GetTooltip());
+		buildWatch.Stop();
+		double totalMilliseconds = buildWatch.Elapsed.TotalMilliseconds;
+		if (richText != null && totalMilliseconds >= 1.0)
+		{
+			heldTooltip = richText;
+			heldListener = listener;
+			heldAdvanced = advanced;
+			heldUntil = realtimeSinceStartup + Mathf.Min((float)(totalMilliseconds / 1000.0) * 20f, 0.25f);
+		}
+		else
+		{
+			heldTooltip = null;
+			heldListener = null;
+		}
+		return richText;
 	}
 }

@@ -43,6 +43,7 @@ public class MiscItemDirectory : ItemDirectory
 		Add("wine_book", () => WineGuide());
 		Add("aug_id_guide", () => AugIdGuide());
 		Add("lou_old_orders", () => LouToyBoxHelper.CreateOldOrders());
+		Add("republic_transmitter", () => LouOperativeHelper.CreateTransmitter());
 		Add("logo_checker", () => LogoChecker());
 		Add("mentor_contract", () => MentorContract());
 		Add("business_permit", () => BusinessPermit());
@@ -148,8 +149,16 @@ public class MiscItemDirectory : ItemDirectory
 		gameItem.flavorText = LocHelper.GetLocalizedItem("item_energy_credit_flavor");
 		gameItem.shortDescription = LocHelper.GetLocalizedItem("item_energy_credit_desc");
 		PowerHelper.InitPowerSourceItem(gameItem, 100, 10);
+		AllowReactorUpgrade(gameItem);
 		gameItem.unitBaseValue = 10L;
 		return gameItem;
+	}
+
+	private static void AllowReactorUpgrade(GameItem cell)
+	{
+		cell.mayThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(cell.mayThisTargetItemFunc, new Func<GameItem, GameItem, bool>(ReactorHelper.CanAddCell));
+		cell.canThisTargetItemFunc = (Func<GameItem, GameItem, bool>)Delegate.Combine(cell.canThisTargetItemFunc, new Func<GameItem, GameItem, bool>(ReactorHelper.CanAddCell));
+		cell.onThisTargetItemFunc = (Action<GameItem, GameItem>)Delegate.Combine(cell.onThisTargetItemFunc, new Action<GameItem, GameItem>(ReactorHelper.AddCell));
 	}
 
 	private GameItem EnergyCreditExtended()
@@ -160,6 +169,7 @@ public class MiscItemDirectory : ItemDirectory
 		gameItem.flavorText = LocHelper.GetLocalizedItem("item_energy_credit_ext_flavor");
 		gameItem.shortDescription = LocHelper.GetLocalizedItem("item_energy_credit_ext_desc");
 		PowerHelper.InitPowerSourceItem(gameItem, 250, 10);
+		AllowReactorUpgrade(gameItem);
 		gameItem.unitBaseValue = 30L;
 		return gameItem;
 	}
@@ -200,8 +210,9 @@ public class MiscItemDirectory : ItemDirectory
 		gameItem.EnableManufacturer("eminence");
 		PowerHelper.InitPowerSourceItem(gameItem, 1000, 10);
 		PowerHelper.InitDisposable(gameItem);
-		PowerHelper.SetPowerSourceValuePercent(gameItem, 110);
-		gameItem.unitBaseValue = 0L;
+		PowerHelper.SetPowerSourceValuePercent(gameItem, 33);
+		ContrabandHelper.InitContrabandItem(gameItem, 1);
+		gameItem.unitBaseValue = 1L;
 		return gameItem;
 	}
 
@@ -212,6 +223,7 @@ public class MiscItemDirectory : ItemDirectory
 		gameItem.shortDescription = LocHelper.GetLocalizedItem("item_current_converter_desc");
 		gameItem.EnableManufacturer("eminence");
 		gameItem.unitValue = 300L;
+		gameItem.EnableTag("IMPORTANT_TAG");
 		CurrentConverterHelper.InitCurrentConverter(gameItem);
 		return gameItem;
 	}
@@ -969,8 +981,8 @@ public class MiscItemDirectory : ItemDirectory
 		{
 			SpriteHelper.UpdateDossierSprite(gridInventory, item2);
 		};
-		ContainerHelper.AllowOnlyTaggedItemsOr(gridInventory, new string[8] { "DOCUMENT", "LOTTERY_PAPER_TAG", "MAGNIFYING_GLASS", "LABELER", "LABELER_BLUE", "SHOWCASE_SPECIAL_ITEM_TAG", "MARKING_PEN_TAG", "SCAV_TOKEN_TAG" }, ownedOnly: true);
-		item2.onUnloadChildItemFunc = (GameItem _, GameItem child) =>
+		ContainerHelper.AllowOnlyTaggedItemsOr(gridInventory, new string[9] { "DOCUMENT", "LOTTERY_PAPER_TAG", "MAGNIFYING_GLASS", "LABELER", "LABELER_BLUE", "SHOWCASE_SPECIAL_ITEM_TAG", "MARKING_PEN_TAG", "SCAV_TOKEN_TAG", "GAMBLERS_COIN_TAG" }, ownedOnly: true);
+		item2.onUnloadChildItemFunc = delegate(GameItem _, GameItem child)
 		{
 			GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.backInvinvElement, child);
 		};
@@ -1381,10 +1393,13 @@ public class MiscItemDirectory : ItemDirectory
 		gameItem.flavorText = LocHelper.GetLocalizedItem("item_gamblers_coin_flavor");
 		gameItem.unitValue = 50L;
 		gameItem.EnableTag("IMPORTANT_TAG");
-		gameItem.onLoaded = (Action<GameItem>)Delegate.Combine(gameItem.onLoaded, (Action<GameItem>)((GameItem loaded) =>
+		gameItem.EnableTag("GAMBLERS_COIN_TAG");
+		gameItem.onLoaded = (Action<GameItem>)Delegate.Combine(gameItem.onLoaded, (Action<GameItem>)delegate(GameItem loaded)
 		{
 			loaded.EnableTag("IMPORTANT_TAG");
-		}));
+			loaded.EnableTag("GAMBLERS_COIN_TAG");
+		});
+
 		AudioHelper.InitTinyMetal(gameItem);
 		return gameItem;
 	}
@@ -1541,3 +1556,4 @@ public class MiscItemDirectory : ItemDirectory
 		return gameItem;
 	}
 }
+

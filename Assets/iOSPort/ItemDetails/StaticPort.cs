@@ -26,7 +26,7 @@ namespace ItemDetails
                 Source = ModSource.Local, TrustState = ModTrustState.Match,
                 TrustNote = "Statically bundled author source; no external assembly execution" };
             entry.Init(manifest);
-            ModLoader.Mods.Add(Mod);
+            ModLoader.RegisterBundledMod(Mod);
             if (!ES3.KeyExists("port_item_details_defaults_v1"))
             {
                 // This is an information mod, enabled once on first install. Later choices always win.

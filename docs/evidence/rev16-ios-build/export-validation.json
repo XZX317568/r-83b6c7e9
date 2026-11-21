@@ -1,0 +1,7 @@
+{
+  "export": "ios-port\\build\\ios\\UnityProject",
+  "catalogs": [
+    "catalog.json"
+  ],
+  "bundleCount": 13
+}

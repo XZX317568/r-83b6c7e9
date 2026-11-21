@@ -101,6 +101,10 @@ public class NetworkUpgrade
 
 	public const string POWER_HIJACK = "POWER_HIJACK";
 
+	public const string POWER_HIJACK2 = "POWER_HIJACK2";
+
+	public const string POWER_HIJACK3 = "POWER_HIJACK3";
+
 	public const string COMMERCIAL_POWER = "COMMERCIAL_POWER";
 
 	public const string SHOWCASE_I = "SHOWCASE_I";
@@ -466,6 +470,14 @@ public class NetworkUpgrade
 				NetworkUpgradeList.CreatePowerHijack()
 			},
 			{
+				"POWER_HIJACK2",
+				NetworkUpgradeList.CreatePowerHijack2()
+			},
+			{
+				"POWER_HIJACK3",
+				NetworkUpgradeList.CreatePowerHijack3()
+			},
+			{
 				"COMMERCIAL_POWER",
 				NetworkUpgradeList.CreateCommercialPower()
 			},
@@ -657,9 +669,16 @@ public class NetworkUpgrade
 
 	public static bool IsHiddenForRun(string id)
 	{
-		if (StartingPerk.IsMakeshiftReactor() && (id == "POWER_HIJACK" || id == "COMMERCIAL_POWER"))
+		if (StartingPerk.IsMakeshiftReactor())
 		{
-			return true;
+			switch (id)
+			{
+			case "POWER_HIJACK":
+			case "POWER_HIJACK2":
+			case "POWER_HIJACK3":
+			case "COMMERCIAL_POWER":
+				return true;
+			}
 		}
 		if (GetDefinition(id)?.tab == "Advanced" && !PlayerStore.Instance.IsPropertyPaid)
 		{
@@ -684,6 +703,28 @@ public class NetworkUpgrade
 			return 2;
 		}
 		return 1;
+	}
+
+	public static int GetPowerHijackTier()
+	{
+		Dictionary<string, NetworkUpgrade> dictionary = PlayerStore.Instance?.networkUpgrade;
+		if (dictionary == null)
+		{
+			return 0;
+		}
+		if (dictionary.TryGetValue("POWER_HIJACK3", out var value) && value.IsUnlocked())
+		{
+			return 3;
+		}
+		if (dictionary.TryGetValue("POWER_HIJACK2", out var value2) && value2.IsUnlocked())
+		{
+			return 2;
+		}
+		if (dictionary.TryGetValue("POWER_HIJACK", out var value3) && value3.IsUnlocked())
+		{
+			return 1;
+		}
+		return 0;
 	}
 
 	public static int GetEndorsementTier()

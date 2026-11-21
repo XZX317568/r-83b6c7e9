@@ -10,9 +10,6 @@ public class ItemContextHandler : EmptyActionHandler
 	public static ItemContextHandler current;
 
 	[SerializeField]
-	public KeyCode triggerKey;
-
-	[SerializeField]
 	public KeyCode key;
 
 	[SerializeField]
@@ -49,6 +46,10 @@ public class ItemContextHandler : EmptyActionHandler
 
 	private RichTextElement buttonActivate;
 
+	private RichTextElement buttonConfigure;
+
+	private GridPixelElement contextButtons;
+
 	private RichTextElement buttonToggle;
 
 	private RichTextElement buttonUnload;
@@ -71,6 +72,8 @@ public class ItemContextHandler : EmptyActionHandler
 
 	private bool canActivate;
 
+	private bool canConfigure;
+
 	private bool canToggle;
 
 	private bool canUnload;
@@ -87,6 +90,8 @@ public class ItemContextHandler : EmptyActionHandler
 
 	public KeyCode sortMenuKey => KeyBindHelper.Get("sort_menu");
 
+	public KeyCode triggerKey => KeyBindHelper.Get("secondary_click");
+
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private void Awake()
 	{
@@ -94,111 +99,112 @@ public class ItemContextHandler : EmptyActionHandler
 	}
 
 	protected override bool OnEventInit()
-{
-    bool portActive = SmartInventoryArrange.StaticPort.Enabled;
-    var portResult = PortOriginal();
-    if (portActive)
-    {
-        SmartInventoryArrange.ContextInitPatch.Postfix(this, portResult);
-    }
-
-    return portResult;
-    bool PortOriginal()
-    {
-        contextWindow = new PixelWindow();
-        contextWindow.forceRaycast = true;
-        contextWindow.handler.SetParent(RenderHandler.current.overlayRoot);
-        contextWindow.xPadding = 2;
-        contextWindow.yPadding = 2;
-        contextWindow.handler.gameObject.name = "ContextMenuNode";
-        contextWindow.handler.gameObject.tag = "ContextMenuNode";
-        GridPixelElement gridPixelElement = new GridPixelElement(1, 7);
-        buttonOpen = new RichTextElement();
-        buttonUse = new RichTextElement();
-        buttonEquip = new RichTextElement();
-        buttonActivate = new RichTextElement();
-        buttonToggle = new RichTextElement();
-        buttonUnload = new RichTextElement();
-        buttonPin = new RichTextElement();
-        ResetButtonColor();
-        buttonActivate.handler.name = "nodeButtonActivate";
-        buttonOpen.handler.tag = "ContextMenuNode";
-        buttonUse.handler.tag = "ContextMenuNode";
-        buttonEquip.handler.tag = "ContextMenuNode";
-        buttonActivate.handler.tag = "ContextMenuNode";
-        buttonToggle.handler.tag = "ContextMenuNode";
-        buttonUnload.handler.tag = "ContextMenuNode";
-        buttonPin.handler.tag = "ContextMenuNode";
-        buttonOpen.handler.gameObject.name = "nodeButtonOpen";
-        buttonUse.handler.gameObject.name = "nodeButtonUse";
-        buttonEquip.handler.gameObject.name = "nodeButtonEquip";
-        buttonActivate.handler.gameObject.name = "nodeButtonActivate";
-        buttonToggle.handler.gameObject.name = "nodeButtonToggle";
-        buttonUnload.handler.gameObject.name = "nodeButtonUnload";
-        buttonPin.handler.gameObject.name = "nodeButtonPin";
-        gridPixelElement.Attach(buttonOpen);
-        gridPixelElement.Attach(buttonUse);
-        gridPixelElement.Attach(buttonEquip);
-        gridPixelElement.Attach(buttonActivate);
-        gridPixelElement.Attach(buttonToggle);
-        gridPixelElement.Attach(buttonUnload);
-        gridPixelElement.Attach(buttonPin);
-        gridPixelElement.Validate();
-        contextWindow.Attach(gridPixelElement);
-        Transform[] componentsInChildren = contextWindow.handler.GetComponentsInChildren<Transform>(includeInactive: true);
-        foreach (Transform transform in componentsInChildren)
-        {
-            if (transform != base.transform)
-            {
-                transform.gameObject.tag = "ContextMenuNode";
-            }
-        }
-
-        contextWindow.Validate();
-        sortWindow = new PixelWindow();
-        sortWindow.forceRaycast = true;
-        sortWindow.handler.SetParent(RenderHandler.current.overlayRoot);
-        sortWindow.xPadding = 2;
-        sortWindow.yPadding = 2;
-        sortWindow.handler.gameObject.name = "SortContextMenuNode";
-        sortWindow.handler.gameObject.tag = "ContextMenuNode";
-        GridPixelElement gridPixelElement2 = new GridPixelElement(1, 5);
-        buttonSortBigStart = new RichTextElement();
-        buttonSortSmallStart = new RichTextElement();
-        buttonSortBigEnd = new RichTextElement();
-        buttonSortSmallEnd = new RichTextElement();
-        buttonSortUndo = new RichTextElement();
-        ResetSortButtonColor();
-        buttonSortBigStart.handler.tag = "ContextMenuNode";
-        buttonSortSmallStart.handler.tag = "ContextMenuNode";
-        buttonSortBigEnd.handler.tag = "ContextMenuNode";
-        buttonSortSmallEnd.handler.tag = "ContextMenuNode";
-        buttonSortUndo.handler.tag = "ContextMenuNode";
-        buttonSortBigStart.handler.gameObject.name = "nodeButtonSortBigStart";
-        buttonSortSmallStart.handler.gameObject.name = "nodeButtonSortSmallStart";
-        buttonSortBigEnd.handler.gameObject.name = "nodeButtonSortBigEnd";
-        buttonSortSmallEnd.handler.gameObject.name = "nodeButtonSortSmallEnd";
-        buttonSortUndo.handler.gameObject.name = "nodeButtonSortUndo";
-        gridPixelElement2.Attach(buttonSortBigStart);
-        gridPixelElement2.Attach(buttonSortSmallStart);
-        gridPixelElement2.Attach(buttonSortBigEnd);
-        gridPixelElement2.Attach(buttonSortSmallEnd);
-        gridPixelElement2.Attach(buttonSortUndo);
-        gridPixelElement2.Validate();
-        sortWindow.Attach(gridPixelElement2);
-        componentsInChildren = sortWindow.handler.GetComponentsInChildren<Transform>(includeInactive: true);
-        foreach (Transform transform2 in componentsInChildren)
-        {
-            if (transform2 != base.transform)
-            {
-                transform2.gameObject.tag = "ContextMenuNode";
-            }
-        }
-
-        sortWindow.Validate();
-        return true;
-    }
-}
+	{
+		bool portActive = SmartInventoryArrange.StaticPort.Enabled;
+		var portResult = PortOriginal();
+		if (portActive)
+		{
+			SmartInventoryArrange.ContextInitPatch.Postfix(this, portResult);
+		}
+		return portResult;
+		bool PortOriginal()
+		{
+			contextWindow = new PixelWindow();
+			contextWindow.forceRaycast = true;
+			contextWindow.handler.SetParent(RenderHandler.current.overlayRoot);
+			contextWindow.xPadding = 2;
+			contextWindow.yPadding = 2;
+			contextWindow.handler.gameObject.name = "ContextMenuNode";
+			contextWindow.handler.gameObject.tag = "ContextMenuNode";
+			GridPixelElement gridPixelElement = (contextButtons = new GridPixelElement(1, 8));
+			buttonOpen = new RichTextElement();
+			buttonUse = new RichTextElement();
+			buttonEquip = new RichTextElement();
+			buttonActivate = new RichTextElement();
+			buttonConfigure = new RichTextElement();
+			buttonToggle = new RichTextElement();
+			buttonUnload = new RichTextElement();
+			buttonPin = new RichTextElement();
+			ResetButtonColor();
+			buttonActivate.handler.name = "nodeButtonActivate";
+			buttonOpen.handler.tag = "ContextMenuNode";
+			buttonUse.handler.tag = "ContextMenuNode";
+			buttonEquip.handler.tag = "ContextMenuNode";
+			buttonActivate.handler.tag = "ContextMenuNode";
+			buttonConfigure.handler.tag = "ContextMenuNode";
+			buttonToggle.handler.tag = "ContextMenuNode";
+			buttonUnload.handler.tag = "ContextMenuNode";
+			buttonPin.handler.tag = "ContextMenuNode";
+			buttonOpen.handler.gameObject.name = "nodeButtonOpen";
+			buttonUse.handler.gameObject.name = "nodeButtonUse";
+			buttonEquip.handler.gameObject.name = "nodeButtonEquip";
+			buttonActivate.handler.gameObject.name = "nodeButtonActivate";
+			buttonConfigure.handler.gameObject.name = "nodeButtonConfigure";
+			buttonToggle.handler.gameObject.name = "nodeButtonToggle";
+			buttonUnload.handler.gameObject.name = "nodeButtonUnload";
+			buttonPin.handler.gameObject.name = "nodeButtonPin";
+			gridPixelElement.Attach(buttonOpen);
+			gridPixelElement.Attach(buttonUse);
+			gridPixelElement.Attach(buttonEquip);
+			gridPixelElement.Attach(buttonActivate);
+			gridPixelElement.Attach(buttonConfigure);
+			gridPixelElement.Attach(buttonToggle);
+			gridPixelElement.Attach(buttonUnload);
+			gridPixelElement.Attach(buttonPin);
+			gridPixelElement.Validate();
+			contextWindow.Attach(gridPixelElement);
+			Transform[] componentsInChildren = contextWindow.handler.GetComponentsInChildren<Transform>(includeInactive: true);
+			foreach (Transform transform in componentsInChildren)
+			{
+				if (transform != base.transform)
+				{
+					transform.gameObject.tag = "ContextMenuNode";
+				}
+			}
+			contextWindow.Validate();
+			sortWindow = new PixelWindow();
+			sortWindow.forceRaycast = true;
+			sortWindow.handler.SetParent(RenderHandler.current.overlayRoot);
+			sortWindow.xPadding = 2;
+			sortWindow.yPadding = 2;
+			sortWindow.handler.gameObject.name = "SortContextMenuNode";
+			sortWindow.handler.gameObject.tag = "ContextMenuNode";
+			GridPixelElement gridPixelElement2 = new GridPixelElement(1, 5);
+			buttonSortBigStart = new RichTextElement();
+			buttonSortSmallStart = new RichTextElement();
+			buttonSortBigEnd = new RichTextElement();
+			buttonSortSmallEnd = new RichTextElement();
+			buttonSortUndo = new RichTextElement();
+			ResetSortButtonColor();
+			buttonSortBigStart.handler.tag = "ContextMenuNode";
+			buttonSortSmallStart.handler.tag = "ContextMenuNode";
+			buttonSortBigEnd.handler.tag = "ContextMenuNode";
+			buttonSortSmallEnd.handler.tag = "ContextMenuNode";
+			buttonSortUndo.handler.tag = "ContextMenuNode";
+			buttonSortBigStart.handler.gameObject.name = "nodeButtonSortBigStart";
+			buttonSortSmallStart.handler.gameObject.name = "nodeButtonSortSmallStart";
+			buttonSortBigEnd.handler.gameObject.name = "nodeButtonSortBigEnd";
+			buttonSortSmallEnd.handler.gameObject.name = "nodeButtonSortSmallEnd";
+			buttonSortUndo.handler.gameObject.name = "nodeButtonSortUndo";
+			gridPixelElement2.Attach(buttonSortBigStart);
+			gridPixelElement2.Attach(buttonSortSmallStart);
+			gridPixelElement2.Attach(buttonSortBigEnd);
+			gridPixelElement2.Attach(buttonSortSmallEnd);
+			gridPixelElement2.Attach(buttonSortUndo);
+			gridPixelElement2.Validate();
+			sortWindow.Attach(gridPixelElement2);
+			componentsInChildren = sortWindow.handler.GetComponentsInChildren<Transform>(includeInactive: true);
+			foreach (Transform transform2 in componentsInChildren)
+			{
+				if (transform2 != base.transform)
+				{
+					transform2.gameObject.tag = "ContextMenuNode";
+				}
+			}
+			sortWindow.Validate();
+			return true;
+		}
+	}
 
 	private void ResetButtonColor()
 	{
@@ -206,6 +212,7 @@ public class ItemContextHandler : EmptyActionHandler
 		SetButtonColor(buttonUse);
 		SetButtonColor(buttonEquip);
 		SetButtonColor(buttonActivate);
+		SetButtonColor(buttonConfigure);
 		SetButtonColor(buttonToggle);
 		SetButtonColor(buttonUnload);
 		SetButtonColor(buttonPin);
@@ -239,6 +246,9 @@ public class ItemContextHandler : EmptyActionHandler
             canUnload = canOpen && !currentItem.IsTag("IS_UNLOAD_DISABLED_TAG");
             canUse = gameItem.MaySelectSlotItem() && gameItem.CanSelectSlotItem();
             canActivate = gameItem.MayActivateSlotItem() && gameItem.CanActivateSlotItem();
+            bool flag = gameItem.MayConfigureSlotItem();
+            canConfigure = flag && gameItem.CanConfigureSlotItem();
+            buttonConfigure.handler.gameObject.SetActive(flag);
             canToggle = gameItem.MayToggleSlotItem() && gameItem.CanToggleSlotItem();
             canPin = ItemPinHelper.MayPin(currentItem);
         }
@@ -262,6 +272,7 @@ public class ItemContextHandler : EmptyActionHandler
             SetButtonColor(buttonUse, selectedButton, canUse);
             SetButtonColor(buttonEquip, selectedButton, canUse);
             SetButtonColor(buttonActivate, selectedButton, canActivate);
+            SetButtonColor(buttonConfigure, selectedButton, canConfigure);
             SetButtonColor(buttonToggle, selectedButton, canToggle);
             SetButtonColor(buttonUnload, selectedButton, canUnload);
             SetButtonColor(buttonPin, selectedButton, canPin);
@@ -345,7 +356,7 @@ public class ItemContextHandler : EmptyActionHandler
 
     void PortOriginal()
     {
-        RichTextElement[] array = new RichTextElement[7]
+        List<RichTextElement> list = new List<RichTextElement>
         {
             buttonOpen,
             buttonUse,
@@ -355,26 +366,28 @@ public class ItemContextHandler : EmptyActionHandler
             buttonUnload,
             buttonPin
         };
-        RichTextElement[] array2 = array;
-        for (int i = 0; i < array2.Length; i++)
+        if (buttonConfigure.handler.gameObject.activeSelf)
         {
-            array2[i].SetFixedSize(-1, -1);
+            list.Add(buttonConfigure);
+        }
+
+        foreach (RichTextElement item in list)
+        {
+            item.SetFixedSize(-1, -1);
         }
 
         int num = 0;
-        array2 = array;
-        foreach (RichTextElement richTextElement in array2)
+        foreach (RichTextElement item2 in list)
         {
-            if (richTextElement.widthPixels > num)
+            if (item2.widthPixels > num)
             {
-                num = richTextElement.widthPixels;
+                num = item2.widthPixels;
             }
         }
 
-        array2 = array;
-        for (int i = 0; i < array2.Length; i++)
+        foreach (RichTextElement item3 in list)
         {
-            array2[i].SetFixedSize(num, -1);
+            item3.SetFixedSize(num, -1);
         }
     }
 }
@@ -403,7 +416,11 @@ public class ItemContextHandler : EmptyActionHandler
 		{
 			if (currentItem != null)
 			{
-				if (AppraisalRankHelper.IsCertificate(currentItem))
+				if (MachineHelper.HasCancelAction(currentItem))
+				{
+					button.SetText(LocHelper.GetLocalizedMechanicOrDefault("handler_btn_cancel", "Cancel"), 10000, color);
+				}
+				else if (AppraisalRankHelper.IsCertificate(currentItem))
 				{
 					button.SetText(LocHelper.GetLocalizedMechanic("handler_btn_activate"), 10000, color);
 				}
@@ -420,6 +437,10 @@ public class ItemContextHandler : EmptyActionHandler
 					button.SetText(LocHelper.GetLocalizedMechanic("handler_btn_activate"), 10000, color);
 				}
 			}
+		}
+		else if (button == buttonConfigure)
+		{
+			button.SetText(LocHelper.GetLocalizedMechanicOrDefault("handler_btn_configure", "Configure"), 10000, color);
 		}
 		else if (button == buttonToggle)
 		{
@@ -513,6 +534,11 @@ public class ItemContextHandler : EmptyActionHandler
                 OnEventReset();
                 gameItem2.ActivateSlotItem();
             }
+            else if (button == buttonConfigure && canConfigure)
+            {
+                OnEventReset();
+                gameItem2.ConfigureSlotItem();
+            }
             else if (button == buttonToggle && canToggle)
             {
                 OnEventReset();
@@ -554,6 +580,7 @@ public class ItemContextHandler : EmptyActionHandler
 					UpdateConditions();
 					UpdateSelectButtonColor(null);
 					EqualizeButtonWidths();
+					contextButtons.Validate();
 					contextWindow.Validate();
 					contextWindow.Show(vector, contextTranslation);
 					delayFrame = true;

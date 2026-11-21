@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7886064107520
-    m_Localized: El próxio lote debería estar listo dentro de {0:plural:{} día|{} días}.
+    m_Localized: El próximo lote debería estar listo dentro de {0:plural:{} día|{} días}.
     m_Metadata:
       m_Items: []
   - m_Id: 96081138988924928

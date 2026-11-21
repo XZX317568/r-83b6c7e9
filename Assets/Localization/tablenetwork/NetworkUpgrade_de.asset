@@ -155,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916384
-    m_Localized: Du beziehst deinen Strom von einem externen Solarpanel, dessen Besitzer ihn (vermutlich) nicht braucht. Der nächtliche Stromservice ist jetzt kostenlos.
+    m_Localized: Du beziehst deinen Strom von einem externen Solarpanel, dessen Besitzer ihn (vermutlich) nicht braucht. Der nächtliche Stromservice ist jetzt kostenlos. Stromwandler werden weiterhin abgerechnet, da die Leistung des Panels für sie nicht ausreicht, kosten aber 15 % weniger. Stromausfälle betreffen weder deinen Laden noch deine Stromwandler.
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916385
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110671
-    m_Localized: Wild verhandelt in deinem Namen und sichert dir eine Schusswaffen-Genehmigung, die normalerweise Unterdeck-Händlern vorbehalten ist. Damit kannst du legal mit minderwertigen geschmuggelten Schusswaffen und Munition handeln. Die Genehmigung wird erst geliefert, wenn du mindestens {0} Security-Ansehen hast.
+    m_Localized: Wild verhandelt in deinem Namen und sichert dir eine Schusswaffen-Genehmigung, die normalerweise Unterdeck-Händlern vorbehalten ist. Damit kannst du legal mit minderwertigen geschmuggelten Schusswaffen und Munition handeln. Die Genehmigung wird geliefert, sobald du {0} Security-Ansehen erreichst, und entzogen, wenn es unter 0 fällt. Security lässt dich eine Schrotflinte zur Selbstverteidigung behalten, sobald du sie erhalten hast.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110672
@@ -476,6 +476,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 93775592042577931
     m_Localized: Wild setzt seine beste Truppe auf deinen Laden an. Zeugen vergessen, Beweise verschwinden, und der Verdacht gegen dich sinkt jede Nacht noch schneller. Die nächtliche Gebühr steigt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291312619520
+    m_Localized: Gehackte Stromleitung II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Localized: 'Wilds Crew klemmt eine größere Solaranlage an deine Leitung. Sie trägt jetzt einen Teil der Last deiner Stromwandler: Ihr Betrieb kostet {0} % weniger.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Localized: Gehackte Stromleitung III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Localized: Wilds Crew zapft für dich ein ganzes Dach voller Panels an. Deine Stromwandler kosten im Betrieb jetzt insgesamt {0} % weniger.
     m_Metadata:
       m_Items: []
   references:

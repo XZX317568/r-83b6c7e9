@@ -456,6 +456,7 @@ public class PaperUI
 
 	public PaperUI Show()
 	{
+		StallWatchdog.Crumb("paper " + Id);
 		if (!built || dirty)
 		{
 			Build();

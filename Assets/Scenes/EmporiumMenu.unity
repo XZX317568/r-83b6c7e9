@@ -52829,6 +52829,7 @@ MonoBehaviour:
   hasWishlistRecommended: 0
   consentAnalytics: 0
   fpsCapWhileMinimized: 0
+  restoreDisplayAfterFocus: 1
   enableFpsCap: 1
   instantDismissCustomer: 0
   instantCallSecurity: 0
@@ -52839,11 +52840,14 @@ MonoBehaviour:
   singleClickInteract: 0
   singleClickActivate: 0
   autoOpenNegotiationUI: 1
+  moveBoughtItemsToInventory: 1
   newspaperToTrash: 0
+  disablePopCultureClients: 0
   singleClickChoice: 1
   showModSourceInTooltip: 1
   showModSourceInRecorder: 1
   saveHistoryDays: 3
+  dialogBubbleScale: 1
 --- !u!114 &2039
 MonoBehaviour:
   m_ObjectHideFlags: 0

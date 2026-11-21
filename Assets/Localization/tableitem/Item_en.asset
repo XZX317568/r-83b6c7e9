@@ -995,7 +995,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582828425415
-    m_Localized: A powerful antibiotic. This one is made illegaly without license to the carmicheal's patent in an underground lab.
+    m_Localized: A powerful antibiotic. This one is made illegally without license to the carmicheal's patent in an underground lab.
     m_Metadata:
       m_Items: []
   - m_Id: 140582828425416
@@ -1207,7 +1207,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: A stainless steel knife. Keep out of reach of children and the ill-intentioned.
+    m_Localized: A stainless steel knife. Keep out of reach of children and scheming Upper Levels Housewives.
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -1319,7 +1319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619548
-    m_Localized: A book for keeping track of all notes givien to you by The Mentor. Handy!
+    m_Localized: A book for keeping track of all notes given to you by The Mentor. Handy!
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619549
@@ -1687,7 +1687,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619640
-    m_Localized: Appraisal Board Junior Certificate
+    m_Localized: Appraiser Board Junior Certificate
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619641
@@ -3607,7 +3607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83474906205700112
-    m_Localized: A module that allows the printer to use gun frame and gun part chips, together with the Metal Printing Module.
+    m_Localized: A module that allows the printer to use gun frame and gun part chips, together with the Metal Printer Module.
     m_Metadata:
       m_Items: []
   - m_Id: 83474906205700113
@@ -3639,7 +3639,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85667997352247296
-    m_Localized: Appraisal Board Certificate
+    m_Localized: Appraiser Board Certificate
     m_Metadata:
       m_Items: []
   - m_Id: 85667997381607424
@@ -3647,11 +3647,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85667997381607425
-    m_Localized: Appraisal Board Senior Certificate
+    m_Localized: Appraiser Board Senior Certificate
     m_Metadata:
       m_Items: []
   - m_Id: 85667997381607426
-    m_Localized: Appraisal Board Master Certificate
+    m_Localized: Appraiser Board Master Certificate
     m_Metadata:
       m_Items: []
   - m_Id: 85939760602595328
@@ -3912,6 +3912,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: Use a bandage on it to wrap a Glass Shiv. The bandage is not used up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: Republic Transmitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: A tiny transmitter given to you by the Republic Operative.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: Hide it in something Lou takes away with her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: A single round, left on your counter overnight. "{0}" is etched into the casing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: Lou's Locker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: Empty, unlocked, waiting. Fill it and leave it on the front counter when you close.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96819023379742720
+    m_Localized: Out of Stock Sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96819023442657280
+    m_Localized: Can be configured to keep certain customers from visiting. It must be in the Display Case before the Shutter Door is opened to work. Some unique customers ignore this sign.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96819023442657281
+    m_Localized: 'Powers the Store while its integrity is above {0}. Loses integrity every night and explodes at 0. Scrap metal restores {1} integrity. Junk restores {2} integrity but lowers maximum integrity by {3}. Each common electronic part gives 1 upgrade point: activate the reactor to spend them. Gains stored charge every night, which pays for your Current Converters first. An Energy Cell used on the reactor raises its maximum stored charge.'
     m_Metadata:
       m_Items: []
   references:

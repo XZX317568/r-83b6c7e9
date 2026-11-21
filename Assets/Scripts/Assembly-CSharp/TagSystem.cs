@@ -47,6 +47,11 @@ public class TagSystem
 		return dict[tag];
 	}
 
+	public bool TryGetTag(string tag, out TagState state)
+	{
+		return dict.TryGetValue(tag, out state);
+	}
+
 	public TagSystem EnableTag(string tag)
 	{
 		InitTagString(tag);

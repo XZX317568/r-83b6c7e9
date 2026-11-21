@@ -1,8 +1,34 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 public class ChemicalHelper
 {
+	private sealed class LiquidRefreshRecord
+	{
+		public bool valid;
+
+		public int[] parts;
+
+		public int capacity;
+
+		public GameInventory parentInventory;
+
+		public long unitValue;
+
+		public string spritePath;
+
+		public Func<GameItem, List<ItemSpriteModifier>> spriteModifierFunc;
+
+		public ItemFeature feature;
+
+		public int labelledPurity;
+
+		public ItemCondition fakeCondition;
+
+		public ItemCondition realCondition;
+	}
+
 	public const int AMBIENT_TEMPERATURE = 26;
 
 	public const int HEATING_PLATE_LOW = 100000;
@@ -23,9 +49,14 @@ public class ChemicalHelper
 
 	private static readonly Action<GameItem, GameInventory, SlotMarker> containerTempTick = (GameItem container, GameInventory _, SlotMarker _) =>
 	{
-		HandleAmbientTempDrop(container);
-		HandleTemperatureReaction(container);
+		if (!WaterHelper.IsEmpty(container))
+		{
+			HandleAmbientTempDrop(container);
+			HandleTemperatureReaction(container);
+		}
 	};
+
+	private static readonly ConditionalWeakTable<GameItem, LiquidRefreshRecord> liquidRefreshRecords = new ConditionalWeakTable<GameItem, LiquidRefreshRecord>();
 
 	public const double NOMORE_MIN_TEMP = 45.0;
 
@@ -103,7 +134,7 @@ public class ChemicalHelper
 		Dictionary<Liquid, int> dictionary = new Dictionary<Liquid, int>();
 		foreach (Liquid liquid in Liquid.Liquids)
 		{
-			int num3 = (int)Math.Round((double)chemicalItem.GetTagReadonly(liquid.currentPart).GetInt() * (1.0 - num2), MidpointRounding.AwayFromZero);
+			int num3 = (int)Math.Round((double)chemicalItem.ReadTagInt(liquid.currentPart) * (1.0 - num2), MidpointRounding.AwayFromZero);
 			if (num3 > 0)
 			{
 				dictionary[liquid] = num3;
@@ -132,9 +163,10 @@ public class ChemicalHelper
 		{
 			foreach (Liquid liquid in Liquid.Liquids)
 			{
-				int amount = chemicalItem.GetTagReadonly(liquid.currentPart).GetInt();
-				int currentAmount = liquidContainer.GetTagReadonly(liquid.currentPart).GetInt();
-				liquidContainer.ModifyTag(liquid.currentPart, (TagState state) =>
+				int amount = chemicalItem.ReadTagInt(liquid.currentPart);
+				int currentAmount = liquidContainer.ReadTagInt(liquid.currentPart);
+				liquidContainer.ModifyTag(liquid.currentPart, delegate(TagState state)
+
 				{
 					state.Enable().SetInt(currentAmount + amount);
 				}, skipValidate: true);
@@ -146,9 +178,10 @@ public class ChemicalHelper
 			WaterHelper.Remove(liquidContainer, volumeInPart);
 			foreach (Liquid liquid2 in Liquid.Liquids)
 			{
-				int amount2 = chemicalItem.GetTagReadonly(liquid2.currentPart).GetInt();
-				int currentAmount2 = liquidContainer.GetTagReadonly(liquid2.currentPart).GetInt();
-				liquidContainer.ModifyTag(liquid2.currentPart, (TagState state) =>
+				int amount2 = chemicalItem.ReadTagInt(liquid2.currentPart);
+				int currentAmount2 = liquidContainer.ReadTagInt(liquid2.currentPart);
+				liquidContainer.ModifyTag(liquid2.currentPart, delegate(TagState state)
+
 				{
 					state.Enable().SetInt(currentAmount2 + amount2);
 				}, skipValidate: true);
@@ -180,12 +213,16 @@ public class ChemicalHelper
 			container.DisableTag("HEATING_TAG", skipValidate: true);
 			return;
 		}
-		double initialTemp = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		double newTemp = GetCooledTemp(initialTemp, 26.0, WaterHelper.GetTotalVolume(container), 125.0);
-		container.ModifyTag("CONTAINER_TEMP_TAG", (TagState state) =>
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		if (num != 26.0 || !container.state.TryGetTag("CONTAINER_TEMP_TAG", out var state2) || !state2.valueEnabled || state2.valueDouble != 26.0)
+
 		{
-			state.Enable().SetDouble(newTemp);
-		}, skipValidate: true);
+			double newTemp = GetCooledTemp(num, 26.0, WaterHelper.GetTotalVolume(container), 125.0);
+			container.ModifyTag("CONTAINER_TEMP_TAG", delegate(TagState state)
+			{
+				state.Enable().SetDouble(newTemp);
+			}, skipValidate: true);
+		}
 	}
 
 	public static void InitContainerTempFunction(GameItem container)
@@ -202,7 +239,7 @@ public class ChemicalHelper
 		int num = 0;
 		foreach (Liquid liquid in Liquid.Liquids)
 		{
-			num += chemicalItem.GetTagReadonly(liquid.currentPart).GetInt();
+			num += chemicalItem.ReadTagInt(liquid.currentPart);
 		}
 		return num;
 	}
@@ -241,10 +278,117 @@ public class ChemicalHelper
 
 	public static void HandleTemperatureReaction(GameItem container)
 	{
-		if (!WaterHelper.IsEmpty(container) && 0 + HandleMicrobeHeat(container) + HandleMicrobeAlcohol(container) + HandleOrganicWasteHeat(container) + HandleDreamCapMushReaction(container) + HandleNightmareCapMushReaction(container) + HandleCoffeeBeanExtractionSolvent(container) + HandleCoffeeBeanExtractionWater(container) + HandleNomoreReaction(container) + HandleDreamCapExtractDegradation(container) + HandleDreamCapMushDegradation(container) + HandleNightmareCapExtractDegradation(container) + HandleNightmareCapMushDegradation(container) + HandleOrganicWasteMineralization(container) + HandleAcidBaseMicrobeKill(container) + HandleStabilizingAgentSedimentation(container) + HandleProteinPrecipitation(container) + HandleLipobondAgentSedimentation(container) + HandleAcidBaseNeutralization(container) + HandleFantaHeat(container) + HandleMethylolHeatReaction(container) + HandleChlorine(container) + HandleBoilingReaction(container) > 0)
+		if (!WaterHelper.IsEmpty(container) && 0 + HandleMicrobeHeat(container) + HandleMicrobeAlcohol(container) + HandleOrganicWasteHeat(container) + HandleDreamCapMushReaction(container) + HandleNightmareCapMushReaction(container) + HandleCoffeeBeanExtractionSolvent(container) + HandleCoffeeBeanExtractionWater(container) + HandleNomoreReaction(container) + HandleDreamCapExtractDegradation(container) + HandleDreamCapMushDegradation(container) + HandleNightmareCapExtractDegradation(container) + HandleNightmareCapMushDegradation(container) + HandleOrganicWasteMineralization(container) + HandleAcidBaseMicrobeKill(container) + HandleStabilizingAgentSedimentation(container) + HandleProteinPrecipitation(container) + HandleLipobondAgentSedimentation(container) + HandleAcidBaseNeutralization(container) + HandleFantaHeat(container) + HandleMethylolHeatReaction(container) + HandleChlorine(container) + HandleBoilingReaction(container) > 0 && !IsLiquidRefreshCurrent(container))
 		{
 			ItemFeature waterFeature = WaterFeatureHelper.GetWaterFeature(container);
 			WaterFeatureHelper.OnLiquidChanged(container, waterFeature.IsExposed());
+			RememberLiquidRefresh(container);
+		}
+	}
+
+	private static bool IsLiquidRefreshCurrent(GameItem container)
+	{
+		if (!liquidRefreshRecords.TryGetValue(container, out var value) || !value.valid)
+		{
+			return false;
+		}
+		if (container.unitValue != value.unitValue)
+		{
+			return false;
+		}
+		if (container.parentInventory != value.parentInventory)
+		{
+			return false;
+		}
+		if ((object)container.getItemSpriteModifierForItemFunc != value.spriteModifierFunc)
+		{
+			return false;
+		}
+		if (container.spritePath != value.spritePath)
+		{
+			return false;
+		}
+		ItemFeature itemFeature = container.FindItemFeatureByCategory("CATEGORY_WATER_PURITY");
+		if (itemFeature == null || itemFeature != value.feature)
+		{
+			return false;
+		}
+		if (!itemFeature.useCondition || itemFeature.isDisabled)
+		{
+			return false;
+		}
+		if (itemFeature.customIntValue1 != value.labelledPurity)
+		{
+			return false;
+		}
+		if (itemFeature.fakeCondition != value.fakeCondition || itemFeature.realCondition != value.realCondition)
+		{
+			return false;
+		}
+		if (container.state.IsTag("STRIP_TESTED_TAG"))
+		{
+			return false;
+		}
+		if (container.IsTag("LIQUID_CONTAINER_BASE_PRICE_TAG"))
+		{
+			if (!container.IsGameItemType("WATER") || container.IsGameItemType("HOUSEHOLD_GOOD"))
+			{
+				return false;
+			}
+			if (!container.state.IsTag("WATER") || container.state.IsTag("HOUSEHOLD_GOOD"))
+			{
+				return false;
+			}
+		}
+		if (container.ReadTagInt("LIQUID_CONTAINER_CAPACITY") != value.capacity)
+		{
+			return false;
+		}
+		List<Liquid> liquids = Liquid.Liquids;
+		if (value.parts.Length != liquids.Count)
+		{
+			return false;
+		}
+		for (int i = 0; i < liquids.Count; i++)
+		{
+			if (container.ReadTagInt(liquids[i].currentPart) != value.parts[i])
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static void RememberLiquidRefresh(GameItem container)
+	{
+		LiquidRefreshRecord orCreateValue = liquidRefreshRecords.GetOrCreateValue(container);
+		orCreateValue.valid = false;
+		if (container.IsTag("WINE_CONTAINER_TAG") || container.IsTag("RAS_WATER_TANK_TAG") || ItemMouseDragHandler.current.GetCurrentItem() == container || (ItemMultiSelectHandler.current != null && ItemMultiSelectHandler.current.IsGroupDraggingItem(container)))
+		{
+			return;
+		}
+		ItemFeature itemFeature = container.FindItemFeatureByCategory("CATEGORY_WATER_PURITY");
+		if (itemFeature != null && itemFeature.useCondition)
+		{
+			List<Liquid> liquids = Liquid.Liquids;
+			if (orCreateValue.parts == null || orCreateValue.parts.Length != liquids.Count)
+			{
+				orCreateValue.parts = new int[liquids.Count];
+			}
+			for (int i = 0; i < liquids.Count; i++)
+			{
+				orCreateValue.parts[i] = container.ReadTagInt(liquids[i].currentPart);
+			}
+			orCreateValue.capacity = container.ReadTagInt("LIQUID_CONTAINER_CAPACITY");
+			orCreateValue.parentInventory = container.parentInventory;
+			orCreateValue.unitValue = container.unitValue;
+			orCreateValue.spritePath = container.spritePath;
+			orCreateValue.spriteModifierFunc = container.getItemSpriteModifierForItemFunc;
+			orCreateValue.feature = itemFeature;
+			orCreateValue.labelledPurity = itemFeature.customIntValue1;
+			orCreateValue.fakeCondition = itemFeature.fakeCondition;
+			orCreateValue.realCondition = itemFeature.realCondition;
+			orCreateValue.valid = true;
 		}
 	}
 
@@ -254,8 +398,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int extractAmount = container.GetTagReadonly(Liquid.GetCurrentPartFromId("dream_cap_extract")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int extractAmount = container.ReadTagInt(Liquid.GetCurrentPartFromId("dream_cap_extract"));
+
 		if (extractAmount <= 0)
 		{
 			return 0;
@@ -296,11 +441,11 @@ public class ChemicalHelper
 		}
 		foreach (Liquid liquid in Liquid.Liquids)
 		{
-			if (liquid.isEvaporative && container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble() > liquid.boilingPoint)
+			if (liquid.isEvaporative && container.ReadTagDouble("CONTAINER_TEMP_TAG") > liquid.boilingPoint)
 			{
-				int amountToRemove = (int)((double)container.GetTagReadonly(liquid.currentPart).GetInt() * 0.02);
+				int amountToRemove = (int)((double)container.ReadTagInt(liquid.currentPart) * 0.02);
 				amountToRemove = Math.Max(amountToRemove, 100);
-				int originalAmount = container.GetTagReadonly(liquid.currentPart).GetInt();
+				int originalAmount = container.ReadTagInt(liquid.currentPart);
 				if (amountToRemove > originalAmount)
 				{
 					amountToRemove = originalAmount;
@@ -320,8 +465,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int mushAmount = container.GetTagReadonly(Liquid.GetCurrentPartFromId("dream_cap_mush")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int mushAmount = container.ReadTagInt(Liquid.GetCurrentPartFromId("dream_cap_mush"));
+
 		if (mushAmount <= 0)
 		{
 			return 0;
@@ -350,8 +496,9 @@ public class ChemicalHelper
 			{
 				state.Enable().SetInt(mushAmount - degradedAmount);
 			}, skipValidate: true);
-			int currentPlantMatter = container.GetTagReadonly(Liquid.GetCurrentPartFromId("plant_matter")).GetInt();
-			container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), (TagState state) =>
+			int currentPlantMatter = container.ReadTagInt(Liquid.GetCurrentPartFromId("plant_matter"));
+			container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), delegate(TagState state)
+
 			{
 				state.Enable().SetInt(currentPlantMatter + degradedAmount);
 			}, skipValidate: true);
@@ -365,12 +512,13 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		if (container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble() < 50.0)
+		if (container.ReadTagDouble("CONTAINER_TEMP_TAG") < 50.0)
 		{
 			return 0;
 		}
-		int mushPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("coffee_mush")).GetInt();
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("alcohol")).GetInt();
+		int mushPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("coffee_mush"));
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("alcohol"));
+
 		if (mushPart <= 0 || num <= 0)
 		{
 			return 0;
@@ -394,13 +542,14 @@ public class ChemicalHelper
 		{
 			state.Enable().SetInt(mushPart - mushToProcess);
 		}, skipValidate: true);
-		int currentExtract = container.GetTagReadonly(Liquid.GetCurrentPartFromId("caffeine")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("caffeine"), (TagState state) =>
+		int currentExtract = container.ReadTagInt(Liquid.GetCurrentPartFromId("caffeine"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("caffeine"), delegate(TagState state)
 		{
 			state.Enable().SetInt(currentExtract + extractAmount);
 		}, skipValidate: true);
-		int currentPlantMatter = container.GetTagReadonly(Liquid.GetCurrentPartFromId("plant_matter")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), (TagState state) =>
+		int currentPlantMatter = container.ReadTagInt(Liquid.GetCurrentPartFromId("plant_matter"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), delegate(TagState state)
+
 		{
 			state.Enable().SetInt(currentPlantMatter + plantMatterAmount);
 		}, skipValidate: true);
@@ -413,12 +562,13 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		if (container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble() < 80.0)
+		if (container.ReadTagDouble("CONTAINER_TEMP_TAG") < 80.0)
 		{
 			return 0;
 		}
-		int mushPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("coffee_mush")).GetInt();
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("water")).GetInt();
+		int mushPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("coffee_mush"));
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("water"));
+
 		if (mushPart <= 0 || num <= 0)
 		{
 			return 0;
@@ -442,13 +592,14 @@ public class ChemicalHelper
 		{
 			state.Enable().SetInt(mushPart - mushToProcess);
 		}, skipValidate: true);
-		int currentExtract = container.GetTagReadonly(Liquid.GetCurrentPartFromId("caffeine")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("caffeine"), (TagState state) =>
+		int currentExtract = container.ReadTagInt(Liquid.GetCurrentPartFromId("caffeine"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("caffeine"), delegate(TagState state)
 		{
 			state.Enable().SetInt(currentExtract + extractAmount);
 		}, skipValidate: true);
-		int currentPlantMatter = container.GetTagReadonly(Liquid.GetCurrentPartFromId("plant_matter")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), (TagState state) =>
+		int currentPlantMatter = container.ReadTagInt(Liquid.GetCurrentPartFromId("plant_matter"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), delegate(TagState state)
+
 		{
 			state.Enable().SetInt(currentPlantMatter + plantMatterAmount);
 		}, skipValidate: true);
@@ -461,12 +612,13 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		if (container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble() < 40.0)
+		if (container.ReadTagDouble("CONTAINER_TEMP_TAG") < 40.0)
 		{
 			return 0;
 		}
-		int dreamCapMushPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("dream_cap_mush")).GetInt();
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("alcohol")).GetInt();
+		int dreamCapMushPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("dream_cap_mush"));
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("alcohol"));
+
 		if (dreamCapMushPart <= 0 || num <= 0)
 		{
 			return 0;
@@ -481,13 +633,14 @@ public class ChemicalHelper
 		{
 			state.Enable().SetInt(dreamCapMushPart - mushToProcess);
 		}, skipValidate: true);
-		int currentExtract = container.GetTagReadonly(Liquid.GetCurrentPartFromId("dream_cap_extract")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("dream_cap_extract"), (TagState state) =>
+		int currentExtract = container.ReadTagInt(Liquid.GetCurrentPartFromId("dream_cap_extract"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("dream_cap_extract"), delegate(TagState state)
 		{
 			state.Enable().SetInt(currentExtract + extractAmount);
 		}, skipValidate: true);
-		int currentPlantMatter = container.GetTagReadonly(Liquid.GetCurrentPartFromId("plant_matter")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), (TagState state) =>
+		int currentPlantMatter = container.ReadTagInt(Liquid.GetCurrentPartFromId("plant_matter"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), delegate(TagState state)
+
 		{
 			state.Enable().SetInt(currentPlantMatter + plantMatterAmount);
 		}, skipValidate: true);
@@ -500,12 +653,13 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		if (container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble() < 40.0)
+		if (container.ReadTagDouble("CONTAINER_TEMP_TAG") < 40.0)
 		{
 			return 0;
 		}
-		int nightmareCapMushPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("nightmare_cap_mush")).GetInt();
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("alcohol")).GetInt();
+		int nightmareCapMushPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("nightmare_cap_mush"));
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("alcohol"));
+
 		if (nightmareCapMushPart <= 0 || num <= 0)
 		{
 			return 0;
@@ -520,13 +674,14 @@ public class ChemicalHelper
 		{
 			state.Enable().SetInt(nightmareCapMushPart - mushToProcess);
 		}, skipValidate: true);
-		int currentExtract = container.GetTagReadonly(Liquid.GetCurrentPartFromId("nightmare_extract")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("nightmare_extract"), (TagState state) =>
+		int currentExtract = container.ReadTagInt(Liquid.GetCurrentPartFromId("nightmare_extract"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("nightmare_extract"), delegate(TagState state)
 		{
 			state.Enable().SetInt(currentExtract + extractAmount);
 		}, skipValidate: true);
-		int currentPlantMatter = container.GetTagReadonly(Liquid.GetCurrentPartFromId("plant_matter")).GetInt();
-		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), (TagState state) =>
+		int currentPlantMatter = container.ReadTagInt(Liquid.GetCurrentPartFromId("plant_matter"));
+		container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), delegate(TagState state)
+
 		{
 			state.Enable().SetInt(currentPlantMatter + plantMatterAmount);
 		}, skipValidate: true);
@@ -539,17 +694,19 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+
 		if (num < 45.0 || num > 55.0)
 		{
 			return 0;
 		}
-		int extractPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("dream_cap_extract")).GetInt();
-		int reducingAgentPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("reducing_agent")).GetInt();
-		int num2 = container.GetTagReadonly(Liquid.GetCurrentPartFromId("lipobond_agent")).GetInt();
-		int num3 = container.GetTagReadonly(Liquid.GetCurrentPartFromId("alcohol")).GetInt();
-		int nomorePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("nomore")).GetInt();
-		int debrisPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("debris")).GetInt();
+		int extractPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("dream_cap_extract"));
+		int reducingAgentPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("reducing_agent"));
+		int num2 = container.ReadTagInt(Liquid.GetCurrentPartFromId("lipobond_agent"));
+		int num3 = container.ReadTagInt(Liquid.GetCurrentPartFromId("alcohol"));
+		int nomorePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("nomore"));
+		int debrisPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("debris"));
+
 		if (extractPart <= 0 || reducingAgentPart <= 0 || num2 <= 0)
 		{
 			return 0;
@@ -591,8 +748,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int extractAmount = container.GetTagReadonly(Liquid.GetCurrentPartFromId("nightmare_extract")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int extractAmount = container.ReadTagInt(Liquid.GetCurrentPartFromId("nightmare_extract"));
+
 		if (extractAmount <= 0)
 		{
 			return 0;
@@ -631,8 +789,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int mushAmount = container.GetTagReadonly(Liquid.GetCurrentPartFromId("nightmare_cap_mush")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int mushAmount = container.ReadTagInt(Liquid.GetCurrentPartFromId("nightmare_cap_mush"));
+
 		if (mushAmount <= 0)
 		{
 			return 0;
@@ -661,8 +820,9 @@ public class ChemicalHelper
 			{
 				state.Enable().SetInt(mushAmount - degradedAmount);
 			}, skipValidate: true);
-			int currentPlantMatter = container.GetTagReadonly(Liquid.GetCurrentPartFromId("plant_matter")).GetInt();
-			container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), (TagState state) =>
+			int currentPlantMatter = container.ReadTagInt(Liquid.GetCurrentPartFromId("plant_matter"));
+			container.ModifyTag(Liquid.GetCurrentPartFromId("plant_matter"), delegate(TagState state)
+
 			{
 				state.Enable().SetInt(currentPlantMatter + degradedAmount);
 			}, skipValidate: true);
@@ -676,10 +836,11 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("chlorine")).GetInt();
-		int microbePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("microbe")).GetInt();
-		int num2 = container.GetTagReadonly(Liquid.GetCurrentPartFromId("chemical_contaminant")).GetInt();
-		int num3 = container.GetTagReadonly(Liquid.GetCurrentPartFromId("water")).GetInt();
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("chlorine"));
+		int microbePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("microbe"));
+		int num2 = container.ReadTagInt(Liquid.GetCurrentPartFromId("chemical_contaminant"));
+		int num3 = container.ReadTagInt(Liquid.GetCurrentPartFromId("water"));
+
 		int totalVolume = WaterHelper.GetTotalVolume(container);
 		if (num <= 0 || num3 <= 0)
 		{
@@ -715,8 +876,8 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int acidPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("acid")).GetInt();
-		int basePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("base")).GetInt();
+		int acidPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("acid"));
+		int basePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("base"));
 		if (acidPart <= 0 || basePart <= 0)
 		{
 			return 0;
@@ -740,10 +901,10 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int acidPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("acid")).GetInt();
-		int basePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("base")).GetInt();
-		int organicWastePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("organic_waste")).GetInt();
-		int mineralPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("mineral")).GetInt();
+		int acidPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("acid"));
+		int basePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("base"));
+		int organicWastePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("organic_waste"));
+		int mineralPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("mineral"));
 		if (organicWastePart <= 0)
 		{
 			return 0;
@@ -793,9 +954,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int acidPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("acid")).GetInt();
-		int basePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("base")).GetInt();
-		int microbePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("microbe")).GetInt();
+		int acidPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("acid"));
+		int basePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("base"));
+		int microbePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("microbe"));
 		if (microbePart <= 0)
 		{
 			return 0;
@@ -840,10 +1001,10 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int acidPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("acid")).GetInt();
-		int basePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("base")).GetInt();
-		int stabilizingAgentPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("stabilizing_agent")).GetInt();
-		int debrisPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("debris")).GetInt();
+		int acidPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("acid"));
+		int basePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("base"));
+		int stabilizingAgentPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("stabilizing_agent"));
+		int debrisPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("debris"));
 		if (stabilizingAgentPart <= 0)
 		{
 			return 0;
@@ -881,10 +1042,10 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int acidPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("acid")).GetInt();
-		int basePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("base")).GetInt();
-		int proteinPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("protein")).GetInt();
-		int debrisPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("debris")).GetInt();
+		int acidPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("acid"));
+		int basePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("base"));
+		int proteinPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("protein"));
+		int debrisPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("debris"));
 		if (proteinPart <= 0)
 		{
 			return 0;
@@ -926,9 +1087,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int lipobondAgentPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("lipobond_agent")).GetInt();
-		int oilPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("fat")).GetInt();
-		int debrisPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("debris")).GetInt();
+		int lipobondAgentPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("lipobond_agent"));
+		int oilPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("fat"));
+		int debrisPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("debris"));
 		if (lipobondAgentPart <= 0)
 		{
 			return 0;
@@ -961,11 +1122,12 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int methylolPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("methylol")).GetInt();
-		int reducingAgentPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("reducing_agent")).GetInt();
-		int fantaPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("fanta")).GetInt();
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("stabilizing_agent")).GetInt();
-		double num2 = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
+		int methylolPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("methylol"));
+		int reducingAgentPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("reducing_agent"));
+		int fantaPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("fanta"));
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("stabilizing_agent"));
+		double num2 = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+
 		if (methylolPart <= 0)
 		{
 			return 0;
@@ -989,7 +1151,8 @@ public class ChemicalHelper
 			num4 = 0.15;
 		}
 		int amountToReact = Math.Min(num3, Math.Max(1000, (int)((double)num3 * num4)));
-		container.ModifyTag(Liquid.GetCurrentPartFromId("methylol"), (TagState state) =>
+		container.ModifyTag(Liquid.GetCurrentPartFromId("methylol"), delegate(TagState state)
+
 		{
 			state.Enable().SetInt(methylolPart - amountToReact);
 		}, skipValidate: true);
@@ -1010,8 +1173,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int fantaPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("fanta")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int fantaPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("fanta"));
+
 		if (fantaPart <= 0)
 		{
 			return 0;
@@ -1033,8 +1197,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int microbePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("microbe")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int microbePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("microbe"));
+
 		if (microbePart <= 0)
 		{
 			return 0;
@@ -1060,8 +1225,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		int num = container.GetTagReadonly(Liquid.GetCurrentPartFromId("alcohol")).GetInt();
-		int microbePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("microbe")).GetInt();
+		int num = container.ReadTagInt(Liquid.GetCurrentPartFromId("alcohol"));
+		int microbePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("microbe"));
+
 		int totalVolume = WaterHelper.GetTotalVolume(container);
 		if (num <= 0 || microbePart <= 0)
 		{
@@ -1073,7 +1239,8 @@ public class ChemicalHelper
 		}
 		int num2 = Math.Min(microbePart, num);
 		microbePart -= num2;
-		container.ModifyTag(Liquid.GetCurrentPartFromId("microbe"), (TagState state) =>
+		container.ModifyTag(Liquid.GetCurrentPartFromId("microbe"), delegate(TagState state)
+
 		{
 			state.Enable().SetInt(microbePart);
 		}, skipValidate: true);
@@ -1086,8 +1253,9 @@ public class ChemicalHelper
 		{
 			return 0;
 		}
-		double num = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
-		int organicWastePart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("organic_waste")).GetInt();
+		double num = container.ReadTagDouble("CONTAINER_TEMP_TAG");
+		int organicWastePart = container.ReadTagInt(Liquid.GetCurrentPartFromId("organic_waste"));
+
 		if (organicWastePart <= 0)
 		{
 			return 0;
@@ -1098,9 +1266,10 @@ public class ChemicalHelper
 			val = Math.Min(val, organicWastePart);
 			int num2 = (int)Math.Round((double)val * 0.33);
 			organicWastePart -= val;
-			int physicalContaminantPart = container.GetTagReadonly(Liquid.GetCurrentPartFromId("physical_contaminant")).GetInt();
+			int physicalContaminantPart = container.ReadTagInt(Liquid.GetCurrentPartFromId("physical_contaminant"));
 			physicalContaminantPart += num2;
-			container.ModifyTag(Liquid.GetCurrentPartFromId("organic_waste"), (TagState state) =>
+			container.ModifyTag(Liquid.GetCurrentPartFromId("organic_waste"), delegate(TagState state)
+
 			{
 				state.Enable().SetInt(organicWastePart);
 			}, skipValidate: true);
@@ -1127,9 +1296,10 @@ public class ChemicalHelper
 		if (volume > 0)
 		{
 			int totalVolume = WaterHelper.GetTotalVolume(container);
-			double receiverTemp = container.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
+			double receiverTemp = container.ReadTagDouble("CONTAINER_TEMP_TAG");
 			double newTemp = MixTemperature(totalVolume, receiverTemp, volume, sourceTemp);
-			container.ModifyTag("CONTAINER_TEMP_TAG", (TagState state) =>
+			container.ModifyTag("CONTAINER_TEMP_TAG", delegate(TagState state)
+
 			{
 				state.Enable().SetDouble(newTemp);
 			}, skipValidate: true);
@@ -1138,7 +1308,8 @@ public class ChemicalHelper
 
 	public static void HandleReceiveLiquidTemp(GameItem container, int volume, GameItem sourceContainer)
 	{
-		double sourceTemp = sourceContainer.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
+		double sourceTemp = sourceContainer.ReadTagDouble("CONTAINER_TEMP_TAG");
+
 		HandleReceiveLiquidTemp(container, volume, sourceTemp);
 	}
 
@@ -1219,3 +1390,4 @@ public class ChemicalHelper
 		}
 	}
 }
+

@@ -169,9 +169,9 @@ public class StartingPerkList
 
 	public const int AUG_MENACE_FIRST_AUG_MAX_DAYS = 4;
 
-	public const int LUCKY_LUCK = 5;
+	public const int LUCKY_LUCK = 15;
 
-	public const int UNLUCKY_LUCK = -5;
+	public const int UNLUCKY_LUCK = -15;
 
 	public const int TINKERER_KEEP_CHANCE = 20;
 

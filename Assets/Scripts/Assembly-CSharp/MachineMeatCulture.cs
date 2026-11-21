@@ -21,11 +21,11 @@ public class MachineMeatCulture
 			List<GameItem> source2 = GraphUtils.FindAllChildrenType(itemInventoryLeft, (GameItem gameItem2) => gameItem2.identifier == "raw_meat");
 			if (source.Any())
 			{
-				GraphUtils.TryAcceptAllOrDestroy(itemInventoryRight, DirectoryMaster.Item("small_raw_meat"), "meat culture output full");
+				GraphUtils.EmporiumTryAdd(itemInventoryRight, DirectoryMaster.Item("small_raw_meat"));
 			}
 			else if (source2.Any())
 			{
-				GraphUtils.TryAcceptAllOrDestroy(itemInventoryRight, DirectoryMaster.Item("raw_meat"), "meat culture output full");
+				GraphUtils.EmporiumTryAdd(itemInventoryRight, DirectoryMaster.Item("raw_meat"));
 			}
 			itemInventoryRight.mayInventoryAddItemFunc = (GameItem _, GameInventory _) => false;
 		};

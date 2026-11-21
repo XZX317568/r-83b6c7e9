@@ -652,6 +652,186 @@ MonoBehaviour:
     m_Localized: Escape (tecla alternativa)
     m_Metadata:
       m_Items: []
+  - m_Id: 191034611836174336
+    m_Localized: Localización
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505984
+    m_Localized: Dirección y gestión del proyecto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505985
+    m_Localized: Gestión de la comunidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505986
+    m_Localized: Mascota del equipo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505987
+    m_Localized: Publicación
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505988
+    m_Localized: Dirección ejecutiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505989
+    m_Localized: Dirección financiera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505990
+    m_Localized: Asistencia ejecutiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505991
+    m_Localized: Dirección de desarrollo de negocio y licencias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505992
+    m_Localized: Dirección de ventas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505993
+    m_Localized: Dirección de publicación
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505994
+    m_Localized: Producción ejecutiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505995
+    m_Localized: Producción
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505996
+    m_Localized: Producción asociada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505997
+    m_Localized: Marketing (sénior)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505998
+    m_Localized: Marketing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505999
+    m_Localized: Dirección de influencers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506000
+    m_Localized: Gestión de influencers (sénior)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506001
+    m_Localized: Gestión de la comunidad (sénior)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506002
+    m_Localized: Marketing en redes sociales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506003
+    m_Localized: Captación de usuarios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506004
+    m_Localized: Producción de ports
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506005
+    m_Localized: Producción de LiveOps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506006
+    m_Localized: Dirección de servicios de desarrollo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506007
+    m_Localized: Gestión de lanzamientos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506008
+    m_Localized: Gestión de la localización
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506009
+    m_Localized: Gestión de Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506010
+    m_Localized: Gestión de atención al cliente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506011
+    m_Localized: Gestión de control de calidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506012
+    m_Localized: Dirección de producción audiovisual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506013
+    m_Localized: Gestión de proyectos audiovisuales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506014
+    m_Localized: Producción de tráileres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506015
+    m_Localized: Edición de vídeo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506016
+    m_Localized: Diseño gráfico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506017
+    m_Localized: Dirección de recursos humanos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506018
+    m_Localized: Administración de sistemas / DevOps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506019
+    m_Localized: Desactivar personajes inspirados en la cultura pop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506020
+    m_Localized: Mover lo comprado al inventario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506021
+    m_Localized: Tamaño de los bocadillos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762898788352
+    m_Localized: La última partida guardada de {0} estaba dañada (el ordenador se apagó mientras se escribía) y se ha apartado. La partida continúa desde el día {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342784
+    m_Localized: La partida guardada de {0} estaba dañada (el ordenador se apagó mientras se escribía) y no queda ningún día anterior. Sus archivos se han apartado en la carpeta de partidas guardadas, no se han borrado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342785
+    m_Localized: Este archivo de guardado está dañado (el ordenador se apagó mientras se escribía) y no se puede cargar. Se ha apartado en la carpeta de partidas guardadas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342786
+    m_Localized: Restaurar la pantalla tras Alt-Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342787
+    m_Localized: Menú del objeto, cancelar (clic derecho)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342788
+    m_Localized: Voltear objeto (tecla alternativa)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

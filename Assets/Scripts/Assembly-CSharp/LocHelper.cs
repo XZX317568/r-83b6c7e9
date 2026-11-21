@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Steamworks;
 using UnityEngine;
@@ -273,19 +274,64 @@ public class LocHelper
 		}
 	}
 
+	public static string FormatShortDate(DateTime date)
+	{
+		string text;
+		switch (GetCurrentLocaleCode())
+		{
+		case "en":
+		case "":
+			text = "MM'/'dd'/'yyyy";
+			break;
+		case "fr":
+		case "es":
+		case "it":
+		case "ptBR":
+			text = "dd'/'MM'/'yyyy";
+			break;
+		case "de":
+		case "ru":
+		case "pl":
+			text = "dd'.'MM'.'yyyy";
+			break;
+		case "zh":
+		case "zh-Hans":
+			text = "yyyy'/'M'/'d";
+			break;
+		case "ja":
+			text = "yyyy'/'MM'/'dd";
+			break;
+		case "ko":
+			text = "yyyy'. 'M'. 'd'.'";
+			break;
+		default:
+			text = "yyyy'-'MM'-'dd";
+			break;
+		}
+		return date.ToString(text, CultureInfo.InvariantCulture);
+	}
+
 	public static string ResolveStartupLocale()
 	{
-		if (ES3.KeyExists("locale"))
+		try
 		{
-			return ES3.LoadString("locale", "en");
+			if (ES3.KeyExists("locale"))
+			{
+				return ES3.LoadString("locale", "en");
+			}
+			if (ES3.KeyExists("welcomeVersion"))
+			{
+				return "en";
+			}
+			string text = DetectPlayerLocale();
+			ES3.Save("locale", text);
+			return text;
 		}
-		if (ES3.KeyExists("welcomeVersion"))
+		catch (Exception ex)
 		{
+			Debug.LogError("[LocHelper] Could not read the saved locale, using English: " + ex.Message);
 			return "en";
 		}
-		string text = DetectPlayerLocale();
-		ES3.Save("locale", text);
-		return text;
 	}
 
 	private static string DetectPlayerLocale()

@@ -38,7 +38,7 @@ public class ModElement : MonoBehaviour, IBeginDragHandler, IEventSystemHandler,
 	{
 		ModID = id;
 		ModName = name;
-		modNameTMP.text = name;
+		ScriptFontSwap.Apply(modNameTMP, name);
 	}
 
 	public void OnClick()

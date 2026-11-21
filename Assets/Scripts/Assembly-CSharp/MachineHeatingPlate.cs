@@ -57,11 +57,12 @@ public class MachineHeatingPlate
 				state.Enable().SetInt(index);
 			});
 		};
-		int num = machine.GetTagReadonly("HEATING_PLATE_STATE").GetInt();
+		int num = machine.ReadTagInt("HEATING_PLATE_STATE");
 		modes.Select((num == 1 || num == 2) ? num : 0);
-		machine.onOneSecondItemFunc = (GameItem gameItem, GameInventory inventory, SlotMarker slot) =>
+		machine.onOneSecondItemFunc = delegate
 		{
-			int num2 = machine.GetTagReadonly("HEATING_PLATE_STATE").GetInt();
+			int num2 = machine.ReadTagInt("HEATING_PLATE_STATE");
+
 			if (num2 >= 0 && num2 <= 2 && modes.selected != num2)
 			{
 				modes.Select(num2);
@@ -78,21 +79,21 @@ public class MachineHeatingPlate
 			}
 			int fixedTarget = MachineBlender.GetUpgradeCount(machine) switch
 			{
-				0 => 99, 
-				1 => 160, 
-				_ => -1, 
+				0 => 99,
+				1 => 160,
+				_ => -1,
 			};
-			if (fixedTarget >= 0 && machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt() != fixedTarget)
+			if (fixedTarget >= 0 && machine.ReadTagInt("CURRENT_TARGET_TEMP") != fixedTarget)
 			{
 				machine.ModifyTag("CURRENT_TARGET_TEMP", (TagState state) =>
 				{
 					state.Enable().SetInt(fixedTarget);
 				}, skipValidate: true);
 			}
-			tempControl.SetText(MetaHelper.FormatTemperature(machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt()));
+			tempControl.SetText(MetaHelper.FormatTemperature(machine.ReadTagInt("CURRENT_TARGET_TEMP")));
 			if (containerSlot.childItem != null && itemWindow.IsVisible())
 			{
-				tempLabel.SetText(MetaHelper.FormatTemperature((int)containerSlot.childItem.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble()));
+				tempLabel.SetText(MetaHelper.FormatTemperature((int)containerSlot.childItem.ReadTagDouble("CONTAINER_TEMP_TAG")));
 			}
 			else
 			{
@@ -105,17 +106,18 @@ public class MachineHeatingPlate
 		};
 		buttonMinus.SetCallback(() =>
 		{
-			int targetTemp = machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt() - 5;
-			targetTemp = Math.Max(targetTemp, 26);
-			machine.ModifyTag("CURRENT_TARGET_TEMP", (TagState state) =>
+			int targetTemp2 = machine.ReadTagInt("CURRENT_TARGET_TEMP") - 5;
+			targetTemp2 = Math.Max(targetTemp2, 26);
+			machine.ModifyTag("CURRENT_TARGET_TEMP", delegate(TagState state)
+
 			{
-				state.Enable().SetInt(targetTemp);
+				state.Enable().SetInt(targetTemp2);
 			});
-			tempControl.SetText(MetaHelper.FormatTemperature(machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt()));
+			tempControl.SetText(MetaHelper.FormatTemperature(machine.ReadTagInt("CURRENT_TARGET_TEMP")));
 		});
 		buttonPlus.SetCallback(() =>
 		{
-			int targetTemp = machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt() + 5;
+			int targetTemp = machine.ReadTagInt("CURRENT_TARGET_TEMP") + 5;
 			if (MachineBlender.GetUpgradeCount(machine) == 0)
 			{
 				targetTemp = Math.Min(targetTemp, 99);
@@ -128,7 +130,7 @@ public class MachineHeatingPlate
 			{
 				state.Enable().SetInt(targetTemp);
 			});
-			tempControl.SetText(MetaHelper.FormatTemperature(machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt()));
+			tempControl.SetText(MetaHelper.FormatTemperature(machine.ReadTagInt("CURRENT_TARGET_TEMP")));
 		});
 		return machine;
 	}
@@ -163,9 +165,10 @@ public class MachineHeatingPlate
 		{
 			num = 30.0;
 		}
-		double currentTemp = containerSlot.childItem.GetTagReadonly("CONTAINER_TEMP_TAG").GetDouble();
+		double currentTemp = containerSlot.childItem.ReadTagDouble("CONTAINER_TEMP_TAG");
 		int totalVolume = WaterHelper.GetTotalVolume(containerSlot.childItem);
-		int num2 = machine.GetTagReadonly("CURRENT_TARGET_TEMP").GetInt();
+		int num2 = machine.ReadTagInt("CURRENT_TARGET_TEMP");
+
 		if (MachineBlender.GetUpgradeCount(machine) == 3)
 		{
 			num *= 4.0;
@@ -175,7 +178,8 @@ public class MachineHeatingPlate
 			num *= 16.0;
 		}
 		double newTemp = HeatLiquidOnStove(currentTemp, num2, totalVolume, num);
-		containerSlot.childItem.ModifyTag("CONTAINER_TEMP_TAG", (TagState state) =>
+		containerSlot.childItem.ModifyTag("CONTAINER_TEMP_TAG", delegate(TagState state)
+
 		{
 			state.SetDouble(newTemp);
 		}, skipValidate: true);
@@ -218,3 +222,4 @@ public class MachineHeatingPlate
 		return ((MachineryPanelRow)pixelWindow.childElement, pixelWindow, gameGridInventory, gameSlotInventory, machineryText, machineryRadioList);
 	}
 }
+

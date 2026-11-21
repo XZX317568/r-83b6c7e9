@@ -60,17 +60,17 @@ public class MachineryHelper
 			return;
 		}
 		ConsumePoweredTag(item);
-		int num = item.GetTagReadonly("PROCESSING_CURRENT_PROGRESS_INT").GetInt();
-		int num2 = item.GetTagReadonly("PROCESSING_MAX_PROGRESS_INT").GetInt();
-		int num3 = item.GetTagReadonly("PROCESSING_PROGRESS_SPEED_INT").GetInt();
-		int newProgress = num + num3;
-		if (newProgress > num2)
+		int @int = item.GetTagReadonly("PROCESSING_CURRENT_PROGRESS_INT").GetInt();
+		int int2 = item.GetTagReadonly("PROCESSING_MAX_PROGRESS_INT").GetInt();
+		int int3 = item.GetTagReadonly("PROCESSING_PROGRESS_SPEED_INT").GetInt();
+		int newProgress = @int + int3;
+		if (newProgress > int2)
 		{
-			newProgress = num2;
+			newProgress = int2;
 		}
-		if (num < num2)
+		if (@int < int2)
 		{
-			item.ModifyTag("PROCESSING_CURRENT_PROGRESS_INT", (TagState state) =>
+			item.ModifyTag("PROCESSING_CURRENT_PROGRESS_INT", delegate(TagState state)
 			{
 				state.SetInt(newProgress);
 			});
@@ -119,19 +119,19 @@ public class MachineryHelper
 		item.SetGameItemType("MACHINE");
 		item.EnableTag("machinery");
 		item.SetType("machinery");
-		item.ModifyTag("machinery_drawn_power", (TagState state) =>
+		item.ModifyTag("machinery_drawn_power", delegate(TagState state)
 		{
 			state.Enable().SetInt(drawnPower);
 		});
-		item.ModifyTag("MACHINERY_DRAWN_POWER_BASE", (TagState state) =>
+		item.ModifyTag("MACHINERY_DRAWN_POWER_BASE", delegate(TagState state)
 		{
 			state.Enable().SetInt(drawnPower);
 		});
-		item.ModifyTag("is_machinery_powered", (TagState state) =>
+		item.ModifyTag("is_machinery_powered", delegate(TagState state)
 		{
 			state.Enable().SetBool(val: true);
 		});
-		item.ModifyTag("machinery_received_power", (TagState state) =>
+		item.ModifyTag("machinery_received_power", delegate(TagState state)
 		{
 			state.Enable().SetBool(val: false);
 		});
@@ -142,10 +142,10 @@ public class MachineryHelper
 			item.mayToggleSlotItemFunc = (GameItem _, GameInventory _, SlotMarker _) => true;
 			item.canToggleSlotItemFunc = (GameItem _, GameInventory _, SlotMarker _) => true;
 		}
-		item.onToggleSlotItemFunc = (GameItem gameItem, GameInventory inventory, SlotMarker _) =>
+		item.onToggleSlotItemFunc = delegate(GameItem item, GameInventory inventory, SlotMarker _)
 		{
-			bool currentState = !gameItem.GetTagReadonly("is_machinery_powered").GetBool();
-			gameItem.ModifyTag("is_machinery_powered", (TagState state) =>
+			bool currentState = !item.GetTagReadonly("is_machinery_powered").GetBool();
+			item.ModifyTag("is_machinery_powered", delegate(TagState state)
 			{
 				state.Enable().SetBool(currentState);
 			});
@@ -160,35 +160,35 @@ public class MachineryHelper
 			item.EnableTag("IS_BATTERY_POWERED_TAG");
 		}
 		item.EnableTag("IS_PROCESSING_TYPE_MACHINE");
-		item.ModifyTag("IS_ACTIVE_PROCESSING_BOOL", (TagState state) =>
+		item.ModifyTag("IS_ACTIVE_PROCESSING_BOOL", delegate(TagState state)
 		{
 			state.Enable().SetBool(val: false);
 		});
-		item.ModifyTag("PROCESSING_CURRENT_PROGRESS_INT", (TagState state) =>
+		item.ModifyTag("PROCESSING_CURRENT_PROGRESS_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(0);
 		});
-		item.ModifyTag("PROCESSING_MAX_PROGRESS_INT", (TagState state) =>
+		item.ModifyTag("PROCESSING_MAX_PROGRESS_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(0);
 		});
-		item.ModifyTag("PROCESSING_PROGRESS_SPEED_INT", (TagState state) =>
+		item.ModifyTag("PROCESSING_PROGRESS_SPEED_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(progressSpeed);
 		});
-		item.ModifyTag("PROCESSING_PROGRESS_SPEED_BASE_INT", (TagState state) =>
+		item.ModifyTag("PROCESSING_PROGRESS_SPEED_BASE_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(progressSpeed);
 		});
 		item.EnableTag("IS_PROCESSING_TYPE_MACHINE");
-		item.ModifyTag("LOW_POWER_MODE_BOOL", (TagState state) =>
+		item.ModifyTag("LOW_POWER_MODE_BOOL", delegate(TagState state)
 		{
 			state.Enable().SetBool(val: true);
 		});
-		item.onTurnEndSlotItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(item.onTurnEndSlotItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem item2, GameInventory parentInventory, SlotMarker slot) =>
+		item.onTurnEndSlotItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(item.onTurnEndSlotItemFunc, (Action<GameItem, GameInventory, SlotMarker>)delegate(GameItem item, GameInventory parentInventory, SlotMarker slot)
 		{
-			UpdateProcessingTypeMachine(item2);
-		}));
+			UpdateProcessingTypeMachine(item);
+		});
 	}
 
 	public static int GetMachinePowerUsage(GameItem gameItem)
@@ -200,63 +200,63 @@ public class MachineryHelper
 	{
 		InitMachinery(item, drawnPower);
 		item.EnableTag("IS_DRAW_TYPE_MACHINE");
-		item.ModifyTag("DRAW_CURRENT_INT", (TagState state) =>
+		item.ModifyTag("DRAW_CURRENT_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(0);
 		});
-		item.ModifyTag("DRAW_TARGET_INT", (TagState state) =>
+		item.ModifyTag("DRAW_TARGET_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(targetPower);
 		});
-		item.ModifyTag("DRAW_CONSUMPTION_BACKUP_INT", (TagState state) =>
+		item.ModifyTag("DRAW_CONSUMPTION_BACKUP_INT", delegate(TagState state)
 		{
 			state.Enable().SetInt(drawnPower);
 		});
-		item.onTurnEndSlotItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(item.onTurnEndSlotItemFunc, (Action<GameItem, GameInventory, SlotMarker>)((GameItem gameItem, GameInventory parentInventory, SlotMarker slot) =>
+		item.onTurnEndSlotItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(item.onTurnEndSlotItemFunc, (Action<GameItem, GameInventory, SlotMarker>)delegate(GameItem item, GameInventory parentInventory, SlotMarker slot)
 		{
-			if (!slotedCheck || ShipHelper.IsSloted(gameItem))
+			if (!slotedCheck || ShipHelper.IsSloted(item))
 			{
-				if (!CanMachineOutput(gameItem))
+				if (!CanMachineOutput(item))
 				{
-					ConsumePoweredTag(gameItem);
+					ConsumePoweredTag(item);
 				}
 				else
 				{
-					ConsumePoweredTag(gameItem);
-					int num = gameItem.GetTagReadonly("DRAW_CURRENT_INT").GetInt();
-					int num2 = gameItem.GetTagReadonly("DRAW_TARGET_INT").GetInt();
-					int num3 = gameItem.GetTagReadonly("machinery_drawn_power").GetInt();
-					int backup_power_consumption = gameItem.GetTagReadonly("DRAW_CONSUMPTION_BACKUP_INT").GetInt();
-					if (num >= num2)
+					ConsumePoweredTag(item);
+					int @int = item.GetTagReadonly("DRAW_CURRENT_INT").GetInt();
+					int int2 = item.GetTagReadonly("DRAW_TARGET_INT").GetInt();
+					int int3 = item.GetTagReadonly("machinery_drawn_power").GetInt();
+					int backup_power_consumption = item.GetTagReadonly("DRAW_CONSUMPTION_BACKUP_INT").GetInt();
+					if (@int >= int2)
 					{
-						gameItem.ModifyTag("machinery_drawn_power", (TagState state) =>
+						item.ModifyTag("machinery_drawn_power", delegate(TagState state)
 						{
 							state.SetInt(0);
 						});
 					}
 					else
 					{
-						gameItem.ModifyTag("machinery_drawn_power", (TagState state) =>
+						item.ModifyTag("machinery_drawn_power", delegate(TagState state)
 						{
 							state.SetInt(backup_power_consumption);
 						});
-						int newCurrent = num + num3;
-						if (newCurrent >= num2)
+						int newCurrent = @int + int3;
+						if (newCurrent >= int2)
 						{
-							newCurrent = num2;
-							gameItem.ModifyTag("machinery_drawn_power", (TagState state) =>
+							newCurrent = int2;
+							item.ModifyTag("machinery_drawn_power", delegate(TagState state)
 							{
 								state.SetInt(0);
 							});
 						}
-						gameItem.ModifyTag("DRAW_CURRENT_INT", (TagState state) =>
+						item.ModifyTag("DRAW_CURRENT_INT", delegate(TagState state)
 						{
 							state.SetInt(newCurrent);
 						});
 					}
 				}
 			}
-		}));
+		});
 	}
 
 	public static bool IsDrawSystemCharged(GameItem item)
@@ -265,9 +265,9 @@ public class MachineryHelper
 		{
 			return false;
 		}
-		int num = item.GetTagReadonly("DRAW_CURRENT_INT").GetInt();
-		int num2 = item.GetTagReadonly("DRAW_TARGET_INT").GetInt();
-		if (num >= num2)
+		int @int = item.GetTagReadonly("DRAW_CURRENT_INT").GetInt();
+		int int2 = item.GetTagReadonly("DRAW_TARGET_INT").GetInt();
+		if (@int >= int2)
 		{
 			return true;
 		}
@@ -285,7 +285,7 @@ public class MachineryHelper
 
 	public static void ConsumePoweredTag(GameItem item)
 	{
-		item.ModifyTag("machinery_received_power", (TagState state) =>
+		item.ModifyTag("machinery_received_power", delegate(TagState state)
 		{
 			state.Enable().SetBool(val: false);
 		});
@@ -295,10 +295,23 @@ public class MachineryHelper
 	{
 		if (item.IsTag("IS_DRAW_TYPE_MACHINE"))
 		{
-			item.ModifyTag("DRAW_CURRENT_INT", (TagState state) =>
+			item.ModifyTag("DRAW_CURRENT_INT", delegate(TagState state)
 			{
 				state.SetInt(0);
 			});
+		}
+	}
+
+	private static void CreatePowerInsufficientTooltip(RichTextBuilder builder, GameItem machine, int draw)
+	{
+		GameSlotInventory batterySlot = MachineHelper.GetBatterySlot(machine);
+		if (batterySlot != null)
+		{
+			GameItem childItem = batterySlot.childItem;
+			if ((childItem == null || childItem.IsTag("power_source_item")) && (childItem == null || !((!CurrentConverterHelper.IsCurrentConverter(childItem)) ? PowerHelper.CanDrawPowerSource(childItem, draw) : (CurrentConverterHelper.IsOn(childItem) && !CurrentConverterHelper.IsBlackedOut() && CurrentConverterHelper.IsServiceActive()))))
+			{
+				builder.AddLine(LocHelper.GetLocalizedMechanicOrDefault("mech_machinery_power_insufficient", "INSUFFICIENT ENERGY"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
+			}
 		}
 	}
 
@@ -330,67 +343,69 @@ public class MachineryHelper
         }
 
         builder.AddLine(" ");
-        int num = item.GetTagReadonly("machinery_drawn_power").GetInt();
-        int num2 = item.GetTagReadonly("MACHINERY_DRAWN_POWER_BASE").GetInt();
-        if (num > 0)
+        int @int = item.GetTagReadonly("machinery_drawn_power").GetInt();
+        int int2 = item.GetTagReadonly("MACHINERY_DRAWN_POWER_BASE").GetInt();
+        if (@int > 0)
         {
             builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_required_energy"), RenderHandler.ColorPalette.LightCyan);
-            if (num > num2)
+            if (@int > int2)
             {
-                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", num), RenderHandler.ColorPalette.LightRed);
-                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", num2), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", @int), RenderHandler.ColorPalette.LightRed);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", int2), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
-            else if (num < num2)
+            else if (@int < int2)
             {
-                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", num), RenderHandler.ColorPalette.LightGreen);
-                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", num2), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", @int), RenderHandler.ColorPalette.LightGreen);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", int2), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
             else
             {
-                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", num), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", @int), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
+
+            CreatePowerInsufficientTooltip(builder, item, @int);
         }
 
         if (item.IsTag("PROGRESS_TYPE_MACHINE_TAG"))
         {
-            int num3 = item.GetTagReadonly("BASE_PROCESSING_SPEED_TAG").GetInt();
-            int num4 = item.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt();
+            int int3 = item.GetTagReadonly("BASE_PROCESSING_SPEED_TAG").GetInt();
+            int int4 = item.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt();
             builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_progress_speed"), RenderHandler.ColorPalette.LightCyan);
-            if (num3 < num4)
+            if (int3 < int4)
             {
-                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", num4), RenderHandler.ColorPalette.LightGreen);
-                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", num3), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", int4), RenderHandler.ColorPalette.LightGreen);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", int3), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
-            else if (num3 > num4)
+            else if (int3 > int4)
             {
-                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", num4), RenderHandler.ColorPalette.LightRed);
-                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", num3), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                builder.Add(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", int4), RenderHandler.ColorPalette.LightRed);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day_base", int3), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
             else
             {
-                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", num4), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+                builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_per_day", int4), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
         }
 
         if (item.IsTag("IS_DRAW_TYPE_MACHINE"))
         {
-            int num5 = item.GetTagReadonly("DRAW_CURRENT_INT").GetInt();
-            int num6 = item.GetTagReadonly("DRAW_TARGET_INT").GetInt();
-            bool flag = item.GetTagReadonly("is_machinery_powered").GetBool();
-            bool flag2 = item.GetTagReadonly("WILL_MACHINERY_RECEIVED_POWER").GetBool();
+            int int5 = item.GetTagReadonly("DRAW_CURRENT_INT").GetInt();
+            int int6 = item.GetTagReadonly("DRAW_TARGET_INT").GetInt();
+            bool @bool = item.GetTagReadonly("is_machinery_powered").GetBool();
+            bool bool2 = item.GetTagReadonly("WILL_MACHINERY_RECEIVED_POWER").GetBool();
             builder.AddLine(" ");
             builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_accumulator"), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
-            builder.AddProgressBar((float)num5 / (float)num6, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
-            builder.AddLine("(" + num5 + "/" + (float)num6 + ")", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
-            if (!flag)
+            builder.AddProgressBar((float)int5 / (float)int6, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+            builder.AddLine("(" + int5 + "/" + (float)int6 + ")", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+            if (!@bool)
             {
                 builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_charging_paused"), ignoreEmpty: true, RenderHandler.ColorPalette.LightOrange);
             }
-            else if (num5 == num6)
+            else if (int5 == int6)
             {
                 builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_ready"), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
             }
-            else if (!flag2)
+            else if (!bool2)
             {
                 builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_insufficient_power"), ignoreEmpty: true, RenderHandler.ColorPalette.LightRed);
             }
@@ -402,12 +417,12 @@ public class MachineryHelper
 
         if (item.IsTag("IS_PROCESSING_TYPE_MACHINE") && item.GetTagReadonly("IS_ACTIVE_PROCESSING_BOOL").GetBool())
         {
-            int num7 = item.GetTagReadonly("PROCESSING_CURRENT_PROGRESS_INT").GetInt();
-            int num8 = item.GetTagReadonly("PROCESSING_MAX_PROGRESS_INT").GetInt();
+            int int7 = item.GetTagReadonly("PROCESSING_CURRENT_PROGRESS_INT").GetInt();
+            int int8 = item.GetTagReadonly("PROCESSING_MAX_PROGRESS_INT").GetInt();
             builder.AddLine(" ");
             builder.AddLine(LocHelper.GetLocalizedMechanic("mech_machinery_progress"), ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
-            builder.AddProgressBar((float)num7 / (float)num8, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
-            builder.AddLine("(" + num7 + "/" + (float)num8 + ")", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
+            builder.AddProgressBar((float)int7 / (float)int8, 10, RenderHandler.ColorPalette.LightCyan, RenderHandler.ColorPalette.VeryDarkCyan, null, " ");
+            builder.AddLine("(" + int7 + "/" + (float)int8 + ")", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
         }
 
         if (item.GetTagReadonly("LOW_POWER_MODE_BOOL").GetBool())
@@ -435,65 +450,65 @@ public class MachineryHelper
 		}
 		if (item.GetTagReadonly("IS_RECEIVING_BONUS_FROM_MODULE_BOOL").GetBool())
 		{
-			int num = item.GetTagReadonly("TOTAL_PERCENTAGE_PERFORMANCE_BONUS_INT").GetInt();
-			int num2 = item.GetTagReadonly("TOTAL_PERCENTAGE_POWER_BONUS_INT").GetInt();
-			int num3 = item.GetTagReadonly("TOTAL_PERCENTAGE_QUALITY_BONUS_INT").GetInt();
-			int num4 = item.GetTagReadonly("MACHINE_PERFORMANCE_RATIO_INT").GetInt();
-			int num5 = item.GetTagReadonly("MACHINE_QUALITY_RATIO_INT").GetInt();
+			int @int = item.GetTagReadonly("TOTAL_PERCENTAGE_PERFORMANCE_BONUS_INT").GetInt();
+			int int2 = item.GetTagReadonly("TOTAL_PERCENTAGE_POWER_BONUS_INT").GetInt();
+			int int3 = item.GetTagReadonly("TOTAL_PERCENTAGE_QUALITY_BONUS_INT").GetInt();
+			int int4 = item.GetTagReadonly("MACHINE_PERFORMANCE_RATIO_INT").GetInt();
+			int int5 = item.GetTagReadonly("MACHINE_QUALITY_RATIO_INT").GetInt();
 			string text = "";
 			string text2 = "";
 			string text3 = "";
 			RenderHandler.ColorPalette color = RenderHandler.ColorPalette.LightCyan;
 			RenderHandler.ColorPalette color2 = RenderHandler.ColorPalette.LightCyan;
 			RenderHandler.ColorPalette color3 = RenderHandler.ColorPalette.LightCyan;
-			if (num >= 0)
+			if (@int >= 0)
 			{
-				text = "+" + num;
+				text = "+" + @int;
 			}
 			else
 			{
 				color = RenderHandler.ColorPalette.LightOrange;
-				text = "-" + -1 * num;
+				text = "-" + -1 * @int;
 			}
-			if (num2 >= 0)
+			if (int2 >= 0)
 			{
-				text2 = "+" + num2;
+				text2 = "+" + int2;
 			}
 			else
 			{
-				text2 = "-" + -1 * num2;
+				text2 = "-" + -1 * int2;
 				color2 = RenderHandler.ColorPalette.LightOrange;
 			}
-			if (num3 >= 0)
+			if (int3 >= 0)
 			{
-				text3 = "+" + num3;
+				text3 = "+" + int3;
 			}
 			else
 			{
-				text3 = "-" + -1 * num3;
+				text3 = "-" + -1 * int3;
 				color3 = RenderHandler.ColorPalette.LightOrange;
 			}
 			string text4 = "";
 			if (item.IsTag("MACHINE_PERFORMANCE_RATIO_INT"))
 			{
-				text4 = " (" + LocHelper.GetLocalizedMechanic("mech_ratio") + " " + 1f / (float)num4 + ")";
+				text4 = " (" + LocHelper.GetLocalizedMechanic("mech_ratio") + " " + 1f / (float)int4 + ")";
 			}
 			string text5 = "";
 			if (item.IsTag("MACHINE_QUALITY_RATIO_INT"))
 			{
-				text5 = " (" + LocHelper.GetLocalizedMechanic("mech_ratio") + " " + 1f / (float)num5 + ")";
+				text5 = " (" + LocHelper.GetLocalizedMechanic("mech_ratio") + " " + 1f / (float)int5 + ")";
 			}
 			builder.AddLine(" ", ignoreEmpty: true, RenderHandler.ColorPalette.LightCyan);
 			builder.AddLine(LocHelper.GetLocalizedMechanic("mech_effect_from_module"), ignoreEmpty: true, RenderHandler.ColorPalette.Cyan);
-			if (num != 0)
+			if (@int != 0)
 			{
 				builder.AddLine(LocHelper.BulletLine(performanceStr + ": " + text + "%" + text4), ignoreEmpty: true, color);
 			}
-			if (num2 != 0)
+			if (int2 != 0)
 			{
 				builder.AddLine(LocHelper.BulletLine(efficiencyStr + ": " + text2 + "%"), ignoreEmpty: true, color2);
 			}
-			if (num3 != 0)
+			if (int3 != 0)
 			{
 				builder.AddLine(LocHelper.BulletLine(qualityStr + ": " + text3 + "%" + text5), ignoreEmpty: true, color3);
 			}
@@ -530,7 +545,7 @@ public class MachineryHelper
 	{
 		if (IsLowPowerMode(item))
 		{
-			item.ModifyTag("machinery_drawn_power", (TagState state) =>
+			item.ModifyTag("machinery_drawn_power", delegate(TagState state)
 			{
 				state.SetInt(0);
 			});

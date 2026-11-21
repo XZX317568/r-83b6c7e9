@@ -155,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916384
-    m_Localized: Energia będzie dostarczana z zewnętrznego panelu słonecznego należącego do kogoś, kto (chyba) jej nie potrzebuje. Usługa nocnej dostawy energii jest teraz darmowa.
+    m_Localized: Energia będzie dostarczana z zewnętrznego panelu słonecznego należącego do kogoś, kto (chyba) jej nie potrzebuje. Usługa nocnej dostawy energii jest teraz darmowa. Za konwertery prądu nadal trzeba płacić, bo moc panelu nie wystarcza do ich zasilania, ale kosztują o 15% mniej. Awarie prądu nie wpływają już na twój sklep ani na twoje konwertery prądu.
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916385
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110671
-    m_Localized: Wild wynegocjuje w twoim imieniu pozwolenie na broń, zazwyczaj przeznaczone dla handlarzy z Niższych Poziomów, co umożliwi legalny handel niskopoziomową kontrabandą w postaci broni i amunicji. Pozwolenie zostanie dostarczone po osiągnięciu w Wydziale Ochrony reputacji przynajmniej na poziomie {0}.
+    m_Localized: Wild wynegocjuje w twoim imieniu pozwolenie na broń, zazwyczaj przeznaczone dla handlarzy z Niższych Poziomów, co umożliwi legalny handel niskopoziomową kontrabandą w postaci broni i amunicji. Pozwolenie zostanie dostarczone po osiągnięciu w Wydziale Ochrony reputacji na poziomie {0} i cofnięte, jeśli spadnie ona poniżej 0. Wydział Ochrony pozwala ci zatrzymać strzelbę do samoobrony, gdy już ją zdobędziesz.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110672
@@ -476,6 +476,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 93775592042577931
     m_Localized: Wild przydziela do twojego sklepu swoją najlepszą ekipę. Świadkowie zapominają, dowody znikają, a poziom podejrzenia popełnienia przestępstwa co noc spada jeszcze szybciej. Opłata nocna rośnie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291312619520
+    m_Localized: Przepięcie linii energetycznej II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Localized: 'Ekipa Wilda podpina do twojej linii większy zestaw paneli słonecznych. Przejmuje on teraz część obciążenia twoich konwerterów prądu: ich działanie kosztuje o {0}% mniej.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Localized: Przepięcie linii energetycznej III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Localized: Ekipa Wilda podpina dla ciebie cały dach paneli. Twoje konwertery prądu kosztują teraz łącznie o {0}% mniej.
     m_Metadata:
       m_Items: []
   references:

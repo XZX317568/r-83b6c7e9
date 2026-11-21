@@ -64,8 +64,8 @@ public static class IOSLocalizationRecovery
                     throw new BuildFailedException("Table contains unknown entry IDs: " + table.name);
             }
         }
-        if (tables.Single(t => t.TableCollectionName == "Dialogue" && t.LocaleIdentifier.Code == "zh").Count != 2448)
-            throw new BuildFailedException("Chinese Dialogue must retain 2448 entries.");
+        if (tables.Single(t => t.TableCollectionName == "Dialogue" && t.LocaleIdentifier.Code == "zh").Count != 2544)
+            throw new BuildFailedException("Rev16 Chinese Dialogue must retain 2544 entries.");
         LocalizationEditorSettings.ActiveLocalizationSettings = settings[0];
         var addressables = AddressableAssetSettingsDefaultObject.GetSettings(true);
         if (addressables == null) throw new BuildFailedException("Cannot create Addressables settings.");

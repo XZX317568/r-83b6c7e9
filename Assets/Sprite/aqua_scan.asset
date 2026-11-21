@@ -12,7 +12,7 @@ Sprite:
     x: 0
     y: 0
     width: 211
-    height: 307
+    height: 328
   m_Offset: {x: 0, y: 0}
   m_Border: {x: 0, y: 0, z: 0, w: 0}
   m_PixelsToUnits: 100
@@ -103,18 +103,18 @@ Sprite:
         format: 0
         dimension: 0
       m_DataSize: 80
-      _typelessdata: 3d0a87bfe17ac43f000000003d0a873fe17ac43f000000003d0a87bfe17ac4bf000000003d0a873fe17ac4bf000000000000000000000000000000000000000000000000000000000000000000000000
+      _typelessdata: 3d0a87bf85ebd13f000000003d0a873f85ebd13f000000003d0a87bf85ebd1bf000000003d0a873f85ebd1bf000000000000000000000000000000000000000000000000000000000000000000000000
     m_Bindpose: []
     textureRect:
       serializedVersion: 2
       x: 0
       y: 0
       width: 211
-      height: 307
+      height: 328
     textureRectOffset: {x: 0, y: 0}
     atlasRectOffset: {x: -1, y: -1}
     settingsRaw: 0
-    uvTransform: {x: 100, y: 105.5, z: 100, w: 153.5}
+    uvTransform: {x: 100, y: 105.5, z: 100, w: 164}
     downscaleMultiplier: 1
   m_AtlasRD:
     serializedVersion: 3

@@ -393,7 +393,7 @@ public class MachineStorageCoordinator
 			StopPick();
 			return;
 		}
-		if (Input.GetMouseButtonDown(1))
+		if (KeyBindHelper.GetKeyDown("secondary_click"))
 		{
 			StopPick();
 			return;
@@ -477,7 +477,7 @@ public class MachineStorageCoordinator
 			StopCapture();
 			return;
 		}
-		if (Input.GetMouseButtonDown(1))
+		if (KeyBindHelper.GetKeyDown("secondary_click"))
 		{
 			StopCapture();
 			return;

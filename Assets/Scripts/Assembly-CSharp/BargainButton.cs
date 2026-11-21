@@ -34,7 +34,8 @@ public class BargainButton : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
 				TooltipManager._instance.SetAndShowTooltip(BargainUIManager.Instance.GetBargainTooltip(bargainType, percent), this);
 			}
 		}
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.OnPointerEnter(this, bargainType, percent); // [BUNDLED-MOD-HOOK]
+}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
@@ -46,7 +47,8 @@ public class BargainButton : MonoBehaviour, IPointerEnterHandler, IEventSystemHa
 		{
 			TooltipManager._instance.HideTooltip();
 		}
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.OnPointerExit(this); // [BUNDLED-MOD-HOOK]
+}
 
 	private void OnDisable()
 	{

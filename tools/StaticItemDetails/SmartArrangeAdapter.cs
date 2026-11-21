@@ -129,8 +129,37 @@ static class SmartArrangeAdapter
                     var smart = MakeButton(portSmart);
                     var preserve = MakeButton(portPreserve);
                     """, 1);
+                // IL2CPP/LiveContainer window can leave the enlarged menu clipped or
+                // offset; clamp to the same bounds repair the desktop mod relies on.
+                original = original.Replace("window.Validate();\n            Button = smart;",
+                    "window.Validate();\n                window.FixBounds();\n                Button = smart;");
+                if (!original.Contains("window.FixBounds();")) throw new Exception("Smart menu bounds contract changed");
                 n = n.WithBody((BlockSyntax)SyntaxFactory.ParseStatement(original));
             }
+            if (owner == "ContextInitPatch" && name == "Postfix")
+                // Preconditions and cleanup belong inside the try: a failing reflection
+                // read or a failed Close must still log instead of throwing through the
+                // context-init caller.
+                return Body(n, """
+                    try
+                    {
+                        if (!__result || ContextNative.SortWindow(__instance) == null || ContextNative.SmallEnd(__instance) == null)
+                            return;
+                        NativeSmartMenu.Open(__instance);
+                    }
+                    catch (Exception ex)
+                    {
+                        try
+                        {
+                            NativeSmartMenu.Close();
+                        }
+                        catch (Exception closeEx)
+                        {
+                            ModRuntime.Error("Smart arrange menu cleanup failed: " + closeEx);
+                        }
+                        ModRuntime.Error("Smart arrange menu injection failed: " + ex);
+                    }
+                    """);
             if (owner == "ModRuntime" && name == "Init")
                 return Body(n, """
                     _log = new ModLog(manifest);
@@ -140,6 +169,51 @@ static class SmartArrangeAdapter
                         () => StaticPort.Chinese ? "智能排列时保留图钉固定物品" : "Keep pinned items in preserve mode",
                         () => StaticPort.Chinese ? "仅影响不动固定物品模式：图钉物品保留原位置和朝向。原生锁定规则始终保留。" : "Preserve-mode only: pinned items keep their position and orientation. Native locks always remain enforced.");
                     config.Save();
+                    """);
+            if (owner == "ModRuntime" && name == "Start")
+                // IL2CPP 设备上拿不到 Unity 日志；启动时先落一条 diag 便于真机排查。
+                return Body(n, """
+                    if (_host != null) return;
+                    _host = new GameObject("SmartInventoryArrange_Runner");
+                    UnityEngine.Object.DontDestroyOnLoad(_host);
+                    _host.AddComponent<CoroutineRunner>();
+                    Diag($"runtime start: {Application.platform} unity={Application.unityVersion} path={Application.persistentDataPath}");
+                    """);
+            if (owner == "ModRuntime" && name == "Msg")
+                return Body(n, """
+                    if (string.Equals(message, _lastMessage, StringComparison.Ordinal))
+                    {
+                        _repeatCount++;
+                        return;
+                    }
+                    FlushRepeat();
+                    _lastMessage = message;
+                    _log?.Log(message);
+                    Diag(message);
+                    """);
+            if (owner == "ModRuntime" && name == "FlushRepeat")
+                return Body(n, """
+                    if (_repeatCount > 0 && _log != null)
+                    {
+                        string merged = $"（上一条日志重复 {_repeatCount} 次，已合并）";
+                        _log.Log(merged);
+                        Diag(merged);
+                    }
+                    _repeatCount = 0;
+                    _lastMessage = null;
+                    """);
+            if (owner == "ModRuntime" && name == "Warning")
+                return Body(n, """
+                    FlushRepeat();
+                    _log?.Log("WARNING: " + message);
+                    Diag("WARNING: " + message);
+                    """);
+            if (owner == "ModRuntime" && name == "Error")
+                return Body(n, """
+                    FlushRepeat();
+                    LastError = message;
+                    _log?.Log("ERROR: " + message);
+                    Diag("ERROR: " + message);
                     """);
             n = (MethodDeclarationSyntax)base.VisitMethodDeclaration(n)!;
             if (owner == "ModEntry" && name == "SolveAndApply")
@@ -182,5 +256,36 @@ static class SmartArrangeAdapter
         static MethodDeclarationSyntax Body(MethodDeclarationSyntax n, string body) =>
             n.WithBody((BlockSyntax)SyntaxFactory.ParseStatement("{" + body + "}"))
                 .WithExpressionBody(null).WithSemicolonToken(default);
+
+        public override SyntaxNode? VisitClassDeclaration(ClassDeclarationSyntax n)
+        {
+            n = (ClassDeclarationSyntax)base.VisitClassDeclaration(n)!;
+            if (n.Identifier.Text == "ModRuntime")
+            {
+                // IL2CPP 设备上拿不到 Unity 日志；把关键事件落到 ModData 目录，LiveContainer
+                // 容器数据在「文件」app 里可直接查看。任何 I/O 失败都必须静默，不能二次破坏游戏。
+                var diag = SyntaxFactory.ParseMemberDeclaration("""
+                    // IL2CPP 设备上拿不到 Unity 日志；把关键事件落到 ModData 目录，LiveContainer
+                    // 容器数据在「文件」app 里可直接查看。任何 I/O 失败都必须静默，不能二次破坏游戏。
+                    private static void Diag(string message)
+                    {
+                        try
+                        {
+                            WriteText("diag.log", $"[{DateTime.Now:HH:mm:ss}] {message}\n", append: true);
+                        }
+                        catch
+                        {
+                        }
+                    }
+                    """)!;
+                var lastError = SyntaxFactory.ParseMemberDeclaration("internal static string? LastError { get; private set; }")!;
+                int warningIdx = n.Members.IndexOf(n.Members.OfType<MethodDeclarationSyntax>().First(m => m.Identifier.Text == "Warning"));
+                int errorIdx = n.Members.IndexOf(n.Members.OfType<MethodDeclarationSyntax>().First(m => m.Identifier.Text == "Error"));
+                if (warningIdx < 0 || errorIdx < 0) throw new Exception("ModRuntime member contract changed");
+                // Match the hand-hardened order: Diag before Warning, LastError before Error.
+                n = n.WithMembers(n.Members.Insert(errorIdx, lastError).Insert(warningIdx, diag));
+            }
+            return n;
+        }
     }
 }

@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class AugHelper
 {
+	public const int SHOT_AUG = 0;
+
+	public const int SHOT_INNOCENT = 1;
+
+	public const int SHOT_WANTED_CAPTURE = 2;
+
 	private const int AUG_TIER_RAMP_HOLD_DAYS = 7;
 
 	private static readonly LocalizedLines unholsterReactions = LocalizedLines.Dialogue("aug_dialog_unholster_0", "aug_dialog_unholster_1", "aug_dialog_unholster_2", "aug_dialog_unholster_3", "aug_dialog_unholster_4");
@@ -14,17 +20,27 @@ public class AugHelper
 
 	private static readonly LocalizedLines unholsterReactionsObvious2 = LocalizedLines.Dialogue("aug_dialog_unholster_ob2_0", "aug_dialog_unholster_ob2_1", "aug_dialog_unholster_ob2_2");
 
+	public static StoreClientInstance GetShotClient()
+	{
+		return StoreUIManager.Instance.shotClientInstance ?? PlayerStore.Instance.currentClientInstance;
+	}
+
 	public static int GetShootResult()
 	{
-		StoreClientInstance storeClientInstance = StoreUIManager.Instance.shotClientInstance ?? PlayerStore.Instance.currentClientInstance;
-		if (storeClientInstance == null)
+		StoreClientInstance shotClient = GetShotClient();
+		if (shotClient == null)
 		{
 			Debug.LogError("[AugHelper] GetShootResult: no shot client available, defaulting to good kill.");
 			return 0;
 		}
-		if (storeClientInstance.GetClientBlueprint().isAug)
+		StoreClient clientBlueprint = shotClient.GetClientBlueprint();
+		if (clientBlueprint.isAug)
 		{
 			return 0;
+		}
+		if (clientBlueprint.shotCountsAsCapture && clientBlueprint.isWanted)
+		{
+			return 2;
 		}
 		return 1;
 	}
@@ -79,6 +95,11 @@ public class AugHelper
 
 	public static void CleanupKill()
 	{
+		StoreClientInstance shotClient = GetShotClient();
+		if (shotClient != null)
+		{
+			PlayerStore.Instance.CloseWantedPoster(shotClient.GetClientBlueprint());
+		}
 		OnShootoutLeave();
 		int amount = 250;
 		if (StoreStation.Instance.dayCounter >= 25)
@@ -94,6 +115,11 @@ public class AugHelper
 		StoreReputation.ModBMReputation(-10);
 		StoreReputation.ModLLReputation(-15);
 		StoreReputation.ModSecReputation(-15);
+		StoreClient storeClient = shotClient?.GetClientBlueprint();
+		if (storeClient != null && storeClient.onShotDead != null)
+		{
+			storeClient.onShotDead();
+		}
 	}
 
 	public static void OnAugLeftAlive()
@@ -570,6 +596,20 @@ public class AugHelper
 			}
 		}
 		return list[RNG.GetRandomIntExculsive(0, list.Count)]();
+	}
+
+	public static Dialogue GetClientReactionUnholster()
+	{
+		StoreClient storeClient = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
+		if (storeClient != null && storeClient.unholsterDialogue != null)
+		{
+			Dialogue dialogue = storeClient.unholsterDialogue();
+			if (dialogue != null)
+			{
+				return dialogue;
+			}
+		}
+		return GetRandomClientReactionUnholster();
 	}
 
 	public static Dialogue GetRandomClientReactionUnholster()

@@ -225,11 +225,11 @@ public class MenuScene
 
 	public void Validate(bool force = true)
 	{
-		Debug.Log("Validated From MenuScene");
 		if (!isActive)
 		{
 			return;
 		}
+		Debug.Log("Validated From MenuScene");
 		RectTransform component = RenderHandler.current.windowUICanvasObject.GetComponent<RectTransform>();
 		int num = (int)component.sizeDelta.x;
 		int num2 = (int)component.sizeDelta.y;

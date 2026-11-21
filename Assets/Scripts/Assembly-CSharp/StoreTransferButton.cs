@@ -20,9 +20,10 @@ public class StoreTransferButton : TooltipInterface, IClickable
 		audioSource.Play();
 		EmporiumEntry instance = EmporiumEntry.Instance;
 		bool flag = instance.frontInvWindow != null && instance.frontInvWindow.IsVisible();
-		if (flag && instance.frontInvinvElement.childItems.Count != 0)
+		List<GameItem> list = (flag ? instance.frontInvinvElement.childItems.FindAll((GameItem item) => !ItemPinHelper.IsPinned(item)) : new List<GameItem>());
+		if (list.Count != 0)
 		{
-			foreach (GameItem item in new List<GameItem>(instance.frontInvinvElement.childItems))
+			foreach (GameItem item in list)
 			{
 				GraphUtils.TryAcceptAll(instance.backInvinvElement, item);
 			}

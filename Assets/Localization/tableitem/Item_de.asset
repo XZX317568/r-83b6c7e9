@@ -691,7 +691,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: Ein Edelstahlmesser. Außer Reichweite von Kindern und Menschen mit finsteren Absichten aufbewahren.
+    m_Localized: Ein Edelstahlmesser. Außer Reichweite von Kindern und durchtriebenen Hausfrauen auf den Oberdecks aufbewahren.
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -3091,7 +3091,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510310
-    m_Localized: "[Modulwirkung]: \n  Effizienz: Energieverbrauch\n  Leistung: Drucktempo\n Qualität (Verhältnis 0,25): Druckqualität bei geeigneten Gegenständen"
+    m_Localized: "[Modulwirkung]: \n  Effizienz: Energieverbrauch\n  Leistung: Drucktempo\nQualität (Verhältnis 0,25): Druckqualität bei geeigneten Gegenständen"
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510311
@@ -3912,6 +3912,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: Mit einem Verband darauf wickelst du ein Glasmesser. Der Verband wird dabei nicht verbraucht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: Sender der Republik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: Ein winziger Sender, den dir der Agent der Republik gegeben hat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: Verstecke ihn in etwas, das Lou mitnimmt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: Eine einzelne Patrone, über Nacht auf deinem Tresen hinterlassen. In die Hülse ist „{0}“ eingeritzt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: Lous Schließfach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: Leer, offen, wartend. Fülle es und lass es beim Schließen auf dem vorderen Tresen stehen.
     m_Metadata:
       m_Items: []
   references:

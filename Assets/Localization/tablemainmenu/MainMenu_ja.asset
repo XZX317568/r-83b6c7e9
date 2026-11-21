@@ -650,6 +650,186 @@ MonoBehaviour:
     m_Localized: Esc（代替キー）
     m_Metadata:
       m_Items: []
+  - m_Id: 191034611836174336
+    m_Localized: ローカライズ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505984
+    m_Localized: ディレクター＆プロジェクトマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505985
+    m_Localized: コミュニティマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505986
+    m_Localized: チームマスコット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505987
+    m_Localized: パブリッシング
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505988
+    m_Localized: CEO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505989
+    m_Localized: 最高財務責任者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505990
+    m_Localized: エグゼクティブアシスタント
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505991
+    m_Localized: 事業開発・パートナーライセンス担当ディレクター
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505992
+    m_Localized: セールスディレクター
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505993
+    m_Localized: パブリッシング責任者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505994
+    m_Localized: エグゼクティブプロデューサー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505995
+    m_Localized: プロデューサー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505996
+    m_Localized: アソシエイトプロデューサー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505997
+    m_Localized: シニアマーケティングマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505998
+    m_Localized: マーケティングマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505999
+    m_Localized: インフルエンサーマネジメント責任者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506000
+    m_Localized: シニアインフルエンサーマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506001
+    m_Localized: シニアコミュニティマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506002
+    m_Localized: ソーシャルメディアマーケティングマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506003
+    m_Localized: ユーザー獲得マネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506004
+    m_Localized: 移植プロデューサー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506005
+    m_Localized: ライブオペレーションプロデューサー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506006
+    m_Localized: 開発サービス責任者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506007
+    m_Localized: リリースマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506008
+    m_Localized: ローカライズマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506009
+    m_Localized: Discordマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506010
+    m_Localized: カスタマーサポートマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506011
+    m_Localized: QAマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506012
+    m_Localized: メディア制作責任者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506013
+    m_Localized: メディアプロジェクトマネージャー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506014
+    m_Localized: トレーラープロデューサー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506015
+    m_Localized: 映像編集
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506016
+    m_Localized: グラフィックデザイナー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506017
+    m_Localized: 人事責任者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506018
+    m_Localized: システム管理者／DevOpsエンジニア
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506019
+    m_Localized: ポップカルチャー由来のキャラクターを無効化
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506020
+    m_Localized: 購入品をインベントリへ移動
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506021
+    m_Localized: 吹き出しのサイズ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762898788352
+    m_Localized: '{0}の最新セーブデータは破損していた（書き込み中にコンピューターの電源が落ちた）ため、脇に退避した。この周回は{1}日目から続く。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342784
+    m_Localized: '{0}のセーブデータは破損しており（書き込み中にコンピューターの電源が落ちた）、それより前の日のデータも残っていない。ファイルはセーブフォルダー内で脇に退避してあり、削除はしていない。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342785
+    m_Localized: このセーブデータは破損しており（書き込み中にコンピューターの電源が落ちた）、ロードできない。セーブフォルダー内で脇に退避してある。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342786
+    m_Localized: Alt-Tab後に表示モードを復元
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342787
+    m_Localized: アイテムメニュー、キャンセル（右クリック）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342788
+    m_Localized: アイテムを裏返す（代替キー）
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

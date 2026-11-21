@@ -1020,13 +1020,17 @@ public class StoreClientListSpec
 			dialogue2.NextDialogue().SetText(storeClient.displayName, line);
 			dialogue2 = dialogue2.nextDialogue;
 		}
-		dialogue2.SetEndAction(() =>
+		bool isRefundChoiceAdded = false;
+		dialogue2.SetEndAction(delegate
+
 		{
-			if (PlayerStore.Instance.playerCash >= refundAmount)
+			if (!isRefundChoiceAdded)
 			{
-				lastDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", option1, () =>
+				isRefundChoiceAdded = true;
+				lastDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", option1, delegate
+
 				{
-				});
+				}, () => PlayerStore.Instance.playerCash >= refundAmount);
 			}
 		}).nextDialogue = lastDialogue;
 		lastDialogue.AddChoice(DirectoryMaster.Item("$"), "", "", dialogue, () =>
@@ -1142,3 +1146,4 @@ public class StoreClientListSpec
 		return storeClient;
 	}
 }
+

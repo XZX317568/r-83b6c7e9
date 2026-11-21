@@ -119,26 +119,13 @@ public class MindReprogrammerHelper
 		{
 			OnNight(self);
 		};
-		item.canItemTargetThisFunc = (GameItem source, GameItem self) => !IsTurboBooster(source) || GetCooldown(self) > 0;
+		item.canItemTargetThisFunc = (GameItem source, GameItem self) => !MachineTurboBoosterAdv.IsTurboBooster(source) || GetCooldown(self) > 0;
 		item.mayActivateSlotItemFunc = (GameItem self, GameInventory _, SlotMarker _) => GeneralHelper.IsItemOwned(self);
 		item.canActivateSlotItemFunc = (GameItem self, GameInventory _, SlotMarker _) => GeneralHelper.IsItemOwned(self);
 		item.onActivateSlotItemFunc = (GameItem self, GameInventory _, SlotMarker _) =>
 		{
 			OpenWindow(self);
 		};
-	}
-
-	private static bool IsTurboBooster(GameItem item)
-	{
-		if (item != null)
-		{
-			if (!item.IsID("turbo_booster") && !item.IsTag("TURBO_BOOST_ADV"))
-			{
-				return item.IsTag("TURBO_BOOST_HYPERTECH");
-			}
-			return true;
-		}
-		return false;
 	}
 
 	public static int GetCharge(GameItem item)
@@ -372,12 +359,7 @@ public class MindReprogrammerHelper
 
 	private static Sprite GetPerkIcon(StartingPerk definition)
 	{
-		if (StartingPerkIconLoader.perkIcons.TryGetValue(definition.id, out var value) && value != null)
-		{
-			return value;
-		}
-		StartingPerkIconLoader.perkIcons.TryGetValue("default", out var value2);
-		return value2;
+		return StartingPerkIconLoader.GetIcon(definition);
 	}
 
 	private static Color GetPerkIconColor(StartingPerk definition)

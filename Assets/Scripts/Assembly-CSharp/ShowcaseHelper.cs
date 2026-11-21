@@ -102,12 +102,25 @@ public static class ShowcaseHelper
 		return num;
 	}
 
+	private static bool CountsAsDisplayType(GameItem gameItem, string type)
+	{
+		if (gameItem.GetGameItemType().Contains(type))
+		{
+			return true;
+		}
+		if (type.Equals("MATERIAL"))
+		{
+			return gameItem.IsGameItemType("ENERGY_CELL");
+		}
+		return false;
+	}
+
 	public static int GetTypeTotalValue(string type)
 	{
 		int num = 0;
 		foreach (GameItem childItem in EmporiumEntry.Instance.showcaseElement.childItems)
 		{
-			if (childItem.GetGameItemType().Contains(type))
+			if (CountsAsDisplayType(childItem, type))
 			{
 				num += (int)childItem.GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L);
 			}

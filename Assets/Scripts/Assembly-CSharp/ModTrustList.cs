@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
@@ -53,6 +54,14 @@ public static class ModTrustList
 	}
 
 	[Serializable]
+	public class AuthorEntry
+	{
+		public string author;
+
+		public string reason;
+	}
+
+	[Serializable]
 	public class KillSwitch
 	{
 		public bool allMods;
@@ -76,6 +85,8 @@ public static class ModTrustList
 		public List<PublisherEntry> blockedPublishers = new List<PublisherEntry>();
 
 		public List<FileEntry> blockedFiles = new List<FileEntry>();
+
+		public List<AuthorEntry> blockedAuthors = new List<AuthorEntry>();
 
 		public KillSwitch killSwitch = new KillSwitch();
 	}
@@ -102,6 +113,12 @@ public static class ModTrustList
 
 	private static bool fetching;
 
+	[Obsolete("The verified-only requirement for Workshop mods was withdrawn on 2026-11-09; this is always false.")]
+	public static readonly bool WORKSHOP_VERIFIED_ONLY_CAPABILITIES = false;
+
+	[Obsolete("The verified-only requirement for Workshop mods was withdrawn on 2026-11-09; this is always empty.")]
+	public static readonly string[] VerifiedOnlyCapabilities = new string[0];
+
 	public static bool IsConfigured => !string.IsNullOrEmpty("td0YND9zDm46UuHrDQWwWahdYhsHkMOEXSxZXxPUtF1j/eQO77GMWE0Lp3FTKd1IbW6CPq1lsKJtSRs8I9Hbl4IUWg24c5jyVDM0wpymOCzajaKeKSPeh5ChVP9y1+KPgovKghWdHHyzeWBhGsNC//Y24HA2Sjkt8wezZTaNh8UeRS2oVwUGyH64YFUO8XYSnQIVXkEtP2tdpxTwPLwQHyp9dBEoY+Bs06WqKouqWpmAlABpsVl/fU9rPSaOLmJChCouh4ZKWNDRrmkgPAKN1oNAY9JfkCdK+O9zl6c1UjFujJvTa5ix3zf+Z7ymYuNlC6D9Jk5tK7GjbDrTo660Ew==");
 
 	public static bool HasList => current != null;
@@ -123,6 +140,20 @@ public static class ModTrustList
 	public static string LastFetchError { get; private set; }
 
 	private static string CachePath => Path.Combine(Application.persistentDataPath, "mod-trust-list.json");
+
+	public static double? CacheAgeHours
+	{
+		get
+		{
+			DateTime? issued = Issued;
+			if (issued.HasValue)
+			{
+				DateTime valueOrDefault = issued.GetValueOrDefault();
+				return (DateTime.UtcNow - valueOrDefault).TotalHours;
+			}
+			return null;
+		}
+	}
 
 	public static bool KillSwitchActive
 	{
@@ -255,8 +286,10 @@ public static class ModTrustList
 		OnChanged?.Invoke();
 	}
 
+	[ModRestricted("loader-target", "replaces the trust list")]
 	public static bool LoadUnsigned(string path, out string error)
 	{
+		ModLoader.RequireNoMod("replace the trust list");
 		error = null;
 		if (PlayerStore.Instance == null || !PlayerStore.Instance.devMode)
 		{
@@ -286,6 +319,11 @@ public static class ModTrustList
 
 	public static ModListVerdict Check(string id, ModFingerprint fingerprint, ulong workshopId, ulong ownerSteamId, out string reason)
 	{
+		return Check(id, null, fingerprint, workshopId, ownerSteamId, out reason);
+	}
+
+	public static ModListVerdict Check(string id, string author, ModFingerprint fingerprint, ulong workshopId, ulong ownerSteamId, out string reason)
+	{
 		reason = null;
 		if (current == null || fingerprint == null)
 		{
@@ -308,6 +346,18 @@ public static class ModTrustList
 				}
 			}
 		}
+		string text = AuthorKey(author);
+		if (text.Length > 0)
+		{
+			foreach (AuthorEntry blockedAuthor in current.blockedAuthors)
+			{
+				if (blockedAuthor != null && !(AuthorKey(blockedAuthor.author) != text))
+				{
+					reason = blockedAuthor.reason ?? "";
+					return ModListVerdict.Blocked;
+				}
+			}
+		}
 		foreach (BlockedEntry item2 in current.blocked)
 		{
 			if (item2 != null && !(item2.id != id) && (item2.hash == "*" || string.Equals(item2.hash, combined, StringComparison.OrdinalIgnoreCase)))
@@ -318,10 +368,10 @@ public static class ModTrustList
 		}
 		if (workshopId != 0L)
 		{
-			string text = workshopId.ToString(CultureInfo.InvariantCulture);
+			string text2 = workshopId.ToString(CultureInfo.InvariantCulture);
 			foreach (WorkshopEntry blockedWorkshopItem in current.blockedWorkshopItems)
 			{
-				if (blockedWorkshopItem != null && !(blockedWorkshopItem.id != text))
+				if (blockedWorkshopItem != null && !(blockedWorkshopItem.id != text2))
 				{
 					reason = blockedWorkshopItem.reason ?? "";
 					return ModListVerdict.Blocked;
@@ -330,10 +380,10 @@ public static class ModTrustList
 		}
 		if (ownerSteamId != 0L)
 		{
-			string text2 = ownerSteamId.ToString(CultureInfo.InvariantCulture);
+			string text3 = ownerSteamId.ToString(CultureInfo.InvariantCulture);
 			foreach (PublisherEntry blockedPublisher in current.blockedPublishers)
 			{
-				if (blockedPublisher != null && !(blockedPublisher.steamId != text2))
+				if (blockedPublisher != null && !(blockedPublisher.steamId != text3))
 				{
 					reason = blockedPublisher.reason ?? "";
 					return ModListVerdict.Blocked;
@@ -342,12 +392,73 @@ public static class ModTrustList
 		}
 		foreach (VerifiedEntry item3 in current.verified)
 		{
-			if (item3 != null && item3.id == id && string.Equals(item3.hash, combined, StringComparison.OrdinalIgnoreCase))
+			if (item3 != null && item3.id == id && (item3.hash == "*" || string.Equals(item3.hash, combined, StringComparison.OrdinalIgnoreCase)))
 			{
 				return ModListVerdict.Verified;
 			}
 		}
 		return ModListVerdict.None;
+	}
+
+	[ModRestricted("loader-target", "stalls the game on the network")]
+	public static bool TryFetchBlocking(int timeoutMilliseconds)
+	{
+		ModLoader.RequireNoMod("fetch the trust list synchronously");
+		if (!IsConfigured)
+		{
+			return false;
+		}
+		try
+		{
+			HttpWebRequest obj = (HttpWebRequest)WebRequest.Create("https://raw.githubusercontent.com/dragonpan2/probably-stolen-modding/main/trust-list.json");
+			obj.Method = "GET";
+			obj.Timeout = timeoutMilliseconds;
+			obj.ReadWriteTimeout = timeoutMilliseconds;
+			obj.UserAgent = "ProbablyStolen-ModTrustList";
+			using WebResponse webResponse = obj.GetResponse();
+			using Stream stream = webResponse.GetResponseStream();
+			if (stream == null)
+			{
+				return false;
+			}
+			using StreamReader streamReader = new StreamReader(stream, Encoding.UTF8);
+			string json = streamReader.ReadToEnd();
+			string text = current?.issued;
+			Apply(json, fromNetwork: true);
+			return current != null && current.issued != text;
+		}
+		catch (Exception ex)
+		{
+			LastFetchError = ex.Message;
+			UnityEngine.Debug.Log("[ModTrustList] Start-up fetch skipped (" + ex.GetType().Name + ": " + ex.Message + "); keeping the cached list.");
+			return false;
+		}
+	}
+
+	public static string AuthorKey(string author)
+	{
+		if (string.IsNullOrEmpty(author))
+		{
+			return "";
+		}
+		string text = author;
+		try
+		{
+			text = author.Normalize(NormalizationForm.FormKC);
+		}
+		catch (Exception)
+		{
+		}
+		StringBuilder stringBuilder = new StringBuilder(text.Length);
+		string text2 = text;
+		foreach (char c in text2)
+		{
+			if (!char.IsWhiteSpace(c) && char.GetUnicodeCategory(c) != UnicodeCategory.Format)
+			{
+				stringBuilder.Append(char.ToLowerInvariant(c));
+			}
+		}
+		return stringBuilder.ToString();
 	}
 
 	public static bool IsPaused(ModListVerdict verdict)
@@ -361,6 +472,12 @@ public static class ModTrustList
 			return verdict != ModListVerdict.Verified;
 		}
 		return true;
+	}
+
+	[Obsolete("The verified-only requirement for Workshop mods was withdrawn on 2026-11-09; this always returns an empty list.")]
+	public static List<string> NeedsVerificationFor(ModSource source, IEnumerable<string> declared, ModListVerdict verdict)
+	{
+		return new List<string>();
 	}
 
 	private static bool TryParse(string json, bool requireSignature, out Payload payload, out string error)
@@ -461,6 +578,11 @@ public static class ModTrustList
 			payload2.blockedFiles = new List<FileEntry>();
 		}
 		payload2 = payload;
+		if (payload2.blockedAuthors == null)
+		{
+			payload2.blockedAuthors = new List<AuthorEntry>();
+		}
+		payload2 = payload;
 		if (payload2.killSwitch == null)
 		{
 			payload2.killSwitch = new KillSwitch();
@@ -509,6 +631,6 @@ public static class ModTrustList
 		{
 			return "no list yet" + ((LastFetchError != null) ? (" (last fetch: " + LastFetchError + ")") : "");
 		}
-		return string.Format("issued {0}, {1} blocked, {2} blocked Workshop item(s), {3} blocked publisher(s), {4} blocked file(s), {5} verified, kill switch {6}{7}{8}", current.issued, current.blocked.Count, current.blockedWorkshopItems.Count, current.blockedPublishers.Count, current.blockedFiles.Count, current.verified.Count, KillSwitchActive ? "ON" : "off", IsUnsignedDevList ? ", UNSIGNED DEV LIST" : "", (LastFetchError != null) ? (", last fetch: " + LastFetchError) : "");
+		return string.Format("issued {0}, {1} blocked, {2} blocked Workshop item(s), {3} blocked publisher(s), {4} blocked file(s), {5} blocked author(s), {6} verified, kill switch {7}{8}{9}", current.issued, current.blocked.Count, current.blockedWorkshopItems.Count, current.blockedPublishers.Count, current.blockedFiles.Count, current.blockedAuthors.Count, current.verified.Count, KillSwitchActive ? "ON" : "off", IsUnsignedDevList ? ", UNSIGNED DEV LIST" : "", (LastFetchError != null) ? (", last fetch: " + LastFetchError) : "");
 	}
 }

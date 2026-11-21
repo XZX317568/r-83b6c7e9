@@ -899,7 +899,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736949
-    m_Localized: Nous offrons une récompense de 400 crédits pour son arrestation.
+    m_Localized: Nous offrons une récompense de 300 crédits pour son arrestation.
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736950
@@ -9808,6 +9808,390 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 91851101476384768
     m_Localized: Il faut d'abord retirer ce filtre. Je veux juste acheter l'eau.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491328
+    m_Localized: Et les gentils petits nutrifruits sont récompensés. Allez, choisissez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491329
+    m_Localized: Oh, bon choix.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491330
+    m_Localized: '[Demander une faveur ({0}+ de réputation, Strates inférieures)]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491331
+    m_Localized: Pour quelqu'un d'aussi apprécié dans les Strates inférieures ? N'en dites pas plus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491332
+    m_Localized: '[Lui donner {0:plural:{} crédit|{} crédits}]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491333
+    m_Localized: Un mot au sujet de la fille qu'on a embarquée ici, Eleanor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491334
+    m_Localized: Elle jure qu'on l'a piégée. Elle dit que vous accepteriez peut-être de payer sa caution.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491335
+    m_Localized: La caution est fixée à {0:plural:{} crédit|{} crédits}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491336
+    m_Localized: '[Payer sa caution ({0:plural:{} crédit|{} crédits})]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491337
+    m_Localized: '[Répondre d''elle ({0}+ de réputation, Sécurité)]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491338
+    m_Localized: Payé en totalité. Elle sera dehors d'ici demain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491339
+    m_Localized: Bon, vous nous avez rendu quelques services. On passe l'éponge pour cette fois.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491340
+    m_Localized: Comme vous voudrez. Elle reste où elle est.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491341
+    m_Localized: La Sécurité m'a relâchée. Ils ont dit que c'était grâce à vous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491342
+    m_Localized: Cette caisse n'était pas à moi, et je n'ai pas d'oncle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491343
+    m_Localized: Quelqu'un voulait me voir derrière les barreaux, exactement comme ma mère.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491344
+    m_Localized: Je ne l'oublierai pas. Merci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341568
+    m_Localized: Le jeune homme a très faim, n'est-ce pas ? Il se trouve que Georgio a une caisse de nutrifruits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341569
+    m_Localized: Pour {0:plural:{} crédit|{} crédits}, Georgio les dépose pour vous. Vous n'aurez pas à apporter la moindre bouchée !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341570
+    m_Localized: Hmm... mais Georgio a entendu dire que vous ne pouvez pas aller à la décharge ces temps-ci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341571
+    m_Localized: Pas d'inquiétude ! Il se trouve que Georgio a une caisse de nutrifruits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341572
+    m_Localized: Pour {0:plural:{} crédit|{} crédits}, Georgio les dépose pour vous. Sinon, Georgio craint que le jeune homme ne s'en sorte pas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341573
+    m_Localized: Excellent ! Ce soir, le jeune homme va manger comme un roi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341574
+    m_Localized: Vos amis sont les amis de Georgio !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341575
+    m_Localized: Pas de souci, mon ami. Georgio compte sur vous pour le nourrir vous-même.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341576
+    m_Localized: Georgio comprend. Espérons que le jeune homme trouve de quoi manger par lui-même.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676211060736
+    m_Localized: Hé, qu'est-ce qui vous prend ? Rangez ça !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420864
+    m_Localized: '<i>*retourne le corps*</i> Attendez. Le cadet Serpico.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420865
+    m_Localized: '<i>*ricane*</i> Le gamin qui savait pas tenir sa langue. Les gars vont adorer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420866
+    m_Localized: Bon, strictement parlant, votre arme est réservée aux Augs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420867
+    m_Localized: Mais entre nous ? Vous venez d'épargner un sacré paquet de paperasse au service.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420868
+    m_Localized: On va le consigner comme une capture. La prime est à vous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420869
+    m_Localized: Attendez. Vous me dénoncez ? Maintenant ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420870
+    m_Localized: Tiens, tiens, regardez qui voilà. Le cadet devenu révolutionnaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420871
+    m_Localized: C'est déjà dehors. Tous les noms. M'arrêter ne changera rien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420872
+    m_Localized: Qui a parlé de t'arrêter ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420873
+    m_Localized: Emballez-le.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420874
+    m_Localized: Non... On partait ce soir. Ma famille m'attend aux quais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420875
+    m_Localized: Alors ils vont attendre longtemps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420876
+    m_Localized: Bien joué, stationaute. Un détail gênant de moins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420877
+    m_Localized: Pas d'implants sur celui-là... attendez. Li Bei Wen ? Le chimiste ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420878
+    m_Localized: Oh, vous avez bien fait, stationaute. Cet homme était dangereux. Très, TRÈS dangereux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420879
+    m_Localized: Héhé, le représentant de la corpo va sûrement me filer une prime pour avoir bouclé l'affaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420880
+    m_Localized: La prime est à vous. On embarque le corps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420881
+    m_Localized: Attendez. Je connais ce visage. {0}, de l'avis de recherche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420882
+    m_Localized: Cette arme est réservée aux Augs. Pointez-la encore une fois sur un citoyen et on aura une conversation très différente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420883
+    m_Localized: Mais personne ne va perdre le sommeil pour un criminel dangereux. On va le consigner comme une capture. La prime est à vous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420884
+    m_Localized: ARGH ! Vous allez me le payer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420885
+    m_Localized: Hé, vous me faites peur...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420886
+    m_Localized: Gardez votre calme. S'il vous plaît. Gardez... votre calme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420887
+    m_Localized: Je suis là pour une inspection de routine. De routine. Vraiment de routine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420888
+    m_Localized: Celle-ci est... spéciale. Ordre d'en haut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420889
+    m_Localized: Bon, euh. Donnez-moi accès à vos marchandises et écartez-vous. Vite, avant mon service... je veux dire, avant la fin de mon service.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420890
+    m_Localized: Cela inclut le fusil à pompe. Remettez-le-moi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420891
+    m_Localized: Votre permis d'armes couvre le fusil à pompe. Gardez-le, pour vous défendre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420892
+    m_Localized: Oh. Attention avec ça, petit nutrifruit. Avec moi, vous n'avez droit qu'à un seul tir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420893
+    m_Localized: AAH !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420894
+    m_Localized: ... Où avez-vous trouvé ça ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420895
+    m_Localized: Je connais ce petit joujou. Fourni par la République.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420896
+    m_Localized: Vous auriez pu le cacher dans mes affaires. Vous me l'avez montré à la place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420897
+    m_Localized: Ils vont venir me chercher, maintenant. Très bien. Qu'ils viennent.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420898
+    m_Localized: Je suis désolée pour avant. Maintenant, j'ai besoin de votre aide.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420899
+    m_Localized: Il me faut des armes, des munitions, des médicaments. Tout ce que vous pouvez me donner. S'il vous plaît.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420900
+    m_Localized: Posez-le sur le comptoir. Tout ce que vous pouvez me donner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420901
+    m_Localized: '[C''est tout ce que j''ai]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420902
+    m_Localized: Bien. Encore, si vous en avez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420903
+    m_Localized: Ça ira. Ça ira très bien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420904
+    m_Localized: Merci, petit nutrifruit. Vous aurez de mes nouvelles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420905
+    m_Localized: Ça ne suffira peut-être pas. Sans vouloir paraître ingrate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420906
+    m_Localized: Il faudra faire avec. Souhaitez-moi bonne chance, petit nutrifruit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420907
+    m_Localized: Mon équipe et moi traquons une femme du nom de Lou depuis un certain temps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420908
+    m_Localized: Nous pensons que vous venez de la rencontrer. C'est une traîtresse à la République et une terroriste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420909
+    m_Localized: Ces simples agents de sécurité ne la retiendront pas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420910
+    m_Localized: Elle reviendra ici, et elle voudra jouer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420911
+    m_Localized: C'est une psychopathe, mais une psychopathe prévisible. Soyez patient. Jouez le jeu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420912
+    m_Localized: Prenez cet émetteur. Cachez-le dans quelque chose qu'elle emportera. Une boîte, une caisse, n'importe quoi qui partira avec elle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420913
+    m_Localized: Quand il atteindra sa planque, nous interviendrons. Il y a là-bas des renseignements que la République doit récupérer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420914
+    m_Localized: Aidez-nous à la capturer et {0} crédits sont à vous. Pas un mot à qui que ce soit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420915
+    m_Localized: La femme sur qui vous avez tiré hier. Vous êtes la première personne depuis des années à lui avoir fait un trou. Félicitations.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420916
+    m_Localized: C'est une traîtresse à la République et une terroriste. Et elle ne pardonne pas. Elle va vous hanter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420917
+    m_Localized: Votre meilleure chance, c'est de coopérer avec nous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420918
+    m_Localized: Prenez cet émetteur. Elle viendra se venger. Quoi qu'elle vous oblige à lui remettre, cachez-le dedans.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420919
+    m_Localized: '{0} crédits tout de suite, pour le dérangement. {1} de plus quand nous la tiendrons. Pas un mot à qui que ce soit.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420920
+    m_Localized: C'est fait. Nous la tenons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420921
+    m_Localized: La République vous est reconnaissante. Voici vos {0} crédits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420922
+    m_Localized: Elle va pourrir dans une prison secrète jusqu'à la fin de ses jours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420923
+    m_Localized: C'est fait. Nous la tenons. Ça nous a coûté deux bons éléments.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420924
+    m_Localized: Allez savoir comment, elle savait que nous venions. Curieux, non ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420925
+    m_Localized: Vos {0} crédits, comme convenu. La République tient parole.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420926
+    m_Localized: Le service de sécurité gardera un œil attentif sur cette boutique à partir de maintenant. Au cas où.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420927
+    m_Localized: Vous avez lu les nouvelles, je suppose. Un amiral de la République, mort sur cette station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420928
+    m_Localized: C'est elle, et nous aurions pu l'arrêter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420929
+    m_Localized: Je croyais que nous nous étions compris à son sujet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420930
+    m_Localized: Vous avez de la chance que nous devions repartir bientôt à sa poursuite, sinon nous aurions creusé votre implication.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378955673600
+    m_Localized: Je connais un trafiquant d'armes dans le coin. {0} crédits couvriraient le reste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378997616640
+    m_Localized: '[Lui donner {0} crédits]'
     m_Metadata:
       m_Items: []
   references:

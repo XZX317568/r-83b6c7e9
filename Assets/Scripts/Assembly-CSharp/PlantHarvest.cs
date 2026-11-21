@@ -147,7 +147,7 @@ public static class PlantHarvest
 
 	private static void Deliver(PlantHarvestContext ctx, GameItem item)
 	{
-		if (GraphUtils.TryAcceptAll(ctx.output, item) > 0)
+		if (GraphUtils.TryAcceptAll(ctx.output, item) > 0 && !HopperHelper.TryRouteOverflow(ctx.output, item))
 		{
 			Debug.LogWarning("PlantHarvest: output grid full, " + item.identifier + " spilled into the ship inventory");
 			GraphUtils.EmporiumTryAdd(item);

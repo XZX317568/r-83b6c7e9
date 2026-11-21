@@ -197,8 +197,9 @@ public class VendingFountainHelper
 		Debug.Log("Vending Fountain selling water...");
 		int num = vendingMachine.GetTagReadonly("VENDING_ATTRACTIVENESS").GetInt();
 		SimulateWaterSale(2, "bottled_water", baseWaterInv, vendingMachine);
-		SimulateWaterSale(1, "small_bottled_water", highQualityWaterInv, vendingMachine);
+		SimulateWaterSale(1, (num >= 85) ? "bottled_water" : "small_bottled_water", highQualityWaterInv, vendingMachine);
 		if (num >= 20)
+
 		{
 			string containerID = "mini_bottle";
 			if (num >= 50)
@@ -215,11 +216,12 @@ public class VendingFountainHelper
 			}
 			SimulateWaterSale(0, containerID, pureWaterInv, vendingMachine);
 		}
-		if (num >= 50)
+		if (num >= 40)
 		{
 			SimulateWaterSale(2, "large_bottled_water", baseWaterInv, vendingMachine);
 		}
-		else if (num >= 40)
+		else if (num >= 35)
+
 		{
 			SimulateWaterSale(2, "bottled_water", baseWaterInv, vendingMachine);
 		}
@@ -231,31 +233,32 @@ public class VendingFountainHelper
 		{
 			SimulateWaterSale(2, "mini_bottle", baseWaterInv, vendingMachine);
 		}
-		if (num >= 100)
+		if (num >= 80)
 		{
 			SimulateWaterSale(2, "large_bottled_water", baseWaterInv, vendingMachine);
 		}
-		else if (num >= 90)
+		else if (num >= 75)
 		{
 			SimulateWaterSale(2, "bottled_water", baseWaterInv, vendingMachine);
 		}
-		else if (num >= 80)
+		else if (num >= 70)
 		{
 			SimulateWaterSale(2, "small_bottled_water", baseWaterInv, vendingMachine);
 		}
-		else if (num >= 70)
+		else if (num >= 65)
 		{
 			SimulateWaterSale(2, "mini_bottle", baseWaterInv, vendingMachine);
 		}
-		if (num >= 100)
+		if (num >= 60)
 		{
 			SimulateWaterSale(1, "large_bottled_water", highQualityWaterInv, vendingMachine);
 		}
-		else if (num >= 75)
+		else if (num >= 55)
 		{
 			SimulateWaterSale(1, "bottled_water", highQualityWaterInv, vendingMachine);
 		}
-		else if (num >= 50)
+		else if (num >= 45)
+
 		{
 			SimulateWaterSale(1, "small_bottled_water", highQualityWaterInv, vendingMachine);
 		}
@@ -393,3 +396,4 @@ public class VendingFountainHelper
 		StoreVendingFountain.Instance.UpdateSprite();
 	}
 }
+

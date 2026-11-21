@@ -21,6 +21,7 @@ public class ContainerItemDirectory : ItemDirectory
 		Add("nutrifruit_seed_packet", () => NutrifruitSeedPacket());
 		Add("sec_box", () => SecLootBox());
 		Add("evidence_box", () => EvidenceLootBox());
+		Add("lou_locker", () => LouOperativeHelper.CreateLocker(EvidenceLootBox(10, 7)));
 		Add("med_box", () => MedLootBox());
 		Add("eng_box", () => EngLootBox());
 		Add("service_box", () => ServiceLootBox());
@@ -37,6 +38,7 @@ public class ContainerItemDirectory : ItemDirectory
 		gameItem.SetGameItemType("LUXURY_ITEM");
 		gameItem.SetGameItemType("HOUSEHOLD_GOOD");
 		StolenHelper.InitStolenItem(gameItem, 100);
+		gameItem.EnableTag("IMPORTANT_TAG");
 		return gameItem;
 	}
 
@@ -283,9 +285,9 @@ public class ContainerItemDirectory : ItemDirectory
 		return gameItem;
 	}
 
-	private GameItem EvidenceLootBox()
+	private GameItem EvidenceLootBox(int width = 7, int height = 5)
 	{
-		(PixelWindow, GameInventory) tuple = DirectoryUtils.CreateInventoryWindow(7, 5);
+		(PixelWindow, GameInventory) tuple = DirectoryUtils.CreateInventoryWindow(width, height);
 		PixelWindow item = tuple.Item1;
 		GameInventory item2 = tuple.Item2;
 		GameItem gameItem = Empty().SetContentWindow(item).SetSpriteAndShape("Items/items_container", "evidence_box");

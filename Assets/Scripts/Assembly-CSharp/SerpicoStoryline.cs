@@ -9,6 +9,12 @@ public static class SerpicoStoryline
 
 	public const int REPUTATION_REWARD = 12;
 
+	public const int GEORGIO_FOOD_PRICE = 150;
+
+	public const int GEORGIO_FOOD_LL_REP_REQUIRED = 40;
+
+	public const int CONCLUSION_BETRAYAL_NET = 15;
+
 	public const int CHOICE_NONE = 0;
 
 	public const int CHOICE_REVOLUTION = 1;
@@ -35,7 +41,7 @@ public static class SerpicoStoryline
 		{
 			if (!IsTestMode)
 			{
-				return 40;
+				return StorylineSchedule.StartDay("serpico");
 			}
 			return Data.serpicoTestStartDay;
 		}
@@ -53,17 +59,7 @@ public static class SerpicoStoryline
 
 	public static int LetterDay => Serpico6Day + Gap(2);
 
-	public static int FoodNights
-	{
-		get
-		{
-			if (!IsTestMode)
-			{
-				return 3;
-			}
-			return 1;
-		}
-	}
+	public static int FoodNights => (IsTestMode ? 1 : 3) + Data.serpicoFoodExtraDays;
 
 	public static int OutcomeFoodDay => LetterDay + FoodNights;
 
@@ -173,18 +169,10 @@ public static class SerpicoStoryline
 		if (mode == "off")
 		{
 			data.serpicoTestStartDay = -1;
-			return "Serpico test mode off: normal days from day " + 40 + ".";
+			return "Serpico test mode off: normal days from day " + StorylineSchedule.StartDay("serpico") + ".";
 		}
 		data.serpicoTestStartDay = StoreStation.Instance.dayCounter + 1;
-		data.serpicoReported = false;
-		data.serpicoLetterDelivered = false;
-		data.serpicoFoodKcal = 0;
-		data.serpicoDocumentChoice = 0;
-		if (PlayerStore.Instance.wantedStatus != null)
-		{
-			PlayerStore.Instance.wantedStatus.Remove("serpico6");
-			PlayerStore.Instance.wantedStatus.Remove("serpico7");
-		}
+		ResetProgress();
 		return "Serpico test mode on, progress reset. Days: Serpico1 " + Serpico1Day + ", Serpico3 " + Serpico3Day + ", Serpico4 " + Serpico4Day + ", officer warning " + Serpico5Day + ", flees " + Serpico6Day + ", Georgio's letter " + LetterDay + " (food that night), dead or saved " + OutcomeFoodDay + ", officer back " + OfficerDay + ", document " + DocumentDay + ", article " + DocumentNewsDay + ", ending " + ConclusionDay + ".";
 	}
 
@@ -269,20 +257,27 @@ public static class SerpicoStoryline
 			return;
 		}
 		int foodKcalOn = GetFoodKcalOn(ground);
-		if (foodKcalOn > 0)
+		if (foodKcalOn <= 0)
 		{
-			StoreClientData data = Data;
-			data.serpicoFoodKcal += foodKcalOn;
-			string localizedMechanic = LocHelper.GetLocalizedMechanic("mech_nightlog_serpico_food", foodKcalOn, Mathf.Min(data.serpicoFoodKcal, 2000), 2000);
-			if (IsFed())
-			{
-				PlayerStore.Instance.AddNightLog(localizedMechanic, "5c6f46");
-			}
-			else
-			{
-				PlayerStore.Instance.AddNightLog(localizedMechanic);
-			}
+			return;
 		}
+		StoreClientData data = Data;
+		data.serpicoFoodKcal += foodKcalOn;
+		string localizedMechanic = LocHelper.GetLocalizedMechanic("mech_nightlog_serpico_food", foodKcalOn, Mathf.Min(data.serpicoFoodKcal, 2000), 2000);
+		if (IsFed())
+		{
+			PlayerStore.Instance.AddNightLog(localizedMechanic, "5c6f46");
+			return;
+		}
+		PlayerStore.Instance.AddNightLog(localizedMechanic);
+		int dayCounter = StoreStation.Instance.dayCounter;
+		if (data.serpicoFoodExtraDayLastDay != dayCounter)
+		{
+			data.serpicoFoodExtraDayLastDay = dayCounter;
+			data.serpicoFoodExtraDays++;
+		}
+		int num = OutcomeFoodDay - (StoreStation.Instance.dayCounter + 1);
+		PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanicOrDefault("mech_nightlog_serpico_food_extra_day", "The food buys Serpico one more day. Nights left to bring the rest: {0}", num));
 	}
 
 	private static StoreClient CreateGeorgioLetter()
@@ -294,23 +289,95 @@ public static class SerpicoStoryline
 		storeClient.spriteName = "george";
 		StoreClientFactionSetup.InitScav(storeClient);
 		storeClient.clientIntent = StoreClient.ClientIntent.DIALOGUE;
-		storeClient.mainDialogue.SetStartAction(() =>
+		string name = storeClient.displayName;
+		int price = 150;
+		bool cannotGo = CannotReachDumpingGround();
+		Dialogue dialogue = storeClient.mainDialogue.SetStartAction(delegate
+
 		{
 			if (!Data.serpicoLetterDelivered)
 			{
 				Data.serpicoLetterDelivered = true;
 				PlayerStore.Instance.AddDirectSellingItemToTableMiddle(CreateLetter(), isOwend: true);
 			}
-		}).SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_georgio_serpico_letter_1")).NextDialogue()
-			.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_georgio_serpico_letter_2"))
+		}).SetText(name, LocHelper.GetLocalizedDialogue("dialog_georgio_serpico_letter_1")).NextDialogue()
+			.SetText(name, LocHelper.GetLocalizedDialogue("dialog_georgio_serpico_letter_2"))
 			.NextDialogue()
-			.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_georgio_serpico_letter_3"))
-			.SetEndAction(() =>
+			.SetText(name, LocHelper.GetLocalizedDialogue("dialog_georgio_serpico_letter_3"));
+		Dialogue dialogue2;
+		if (cannotGo)
+		{
+			dialogue2 = new Dialogue().SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_unable_3", "For {0} Credits, Georgio drops them off for you. Otherwise, Georgio fears the young man will not make it.", price));
+			dialogue.NextDialogue().SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_unable_1", "Hmm... but Georgio hears you cannot go to the Dumping Ground these days.")).NextDialogue()
+				.SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_unable_2", "No worries! Georgio happens to have a crate of Nutrifruits."))
+				.SetNextDialogue(dialogue2);
+		}
+		else
+		{
+			dialogue2 = new Dialogue().SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_offer_2", "For {0} Credits, Georgio drops them off for you. You do not have to bring a single bite!", price));
+			dialogue.NextDialogue().SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_offer_1", "The young man is very hungry, yes? Georgio happens to have a crate of Nutrifruits.")).SetNextDialogue(dialogue2);
+		}
+		Dialogue lineAccept = new Dialogue().SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_georgio_assist_choice_accept", price));
+		Dialogue lineDecline = new Dialogue().SetText("PLAYER", LocHelper.GetLocalizedDialogue("dialog_georgio_loan_choice_decline"));
+		dialogue2.AddChoice(DirectoryMaster.Item("$"), "no choice", "", lineAccept, delegate
+		{
+			lineAccept.NextDialogue().SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_accept_1", "Excellent! The young man will eat like a king tonight.")).SetEndAction(delegate
+
+			{
+				PayGeorgioForFood(price);
+			})
+				.NextDialogue()
+				.SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_accept_2", "A friend of yours is a friend of Georgio!"))
+				.SetEndAction(delegate
+				{
+					DialogUIManager.Instance.CurrentClientLeave();
+				});
+		}, () => PlayerStore.Instance.GetCash() >= price);
+		Dialogue lineFavor = new Dialogue().SetText("PLAYER", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_favor_choice", "[Call in a favor ({0} Lower Levels rep+)]", 40));
+		dialogue2.AddChoice(DirectoryMaster.Item("$"), "no choice", "", lineFavor, delegate
+		{
+			lineFavor.NextDialogue().SetText(name, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_favor_1", "For a friend of the Lower Levels? Say no more.")).SetEndAction(delegate
+			{
+				DeliverGeorgioFood();
+				DialogUIManager.Instance.CurrentClientLeave();
+			});
+		}, () => StoreReputation.GetLLReputation() >= 40);
+		dialogue2.AddChoice(DirectoryMaster.Item("$"), "no choice", "", lineDecline, delegate
+		{
+			lineDecline.NextDialogue().SetText(name, cannotGo ? LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_unable_decline", "Georgio understands. Let us hope the young man finds food on his own.") : LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_georgio_serpico_food_decline", "No problem, my friend. Georgio trusts you to feed him yourself.")).SetEndAction(delegate
 			{
 				DialogUIManager.Instance.CurrentClientLeave();
 			});
+		});
 		storeClient.CompleteClientCreation();
 		return storeClient;
+	}
+
+	private static bool CannotReachDumpingGround()
+	{
+		if (!StartingPerk.IsMaimed())
+		{
+			return HealthData.IsSeriouslyWounded();
+		}
+		return true;
+	}
+
+	private static void PayGeorgioForFood(int price)
+	{
+		if (!IsFed() && PlayerStore.Instance.GetCash() >= price)
+		{
+			PlayerStore.Instance.ModCash(-price);
+			DeliverGeorgioFood();
+		}
+	}
+
+	private static void DeliverGeorgioFood()
+	{
+		if (!IsFed())
+		{
+			Data.serpicoFoodKcal = 2000;
+			PlayerStore.Instance.AddNightLog(LocHelper.GetLocalizedMechanicOrDefault("mech_nightlog_serpico_food_georgio", "Georgio left a crate of Nutrifruits for Serpico at the Dumping Ground."), "5c6f46");
+		}
 	}
 
 	private static GameItem CreateLetter()
@@ -344,9 +411,10 @@ public static class SerpicoStoryline
 	{
 		StoreClient storeClient = new StoreClient();
 		storeClient.identifier = "serpicoConclusion";
-		storeClient.nonShootable = true;
-		storeClient.arrestable = false;
 		storeClient.displayName = LocHelper.GetLocalizedClientName("name_serpico");
+		bool flag = choice != 3;
+		storeClient.nonShootable = !flag;
+		storeClient.arrestable = flag;
 		Dialogue dialogue;
 		switch (choice)
 		{
@@ -415,8 +483,98 @@ public static class SerpicoStoryline
 			DialogUIManager.Instance.CurrentClientLeave();
 		});
 		storeClient.repeatDialogue = new Dialogue().SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_serpico_end_bm_5"));
+		if (flag)
+		{
+			SetupConclusionWanted(storeClient, choice);
+		}
 		storeClient.CompleteClientCreation();
 		return storeClient;
+	}
+
+	public static void SetupShootable(StoreClient storeClient)
+	{
+		storeClient.nonShootable = false;
+		storeClient.holsterResumesDialogue = true;
+		storeClient.unholsterDialogue = () => new Dialogue().SetText("CLIENT", LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_gun_drawn", "Woah, what's going on? Put that thing away!"));
+		storeClient.shotCountsAsCapture = true;
+		storeClient.shotCaptureDialogue = CreateShotDialogue;
+	}
+
+	private static Dialogue CreateShotDialogue()
+	{
+		string title = "SEC";
+		Dialogue dialogue = new Dialogue();
+		dialogue.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_serpico_1", "<i>*turns the body over*</i> Hold on. Cadet Serpico.")).NextDialogue().SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_serpico_2", "<i>*chuckles*</i> The kid who couldn't keep his mouth shut. The boys are going to love this."))
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_serpico_3", "Now, strictly speaking, that gun of yours is for Augs only."))
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_serpico_4", "But between us? You just saved the department a lot of paperwork."))
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "sec_shoot_serpico_5", "We'll write it up as a capture. The bounty's yours."));
+		return dialogue;
+	}
+
+	private static void SetupConclusionWanted(StoreClient storeClient, int choice)
+	{
+		storeClient.SetWanted(600);
+		storeClient.reportDegradesFaction = false;
+		storeClient.onCaptureAction = delegate
+		{
+			Data.serpicoDocumentChoice = 4;
+			int amount = -27;
+			if (choice == 1)
+			{
+				StoreReputation.ModRevReputation(amount);
+			}
+			else
+			{
+				StoreReputation.ModBMReputation(amount);
+			}
+		};
+		storeClient.customOnArrestDialogue = CreateConclusionArrestDialogue(storeClient, choice);
+		SetupShootable(storeClient);
+	}
+
+	private static Dialogue CreateConclusionArrestDialogue(StoreClient storeClient, int choice)
+	{
+		string displayName = storeClient.displayName;
+		string title = "SEC";
+		Dialogue dialogue = new Dialogue();
+		Dialogue dialogue2;
+		string localizedOrDefault;
+		if (choice == 1)
+		{
+			dialogue2 = dialogue.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_rev_arrest_client_1", "Wait. You're reporting me? Now?")).NextDialogue().SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_rev_arrest_sec_1", "Well, look who it is. The cadet turned Revolutionary."))
+				.NextDialogue()
+				.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_rev_arrest_client_2", "It's already out there. Every name. Arresting me changes nothing."))
+				.NextDialogue()
+				.SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_rev_arrest_sec_2", "Who said anything about arresting?"));
+			localizedOrDefault = LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_rev_arrest_sec_3", "Let's get him bagged.");
+		}
+		else
+		{
+			dialogue2 = dialogue.SetText(displayName, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_bm_arrest_client_1", "No... We were leaving tonight. My family is waiting at the docks.")).NextDialogue().SetText(title, LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_bm_arrest_sec_1", "Then they'll wait a long time."));
+			localizedOrDefault = LocHelper.GetLocalizedOrDefault("Dialogue", "dialog_serpico_end_bm_arrest_sec_2", "Good call, Citizen. One less loose end.");
+		}
+		dialogue2.NextDialogue().SetText(title, LocHelper.GetLocalizedDialogue("dialog_serpico6_arrest_sec_1")).SetStartAction(delegate
+		{
+			AudioManager.Instance.Play2("pistol_burst");
+		})
+			.SetEndAction(delegate
+			{
+				StoreUIManager.Instance.clientGameObject.gameObject.SetActive(value: false);
+			})
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedDialogue("dialog_serpico6_arrest_sec_2"))
+			.NextDialogue()
+			.SetText(title, LocHelper.GetLocalizedDialogue("dialog_serpico6_arrest_sec_3"))
+			.NextDialogue()
+			.SetText(title, localizedOrDefault)
+			.SetEndAction(delegate
+			{
+				StoreUIManager.Instance.OnArrestDialoguePlayed();
+			});
+		return dialogue;
 	}
 
 	private static void AddReward(string id, int count)
@@ -457,4 +615,57 @@ public static class SerpicoStoryline
 	{
 		return CreateNews("serpicoEvidenceInvestigation", LocHelper.GetLocalizedMechanic("event_serpico_sec_news"), LocHelper.GetLocalizedMechanic("event_serpico_sec_desc"));
 	}
+
+	public static StoreClient DebugGeorgioLetter()
+	{
+		return CreateGeorgioLetter();
+	}
+
+	public static StoreClient DebugOfficerReturn()
+	{
+		return CreateOfficerReturn();
+	}
+
+	public static StoreClient DebugConclusion(int choice)
+	{
+		return CreateConclusion(choice);
+	}
+
+	public static void DebugDeathNews()
+	{
+		StoreStation.Instance.storeEventManager.ActivateEvent(CreateDeathNews());
+	}
+
+	public static void DebugRevolutionNews()
+	{
+		StoreStation.Instance.storeEventManager.ActivateEvent(CreateRevolutionNews());
+	}
+
+	public static void DebugSecurityNews()
+	{
+		StoreStation.Instance.storeEventManager.ActivateEvent(CreateSecurityNews());
+	}
+
+	public static void DebugFeed()
+	{
+		Data.serpicoFoodKcal = 2000;
+	}
+
+	public static void ResetProgress()
+	{
+		StoreClientData data = Data;
+		data.serpicoReported = false;
+		data.serpicoLetterDelivered = false;
+		data.serpicoFoodKcal = 0;
+		data.serpicoFoodExtraDays = 0;
+		data.serpicoFoodExtraDayLastDay = -1;
+		data.serpicoDocumentChoice = 0;
+		if (PlayerStore.Instance.wantedStatus != null)
+		{
+			PlayerStore.Instance.wantedStatus.Remove("serpico6");
+			PlayerStore.Instance.wantedStatus.Remove("serpico7");
+			PlayerStore.Instance.wantedStatus.Remove("serpicoConclusion");
+		}
+	}
 }
+

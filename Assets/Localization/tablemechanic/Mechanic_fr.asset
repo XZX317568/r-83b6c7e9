@@ -6254,6 +6254,74 @@ MonoBehaviour:
     m_Localized: 'Pureté maximale : {0} %'
     m_Metadata:
       m_Items: []
+  - m_Id: 90521366424240128
+    m_Localized: 'Cette nourriture donne un jour de plus à Serpico. Nuits restantes pour apporter le reste : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Localized: Georgio a laissé une caisse de nutrifruits pour Serpico à la décharge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Localized: 'Le système d''alarme ne s''est pas armé : sa pile ne peut pas fournir les {0} kJ qu''il consomme chaque nuit.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Localized: Votre corps garde des séquelles du syndrome. Ce n'est pas encore dangereux, mais cela ne partira pas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Localized: Votre corps ne supportera pas une injection de plus manquée. Une seule injection en retard, et vous mourrez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Localized: ÉNERGIE INSUFFISANTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Localized: Couleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Localized: Configurer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Localized: '{0} crédits ont été ajoutés à votre compte. {1} a été neutralisé à votre comptoir et l''affaire a été consignée comme une capture.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Localized: Petit nutrifruit. Ça a piqué. Je ne suis pas fâchée, je suis IMPRESSIONNÉE. Mais une fille a des dépenses. Remplissez ce casier avec pour {0} crédits de marchandises et laissez-le sur votre comptoir côté client à la fermeture. Vous avez {1} nuits. La nuit suivante, toute la boutique saute. Bisous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Localized: Petit nutrifruit ! Vous avez assuré. Je savais que vous en étiez capable. Un petit quelque chose pour la boutique. Bisous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Localized: Fusillade dans les strates inférieures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Localized: Des habitants des strates inférieures ont signalé des tirs nourris provenant d'un entrepôt abandonné de l'ancien quartier du fret la nuit dernière. Le service de sécurité a trouvé le bâtiment truffé de fils-pièges et, à l'intérieur, les corps de plusieurs individus lourdement armés en civil, aucun ne portant de papiers d'identité de la station. Personne ne s'est présenté pour les réclamer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Localized: '{0} / {1} crédits de marchandises demandés par Lou.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Localized: '{0:plural:Encore {} nuit|Encore {} nuits}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Localized: 'Petit nutrifruit. Vous avez déjà perdu mon casier ? Quelle négligence. En voilà un autre, même marché : pour {0} crédits de marchandises, sur votre comptoir côté client à la fermeture, {1} nuits. Il n''y en aura pas de troisième. Bisous.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Localized: Système hydroponique délabré
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

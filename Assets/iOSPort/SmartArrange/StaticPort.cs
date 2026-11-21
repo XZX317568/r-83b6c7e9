@@ -39,7 +39,7 @@ namespace SmartInventoryArrange
                 Source = ModSource.Local, TrustState = ModTrustState.Match,
                 TrustNote = "Statically bundled author source; no runtime patching or external assembly" };
             entry.Init(manifest);
-            ModLoader.Mods.Add(Mod);
+            ModLoader.RegisterBundledMod(Mod);
             if (!ES3.KeyExists("port_smart_arrange_defaults_v1"))
             {
                 ModLoader.SetModEnabled(Id, true);

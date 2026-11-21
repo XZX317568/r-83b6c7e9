@@ -1,0 +1,117 @@
+[
+  {
+    "key": "show_customer_history",
+    "label": "Customer Dialogue on Hover",
+    "section": "Display"
+  },
+  {
+    "key": "double_click_inspect",
+    "label": "Double-Click to Inspect",
+    "section": "Controls"
+  },
+  {
+    "key": "double_click_scan",
+    "label": "Double-Click to Scan",
+    "section": "Controls"
+  },
+  {
+    "key": "context_menu_scan",
+    "label": "Add Scan to Context Menu",
+    "section": "Controls"
+  },
+  {
+    "key": "show_authenticity",
+    "label": "Authenticity Check",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_valuation",
+    "label": "Appraisal Calculator",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_customer_alert",
+    "label": "Customer Arrival Alert",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_hidden_truth",
+    "label": "Reveal Disguises & True Stats",
+    "section": "Reveal"
+  },
+  {
+    "key": "liquid_analysis",
+    "label": "Liquid Composition Analysis",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_scratcher",
+    "label": "Scratcher Preview",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_sealed_box",
+    "label": "Locked Container X-Ray",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_result_prefill",
+    "label": "Prefill Inspection Result",
+    "section": "Reveal"
+  },
+  {
+    "key": "result_prefill_price",
+    "label": "Prefilled Price",
+    "section": "Reveal"
+  },
+  {
+    "key": "show_info_enhance",
+    "label": "Extra Item Info",
+    "section": "Item Info"
+  },
+  {
+    "key": "show_cost_performance",
+    "label": "Value per Cell",
+    "section": "Item Info"
+  },
+  {
+    "key": "show_container_contents",
+    "label": "Container Contents",
+    "section": "Item Info"
+  },
+  {
+    "key": "tooltip_text_formatting",
+    "label": "Tooltip Text Formatting",
+    "section": "Item Info"
+  },
+  {
+    "key": "show_type_badge",
+    "label": "Item Type Badges",
+    "section": "Item Info"
+  },
+  {
+    "key": "mute_type_badge_colors",
+    "label": "Muted Badge Colors",
+    "section": "Item Info"
+  },
+  {
+    "key": "show_container_name_display",
+    "label": "Container & Machine Labels",
+    "section": "Item Info"
+  },
+  {
+    "key": "container_name_bg_opacity",
+    "label": "Label Background",
+    "section": "Item Info"
+  },
+  {
+    "key": "water_probe_prewarm",
+    "label": "Water Probe Prewarm",
+    "section": "Item Info"
+  },
+  {
+    "key": "water_localization_fix",
+    "label": "Water Localization Fix",
+    "section": "Item Info"
+  }
+]

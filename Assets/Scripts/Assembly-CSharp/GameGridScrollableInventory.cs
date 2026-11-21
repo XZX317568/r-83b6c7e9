@@ -582,7 +582,7 @@ public class GameGridScrollableInventory : GameInventory, PixelElement
 			item = item,
 			inventory = this,
 			itemGridShape = item.modifiedShape,
-			index = childItems.IndexOf(item)
+			index = items.IndexOf(item)
 		};
 	}
 
@@ -622,8 +622,6 @@ public class GameGridScrollableInventory : GameInventory, PixelElement
 		item.onSlotAddItemFunc?.Invoke(item, this, GetIncompleteItemInventorySlot(item));
 		base.onSlotAddItemEndFunc?.Invoke(item, this, GetIncompleteItemInventorySlot(item));
 		item.ValidateShapeState();
-		item.Validate();
-		OverlayHandler.current.UpdateInventoryStateUI();
 		return true;
 	}
 

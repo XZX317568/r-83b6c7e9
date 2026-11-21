@@ -47,6 +47,7 @@ public static class PaperEditorFiles
 		}
 	}
 
+	[ModRestricted("process-start", "opens a folder with the shell")]
 	public static void OpenFolder(PaperEditor editor)
 	{
 		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
@@ -61,6 +62,7 @@ public static class PaperEditorFiles
 		}
 	}
 
+	[ModRestricted("process-start", "opens a file with the shell")]
 	public static void OpenFile(PaperEditor editor)
 	{
 		if (!ProbablyStolen.Port.PortPlatform.DesktopFiles) return;
@@ -263,7 +265,7 @@ public static class PaperEditorFiles
 			yield break;
 		}
 		Canvas componentInParent = ui.Root.GetComponentInParent<Canvas>();
-		Camera cam = ((componentInParent != null && componentInParent.renderMode != RenderMode.ScreenSpaceOverlay) ? componentInParent.worldCamera : null);
+		Camera cam = ((componentInParent != null && componentInParent.renderMode != 0) ? componentInParent.worldCamera : null);
 		Vector3[] array = new Vector3[4];
 		ui.Rect.GetWorldCorners(array);
 		Vector2 vector = RectTransformUtility.WorldToScreenPoint(cam, array[0]);

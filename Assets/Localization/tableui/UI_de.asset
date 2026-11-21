@@ -3116,6 +3116,126 @@ MonoBehaviour:
     m_Localized: '{0} wurde vom Spiel auf diesem Computer gestoppt: {1}. Diese Version kann nicht erneut aktiviert werden.'
     m_Metadata:
       m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: 'Lous Dankeschön: Such dir eins aus.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: Von der Popkultur inspirierte Figuren wie der Kisten-Enjoyer und der Foodie-Tourist besuchen den Laden nicht mehr.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: Gekaufte oder ertauschte Waren landen direkt in deinem Inventar. Ausgeschaltet bleiben sie auf dem Tresen. Was nicht hineinpasst, bleibt immer auf dem Tresen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: 'Nicht über den Steam-Workshop installiert: Upload-Datum und Bewertungen lassen sich nicht prüfen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: Upload-Datum und Bewertungen werden im Workshop abgefragt...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: 'Der Workshop hat nicht geantwortet: Upload-Datum und Bewertungen sind unbekannt.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: Erstmals am {0} in den Workshop hochgeladen ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: vor weniger als einer Stunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: vor 1 Stunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: vor {0} Stunden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: vor 1 Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: vor {0} Tagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: vor {0} Wochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: vor {0} Monaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: vor 1 Jahr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: vor {0} Jahren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 'Anzahl der Bewertungen: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: Dieser Mod kann nicht aktiviert werden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: Kopiere das Protokoll und schicke es dem Autor des Mods oder hänge es an einen Fehlerbericht an.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: Protokoll kopieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: Kopiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 'POTENZIELL GEFÄHRLICH: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: Größe der Sprechblasen, Namensschilder und Antwortoptionen im Laden und am Telefon. 100 % ist die normale Größe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: '{0} bittet um Erlaubnis für folgende Funktionen:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: Eine Mod mit diesen Funktionen hat auf diesem Computer die gleichen Berechtigungen wie du. Aktiviere nur Mods von vertrauenswürdigen Ersteller*innen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: Aktiviere nur Mods von vertrauenswürdigen Ersteller*innen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: Wenn das Spiel nach Alt-Tab als kleines Fenster statt im Vollbild zurückkommt, wechselt es wieder in den Vollbildmodus, den du gewählt hast. Schalte das aus, wenn der Bildschirm nach Alt-Tab schwarz bleibt, zum Beispiel unter Linux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: Mindestens ein Gegenstand muss zugelassen bleiben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: Ladenbesitzer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: Kann dem Online-Dienst dieses Mods nachweisen, dass du das Spiel besitzt
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

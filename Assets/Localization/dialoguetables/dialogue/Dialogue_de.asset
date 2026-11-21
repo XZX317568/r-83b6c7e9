@@ -4731,7 +4731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736949
-    m_Localized: Wir bieten eine Belohnung von 400 Credits.
+    m_Localized: Wir bieten eine Belohnung von 300 Credits.
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736950
@@ -9808,6 +9808,390 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 91851101476384768
     m_Localized: Erst den Filter raus, bitte. Ich will nur das Wasser kaufen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491328
+    m_Localized: Und brave Nutrifrüchtchen werden belohnt. Na los, suchen Sie sich was aus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491329
+    m_Localized: Oh, gute Wahl.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491330
+    m_Localized: '[Um einen Gefallen bitten (Unterdecks-Ansehen {0}+)]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491331
+    m_Localized: Für jemanden, den die Unterdecks so schätzen? Kein Wort mehr.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491332
+    m_Localized: '[Ihr {0} Credits geben]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491333
+    m_Localized: 'Kurz zu dem Mädchen, das wir hier festgenommen haben: Eleanor.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491334
+    m_Localized: Sie schwört, dass man sie reingelegt hat. Sie meint, Sie würden vielleicht ihre Kaution stellen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491335
+    m_Localized: Die Kaution beträgt {0} Credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491336
+    m_Localized: '[Ihre Kaution zahlen ({0} Credits)]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491337
+    m_Localized: '[Für sie bürgen (Security-Ansehen {0}+)]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491338
+    m_Localized: Vollständig bezahlt. Morgen ist sie draußen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491339
+    m_Localized: Na gut, Sie haben uns schon ein paar Gefallen getan. Wir drücken ein Auge zu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491340
+    m_Localized: Wie Sie meinen. Dann bleibt sie, wo sie ist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491341
+    m_Localized: Die Security hat mich gehen lassen. Sie sagten, das sei Ihnen zu verdanken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491342
+    m_Localized: Die Kiste gehörte nicht mir, und ich habe keinen Onkel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491343
+    m_Localized: Jemand wollte mich hinter Gittern sehen, genau wie meine Mutter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491344
+    m_Localized: Das vergesse ich Ihnen nie. Danke.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341568
+    m_Localized: Der junge Mann hat großen Hunger, ja? Georgio hat zufällig eine Kiste Nutrifrüchte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341569
+    m_Localized: Für {0} Credits bringt Georgio sie für Sie hin. Sie müssen keinen einzigen Bissen mitbringen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341570
+    m_Localized: Hmm ... aber Georgio hört, dass Sie zurzeit nicht zur Müllhalde können.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341571
+    m_Localized: Keine Sorge! Georgio hat zufällig eine Kiste Nutrifrüchte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341572
+    m_Localized: Für {0} Credits bringt Georgio sie für Sie hin. Sonst fürchtet Georgio, dass der junge Mann es nicht schafft.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341573
+    m_Localized: Ausgezeichnet! Der junge Mann wird heute Nacht speisen wie ein König.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341574
+    m_Localized: Ein Freund von Ihnen ist auch ein Freund von Georgio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341575
+    m_Localized: Kein Problem, mein Freund. Georgio vertraut darauf, dass Sie ihn selbst versorgen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341576
+    m_Localized: Georgio versteht. Hoffen wir, dass der junge Mann selbst etwas zu essen findet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676211060736
+    m_Localized: Hey, was soll das? Stecken Sie das Ding weg!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420864
+    m_Localized: '<i>*dreht die Leiche um*</i> Moment mal. Kadett Serpico.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420865
+    m_Localized: '<i>*lacht leise*</i> Der Bengel, der den Mund nicht halten konnte. Die Jungs werden sich freuen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420866
+    m_Localized: Nun, streng genommen ist Ihre Waffe nur für Augmentierte gedacht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420867
+    m_Localized: Aber unter uns? Sie haben der Abteilung gerade jede Menge Papierkram erspart.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420868
+    m_Localized: Wir schreiben es als Festnahme auf. Die Belohnung gehört Ihnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420869
+    m_Localized: Moment. Sie zeigen mich an? Jetzt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420870
+    m_Localized: Na, wen haben wir denn da. Der Kadett, der zum Revolutionär wurde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420871
+    m_Localized: Es ist schon draußen. Jeder Name. Mich zu verhaften ändert nichts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420872
+    m_Localized: Wer hat was von Verhaften gesagt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420873
+    m_Localized: Packen wir ihn in den Sack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420874
+    m_Localized: Nein … Wir wollten heute Nacht abreisen. Meine Familie wartet an den Docks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420875
+    m_Localized: Dann werden sie lange warten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420876
+    m_Localized: Gute Entscheidung, Bürger. Ein loses Ende weniger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420877
+    m_Localized: Keine Augmentierungen bei dem hier … Moment. Li Bei Wen? Der Chemiker?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420878
+    m_Localized: Oh, das haben Sie gut gemacht, Bürger. Der Mann war gefährlich. Sehr, SEHR gefährlich.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420879
+    m_Localized: Hehe, für den abgeschlossenen Fall gibts vom Konzernvertreter bestimmt eine Prämie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420880
+    m_Localized: Die Belohnung gehört Ihnen. Die Leiche nehmen wir mit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420881
+    m_Localized: Moment. Das Gesicht kenne ich. {0}, von der Fahndungsliste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420882
+    m_Localized: Diese Waffe ist für Augmentierte, Ladenbesitzer. Richten Sie sie noch einmal auf einen Bürger, und wir führen ein ganz anderes Gespräch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420883
+    m_Localized: Aber wegen eines gefährlichen Verbrechers verliert niemand den Schlaf. Wir schreiben es als Festnahme auf. Die Belohnung gehört Ihnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420884
+    m_Localized: ARGH! Das werden Sie mir büßen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420885
+    m_Localized: Whoa, Sie machen mir Angst …
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420886
+    m_Localized: Bleiben Sie ruhig. Bitte. Bleiben Sie … ruhig.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420887
+    m_Localized: Das ist eine Sicherheitsinspektion, reine Routine. Routine. Ganz normale Routine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420888
+    m_Localized: Die hier ist … besonders. Befehl von oben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420889
+    m_Localized: Also, äh. Öffnen Sie den Frachtraum und treten Sie beiseite. Schnell, bevor meine Schicht … ich meine, bevor meine Schicht endet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420890
+    m_Localized: Das schließt die Schrotflinte ein. Händigen Sie sie aus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420891
+    m_Localized: Ihr Waffenschein deckt die Schrotflinte ab. Behalten Sie sie, zur Selbstverteidigung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420892
+    m_Localized: Oho. Vorsicht damit, Nutrifrüchtchen. Bei mir haben Sie nur einen Schuss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420893
+    m_Localized: AHH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420894
+    m_Localized: … Woher haben Sie das?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420895
+    m_Localized: Das Spielzeug kenne ich. Ausgabe der Republik.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420896
+    m_Localized: Sie hätten es in meinen Sachen verstecken können. Stattdessen haben Sie es mir gezeigt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420897
+    m_Localized: Jetzt kommen sie mich holen. Gut. Sollen sie kommen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420898
+    m_Localized: Das von vorhin tut mir leid. Jetzt muss ich Sie um Hilfe bitten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420899
+    m_Localized: Ich brauche Waffen, Munition, Medikamente. Alles, was Sie entbehren können. Bitte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420900
+    m_Localized: Legen Sie es auf den Tresen. Was immer Sie entbehren können.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420901
+    m_Localized: '[Mehr habe ich nicht]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420902
+    m_Localized: Gut. Mehr, wenn Sie noch was haben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420903
+    m_Localized: Das reicht. Das reicht vollkommen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420904
+    m_Localized: Danke, Nutrifrüchtchen. Sie werden von mir hören.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420905
+    m_Localized: Das reicht vielleicht nicht. Nicht, dass ich undankbar wäre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420906
+    m_Localized: Muss reichen. Drücken Sie mir die Daumen, Nutrifrüchtchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420907
+    m_Localized: Ladenbesitzer, mein Team und ich sind seit einiger Zeit einer Frau namens Lou auf der Spur.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420908
+    m_Localized: Wir glauben, Sie haben sie gerade erst getroffen. Sie ist eine Verräterin an der Republik und eine Terroristin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420909
+    m_Localized: Diese gewöhnlichen Security-Officer werden sie nicht festhalten können.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420910
+    m_Localized: Sie wird hierher zurückkommen, und sie wird spielen wollen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420911
+    m_Localized: Sie ist eine Psychopathin, aber eine berechenbare. Haben Sie Geduld. Spielen Sie mit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420912
+    m_Localized: Nehmen Sie diesen Sender. Verstecken Sie ihn in etwas, das sie mitnimmt. Eine Kiste, ein Behälter, irgendetwas, das mit ihr verschwindet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420913
+    m_Localized: Sobald es ihr Versteck erreicht, greifen wir zu. Dort liegen Informationen, die die Republik bergen muss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420914
+    m_Localized: Helfen Sie uns, sie zu fassen, und {0} Credits gehören Ihnen. Kein Wort davon zu irgendwem.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420915
+    m_Localized: Die Frau, auf die Sie gestern geschossen haben. Sie sind seit Jahren der Erste, der ihr ein Loch verpasst hat. Glückwunsch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420916
+    m_Localized: Sie ist eine Verräterin an der Republik und eine Terroristin. Und sie vergibt nicht. Sie wird Sie heimsuchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420917
+    m_Localized: Ihre beste Chance ist, mit uns zusammenzuarbeiten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420918
+    m_Localized: Nehmen Sie diesen Sender. Sie wird sich rächen wollen. Was auch immer sie Ihnen abverlangt, verstecken Sie ihn darin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420919
+    m_Localized: '{0} Credits jetzt, für Ihre Mühe. Weitere {1}, sobald wir sie haben. Kein Wort davon zu irgendwem.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420920
+    m_Localized: Es ist erledigt. Wir haben sie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420921
+    m_Localized: Die Republik ist Ihnen dankbar. Hier sind Ihre {0} Credits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420922
+    m_Localized: Sie wird für den Rest ihres Lebens in einem Geheimgefängnis verrotten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420923
+    m_Localized: Es ist erledigt. Wir haben sie. Es hat uns zwei gute Leute gekostet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420924
+    m_Localized: Irgendwie wusste sie, dass wir kommen. Komisch, nicht wahr.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420925
+    m_Localized: Ihre {0} Credits, wie vereinbart. Die Republik hält ihr Wort.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420926
+    m_Localized: Die Security wird diesen Laden von jetzt an genau im Auge behalten. Nur für den Fall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420927
+    m_Localized: Sie haben die Nachrichten gelesen, nehme ich an. Ein Admiral der Republik, tot, auf dieser Station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420928
+    m_Localized: Das war sie, und wir hätten sie aufhalten können.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420929
+    m_Localized: Ich dachte, wir hätten uns verstanden, was sie angeht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420930
+    m_Localized: Sie haben Glück, dass wir bald aufbrechen müssen, um sie zu verfolgen, sonst hätten wir uns Ihre Verwicklung genauer angesehen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378955673600
+    m_Localized: Ich kenne hier in der Gegend einen Waffenhändler. {0} Credits würden den Rest decken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378997616640
+    m_Localized: '[Ihr {0} Credits geben]'
     m_Metadata:
       m_Items: []
   references:

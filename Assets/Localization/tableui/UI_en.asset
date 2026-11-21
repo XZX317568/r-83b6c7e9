@@ -581,7 +581,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401864
-    m_Localized: " Contraband includes any item that is considered illegal by the Republic. The possession or sale of Contraband carries a high risk... and a higher profit margin.\n There are 4 tiers of Contraband:\nLow Level (+{0}% Profit Margin): While technically illegal, they are generally ignored by Security unless they are out to get you.\n Mid Level (+{1}% Profit Margin): If found during Inspection, this item will be seized.\n High Level (+{2}% Profit Margin): If found during Inspection, this item will be seized and you will receive a fine.\n Critical Level (+{3}% Profit Margin): If found during Inspection, the Store will be shut down permanently and you will be immediately arrested.\n Additionally, you will lose Reputation with Security if any Contraband is found."
+    m_Localized: " Contraband includes any item that is considered illegal by the Republic. The possession or sale of Contraband carries a high risk... and a higher profit margin.\n There are 4 tiers of Contraband:\nLow Level (+{0}% Profit Margin): While technically illegal, they are generally ignored by Security unless they are out to get you.\n Mid Level (+{1}% Profit Margin): If found during Inspection, this item will be seized.\n High Level (+{2}% Profit Margin): If found during Inspection, this item will be seized and you will receive a fine.\n Critical Level (+{3}% Profit Margin): If found during Inspection, the Store will be shut down permanently and you will be immediately arrested.\nAdditionally, you will lose Reputation with Security if any Contraband is found."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401865
@@ -597,7 +597,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401868
-    m_Localized: " Station Security will conduct random inspections for Contraband. Your Reputation with Security will affect the severity of your punishment when Contraband is found. Events can affect how often the Store is inspected.\n\n Additionally, different Officers will conduct inspections differently. Some may be open to a bribe; others may not search every container."
+    m_Localized: " Station Security will conduct random inspections for Contraband. Your Reputation with Security will affect the severity of your punishment when Contraband is found. Events can affect how often the Store is inspected.\n\nAdditionally, different Officers will conduct inspections differently. Some may be open to a bribe; others may not search every container."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401869
@@ -617,7 +617,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401873
-    m_Localized: " Certain events will effect the market price of items, temporarily causing them to rise, or fall. The Newspaper will list most ongoing events.\n Some insiders can sell you tips for events before they happen."
+    m_Localized: " Certain events will effect the market price of items, temporarily causing them to rise, or fall. The Newspaper will list most ongoing events.\nSome insiders can sell you tips for events before they happen."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401874
@@ -721,7 +721,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97554477146226688
-    m_Localized: A limited edition sandwich from Davre. Now discontinued, it's price now steadly increasing due to people still eating it.
+    m_Localized: A limited edition sandwich from Davre. Now discontinued, it's price now steadily increasing due to people still eating it.
     m_Metadata:
       m_Items: []
   - m_Id: 97553856145965056
@@ -921,7 +921,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97581052319285248
-    m_Localized: "ZHS Plasma Cartidges have a more reasonable price point, but without compromising on quality.\n\nPossible Cartridge Condition: None or Reinforced\nPossible Color: Standard\nSeal: Always"
+    m_Localized: "ZHS Plasma Cartridges have a more reasonable price point, but without compromising on quality.\n\nPossible Cartridge Condition: None or Reinforced\nPossible Color: Standard\nSeal: Always"
     m_Metadata:
       m_Items: []
   - m_Id: 97581069801144320
@@ -1149,7 +1149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97594128330440704
-    m_Localized: 'Plant Anaylser:'
+    m_Localized: 'Plant Analyser:'
     m_Metadata:
       m_Items: []
   - m_Id: 97594182365659136
@@ -1273,7 +1273,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97602053216190464
-    m_Localized: "- Take the container from the previous step\n- Insert it into the Heating Plate\n- (Optional but Recommanded) Add solvent (Alcohol) equal to 3-6 time the volume of Coffee Bean Mush\n- Heat the mixure to a minimum of 80C"
+    m_Localized: "- Take the container from the previous step\n- Insert it into the Heating Plate\n- (Optional but Recommended) Add solvent (Alcohol) equal to 3-6 time the volume of Coffee Bean Mush\n- Heat the mixture to a minimum of 80C"
     m_Metadata:
       m_Items: []
   - m_Id: 97602068449902592
@@ -3114,6 +3114,250 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 188903740813688840
     m_Localized: '{0} was stopped by the game on this computer because {1}. This version cannot be enabled again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: 'Lou''s thank-you gift: pick one.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: Characters inspired by pop culture, such as the Case Enjoyer and the Foodie Tourist, no longer visit the store.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: Items you buy or get in a barter go straight into your inventory. When off, they stay on the counter. Items that do not fit always stay on the counter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: 'Not installed from the Steam Workshop: its upload date and ratings cannot be verified.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: Checking the Workshop for the upload date and ratings...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: 'The Workshop did not answer: the upload date and ratings are unknown.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: First uploaded to the Workshop on {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: less than an hour ago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: 1 hour ago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: '{0} hours ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: 1 day ago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: '{0} days ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: '{0} weeks ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: '{0} months ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: 1 year ago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: '{0} years ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 'Number of users who rated it: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: This mod cannot be activated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: Copy the log and send it to the mod's author, or attach it to a bug report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: Copy log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: Copied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 'POTENTIALLY DANGEROUS: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: Size of the speech bubbles, name tags and reply choices in the store and on the phone. 100% is the normal size.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: '{0} asks for these capabilities:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: A mod with these capabilities can do anything on this computer that you can. Only activate mods from authors you trust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: Only activate mods from authors you trust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: When the game comes back from Alt-Tab as a small window instead of fullscreen, it switches back to the fullscreen mode you chose. Turn this off if the screen stays black after Alt-Tab, for example on Linux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: At least one item must stay allowed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: Shopkeeper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: Prove that you own the game to this mod's online service
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843716534272
+    m_Localized: '{0} declares capabilities mods can no longer use:\n{1}\n\nThe mod author needs to update it. Details are in the console (mod-scan).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031744
+    m_Localized: Uses capabilities the next game update refuses ({0}). The mod author needs to update it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031745
+    m_Localized: Keep running code in the background, even after the game switches the mod off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031746
+    m_Localized: Move and resize the game window on your monitors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031747
+    m_Localized: it tried to run developer console commands from its own code, which mods are never allowed to do
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031748
+    m_Localized: Pinned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031749
+    m_Localized: Pinned items are not sold. Unpin it to offer it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031750
+    m_Localized: No retired merchant visits your store yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031751
+    m_Localized: 'Visits: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031752
+    m_Localized: General scavenger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031753
+    m_Localized: Barter customers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031754
+    m_Localized: Inspectable item seller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031755
+    m_Localized: 'Visits: at random'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031756
+    m_Localized: Food buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031757
+    m_Localized: Weapon buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031758
+    m_Localized: Household goods buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031759
+    m_Localized: 'Retired Merchants:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031760
+    m_Localized: 'Buyers:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031761
+    m_Localized: 'Sellers:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031762
+    m_Localized: 'Special:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031763
+    m_Localized: Bulk food scavenger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031764
+    m_Localized: Water sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031765
+    m_Localized: Material sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031766
+    m_Localized: Medical sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031767
+    m_Localized: Checking the mod uploader's Steam account...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031768
+    m_Localized: The mod uploader's Steam profile is private.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031769
+    m_Localized: Mod uploader's Steam account created on {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031770
+    m_Localized: The mod uploader's Steam account could not be checked.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031771
+    m_Localized: today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031772
+    m_Localized: 'Inspectable Items:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031773
+    m_Localized: An item that is not allowed is no longer brought by any random seller. A seller who only sells that item stops visiting.
     m_Metadata:
       m_Items: []
   references:

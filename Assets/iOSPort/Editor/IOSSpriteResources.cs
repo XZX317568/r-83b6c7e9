@@ -50,7 +50,7 @@ public static class IOSSpriteResources
     private static Source ReadSource()
     {
         var source = JsonUtility.FromJson<Source>(File.ReadAllText(ReportPath));
-        if (source.errors.Length != 0 || source.entries.Length != 1301)
+        if (source.errors.Length != 0 || source.entries.Length != 1323)
             throw new BuildFailedException("Source resource sprite mapping is incomplete");
         return source;
     }

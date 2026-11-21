@@ -3911,6 +3911,42 @@ MonoBehaviour:
     m_Key: item_glass_shard_desc
     m_Metadata:
       m_Items: []
+  - m_Id: 91520728700862464
+    m_Key: item_republic_transmitter_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Key: item_republic_transmitter_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Key: item_republic_transmitter_flavor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Key: item_lou_etched_round_flavor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Key: item_lou_locker_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Key: item_lou_locker_flavor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96819023379742720
+    m_Key: item_sign_out_of_stock_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96819023442657280
+    m_Key: item_sign_out_of_stock_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96819023442657281
+    m_Key: item_makeshift_reactor_desc_points
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

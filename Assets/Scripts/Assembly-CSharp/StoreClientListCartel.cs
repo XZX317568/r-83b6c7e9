@@ -10,6 +10,10 @@ public class StoreClientListCartel
 
 	private const int CARTEL_PURITY_CAP = 70;
 
+	private const int CARTEL_PURITY_FULL_BONUS = 10;
+
+	private const int CARTEL_PURITY_EXTRA_DIVISOR = 4;
+
 	private const int FINAL_EXIT_STAGE = 4;
 
 	public static StoreClient CreateCartelIntro()
@@ -373,7 +377,8 @@ public class StoreClientListCartel
 			.SetText(storeClient.displayName, LocHelper.GetLocalizedDialogue("dialog_cartel_purity_high_2"));
 		dialogue5.SetEndAction(() =>
 		{
-			StoreReputation.ModCartelReputation((int)(averagePurity - (double)PlayerStore.Instance.cartelRequiredPurity) / 4);
+			int num = (int)(averagePurity - (double)PlayerStore.Instance.cartelRequiredPurity - 10.0);
+			StoreReputation.ModCartelReputation(10 + num / 4);
 		});
 		dialogue5.SetNextDialogue(BuildNextWeekChain(storeClient, reward + 1));
 		return dialogue;

@@ -600,6 +600,7 @@ public class PixelWindow : PixelElement, GraphNodeWindow, GraphNodeStorage, Mach
 
 	public PixelWindow Show()
 	{
+		StallWatchdog.Crumb("window " + CrumbName());
 		if (isLocked)
 		{
 			return this;
@@ -634,6 +635,7 @@ public class PixelWindow : PixelElement, GraphNodeWindow, GraphNodeStorage, Mach
 		{
 			return this;
 		}
+		StallWatchdog.Crumb("window " + CrumbName());
 		handler.gameObject.SetActive(value: true);
 		RestoreOwnersContentTabs();
 		focusStamp = NextFocusStamp();
@@ -682,6 +684,32 @@ public class PixelWindow : PixelElement, GraphNodeWindow, GraphNodeStorage, Mach
 		UIFamilyLayer.ReleaseWindow(this);
 		WindowsHandler.TryRemoveWindow(this);
 		return this;
+	}
+
+	public void Destroy()
+	{
+		if (!(handler == null))
+		{
+			Hide();
+			UIFamilyLayer.ReleaseWindow(this);
+			dockedFloating.Remove(this);
+			GraphHandler.windowGraphNodeRoots.Remove(this);
+			parentItems.Clear();
+			UnityEngine.Object.Destroy(handler.gameObject);
+		}
+	}
+
+	private string CrumbName()
+	{
+		if (parentItems.Count > 0 && parentItems[0] != null)
+		{
+			return parentItems[0].identifier;
+		}
+		if (!string.IsNullOrEmpty(titleString))
+		{
+			return titleString;
+		}
+		return "untitled";
 	}
 
 	public PixelWindow Lock()

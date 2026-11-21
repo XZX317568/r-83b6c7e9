@@ -782,6 +782,10 @@ MonoBehaviour:
     m_Localized: ハイパーテックの密輸屋
     m_Metadata:
       m_Items: []
+  - m_Id: 189734698179411968
+    m_Localized: 共和国の工作員
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

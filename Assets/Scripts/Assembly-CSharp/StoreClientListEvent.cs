@@ -147,6 +147,7 @@ public class StoreClientListEvent
 				PlayerStore.Instance.AddDirectSellingItemToTable("small_bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 			});
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
 		storeClient.willAcceptItem = (GameItem targetItem) => targetItem.IsGameItemType("WATER_RATION") || WaterHelper.WillAcceptWater(targetItem, new List<string>
 		{
 			WaterFeatureHelper.PURE_WATER_DISPLAY,
@@ -190,7 +191,9 @@ public class StoreClientListEvent
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("large_bottled_water");
 			});
-		storeClient.willAcceptItem = (GameItem targetItem) =>
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
+		storeClient.willAcceptItem = delegate(GameItem targetItem)
+
 		{
 			if (targetItem.IsGameItemType("WATER_RATION"))
 			{
@@ -237,6 +240,7 @@ public class StoreClientListEvent
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 				PlayerStore.Instance.AddDirectSellingItemToTable("large_bottled_water");
 			});
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
 		storeClient.willAcceptItem = (GameItem targetItem) => targetItem.IsGameItemType("WATER_RATION") || WaterHelper.WillAcceptWater(targetItem, new List<string>
 		{
 			WaterFeatureHelper.HIGH_QUALITY_WATER_DISPLAY,
@@ -535,3 +539,4 @@ public class StoreClientListEvent
 		return storeClient;
 	}
 }
+

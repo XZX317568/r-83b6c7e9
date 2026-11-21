@@ -2,11 +2,11 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
 using HarmonyLib;
+using QFSW.QC;
 using Steamworks;
 using UnityEngine;
 
@@ -24,13 +24,19 @@ public static class ModSteamGuard
 
 	private static readonly List<MethodBase> guardedProcess = new List<MethodBase>();
 
-	private static readonly ConcurrentQueue<(string modId, string call, bool process)> pending = new ConcurrentQueue<(string, string, bool)>();
+	private static HarmonyMethod consolePrefix;
+
+	private static readonly List<MethodBase> guardedConsole = new List<MethodBase>();
+
+	private static readonly ConcurrentQueue<(string modId, string call, ModGuardHit kind)> pending = new ConcurrentQueue<(string, string, ModGuardHit)>();
 
 	private static readonly HashSet<string> reported = new HashSet<string>();
 
 	private static int blockedCount;
 
-	public static int GuardedCount => guarded.Count + guardedProcess.Count;
+	private static int mainThreadId;
+
+	public static int GuardedCount => guarded.Count + guardedProcess.Count + guardedConsole.Count;
 
 	public static int BlockedCount => blockedCount;
 
@@ -41,7 +47,9 @@ public static class ModSteamGuard
 		{
 			return;
 		}
+		mainThreadId = Thread.CurrentThread.ManagedThreadId;
 		harmony = new Harmony("dse.steamguard");
+		ModSteamAuth.Install();
 		prefix = new HarmonyMethod(AccessTools.Method(typeof(ModSteamGuard), "Prefix"))
 		{
 			priority = 800
@@ -93,7 +101,30 @@ public static class ModSteamGuard
 				}
 			}
 		}
-		UnityEngine.Debug.Log($"[ModSteamGuard] {guarded.Count} Steam method(s) and {guardedProcess.Count} Process.Start overload(s) guarded in {stopwatch.ElapsedMilliseconds} ms");
+		if (ModScanner.REFUSE_UNSCANNABLE_CAPABILITIES)
+		{
+			consolePrefix = new HarmonyMethod(AccessTools.Method(typeof(ModSteamGuard), "PrefixConsole"))
+			{
+				priority = 800
+			};
+			methods = typeof(QuantumConsoleProcessor).GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Static | BindingFlags.Public);
+			foreach (MethodInfo methodInfo3 in methods)
+			{
+				if (!(methodInfo3.Name != "InvokeCommand"))
+				{
+					try
+					{
+						harmony.Patch(methodInfo3, consolePrefix);
+						guardedConsole.Add(methodInfo3);
+					}
+					catch (Exception ex3)
+					{
+						Debug.LogWarning("[ModSteamGuard] Could not guard the console's InvokeCommand: " + ex3.Message);
+					}
+				}
+			}
+		}
+		UnityEngine.Debug.Log($"[ModSteamGuard] {guarded.Count} Steam method(s), {guardedProcess.Count} Process.Start overload(s) and {guardedConsole.Count} console entry point(s) guarded in {stopwatch.ElapsedMilliseconds} ms");
 	}
 
 	public static void Verify()
@@ -102,7 +133,7 @@ public static class ModSteamGuard
 		{
 			return;
 		}
-		foreach (MethodBase item in guarded.Concat(guardedProcess))
+		foreach (MethodBase item in guarded.Concat(guardedProcess).Concat(guardedConsole))
 		{
 			Patches patchInfo = Harmony.GetPatchInfo(item);
 			if (patchInfo == null || !patchInfo.Prefixes.Any((Patch p) => p.owner == "dse.steamguard"))
@@ -110,7 +141,7 @@ public static class ModSteamGuard
 				Debug.LogError("[ModSteamGuard] The guard on " + item.DeclaringType?.Name + "." + item.Name + " was removed; reinstalling it.");
 				try
 				{
-					harmony.Patch(item, guardedProcess.Contains(item) ? processPrefix : prefix);
+					harmony.Patch(item, guardedProcess.Contains(item) ? processPrefix : (guardedConsole.Contains(item) ? consolePrefix : prefix));
 				}
 				catch (Exception ex)
 				{
@@ -122,29 +153,58 @@ public static class ModSteamGuard
 
 	public static void Drain()
 	{
-		(string, string, bool) result;
+		(string, string, ModGuardHit) result;
 		while (pending.TryDequeue(out result))
 		{
-			if (reported.Add((result.Item1 ?? "?") + "|" + result.Item2))
-			{
-				ModLoader.OnSteamGuardTripped(result.Item1, result.Item2, result.Item3);
-			}
+			Handle(result.Item1, result.Item2, result.Item3);
+		}
+	}
+
+	private static void Report(string modId, string call, ModGuardHit kind)
+	{
+		Interlocked.Increment(ref blockedCount);
+		if (Thread.CurrentThread.ManagedThreadId == mainThreadId)
+		{
+			Handle(modId, call, kind);
+		}
+		else
+		{
+			pending.Enqueue((modId, call, kind));
+		}
+	}
+
+	private static void Handle(string modId, string call, ModGuardHit kind)
+	{
+		if (!reported.Add((modId ?? "?") + "|" + call))
+		{
+			return;
+		}
+		try
+		{
+			ModLoader.OnSteamGuardTripped(modId, call, kind);
+		}
+		catch (Exception arg)
+		{
+			Debug.LogError($"[ModSteamGuard] Handling a blocked call failed: {arg}");
 		}
 	}
 
 	private static bool Prefix(MethodBase __originalMethod)
 	{
-		string item = (__originalMethod?.DeclaringType?.Name ?? "Steam") + "." + (__originalMethod?.Name ?? "?");
-		Interlocked.Increment(ref blockedCount);
-		string item2 = null;
+		if (ModSteamAuth.IsIssuing && __originalMethod != null && __originalMethod.Name == "GetAuthSessionTicket" && __originalMethod.DeclaringType == typeof(SteamUser))
+		{
+			return true;
+		}
+		string call = (__originalMethod?.DeclaringType?.Name ?? "Steam") + "." + (__originalMethod?.Name ?? "?");
+		string modId = null;
 		try
 		{
-			item2 = CallingMod();
+			modId = CallingMod();
 		}
 		catch
 		{
 		}
-		pending.Enqueue((item2, item, false));
+		Report(modId, call, ModGuardHit.SteamAccount);
 		return false;
 	}
 
@@ -162,50 +222,30 @@ public static class ModSteamGuard
 		{
 			return true;
 		}
-		Interlocked.Increment(ref blockedCount);
-		pending.Enqueue((text, "Process.Start", true));
+		Report(text, "Process.Start", ModGuardHit.ProcessStart);
+		return false;
+	}
+
+	private static bool PrefixConsole(MethodBase __originalMethod)
+	{
+		string text = null;
+		try
+		{
+			text = CallingMod();
+		}
+		catch
+		{
+		}
+		if (text == null)
+		{
+			return true;
+		}
+		Report(text, "QuantumConsoleProcessor.InvokeCommand", ModGuardHit.ConsoleCommand);
 		return false;
 	}
 
 	private static string CallingMod()
 	{
-		List<LoadedMod> list = ModLoader.Mods.ToList();
-		StackTrace stackTrace = new StackTrace(2, fNeedFileInfo: false);
-		for (int i = 0; i < stackTrace.FrameCount; i++)
-		{
-			MethodBase methodBase = stackTrace.GetFrame(i)?.GetMethod();
-			Assembly assembly = methodBase?.DeclaringType?.Assembly ?? methodBase?.Module?.Assembly;
-			if (assembly == null || assembly == typeof(ModSteamGuard).Assembly)
-			{
-				continue;
-			}
-			string text = null;
-			try
-			{
-				if (!assembly.IsDynamic)
-				{
-					text = assembly.Location;
-				}
-			}
-			catch
-			{
-			}
-			foreach (LoadedMod item in list)
-			{
-				if (item.Assembly == assembly)
-				{
-					return item.Manifest.ID;
-				}
-				if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(item.FolderPath))
-				{
-					string value = Path.GetFullPath(item.FolderPath).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-					if (Path.GetFullPath(text).StartsWith(value, StringComparison.OrdinalIgnoreCase))
-					{
-						return item.Manifest.ID;
-					}
-				}
-			}
-		}
-		return null;
+		return ModLoader.CallingModId();
 	}
 }

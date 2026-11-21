@@ -169,7 +169,7 @@ public class ItemMouseDoubleClickHandler : EmptyActionHandler
 				OpenExamineAction(newItem, mousePosition);
 			}
 		}
-		if (activate && newItem.MayActivateSlotItem() && newItem.CanActivateSlotItem())
+		if (activate && !MachineHelper.HasCancelAction(newItem) && newItem.MayActivateSlotItem() && newItem.CanActivateSlotItem())
 		{
 			newItem.ActivateSlotItem();
 		}

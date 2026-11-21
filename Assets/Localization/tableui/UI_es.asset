@@ -821,7 +821,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401873
-    m_Localized: " Habrá ciertos acontecimientos en el día a día que afectarán al precio de los artículos en el mercado, tanto para bien como para mal. En general, el periódico irá anuciando lo que vaya ocurriendo.\n También hay gente con información privilegiada que te dará un chivatazo con antelación, siempre y cuando le des algo a cambio."
+    m_Localized: " Habrá ciertos acontecimientos en el día a día que afectarán al precio de los artículos en el mercado, tanto para bien como para mal. En general, el periódico irá anunciando lo que vaya ocurriendo.\n También hay gente con información privilegiada que te dará un chivatazo con antelación, siempre y cuando le des algo a cambio."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401874
@@ -837,7 +837,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401877
-    m_Localized: " A la izquierda de la persiana metálica está el expositor, un elemento clave de tu tienda.\n Según los artículos que coloques dentro, atraerás a un cliente al día que ande buscando esa clase de artículo.\n Si tienes muchos artículos de [comida] y un artículo [médico] de poco valor, por ejemplo, al día siguiente, visitará tu tienda un cliente que esté buscando comida.\n El valor total de los artículos del expositor influye en la clase social del cliente.\n Si mejoras el expositor, atraerás a más clientes.\n\n <b>No te olvides de poner algún artículo en el expositor antes de abrir la tienda.</b>\n Si dejas un artículo de contrabando en el expositor, irán a detenerte, ¡así que mucho ojo!"
+    m_Localized: " A la izquierda de la persiana metálica está el expositor, un elemento clave de tu tienda.\n Según los artículos que coloques dentro, atraerás a un cliente al día que ande buscando esa clase de artículo.\nSi tienes muchos artículos de [comida] y un artículo [médico] de poco valor, por ejemplo, al día siguiente, visitará tu tienda un cliente que esté buscando comida.\n El valor total de los artículos del expositor influye en la clase social del cliente.\n Si mejoras el expositor, atraerás a más clientes.\n\n <b>No te olvides de poner algún artículo en el expositor antes de abrir la tienda.</b>\n Si dejas un artículo de contrabando en el expositor, irán a detenerte, ¡así que mucho ojo!"
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401878
@@ -845,7 +845,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401879
-    m_Localized: " Según vayan pasando los días, irás conociendo a toda clase de gente que se ofrecerá a mejorar tu tienda por un módico precio.\n Las mejoras son la mar de útiles, pero tendrás que tener cuidado gestionar la liquidez y no perder de vista cuándo llega el próximo pago del alquiler."
+    m_Localized: " Según vayan pasando los días, irás conociendo a toda clase de gente que se ofrecerá a mejorar tu tienda por un módico precio.\nLas mejoras son la mar de útiles, pero tendrás que tener cuidado gestionar la liquidez y no perder de vista cuándo llega el próximo pago del alquiler."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401880
@@ -853,7 +853,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401881
-    m_Localized: " Verás que algunos artículos pueden inspeccionarse.\n Usa la lupa sobre ellos para abrir el menú de inspección.\n Si crees que le pasa algo al artículo, selecciona el motivo de la queja en la parte inferior del menú de inspección y pídele explicaciones al cliente.\n <b>Si es una falsificación, basta con que haya un solo problema para poder quejarte.</b>\n\n Si tenías razón, el cliente ajustará el precio; si no, perderás reputación y puede que se lo piense dos veces antes de hacer negocios contigo."
+    m_Localized: " Verás que algunos artículos pueden inspeccionarse.\n Usa la lupa sobre ellos para abrir el menú de inspección.\n Si crees que le pasa algo al artículo, selecciona el motivo de la queja en la parte inferior del menú de inspección y pídele explicaciones al cliente.\n <b>Si es una falsificación, basta con que haya un solo problema para poder quejarte.</b>\n\nSi tenías razón, el cliente ajustará el precio; si no, perderás reputación y puede que se lo piense dos veces antes de hacer negocios contigo."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401882
@@ -861,7 +861,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401883
-    m_Localized: " Las tarjetas de alimentos forman parte de un programa social para ayudar a los ciudadanos de los niveles inferiores y, así, prevenir que crezca el malestar y se originen disturbios entre la población.\n Pueden canejarse y usarse en el economato para comprar comida.\n Si bien el valor de cada una varía, su único uso es intercambiarlas en el economato por comida, por lo que no es inusual que la gente las cambie a un valor más bajo por créditos.\n También hay gente que las falsifica y se las vende a pobres incautos que no descubren el pastel hasta que intentan usarlas y les dan la patada, así que ándate con ojo."
+    m_Localized: " Las tarjetas de alimentos forman parte de un programa social para ayudar a los ciudadanos de los niveles inferiores y, así, prevenir que crezca el malestar y se originen disturbios entre la población.\n Pueden canejarse y usarse en el economato para comprar comida.\n Si bien el valor de cada una varía, su único uso es intercambiarlas en el economato por comida, por lo que no es inusual que la gente las cambie a un valor más bajo por créditos.\nTambién hay gente que las falsifica y se las vende a pobres incautos que no descubren el pastel hasta que intentan usarlas y les dan la patada, así que ándate con ojo."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401884
@@ -885,7 +885,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401889
-    m_Localized: " ¿Tienes el SDC? Uf, qué marrón… Lo siento. Es una enfermedad muy grave con la que tendrás que vivir el resto de tus días.\n Si no te pones inyecciones de Inmunivax cada poco tiempo, tu salud irá empeorando y sufrirás daños permanentes. Puedes saltarte alguna dosis, al menos los primeros días, pero ten en cuenta que el daño se va acumulando."
+    m_Localized: " ¿Tienes el SDC? Uf, qué marrón… Lo siento. Es una enfermedad muy grave con la que tendrás que vivir el resto de tus días.\nSi no te pones inyecciones de Inmunivax cada poco tiempo, tu salud irá empeorando y sufrirás daños permanentes. Puedes saltarte alguna dosis, al menos los primeros días, pero ten en cuenta que el daño se va acumulando."
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401890
@@ -893,7 +893,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401891
-    m_Localized: " \n Aquí dejo una lista con los mensajes en código que se usarán a partir de ahora en los pedidos del mercado:\n Operación en marcha -> Fiesta de cumpleaños\n Inyector de Oxyplús -> Papeo\n Incursión -> Reunión\n Escondite -> Jardín\n Tarjeta de acceso -> Regalo de bienvenida\n Extracción -> Vacaciones\n Comprometido -> Acuerdo mutuo\n Emergencia -> Por los pelos\n"
+    m_Localized: " \n Aquí dejo una lista con los mensajes en código que se usarán a partir de ahora en los pedidos del mercado:\n Operación en marcha -> Fiesta de cumpleaños\n Inyector de Oxyplús -> Papeo\n Incursión -> Reunión\n Escondite -> Jardín\n Tarjeta de acceso -> Regalo de bienvenida\nExtracción -> Vacaciones\n Comprometido -> Acuerdo mutuo\n Emergencia -> Por los pelos\n"
     m_Metadata:
       m_Items: []
   - m_Id: 97530854897401892
@@ -1445,7 +1445,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97598598804193280
-    m_Localized: Si se obrecalienta la mezcla, la amanita onírica se echará a perder.
+    m_Localized: Si se sobrecalienta la mezcla, la amanita onírica se echará a perder.
     m_Metadata:
       m_Items: []
   - m_Id: 97598620887203840
@@ -2705,7 +2705,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 182822235991228463
-    m_Localized: '{0:plural: superficial|superficiales}, {1:plural: grave|graves}'
+    m_Localized: '{0} {0:plural:superficial|superficiales}, {1} {1:plural:grave|graves}'
     m_Metadata:
       m_Items: []
   - m_Id: 182822235991228464
@@ -3114,6 +3114,126 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 188903740813688840
     m_Localized: '{0} ha sido detenido por el juego en este ordenador: {1}. Esta versión ya no se puede activar.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: 'Regalo de agradecimiento de Lou: elige uno.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: Los personajes inspirados en la cultura pop, como el Fan de las cajas y el Comidista, dejan de visitar la tienda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: Los objetos que compras o consigues con un trueque van directamente a tu inventario. Si está desactivado, se quedan en el mostrador. Los que no caben siempre se quedan en el mostrador.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: 'No se instaló desde Steam Workshop: no se pueden comprobar su fecha de subida ni sus valoraciones.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: Consultando la fecha de subida y las valoraciones en Steam Workshop...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: 'Steam Workshop no ha respondido: la fecha de subida y las valoraciones son desconocidas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: Subido por primera vez a Steam Workshop el {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: hace menos de una hora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: hace 1 hora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: hace {0} horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: hace 1 día
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: hace {0} días
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: hace {0} semanas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: hace {0} meses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: hace 1 año
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: hace {0} años
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 'Número de usuarios que lo han valorado: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: Este mod no se puede activar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: Copia el registro y envíaselo al autor del mod, o adjúntalo a un informe de errores.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: Copiar registro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: Copiado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 'POTENCIALMENTE PELIGROSO: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: Tamaño de los bocadillos, las etiquetas de nombre y las opciones de respuesta en la tienda y en el teléfono. El 100 % es el tamaño normal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: '{0} necesita acceso a estos permisos:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: Un mod con estos permisos puede hacer en este ordenador todo lo que puedes hacer tú. Activa solamente mods de autores en los que confíes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: Activa solamente mods de autores en los que confíes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: Cuando el juego vuelve de un Alt-Tab como una ventana pequeña en lugar de a pantalla completa, cambia de nuevo al modo de pantalla completa que elegiste. Desactívalo si la pantalla se queda en negro tras Alt-Tab, por ejemplo en Linux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: Al menos un artículo debe seguir permitido.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: Comerciante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: Demostrar al servicio en línea de este mod que tienes el juego.
     m_Metadata:
       m_Items: []
   references:

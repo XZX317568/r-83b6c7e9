@@ -96,6 +96,8 @@ public class MachinePrinter
 		ContainerHelper.AllowOnlyTaggedItem(chipInv, "PRINTER_CHIP_TAG", ownedOnly: true);
 		ContainerHelper.AllowOnlyOwnedItemsExcludeContainers(itemInventoryRight);
 		ContainerHelper.AllowOnlyOwnedItemsExcludeContainers(itemInventoryLeft);
+		RefuseTurboBoosters(itemInventoryLeft);
+		RefuseTurboBoosters(itemInventoryRight);
 		string[] tags = new string[2] { "MODULE_TYPE_UNIVERSAL", "MODULE_TYPE_PRINTER" };
 		ContainerHelper.AllowOnlyTaggedItemsOr(itemInventoryModule, tags, ownedOnly: true);
 		itemInventoryModule.onSlotAddItemEndFunc = (GameItem addedItem, GameInventory parentInventory, SlotMarker slot) =>
@@ -128,48 +130,104 @@ public class MachinePrinter
 		{
 			AudioManager.Instance.Play3("module_remove");
 		}));
-		machine.onCycleEndSlotItemFunc = (GameItem gameItem, GameInventory parentInventory, SlotMarker slot) =>
+		machine.onCycleEndSlotItemFunc = (GameItem item, GameInventory parentInventory, SlotMarker slot) =>
 		{
-			gameItem.ModifyTag("MACHINE_QUALITY_RATIO_INT", (TagState state) =>
+			item.ModifyTag("MACHINE_QUALITY_RATIO_INT", (TagState state) =>
 			{
 				state.Enable().SetInt(4);
 			});
-			int machinePowerUsage = MachineryHelper.GetMachinePowerUsage(gameItem);
-			if (MachineHelper.CanPower(gameItem, itemInventoryBattery))
+			SyncModuleTags(item, itemInventoryModule);
+			int machinePowerUsage = MachineryHelper.GetMachinePowerUsage(item);
+			if (MachineHelper.CanPower(item, itemInventoryBattery))
+
 			{
-				if (MachineProgressHelper.GetMachineState(gameItem).Equals("STATE_READY"))
+				if (MachineProgressHelper.GetMachineState(item).Equals("STATE_READY"))
 				{
-					if (chipInv.childItem != null && MachineProgressHelper.HasRequiredAdditionalItems(chipInv.childItem, itemInventoryLeft.childItems) && MachineProgressHelper.CanStart(chipInv.childItem, gameItem))
+					if (chipInv.childItem != null && MachineProgressHelper.HasRequiredAdditionalItems(chipInv.childItem, itemInventoryLeft.childItems) && MachineProgressHelper.CanStart(chipInv.childItem, item))
 					{
-						CaptureIngotQuality(gameItem, chipInv.childItem, itemInventoryLeft.childItems);
+						CaptureIngotQuality(item, chipInv.childItem, itemInventoryLeft.childItems);
 						MachineProgressHelper.ConsumeRequiredAdditionalItems(chipInv.childItem, itemInventoryLeft.childItems);
 						GeneralHelper.LockItem(chipInv.childItem);
 						PowerHelper.DrawPowerSource(itemInventoryBattery.childItem, machinePowerUsage);
-						MachineProgressHelper.StartProgressTypeMachine(gameItem, chipInv.childItem);
-						MachineHelper.LockModuleInv(gameItem);
-						MachineProgressHelper.ContinueProgressTypeMachine(gameItem);
-						gameItem.SetSpriteAndShape("Items/items_tool2", "printer_on");
-						if (MachineProgressHelper.IsProgressTypeMachineFinished(gameItem))
+						MachineProgressHelper.StartProgressTypeMachine(item, chipInv.childItem);
+						MachineHelper.LockModuleInv(item);
+						MachineProgressHelper.ContinueProgressTypeMachine(item);
+						item.SetSpriteAndShape("Items/items_tool2", "printer_on");
+						if (MachineProgressHelper.IsProgressTypeMachineFinished(item))
 						{
-							FinishPrinting(gameItem, chipInv, itemInventoryRight, itemInventoryModule);
+							FinishPrinting(item, chipInv, itemInventoryRight, itemInventoryModule);
 						}
 						MachineHelper.OnMachineActioned(machine, itemInventoryModule);
 					}
 				}
-				else if (MachineProgressHelper.GetMachineState(gameItem).Equals("STATE_WORKING"))
+				else if (MachineProgressHelper.GetMachineState(item).Equals("STATE_WORKING"))
 				{
 					PowerHelper.DrawPowerSource(itemInventoryBattery.childItem, machinePowerUsage);
-					gameItem.SetSpriteAndShape("Items/items_tool2", "printer_on");
-					MachineProgressHelper.ContinueProgressTypeMachine(gameItem);
-					if (MachineProgressHelper.IsProgressTypeMachineFinished(gameItem))
+					item.SetSpriteAndShape("Items/items_tool2", "printer_on");
+					MachineProgressHelper.ContinueProgressTypeMachine(item);
+					if (MachineProgressHelper.IsProgressTypeMachineFinished(item))
 					{
-						FinishPrinting(gameItem, chipInv, itemInventoryRight, itemInventoryModule);
+						FinishPrinting(item, chipInv, itemInventoryRight, itemInventoryModule);
 					}
 					MachineHelper.OnMachineActioned(machine, itemInventoryModule);
 				}
 			}
 		};
+		MachineHelper.SetupCancelAction(machine, (GameItem item) => MachineProgressHelper.GetMachineState(item).Equals("STATE_WORKING"), delegate(GameItem item)
+		{
+			CancelPrinting(item, chipInv);
+		}, () => LocHelper.GetLocalizedMechanicOrDefault("mech_printer_cancel_confirm", "Are you sure you want to cancel? The materials used for this print are lost."));
 		return machine;
+	}
+
+	public static void CancelPrinting(GameItem printer, GameSlotInventory chipInv)
+	{
+		MachineProgressHelper.FinishProgressTypeMachine(printer);
+		if (chipInv.childItem != null)
+		{
+			GeneralHelper.UnlockItem(chipInv.childItem);
+		}
+		MachineHelper.UnlockModuleInv(printer);
+		printer.SetSpriteAndShape("Items/items_tool2", "printer_off");
+	}
+
+	public static void SyncModuleTags(GameItem printer, GameGridInventory moduleBay)
+	{
+		bool flag = false;
+		bool flag2 = false;
+		foreach (GameItem childItem in moduleBay.childItems)
+		{
+			if (childItem.IsID("printer_module_metal"))
+			{
+				flag = true;
+			}
+			if (childItem.IsID("printer_module_cnc"))
+			{
+				flag2 = true;
+			}
+		}
+		if (flag)
+		{
+			printer.EnableTag("Metal Printing Module");
+		}
+		else
+		{
+			printer.DisableTag("Metal Printing Module");
+		}
+		if (flag2)
+		{
+			printer.EnableTag("CNC Module");
+		}
+		else
+		{
+			printer.DisableTag("CNC Module");
+		}
+	}
+
+	private static void RefuseTurboBoosters(GameInventory inventory)
+	{
+		Func<GameItem, GameInventory, bool> previousRule = inventory.mayInventoryAddItemFunc;
+		inventory.mayInventoryAddItemFunc = (GameItem item, GameInventory inv) => !MachineTurboBoosterAdv.IsTurboBooster(item) && (previousRule == null || previousRule(item, inv));
 	}
 
 	public static void FinishPrinting(GameItem item, GameSlotInventory chipInv, GameGridInventory itemInventoryRight, GameGridInventory itemInventoryModule)
@@ -198,7 +256,7 @@ public class MachinePrinter
 		}
 		foreach (GameItem item2 in finishedItem)
 		{
-			GraphUtils.TryAcceptAll(itemInventoryRight, item2);
+			GraphUtils.EmporiumTryAdd(itemInventoryRight, item2);
 			HandlePrintedItemQuality(item2, item, itemInventoryModule, flag);
 		}
 		MachineProgressHelper.FinishProgressTypeMachine(item);
@@ -329,3 +387,4 @@ public class MachinePrinter
 		return gameItem;
 	}
 }
+

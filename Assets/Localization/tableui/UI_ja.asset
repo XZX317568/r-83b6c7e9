@@ -3116,6 +3116,126 @@ MonoBehaviour:
     m_Localized: 「{0}」は、このパソコンでゲームによって停止されました：{1}。このバージョンを再度有効化することはできません。
     m_Metadata:
       m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: ルーからのお礼：ひとつ選ぼう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: 開封マニアやグルメ観光客など、ポップカルチャーに着想を得たキャラクターが店に来なくなる。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: 購入した品や物々交換で得た品は、直接インベントリに入る。オフにすると、カウンターに残る。入りきらない品は常にカウンターに残る。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: Steamワークショップからインストールされていないため、アップロード日と評価を確認できません。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: ワークショップでアップロード日と評価を確認中...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: ワークショップから応答がありません。アップロード日と評価は不明です。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: ワークショップへの初回アップロード：{0}（{1}）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: 1時間以内
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: 1時間前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: '{0}時間前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: 1日前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: '{0}日前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: '{0}週間前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: '{0}か月前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: 1年前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: '{0}年前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 評価したユーザー数：{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: このMODは有効化できません。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: ログをコピーしてMODの作者に送るか、バグ報告に添付してください。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: ログをコピー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: コピーしました
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 危険な可能性あり：{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: 店内と電話で表示される吹き出し、名札、返答の選択肢のサイズ。100%が通常のサイズ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: 「{0}」では、以下の権限が求められます。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: このような権限を持つMODは、このコンピューターであなた自身ができることを何でも実行できます。信頼できる作者のMODだけを有効化してください。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: 信頼できる作者のMODだけを有効化してください。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: Alt-Tabから戻ったときにゲームが全画面ではなく小さなウィンドウになっていたら、選択した全画面モードに切り替え直す。Alt-Tab後に画面が真っ暗なままになる場合（Linuxなど）はオフにしよう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: 少なくとも1種類のアイテムは許可のままにする必要がある。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: 店主
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: このMODのオンラインサービスにゲームの所有を証明する
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

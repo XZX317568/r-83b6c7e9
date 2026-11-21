@@ -1359,7 +1359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: Un couteau en inox, à tenir hors de la portée des enfants et des personnes mal intentionnées.
+    m_Localized: Un couteau en inox, à tenir hors de la portée des enfants et des ménagères revanchardes des strates supérieures.
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -2867,7 +2867,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510310
-    m_Localized: "[Effet des modules] :\n  Efficacité : économie d'énergie\n Performance : vitesse d'impression\n  Qualité (ratio de 0,25) : qualité d'impression (articles éligibles)"
+    m_Localized: "[Effet des modules] :\n  Efficacité : économie d'énergie\nPerformance : vitesse d'impression\n  Qualité (ratio de 0,25) : qualité d'impression (articles éligibles)"
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510311
@@ -3912,6 +3912,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: Utilisez un bandage dessus pour en faire un Surin en verre. Le bandage n'est pas consommé.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: Émetteur de la République
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: Un minuscule émetteur remis par l'agent de la République.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: Cachez-le dans quelque chose que Lou emportera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: Une seule cartouche, laissée sur votre comptoir pendant la nuit. « {0} » est gravé sur la douille.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: Casier de Lou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: Vide, ouvert, en attente. Remplissez-le et laissez-le sur le comptoir côté client à la fermeture.
     m_Metadata:
       m_Items: []
   references:

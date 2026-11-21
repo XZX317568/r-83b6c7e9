@@ -222,6 +222,39 @@ public class MachineFeedDispenser
 		}
 	}
 
+	public static bool FlushPendingAutoBlend(GameInventory grid)
+	{
+		if (grid == null || blending || pendingAutoBlend.Count == 0)
+		{
+			return false;
+		}
+		GameItem gameItem = null;
+		GameGridInventory gameGridInventory = null;
+		foreach (KeyValuePair<GameItem, (GameGridInventory, bool)> item in pendingAutoBlend)
+		{
+			if (item.Value.Item1 == grid)
+			{
+				gameItem = item.Key;
+				gameGridInventory = item.Value.Item1;
+				break;
+			}
+		}
+		if (gameItem == null || !IsAutoBlendOn(gameItem))
+		{
+			return false;
+		}
+		if (gameItem is GameItemElement gameItemElement && gameItemElement.IsDestroyed())
+		{
+			return false;
+		}
+		if (!BlendContents(gameItem, gameGridInventory, null))
+		{
+			return false;
+		}
+		pendingAutoBlend[gameItem] = (gameGridInventory, true);
+		return true;
+	}
+
 	public static void Blend(GameItem machine, GameGridInventory storageGrid)
 	{
 		if (BlendContents(machine, storageGrid, null))

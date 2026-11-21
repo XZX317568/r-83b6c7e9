@@ -25,13 +25,13 @@ Get-ChildItem -LiteralPath (Join-Path $Project 'Assets') -Recurse -File | Where-
             $missing.Add(@{asset=$relative; guid=$match.Groups[2].Value; fileId=$match.Groups[1].Value})
         }
     }
-    if ($relative.Contains('/localization/') -and $text.Contains('m_TableData:')) {
+    if ($relative.ToLowerInvariant().Contains('/localization/') -and $text.Contains('m_TableData:')) {
         $locale = [regex]::Match($text, '(?m)^    m_Code: (.+)$').Groups[1].Value.Trim()
         $sharedGuid = [regex]::Match($text, 'm_SharedData: \{fileID: 11400000, guid: ([a-f0-9]{32})').Groups[1].Value
         $ids = @([regex]::Matches($text, '(?m)^  - m_Id: (\d+)') | ForEach-Object { $_.Groups[1].Value })
         $tables.Add(@{asset=$relative; locale=$locale; sharedGuid=$sharedGuid; entryCount=$ids.Count; duplicateEntryIds=@($ids | Group-Object | Where-Object Count -gt 1 | ForEach-Object Name)})
     }
-    if ($relative.Contains('/localization/') -and [regex]::IsMatch($text, '(?m)^  m_TableCollectionName:')) {
+    if ($relative.ToLowerInvariant().Contains('/localization/') -and [regex]::IsMatch($text, '(?m)^  m_TableCollectionName:')) {
         $name = [regex]::Match($text, '(?m)^  m_TableCollectionName: (.+)$').Groups[1].Value.Trim()
         $shared.Add(@{asset=$relative; collection=$name; entryCount=[regex]::Matches($text, '(?m)^  - m_Id: ').Count})
     }
@@ -50,7 +50,7 @@ $report = @{
 $out = Join-Path $Project 'docs/evidence/project-inventory.json'
 $report | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $out -Encoding utf8
 Write-Output "Collections=$($collectionNames.Count); string table assets=$($tables.Count); missing script GUID refs=$($missing.Count); remaining placeholder shaders=$($report.placeholderShaders.Count)"
-if ($collectionNames.Count -ne 14 -or $chineseDialogue.Count -ne 2 -or @($chineseDialogue | Where-Object {$_.entryCount -ne 2448}).Count -ne 0) {
-    throw "Localization baseline differs from approved 14 collections / Chinese Dialogue 2448 entries. See $out"
+if ($collectionNames.Count -ne 14 -or $tables.Count -ne 154 -or $chineseDialogue.Count -ne 1 -or @($chineseDialogue | Where-Object {$_.entryCount -ne 2544}).Count -ne 0) {
+    throw "Rev16 localization baseline differs from 14 collections / 154 tables / Chinese Dialogue 2544 entries. See $out"
 }
 Write-Output "Localization baseline counts passed. Unresolved GUIDs remain P1 blockers; see $out"

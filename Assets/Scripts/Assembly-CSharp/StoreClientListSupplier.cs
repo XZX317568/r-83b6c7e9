@@ -569,7 +569,7 @@ public class StoreClientListSupplier
 		{
 			PlayerStore.Instance.AddDirectSellingItemToTable("common_medical");
 		}
-		if (PlayerStore.Instance.isInjectorIntroduced && RNG.Roll(chance2))
+		if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(chance2))
 		{
 			PlayerStore.Instance.AddDirectSellingItemToTable(PreBuiltItemHelper.CreateRandomInjector());
 		}

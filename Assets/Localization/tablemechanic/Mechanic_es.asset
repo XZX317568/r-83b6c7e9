@@ -2891,7 +2891,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 951840645365806
-    m_Localized: Una avería en una bomba en la planta potabilizadora está causando importantes interrumptiones en el suministro de agua. Mientras Seguridad apela a guardar la calma, los mercados anticipan una subida muy marcada de los precios del agua y de los productos de potabilización durante los próximos días.
+    m_Localized: Una avería en una bomba en la planta potabilizadora está causando importantes interrupciones en el suministro de agua. Mientras Seguridad apela a guardar la calma, los mercados anticipan una subida muy marcada de los precios del agua y de los productos de potabilización durante los próximos días.
     m_Metadata:
       m_Items: []
   - m_Id: 951840645365807
@@ -6264,6 +6264,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89359339031252992
     m_Localized: 'Pureza máxima: {0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366424240128
+    m_Localized: 'La comida le da a Serpico un día más. Noches restantes para llevar el resto: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Localized: Georgio dejó una caja de nutrifrutas para Serpico en el vertedero.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Localized: 'La alarma de seguridad no se ha activado: su batería no puede suministrar los {0} kJ que consume cada noche.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Localized: Tu cuerpo arrastra daños permanentes del síndrome. Todavía no es peligroso, pero no desaparecerá.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Localized: Tu cuerpo no soportará saltarse otra inyección. Una inyección más con retraso te matará.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Localized: ENERGÍA INSUFICIENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Localized: Color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Localized: Configurar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Localized: Se han añadido {0} créditos a tu cuenta. {1} ha sido neutralizado en tu mostrador y se ha registrado como una captura.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Localized: Nutrifruta. Eso ha dolido. No estoy enfadada, estoy IMPRESIONADA. Pero una chica tiene gastos. Llena esta taquilla con {0} créditos en mercancía y déjala en tu mostrador delantero al cerrar. Tienes {1} noches. La noche siguiente, la tienda entera salta por los aires. Besos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Localized: ¡Nutrifruta! Lo has conseguido. Sabía que podías. Un detallito para la tienda. Besos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Localized: Tiroteo en los niveles inferiores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Localized: Anoche, vecinos de los niveles inferiores informaron de disparos continuados procedentes de un almacén abandonado del antiguo distrito de carga. Seguridad encontró el edificio sembrado de cables trampa y, en su interior, los cuerpos de varios individuos fuertemente armados vestidos de paisano, ninguno con identificación de la estación. Nadie se ha presentado a reclamarlos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Localized: '{0} / {1} créditos en mercancía que pidió Lou.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Localized: '{0:plural:Queda {} noche|Quedan {} noches}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Localized: 'Nutrifruta. ¿Ya has perdido mi taquilla? Qué descuido. Aquí tienes otra, mismo trato: {0} créditos en mercancía, en tu mostrador delantero al cerrar, {1} noches. No habrá una tercera. Besos.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Localized: Sistema hidropónico destartalado
     m_Metadata:
       m_Items: []
   references:

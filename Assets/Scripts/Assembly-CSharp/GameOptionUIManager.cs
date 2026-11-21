@@ -20,7 +20,7 @@ public class GameOptionUIManager : MonoBehaviour, GameOptionRegistry.IPendingVal
 
 	private const float SLIDER_WIDTH = 306f;
 
-	private const float SLIDER_VALUE_WIDTH = 48f;
+	private const float SLIDER_VALUE_WIDTH = 56f;
 
 	private const float SECTION_GAP = 12f;
 
@@ -202,10 +202,12 @@ public class GameOptionUIManager : MonoBehaviour, GameOptionRegistry.IPendingVal
 			{
 				builder.AddLabel(Safe(() => valueText(initial), ""), "value_" + entry.id);
 				valueLabel = builder.Last;
-				valueLabel.SetFixedWidth(48f);
+				valueLabel.SetFixedWidth(56f);
 				if (valueLabel.text != null)
 				{
 					valueLabel.text.alignment = TextAlignmentOptions.Right;
+					valueLabel.text.enableWordWrapping = false;
+					valueLabel.text.overflowMode = TextOverflowModes.Overflow;
 				}
 			}
 			builder.AddSlider(entry.min, entry.max, initial, (float v) =>

@@ -24,6 +24,19 @@ public class MachineTurboBoosterAdv
 
 	private static readonly HashSet<string> turboEligibleLegacyIds = new HashSet<string> { "fridge", "evaporator" };
 
+	public static bool IsTurboBooster(GameItem item)
+	{
+		if (item != null)
+		{
+			if (!item.IsID("turbo_booster") && !item.IsTag("TURBO_BOOST_ADV"))
+			{
+				return item.IsTag("TURBO_BOOST_HYPERTECH");
+			}
+			return true;
+		}
+		return false;
+	}
+
 	public static (PixelWindow, GameSlotInventory) CreateTurboBoosterWindow(int width, int height, bool isDraggable = true, bool isCentered = true, int minWidth = 150)
 	{
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();

@@ -227,11 +227,11 @@ public class ShipScene
 
 	public void Validate(bool force = true)
 	{
-		Debug.Log("Validated From ShipScene");
 		if (!isActive)
 		{
 			return;
 		}
+		Debug.Log("Validated From ShipScene");
 		RectTransform component = RenderHandler.current.windowUICanvasObject.GetComponent<RectTransform>();
 		int num = (int)component.sizeDelta.x;
 		int num2 = (int)component.sizeDelta.y;

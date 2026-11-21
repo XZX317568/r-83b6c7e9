@@ -475,6 +475,22 @@ MonoBehaviour:
     m_Key: network_WILD_FIXER3_desc
     m_Metadata:
       m_Items: []
+  - m_Id: 95679291312619520
+    m_Key: network_POWER_HIJACK2_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Key: network_POWER_HIJACK2_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Key: network_POWER_HIJACK3_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Key: network_POWER_HIJACK3_desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

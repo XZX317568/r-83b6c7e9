@@ -607,7 +607,8 @@ public class BargainUIManager : MonoBehaviour
 		float num4 = Mathf.Min(TabletUI.MeasureWidth(repLine, text), repLine.rectTransform.sizeDelta.x);
 		float x = (repLine.rectTransform.sizeDelta.x + num4) * 0.5f + 4f;
 		repIcon.rectTransform.anchoredPosition = new Vector2(x, repIcon.rectTransform.anchoredPosition.y);
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.OnUpdateRepGainText(repLine); // [BUNDLED-MOD-HOOK]
+}
 
 	private static string BuildRepGainLine(string label, double mult, double repPer1000, bool highlighted)
 	{
@@ -1633,7 +1634,8 @@ public class BargainUIManager : MonoBehaviour
 			EmporiumAudioPlayer.Instance.PlayMatched();
 			TutorialUIManager.Instance.OnBargainUIOpened();
 		}
-	}
+			ProbablyStolen.Port.BundledMods.BargainPanelLeft.Hook.OnOpenUI(this); // [BUNDLED-MOD-HOOK]
+}
 
 	public void CloseUI()
 	{
@@ -1643,7 +1645,8 @@ public class BargainUIManager : MonoBehaviour
 			EmporiumAudioPlayer.Instance.PlayUnMatched();
 			TutorialUIManager.Instance.OnBargainUIClosed();
 		}
-	}
+			ProbablyStolen.Port.BundledMods.BargainPanelLeft.Hook.OnCloseUI(this); // [BUNDLED-MOD-HOOK]
+}
 
 	public void ToggleUI()
 	{
@@ -1681,5 +1684,6 @@ public class BargainUIManager : MonoBehaviour
 			follower.SetTarget(rectTransform, 1f, x);
 			dock.tablet = rectTransform;
 		}
-	}
+			ProbablyStolen.Port.BundledMods.BargainPanelLeft.Hook.OnDockToTablet(this); // [BUNDLED-MOD-HOOK]
+}
 }

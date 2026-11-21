@@ -14,6 +14,8 @@ public class ModScanResult
 
 	public int MethodsScanned;
 
+	public List<ModScanFinding> Pending = new List<ModScanFinding>();
+
 	public bool Refused
 	{
 		get
@@ -23,6 +25,22 @@ public class ModScanResult
 				return HardFlags.Count > 0;
 			}
 			return true;
+		}
+	}
+
+	public List<string> DeprecatedCapabilities => ModCapability.Order(Capabilities.Concat(Pending.Select((ModScanFinding f) => f.Kind)).Where(ModCapability.IsDeprecated)).Distinct().ToList();
+
+	public bool UsesDeprecatedCapability => DeprecatedCapabilities.Count > 0;
+
+	public bool UsesDeprecatedReflection
+	{
+		get
+		{
+			if (Capabilities.Contains("reflection-external"))
+			{
+				return ModCapability.IsDeprecated("reflection-external");
+			}
+			return false;
 		}
 	}
 

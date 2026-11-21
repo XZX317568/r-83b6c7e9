@@ -198,6 +198,7 @@ public class StoreClientListMinor
 			{
 				PlayerStore.Instance.AddDirectSellingItemToTable("bottled_water");
 			});
+		WaterHelper.RestockEmptyContainersWhenBought(storeClient);
 		storeClient.willAcceptItem = (GameItem targetItem) => WaterHelper.WillAcceptWater(targetItem, new List<string> { WaterFeatureHelper.HIGH_QUALITY_WATER_DISPLAY });
 		storeClient.onItemAddedToWeighted = (GameItem targetItem) =>
 		{

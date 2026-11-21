@@ -383,7 +383,7 @@ public class NegociationUIManager : MonoBehaviour
 	private static List<GameItem> GetSellableBackInvItems(StoreClient storeClient)
 	{
 		return (from item in EmporiumEntry.Instance.GetBackInvItems()
-			where GeneralHelper.IsItemOwned(item) && storeClient.IsClientBuyingThisItem(item)
+			where GeneralHelper.IsItemOwned(item) && !ItemPinHelper.IsPinned(item) && storeClient.IsClientBuyingThisItem(item)
 			select item).ToList();
 	}
 
@@ -397,6 +397,10 @@ public class NegociationUIManager : MonoBehaviour
 		if (storeClient == null)
 		{
 			return "";
+		}
+		if (ItemPinHelper.IsPinned(gameItem))
+		{
+			return LocHelper.GetLocalizedUIOrDefault("ui_nego_pinned", "Pinned items are not sold. Unpin it to offer it.");
 		}
 		if (!storeClient.IsClientBuyingThisItem(gameItem))
 		{
@@ -415,6 +419,10 @@ public class NegociationUIManager : MonoBehaviour
 
 	private static string GetRefusalLabel(StoreClient storeClient, GameItem gameItem)
 	{
+		if (ItemPinHelper.IsPinned(gameItem))
+		{
+			return LocHelper.GetLocalizedUIOrDefault("ui_nego_row_pinned", "Pinned");
+		}
 		if (!storeClient.IsClientBuyingThisItem(gameItem))
 		{
 			return LocHelper.GetLocalizedUI("ui_nego_row_not_interested");
@@ -502,6 +510,14 @@ public class NegociationUIManager : MonoBehaviour
 		}
 	}
 
+	// [BUNDLED-MOD-API] Bundled mods call this on enable/disable so rows redraw without
+	// waiting for the next signature change (row text is not part of BuildSignature).
+	internal void InvalidateRowCache()
+	{
+		builtSignature = null;
+		RefreshUI();
+	}
+
 	private void RefreshNow()
 	{
 		refreshQueued = false;
@@ -574,7 +590,8 @@ public class NegociationUIManager : MonoBehaviour
 		Camera cam = ((canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay) ? canvas.worldCamera : null);
 		bool flag3 = rectTransform != null && RectTransformUtility.RectangleContainsScreenPoint(rectTransform, Input.mousePosition, cam);
 		frame.bargainImage.overrideSprite = (flag2 ? frame.bargainActive : (flag3 ? frame.bargainHover : null));
-	}
+			ProbablyStolen.Port.BundledMods.BargainPanelLeft.Hook.OnRefreshBargainControl(this); // [BUNDLED-MOD-HOOK]
+}
 
 	private string BuildSignature(StoreClient storeClient)
 	{
@@ -608,6 +625,8 @@ public class NegociationUIManager : MonoBehaviour
 		case Mode.Buying:
 		case Mode.Selling:
 		{
+			stringBuilder.Append(StockPageHelper.GetCurrentPage(storeClient)).Append('/').Append(StockPageHelper.GetPageCount(storeClient))
+				.Append('|');
 			bool flag = IsDonationClient(storeClient);
 			foreach (GameItem backInvItem in EmporiumEntry.Instance.GetBackInvItems())
 			{
@@ -696,9 +715,11 @@ public class NegociationUIManager : MonoBehaviour
 		{
 		case Mode.Buying:
 			infoHeight = BuildBuying(storeClient, locked);
+			infoHeight += BuildStockPageSelector(storeClient, infoHeight);
 			break;
 		case Mode.Selling:
 			BuildSelling(storeClient, locked);
+			infoHeight = BuildStockPageSelector(storeClient, 0f);
 			break;
 		case Mode.Barter:
 			infoHeight = BuildBarter(storeClient, locked);
@@ -836,6 +857,51 @@ public class NegociationUIManager : MonoBehaviour
 			else
 			{
 				OpenConfirmPanel();
+			}
+		}
+	}
+
+	private float BuildStockPageSelector(StoreClient storeClient, float y)
+	{
+		int pageCount = StockPageHelper.GetPageCount(storeClient);
+		if (pageCount < 2)
+		{
+			return 0f;
+		}
+		Dialogue currentDialog = DialogUIManager.Instance.GetCurrentDialog();
+		if (currentDialog != null && currentDialog.isMainDialog)
+		{
+			return 0f;
+		}
+		float num = ((y > 0f) ? (y + 8f) : 0f);
+		RectTransform parent = TabletUI.NewRect(frame.infoHost, "StockPages", 12f, num, 506f, 28f);
+		selectorPrev = TabletUI.ArrowButton(parent, "Prev", 16f, 0f, 28f, frame.prevNormal, frame.prevHover, OnStockPagePrevClick);
+		selectorNext = TabletUI.ArrowButton(parent, "Next", 462f, 0f, 28f, frame.nextNormal, frame.nextHover, OnStockPageNextClick);
+		TextMeshProUGUI textMeshProUGUI = TabletUI.NewText(frame, parent, "Label", 44f, 0f, 418f, 28f, FontLoader.FontRole.Noto_Sans, 18f, TabletStyle.INK, TextAlignmentOptions.Center);
+		textMeshProUGUI.text = LocHelper.GetLocalizedUIOrDefault("ui_nego_stock_page", "Stock page: {0} / {1}", StockPageHelper.GetCurrentPage(storeClient) + 1, pageCount);
+		TabletUI.AutoSize(textMeshProUGUI);
+		return num - y + 28f;
+	}
+
+	public void OnStockPagePrevClick()
+	{
+		CycleStockPage(-1);
+	}
+
+	public void OnStockPageNextClick()
+	{
+		CycleStockPage(1);
+	}
+
+	private void CycleStockPage(int offset)
+	{
+		if (PlayerStore.Instance.currentClientInstance != null && !IsTradeLocked())
+		{
+			StoreClient storeClient = Client();
+			if (storeClient != null && !storeClient.isBusinessComplete && StockPageHelper.ShowPageByOffset(storeClient, offset))
+			{
+				EmporiumAudioPlayer.Instance.audioButton1.Play();
+				RefreshUI();
 			}
 		}
 	}
@@ -1019,6 +1085,7 @@ public class NegociationUIManager : MonoBehaviour
 
 	private void BuildItemRow(GameItem item, string refusal, string right)
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.OnBuildItemRow(item, ref right); // [BUNDLED-MOD-HOOK]
 		listedItems.Add(item);
 		bool flag = refusal.Length > 0;
 		Func<string> func = ((((mode == Mode.Buying) ? GetNotBuyingReason(item) : "").Length > 0) ? ((Func<string>)(() => GetNotBuyingReason(item))) : null);
@@ -1258,6 +1325,9 @@ public class NegociationUIManager : MonoBehaviour
 
 	public void OnWholesaleClick()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
+		try // [BUNDLED-MOD-HOOK]
+		{
 		if (PlayerStore.Instance.currentClientInstance == null || IsTradeLocked())
 		{
 			return;
@@ -1272,38 +1342,64 @@ public class NegociationUIManager : MonoBehaviour
 		EmporiumEntry.Instance.SwapInv();
 		int wholesalePrice = PlayerStore.Instance.GetWholesalePrice();
 		PlayerStore.Instance.playerCash -= wholesalePrice;
-		foreach (GameItem item in EmporiumEntry.Instance.GetAllNonOwnedItem())
+		List<GameItem> allNonOwnedItem = EmporiumEntry.Instance.GetAllNonOwnedItem();
+		foreach (GameItem item in allNonOwnedItem)
 		{
 			int cost = RNG.CalculatePercentageOff((int)item.GetNegociatedValue(), wholesaleDiscount);
 			PlayerStore.Instance.OnItemBought(item, cost);
 		}
-		switch (PlayerStore.Instance.GetCurrentClientIntent())
+		bool flag = StockPageHelper.HasHeldStock(storeClient);
+		StoreClient.ClientIntent currentClientIntent = PlayerStore.Instance.GetCurrentClientIntent();
+		if (!flag)
 		{
-		case StoreClient.ClientIntent.SELL:
-			storeClient.CompleteBusiness();
-			if (storeClient.acceptDealDialogue != null)
+			switch (currentClientIntent)
 			{
-				DialogUIManager.Instance.StartDialogue(storeClient.acceptDealDialogue);
+			case StoreClient.ClientIntent.SELL:
+				storeClient.CompleteBusiness();
+				if (storeClient.acceptDealDialogue != null)
+				{
+					DialogUIManager.Instance.StartDialogue(storeClient.acceptDealDialogue);
+				}
+				else if (storeClient.allDoneDialogue != null)
+				{
+					DialogUIManager.Instance.StartDialogue(storeClient.allDoneDialogue);
+				}
+				break;
+			case StoreClient.ClientIntent.SELLNBUY:
+				if (storeClient.acceptDealDialogue != null)
+				{
+					DialogUIManager.Instance.StartDialogue(storeClient.acceptDealDialogue);
+				}
+				break;
 			}
-			else if (storeClient.allDoneDialogue != null)
-			{
-				DialogUIManager.Instance.StartDialogue(storeClient.allDoneDialogue);
-			}
-			break;
-		case StoreClient.ClientIntent.SELLNBUY:
-			if (storeClient.acceptDealDialogue != null)
-			{
-				DialogUIManager.Instance.StartDialogue(storeClient.acceptDealDialogue);
-			}
-			break;
 		}
-		storeClient.isOfferWholesale = false;
+		if (!flag)
+		{
+			storeClient.isOfferWholesale = false;
+		}
 		EmporiumEntry.Instance.SwapInv();
+		foreach (GameItem item2 in allNonOwnedItem)
+		{
+			PlayerStore.Instance.MoveDealItemToInventory(item2);
+		}
+		if (flag)
+		{
+			StockPageHelper.OnPurchaseDone(storeClient);
+			storeClient.OnDealAccepted();
+		}
 		RefreshUI();
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+		}}
 
 	public void OnOfferAcceptClick()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
+		try // [BUNDLED-MOD-HOOK]
+		{
 		if (PlayerStore.Instance.currentClientInstance == null || IsTradeLocked())
 		{
 			return;
@@ -1395,27 +1491,36 @@ public class NegociationUIManager : MonoBehaviour
 			}
 		}
 		RefreshUI();
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+		}}
 
 	public void BuyMultipleItem(List<GameItem> items)
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
 		StoreClient storeClient = Client();
 		for (int num = items.Count - 1; num >= 0; num--)
 		{
 			PlayerStore.Instance.BuyItem(items[num]);
 		}
+		StockPageHelper.OnPurchaseDone(storeClient);
 		audioSourceCashRegister.Play();
 		RefreshUI();
 		if (!PlayAcceptDealDialogueOnce(storeClient))
 		{
 			storeClient.OnDealAccepted();
 		}
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+}
 
 	public void BuyItem()
 	{
 		StoreClient storeClient = Client();
 		PlayerStore.Instance.BuyItemFromTable();
+		StockPageHelper.OnPurchaseDone(storeClient);
 		RefreshUI();
 		if (!PlayAcceptDealDialogueOnce(storeClient))
 		{
@@ -1425,6 +1530,9 @@ public class NegociationUIManager : MonoBehaviour
 
 	public void SellMultiple(List<GameItem> items, bool ignoreBudget = false)
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
+		try // [BUNDLED-MOD-HOOK]
+		{
 		int num = 0;
 		bool flag = false;
 		for (int num2 = items.Count - 1; num2 >= 0; num2--)
@@ -1454,7 +1562,12 @@ public class NegociationUIManager : MonoBehaviour
 		{
 			storeClient.OnDealAccepted();
 		}
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+		}}
 
 	private static bool PlayAcceptDealDialogueOnce(StoreClient storeClient)
 	{
@@ -1524,6 +1637,9 @@ public class NegociationUIManager : MonoBehaviour
 
 	public void OnConfirmPanelYes()
 	{
+		ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPrefix(); // [BUNDLED-MOD-HOOK]
+		try // [BUNDLED-MOD-HOOK]
+		{
 		if (!(frame == null))
 		{
 			if (PlayerStore.Instance.currentClientInstance == null)
@@ -1540,7 +1656,12 @@ public class NegociationUIManager : MonoBehaviour
 			SellMultiple(GetSellableBackInvItems(storeClient), ignoreBudget: true);
 			frame.confirmRoot.SetActive(value: false);
 		}
-	}
+	
+		}
+		finally
+		{
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.StatPostfix(); // [BUNDLED-MOD-HOOK]
+		}}
 
 	public void OnConfirmPanelNo()
 	{

@@ -13,7 +13,44 @@ public class LogWriter : MonoBehaviour
 
 	private float lastFlushTime;
 
+	private static readonly object fileGate = new object();
+
+	private static string persistentPath;
+
 	public static LogWriter Instance { get; private set; }
+
+	public static string LogFilePath => logFilePath;
+
+	public static void CachePersistentPath()
+	{
+		if (persistentPath == null)
+		{
+			persistentPath = Application.persistentDataPath;
+		}
+	}
+
+	public static void AppendDirect(string entry)
+	{
+		string text = logFilePath;
+		if (text == null)
+		{
+			if (persistentPath == null)
+			{
+				return;
+			}
+			text = Path.Combine(persistentPath, "GameLog_watchdog.txt");
+		}
+		try
+		{
+			lock (fileGate)
+			{
+				File.AppendAllText(text, $"[{DateTime.Now:HH:mm:ss}] {entry}{Environment.NewLine}");
+			}
+		}
+		catch
+		{
+		}
+	}
 
 	private void Awake()
 	{
@@ -24,8 +61,9 @@ public class LogWriter : MonoBehaviour
 		}
 		Instance = this;
 		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+		CachePersistentPath();
 		string path = "GameLog_" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".txt";
-		logFilePath = Path.Combine(Application.persistentDataPath, path);
+		logFilePath = Path.Combine(persistentPath, path);
 		Application.logMessageReceived += HandleLog;
 		DeleteOldLogs(Application.persistentDataPath, 10);
 	}
@@ -78,17 +116,21 @@ public class LogWriter : MonoBehaviour
 
 	private void FlushLogsToDisk()
 	{
-		if (logBuffer.Count != 0)
+		if (logBuffer.Count == 0)
 		{
-			try
+			return;
+		}
+		try
+		{
+			lock (fileGate)
 			{
 				File.AppendAllLines(logFilePath, logBuffer);
 			}
-			catch (Exception ex)
-			{
-				Debug.LogError("Failed to write log buffer: " + ex.Message);
-			}
-			logBuffer.Clear();
 		}
+		catch (Exception ex)
+		{
+			Debug.LogError("Failed to write log buffer: " + ex.Message);
+		}
+		logBuffer.Clear();
 	}
 }

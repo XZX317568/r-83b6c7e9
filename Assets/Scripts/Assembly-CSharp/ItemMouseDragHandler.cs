@@ -37,12 +37,6 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 
 	private bool isDragging;
 
-	private bool isMult10;
-
-	private bool isMult100;
-
-	private bool isScrollIgnore;
-
 	private RichTextBuilder builder = new RichTextBuilder(60);
 
 	private int maxRemove;
@@ -59,19 +53,7 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 
 	private HighlightManager highlightManager = new HighlightManager();
 
-	public override List<KeyCode> keyListeners => new KeyCode[10]
-	{
-		key,
-		rotateCWKey,
-		rotateCCWKey,
-		flipKey,
-		resetKey,
-		scrollMult10Key,
-		scrollMult100Key,
-		scrollIgnoreKey,
-		KeyCode.Mouse2,
-		KeyCode.Mouse1
-	}.ToList();
+	public override List<KeyCode> keyListeners => new KeyCode[10] { key, rotateCWKey, rotateCCWKey, flipKey, resetKey, scrollMult10Key, scrollMult100Key, scrollIgnoreKey, flipAltKey, secondaryKey }.ToList();
 
 	public KeyCode rotateCWKey => KeyBindHelper.Get("rotate_cw");
 
@@ -80,6 +62,16 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 	public KeyCode flipKey => KeyBindHelper.Get("flip_item");
 
 	public KeyCode resetKey => KeyBindHelper.Get("reset_orientation");
+
+	public KeyCode flipAltKey => KeyBindHelper.Get("flip_item_alt");
+
+	public KeyCode secondaryKey => KeyBindHelper.Get("secondary_click");
+
+	private bool isMult10 => Input.GetKey(scrollMult10Key);
+
+	private bool isMult100 => Input.GetKey(scrollMult100Key);
+
+	private bool isScrollIgnore => Input.GetKey(scrollIgnoreKey);
 
 	public bool IsDraggingItem => isDragging;
 	public bool CanAdjustTouchAmount => isDragging && maxRemove > 1 && !IsDragTargetDestroyed();
@@ -102,18 +94,6 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 
 	protected override void OnEventPress(ISet<KeyCode> keysPressed)
 	{
-		if (keysPressed.Contains(scrollMult10Key))
-		{
-			isMult10 = true;
-		}
-		if (keysPressed.Contains(scrollMult100Key))
-		{
-			isMult100 = true;
-		}
-		if (keysPressed.Contains(scrollIgnoreKey))
-		{
-			isScrollIgnore = true;
-		}
 		if (isDragging)
 		{
 			if (IsDragTargetDestroyed())
@@ -122,9 +102,9 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 				return;
 			}
 			bool flag = EmporiumOption.Instance != null && EmporiumOption.Instance.swapDragRotateFlip;
-			bool num = keysPressed.Contains(rotateCWKey) || (flag && keysPressed.Contains(KeyCode.Mouse1));
+			bool num = keysPressed.Contains(rotateCWKey) || (flag && keysPressed.Contains(secondaryKey));
 			bool flag2 = keysPressed.Contains(rotateCCWKey);
-			bool flag3 = keysPressed.Contains(flipKey) || keysPressed.Contains(KeyCode.Mouse2) || (!flag && keysPressed.Contains(KeyCode.Mouse1));
+			bool flag3 = keysPressed.Contains(flipKey) || keysPressed.Contains(flipAltKey) || (!flag && keysPressed.Contains(secondaryKey));
 			bool flag4 = keysPressed.Contains(resetKey);
 			bool flag5 = num | flag2 | flag3 | flag4;
 			if (num)
@@ -165,18 +145,6 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 
 	protected override void OnEventRelease(ISet<KeyCode> keysReleased)
 	{
-		if (keysReleased.Contains(scrollMult10Key))
-		{
-			isMult10 = false;
-		}
-		if (keysReleased.Contains(scrollMult100Key))
-		{
-			isMult100 = false;
-		}
-		if (keysReleased.Contains(scrollIgnoreKey))
-		{
-			isScrollIgnore = false;
-		}
 		if (!keysReleased.Contains(lastMouseClickedKey))
 		{
 			return;
@@ -311,11 +279,31 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 		}
 	}
 
+	private void OnApplicationFocus(bool hasFocus)
+	{
+		if (!hasFocus && lastMouseClickedKey != 0)
+		{
+			if (isDragging && IsDragTargetDestroyed())
+			{
+				AbortDrag();
+			}
+			else
+			{
+				OnEventReset();
+			}
+		}
+	}
+
 	protected override bool OnEventUpdate()
 	{
 		if (isDragging && IsDragTargetDestroyed())
 		{
 			AbortDrag();
+			return false;
+		}
+		if (lastMouseClickedKey != 0 && !Input.GetKey(lastMouseClickedKey))
+		{
+			OnEventReset();
 			return false;
 		}
 		if (isDragging)
@@ -346,18 +334,24 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 	{
 		lastItem = null;
 		lastInventory = null;
-		if (isDragging)
-		{
-			EndDrag();
-		}
-		highlightManager.Clear();
-		MachineryTabs.ClearDragHover();
-		currentItem = null;
-		lastMouseClickedPosition = Vector3.zero;
-		lastMouseClickedKey = KeyCode.None;
+		bool flag = isDragging;
 		isDragging = false;
-		isMult10 = false;
-		isMult100 = false;
+		try
+		{
+			if (flag)
+			{
+				EndDrag(cancelled: true);
+			}
+			highlightManager.Clear();
+			MachineryTabs.ClearDragHover();
+		}
+		finally
+		{
+			currentItem = null;
+			lastMouseClickedPosition = Vector3.zero;
+			lastMouseClickedKey = KeyCode.None;
+			isDragging = false;
+		}
 	}
 
 	private bool IsDragTargetDestroyed()
@@ -381,7 +375,6 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 		foreach (var node in highlightedMayNodes)
 			if (node != null) node.image.enabled = false;
 		highlightedMayNodes.Clear();
-		isScrollIgnore = false;
 		if (OverlayHandler.current != null) OverlayHandler.current.HideTooltip();
 		OnEventReset();
 	}
@@ -389,15 +382,36 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 	private void AbortDrag()
 	{
 		isDragging = false;
+		ClearMayHighlights();
+		OverlayHandler.current.HideTooltip();
+		OnEventReset();
+	}
+
+	private void ClearMayHighlights()
+	{
 		foreach (TreeNodeRender highlightedMayNode in highlightedMayNodes)
 		{
-			if (highlightedMayNode != null)
+			if (highlightedMayNode != null && highlightedMayNode.image != null)
 			{
 				highlightedMayNode.image.enabled = false;
 			}
 		}
-		OverlayHandler.current.HideTooltip();
-		OnEventReset();
+		highlightedMayNodes.Clear();
+	}
+
+	private void TrackMayHighlight(List<TreeNodeRender> nodes)
+	{
+		if (nodes == null)
+		{
+			return;
+		}
+		foreach (TreeNodeRender node in nodes)
+		{
+			if (!highlightedMayNodes.Contains(node))
+			{
+				highlightedMayNodes.Add(node);
+			}
+		}
 	}
 
 	private void StartDrag()
@@ -484,34 +498,46 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 				highlightManager.Clear();
 				if ((GeneralHelper.MayPlayerInsertInto(lastItem) && lastItem.MayHaveValidInventorySlot(currentItem)) || lastItem.MayStack(currentItem) || (currentItem.MayTarget(lastItem) && currentItem.CanTarget(lastItem)))
 				{
-					lastItem.parentInventory?.HighlightSlot(lastItem.GetIncompleteSlotInInventory(), RenderHandler.BackgroundColor.Blue, doReplace: true);
+					TrackMayHighlight(lastItem.parentInventory?.HighlightSlot(lastItem.GetIncompleteSlotInInventory(), RenderHandler.BackgroundColor.Blue, doReplace: true));
 				}
 			}
 			if (gameItem != null && GeneralHelper.MayPlayerInsertInto(gameItem) && gameItem.MayHaveValidInventorySlot(currentItem))
 			{
 				lastSlot = gameItem.TryFindOneValidInventorySlot(currentItem);
 				GameInventory parentInventory = gameItem.parentInventory;
-				if (parentInventory != null)
+				object nodes;
+				if (parentInventory == null)
+				{
+					nodes = null;
+				}
+				else
 				{
 					SlotMarker incompleteSlotInInventory = gameItem.GetIncompleteSlotInInventory();
 					SlotMarker slotMarker = lastSlot;
-					parentInventory.HighlightSlot(incompleteSlotInInventory, (slotMarker != null && slotMarker.numTransfer > 0) ? RenderHandler.BackgroundColor.Green : RenderHandler.BackgroundColor.Red, doReplace: true);
+					nodes = parentInventory.HighlightSlot(incompleteSlotInInventory, (slotMarker != null && slotMarker.numTransfer > 0) ? RenderHandler.BackgroundColor.Green : RenderHandler.BackgroundColor.Red, doReplace: true);
 				}
+				TrackMayHighlight((List<TreeNodeRender>)nodes);
 			}
 			else if (gameItem != null && gameItem.MayStack(currentItem))
 			{
 				lastSlot = gameItem.GetStackSlot(currentItem);
 				GameInventory parentInventory2 = gameItem.parentInventory;
-				if (parentInventory2 != null)
+				object nodes2;
+				if (parentInventory2 == null)
+				{
+					nodes2 = null;
+				}
+				else
 				{
 					SlotMarker incompleteSlotInInventory2 = gameItem.GetIncompleteSlotInInventory();
 					SlotMarker slotMarker2 = lastSlot;
-					parentInventory2.HighlightSlot(incompleteSlotInInventory2, (slotMarker2 != null && slotMarker2.numTransfer > 0) ? RenderHandler.BackgroundColor.Green : RenderHandler.BackgroundColor.Red, doReplace: true);
+					nodes2 = parentInventory2.HighlightSlot(incompleteSlotInInventory2, (slotMarker2 != null && slotMarker2.numTransfer > 0) ? RenderHandler.BackgroundColor.Green : RenderHandler.BackgroundColor.Red, doReplace: true);
 				}
+				TrackMayHighlight((List<TreeNodeRender>)nodes2);
 			}
 			else if (gameItem != null && currentItem.MayTarget(gameItem) && currentItem.CanTarget(gameItem))
 			{
-				gameItem.parentInventory?.HighlightSlot(gameItem.GetIncompleteSlotInInventory(), RenderHandler.BackgroundColor.Green, doReplace: true);
+				TrackMayHighlight(gameItem.parentInventory?.HighlightSlot(gameItem.GetIncompleteSlotInInventory(), RenderHandler.BackgroundColor.Green, doReplace: true));
 			}
 			else if (gameItem != null)
 			{
@@ -579,10 +605,10 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 		lastInventory = gameInventory;
 	}
 
-	private void EndDrag()
+	private void EndDrag(bool cancelled = false)
 	{
 		MachineryTabs.ClearDragHover();
-		if (lastInventory == null && lastItem == null)
+		if (!cancelled && lastInventory == null && lastItem == null)
 		{
 			GameInventory tabInventory = MachineryTabs.FindDropInventoryAt(Input.mousePosition, currentItem.fakeBackground, currentItem);
 			if (tabInventory != null && GeneralHelper.MayPlayerInsertInto(tabInventory) && currentItem.parentInventory != tabInventory)
@@ -644,10 +670,8 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 				currentItem.Target(lastItem);
 			}
 		}
-		highlightedMayNodes.ForEach((TreeNodeRender n) =>
-		{
-			n.image.enabled = false;
-		});
+		ClearMayHighlights();
+
 		highlightManager.Clear();
 		currentItem.ToggleFakeBackground(enabled: false);
 		currentItem.Validate();
@@ -694,3 +718,4 @@ public class ItemMouseDragHandler : EmptyActionHandler, Cancelable
 		return currentItem;
 	}
 }
+

@@ -321,27 +321,13 @@ public static class RunSummaryUI
 
 	private static string EndingTitle(string endingId)
 	{
-		return endingId switch
+		GameEnding gameEnding = GameEnding.Get(endingId);
+		string text = ((gameEnding != null) ? gameEnding.GetTitle() : "");
+		if (string.IsNullOrEmpty(text))
 		{
-			"rent" => LocHelper.GetLocalizedMechanic("mech_end_rent_reason"), 
-			"arrest" => LocHelper.GetLocalizedMechanic("mech_end_arrest_reason"), 
-			"execution" => LocHelper.GetLocalizedMechanic("mech_end_execution_reason"), 
-			"buyout" => LocHelper.GetLocalizedMechanic("mech_end_buyout_reason"), 
-			"buyout_mortgage" => LocHelper.GetLocalizedMechanic("mech_end_buyout_reason"), 
-			"repo" => LocHelper.GetLocalizedMechanic("mech_end_repo_reason"), 
-			"mob" => LocHelper.GetLocalizedMechanic("mech_end_mob_reason"), 
-			"sec" => LocHelper.GetLocalizedMechanic("mech_end_sec_reason"), 
-			"hitman" => LocHelper.GetLocalizedMechanic("mech_end_hitman_reason"), 
-			"sentinel" => LocHelper.GetLocalizedMechanic("mech_end_sentinel_reason"), 
-			"bombed" => LocHelper.GetLocalizedMechanic("mech_end_bombed_reason"), 
-			"lou_bombed" => LocHelper.GetLocalizedMechanic("mech_end_bombed_reason"), 
-			"lou_bombed_debt" => LocHelper.GetLocalizedMechanic("mech_end_bombed_reason"), 
-			"cartel_retired" => LocHelper.GetLocalizedMechanic("mech_end_cartel_retired_reason"), 
-			"vendor_permit" => LocHelper.GetLocalizedMechanic("mech_end_vendor_permit_reason"), 
-			"aug" => LocHelper.GetLocalizedMechanic("mech_end_aug_reason"), 
-			"reactor" => LocHelper.GetLocalizedMechanic("mech_end_reactor_reason"), 
-			_ => T("ui_run_summary_ending_unknown", "Game Over"), 
-		};
+			return T("ui_run_summary_ending_unknown", "Game Over");
+		}
+		return text;
 	}
 
 	private static string PlayTimeText(PlayerStore store)
@@ -349,7 +335,7 @@ public static class RunSummaryUI
 		int num = Mathf.Max(0, Mathf.FloorToInt(store.GetCurrentRunPlayTime() / 60f));
 		int num2 = num / 60;
 		int num3 = num % 60;
-		return T("ui_run_summary_play_time", "{0} h {1} min played", num2, num3.ToString("00", CultureInfo.InvariantCulture));
+		return T("ui_run_summary_play_time", "{0} h {1} min played", num2, num3);
 	}
 
 	private static void BuildOverview(CustomUIBuilder b, PlayerStore store, RunStats s)
@@ -371,8 +357,12 @@ public static class RunSummaryUI
 					if (customUIElement.text != null)
 					{
 						customUIElement.text.alignment = TextAlignmentOptions.Top;
+						customUIElement.text.enableAutoSizing = true;
+						customUIElement.text.fontSizeMax = 16f;
+						customUIElement.text.fontSizeMin = 11f;
 					}
 					customUIElement.SetFixedWidth(120f);
+					customUIElement.SetPreferredSize(120f, 40f);
 					b.End();
 				}
 			}
@@ -899,20 +889,7 @@ public static class RunSummaryUI
 
 	private static Sprite ResolvePerkIcon(StartingPerk perk)
 	{
-		Sprite value = null;
-		if (!string.IsNullOrEmpty(perk.iconKey) && CustomUIManager.Instance != null)
-		{
-			value = CustomUIManager.Instance.GetSprite(perk.iconKey, quiet: true);
-		}
-		if (value == null)
-		{
-			StartingPerkIconLoader.perkIcons.TryGetValue(perk.id, out value);
-		}
-		if (value == null)
-		{
-			StartingPerkIconLoader.perkIcons.TryGetValue("default", out value);
-		}
-		return value;
+		return StartingPerkIconLoader.GetIcon(perk);
 	}
 
 	private static void AddScenarioIcon(RectTransform parent, Sprite icon)

@@ -132,18 +132,21 @@ public class EscapeUIManager : MonoBehaviour
 		Application.Quit();
 	}
 
+	[ModRestricted("process-start", "opens a web page with the shell")]
 	public void OnDiscordClicked()
 	{
 		OnAnyClick();
 		ProbablyStolen.Port.PortPlatform.OpenUrl("https://discord.gg/probablystolen");
 	}
 
+	[ModRestricted("process-start", "opens a web page with the shell")]
 	public void OnWishListClicked()
 	{
 		OnAnyClick();
 		ProbablyStolen.Port.PortPlatform.OpenUrl("steam://store/4348910");
 	}
 
+	[ModRestricted("process-start", "opens a web page with the shell")]
 	public void OnFeedbackClicked()
 	{
 		OnAnyClick();

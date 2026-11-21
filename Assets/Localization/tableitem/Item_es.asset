@@ -715,7 +715,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582828425307
-    m_Localized: Un accesorio para la boca del cañón que reduce el retroceso del arma al disparar al redirigirlos gases que se producen con la combustión.
+    m_Localized: Un accesorio para la boca del cañón que reduce el retroceso del arma al disparar al redirigir los gases que se producen con la combustión.
     m_Metadata:
       m_Items: []
   - m_Id: 140582828425308
@@ -1359,7 +1359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619520
-    m_Localized: Un cuchillo de acero inoxidable. Manténgase fuera del alcance de los niños y de quien se traiga algo entre manos.
+    m_Localized: Un cuchillo de acero inoxidable. Manténganse fuera del alcance de los niños y de las amas de casa supranivelenses que puedan traerse algo entre manos.
     m_Metadata:
       m_Items: []
   - m_Id: 140582832619521
@@ -2479,7 +2479,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140582836813848
-    m_Localized: Una botella selleda, cuya agua, según dicen, proviene de los arroyos naturales de un planeta lejano al que aún no ha llegado la actividad industrial.
+    m_Localized: Una botella sellada, cuya agua, según dicen, proviene de los arroyos naturales de un planeta lejano al que aún no ha llegado la actividad industrial.
     m_Metadata:
       m_Items: []
   - m_Id: 140582836813849
@@ -2867,7 +2867,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510310
-    m_Localized: "[Impacto del módulo]: \n  Eficacia: Consumo de energía\n Rendimiento: Velocidad de impresión\n  Calidad (índice del 0,25): Detalle y acabado de los objetos"
+    m_Localized: "[Impacto del módulo]: \n  Eficacia: Consumo de energía\nRendimiento: Velocidad de impresión\n  Calidad (índice del 0,25): Detalle y acabado de los objetos"
     m_Metadata:
       m_Items: []
   - m_Id: 412772035510311
@@ -3912,6 +3912,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89901428357513216
     m_Localized: Usa una venda sobre él para montar un Puñal de cristal. La venda no se gasta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728700862464
+    m_Localized: Transmisor de la República
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833984
+    m_Localized: Un diminuto transmisor que te ha dado el agente de la República.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833985
+    m_Localized: Escóndelo en algo que Lou se lleve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833986
+    m_Localized: Una sola bala, dejada en tu mostrador durante la noche. En el casquillo está grabado «{0}».
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833987
+    m_Localized: Taquilla de Lou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91520728721833988
+    m_Localized: Vacía, abierta, esperando. Llénala y déjala en el mostrador delantero al cerrar.
     m_Metadata:
       m_Items: []
   references:

@@ -87,6 +87,8 @@ public abstract class GameItemFunc
 
 	public Action<GameItem, GameInventory, SlotMarker> onToggleSlotItemFunc { get; set; }
 
+	public Action<GameItem, GameInventory, SlotMarker> onConfigureSlotItemFunc { get; set; }
+
 	public Action<GameItem, GameInventory, SlotMarker> onCycleEndEarlySlotItemFunc { get; set; }
 
 	public Action<GameItem, GameInventory, SlotMarker> onCycleEndSlotItemFunc { get; set; }

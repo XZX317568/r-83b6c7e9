@@ -650,6 +650,186 @@ MonoBehaviour:
     m_Localized: Esc (klawisz zastępczy)
     m_Metadata:
       m_Items: []
+  - m_Id: 191034611836174336
+    m_Localized: Lokalizacja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505984
+    m_Localized: Kierownictwo i zarządzanie projektem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505985
+    m_Localized: Zarządzanie społecznością
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505986
+    m_Localized: Maskotka zespołu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505987
+    m_Localized: Wydawca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505988
+    m_Localized: Prezes zarządu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505989
+    m_Localized: Dyrekcja finansowa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505990
+    m_Localized: Asystentura zarządu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505991
+    m_Localized: Dyrekcja ds. rozwoju biznesu i licencji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505992
+    m_Localized: Dyrekcja sprzedaży
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505993
+    m_Localized: Kierownictwo wydawnicze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505994
+    m_Localized: Produkcja wykonawcza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505995
+    m_Localized: Produkcja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505996
+    m_Localized: Współprodukcja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505997
+    m_Localized: Marketing (senior)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505998
+    m_Localized: Marketing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886505999
+    m_Localized: Kierownictwo ds. influencerów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506000
+    m_Localized: Współpraca z influencerami (senior)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506001
+    m_Localized: Zarządzanie społecznością (senior)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506002
+    m_Localized: Marketing w mediach społecznościowych
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506003
+    m_Localized: Pozyskiwanie użytkowników
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506004
+    m_Localized: Produkcja portów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506005
+    m_Localized: Produkcja LiveOps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506006
+    m_Localized: Kierownictwo usług deweloperskich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506007
+    m_Localized: Zarządzanie wydaniami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506008
+    m_Localized: Zarządzanie lokalizacją
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506009
+    m_Localized: Zarządzanie Discordem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506010
+    m_Localized: Zarządzanie obsługą klienta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506011
+    m_Localized: Zarządzanie QA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506012
+    m_Localized: Kierownictwo produkcji mediów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506013
+    m_Localized: Zarządzanie projektami medialnymi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506014
+    m_Localized: Produkcja zwiastunów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506015
+    m_Localized: Montaż wideo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506016
+    m_Localized: Projekt graficzny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506017
+    m_Localized: Kierownictwo HR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506018
+    m_Localized: Administracja systemami / DevOps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506019
+    m_Localized: Wyłącz postacie inspirowane popkulturą
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506020
+    m_Localized: Przenoś kupione przedmioty do ekwipunku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191034611886506021
+    m_Localized: Rozmiar dymków dialogowych
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762898788352
+    m_Localized: Najnowszy zapis gry {0} był uszkodzony (komputer wyłączył się podczas zapisywania) i został odłożony na bok. Rozgrywka trwa dalej od dnia {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342784
+    m_Localized: Zapis gry {0} był uszkodzony (komputer wyłączył się podczas zapisywania) i nie został żaden wcześniejszy dzień. Jego pliki odłożono na bok w folderze zapisów, nie usunięto ich.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342785
+    m_Localized: Ten plik zapisu jest uszkodzony (komputer wyłączył się podczas zapisywania) i nie można go wczytać. Został odłożony na bok w folderze zapisów.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342786
+    m_Localized: Przywracaj tryb wyświetlania po Alt-Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342787
+    m_Localized: Menu przedmiotu, anuluj (prawy przycisk myszy)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191873762932342788
+    m_Localized: Odwróć przedmiot (klawisz alternatywny)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

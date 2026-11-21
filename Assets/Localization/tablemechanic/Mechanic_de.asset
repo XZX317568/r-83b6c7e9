@@ -6266,6 +6266,74 @@ MonoBehaviour:
     m_Localized: 'Maximale Reinheit: {0} %'
     m_Metadata:
       m_Items: []
+  - m_Id: 90521366424240128
+    m_Localized: 'Das Essen verschafft Serpico einen weiteren Tag. Verbleibende Nächte für den Rest: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Localized: Georgio hat Serpico eine Kiste Nutrifrüchte auf der Müllhalde hinterlassen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Localized: 'Der Alarm wurde nicht scharfgeschaltet: Seine Zelle kann die {0} kJ, die er pro Nacht verbraucht, nicht liefern.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Localized: Dein Körper trägt bleibende Schäden durch das Syndrom davon. Noch ist es nicht gefährlich, aber es wird nicht mehr verschwinden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Localized: Dein Körper verkraftet keine weitere ausgelassene Injektion. Noch eine verspätete Injektion, und du stirbst.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Localized: ENERGIE UNZUREICHEND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Localized: Farbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Localized: Konfigurieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Localized: '{0} Credits wurden deinem Konto gutgeschrieben. {1} wurde an deinem Tresen ausgeschaltet und als Festnahme verbucht.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Localized: Nutrifrüchtchen. Das hat gesessen. Ich bin nicht sauer, ich bin BEEINDRUCKT. Aber ein Mädchen hat Ausgaben. Füll dieses Schließfach mit Waren im Wert von {0} Credits und lass es beim Schließen auf deinem vorderen Tresen stehen. Du hast {1} Nächte. In der Nacht danach fliegt der ganze Laden in die Luft. Küsschen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Localized: Nutrifrüchtchen! Du hast geliefert. Ich wusste, dass du es in dir hast. Eine Kleinigkeit für den Laden. Küsschen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Localized: Schießerei in den Unterdecks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Localized: Bewohner der Unterdecks meldeten gestern Nacht anhaltendes Gewehrfeuer aus einem verlassenen Lagerhaus im alten Frachtbezirk. Die Security fand das Gebäude mit Stolperdrähten gesichert und darin die Leichen mehrerer schwer bewaffneter Personen in Zivil, keine davon mit Stationsausweis. Niemand hat sich gemeldet, um sie zu identifizieren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Localized: '{0} / {1} Credits an Waren, die Lou verlangt hat.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Localized: '{0:plural:Noch {} Nacht|Noch {} Nächte}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Localized: 'Nutrifrüchtchen. Mein Schließfach schon verloren? Schlampig. Hier ist noch eins, gleicher Deal: Waren im Wert von {0} Credits, beim Schließen auf deinem vorderen Tresen, {1} Nächte. Ein drittes gibt es nicht. Küsschen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Localized: Heruntergekommenes Hydrokultursystem
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

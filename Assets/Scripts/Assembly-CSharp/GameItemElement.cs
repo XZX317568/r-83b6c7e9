@@ -38,6 +38,16 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 
 	private readonly List<TreeNodeRender> innateFakeSpriteMods = new List<TreeNodeRender>();
 
+	private int appliedMinX = int.MinValue;
+
+	private int appliedMinY = int.MinValue;
+
+	private int appliedOrientation = -1;
+
+	private int appliedGridSize = -1;
+
+	private bool appliedFlipped;
+
 	private bool validateLock;
 
 	private static readonly List<ItemSpriteModifier> noSpriteModifiers = new List<ItemSpriteModifier>();
@@ -147,6 +157,25 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 	public void UpdateRectTransform()
 	{
 		int gridSize = UISettings.current.gridSize;
+		if (appliedMinX != base.modifiedShape.minX || appliedMinY != base.modifiedShape.minY || appliedOrientation != base.modifiedShape.orientation || appliedFlipped != base.modifiedShape.flipped || appliedGridSize != gridSize)
+		{
+			appliedMinX = base.modifiedShape.minX;
+			appliedMinY = base.modifiedShape.minY;
+			appliedOrientation = base.modifiedShape.orientation;
+			appliedFlipped = base.modifiedShape.flipped;
+			appliedGridSize = gridSize;
+			ApplyRectTransform(gridSize);
+		}
+		fakeRotator.rectTransform.localScale = rotator.rectTransform.localScale;
+		fakeRotator.rectTransform.anchorMin = rotator.rectTransform.anchorMin;
+		fakeRotator.rectTransform.anchorMax = rotator.rectTransform.anchorMax;
+		fakeRotator.rectTransform.pivot = rotator.rectTransform.pivot;
+		fakeRotator.rectTransform.localEulerAngles = rotator.rectTransform.localEulerAngles;
+		fakeMiddle.rectTransform.anchoredPosition = middle.rectTransform.anchoredPosition;
+	}
+
+	private void ApplyRectTransform(int gridSize)
+	{
 		rotator.rectTransform.localScale = new Vector3((!base.modifiedShape.flipped) ? 1 : (-1), 1f, 1f);
 		rotator.rectTransform.anchorMin = new Vector2(0f, 1f);
 		rotator.rectTransform.anchorMax = new Vector2(0f, 1f);
@@ -168,12 +197,6 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 		}
 		rotator.rectTransform.localEulerAngles = 90 * base.modifiedShape.orientation * Vector3.forward;
 		middle.rectTransform.anchoredPosition = new Vector2(base.modifiedShape.minX * gridSize, -base.modifiedShape.minY * gridSize);
-		fakeRotator.rectTransform.localScale = rotator.rectTransform.localScale;
-		fakeRotator.rectTransform.anchorMin = rotator.rectTransform.anchorMin;
-		fakeRotator.rectTransform.anchorMax = rotator.rectTransform.anchorMax;
-		fakeRotator.rectTransform.pivot = rotator.rectTransform.pivot;
-		fakeRotator.rectTransform.localEulerAngles = rotator.rectTransform.localEulerAngles;
-		fakeMiddle.rectTransform.anchoredPosition = middle.rectTransform.anchoredPosition;
 	}
 
 	public override void Validate()
@@ -254,19 +277,36 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 
     void PortOriginal()
     {
-        if (validateLock)
+        try // [BUNDLED-MOD-HOOK]
         {
-            return;
-        }
+            bool portActive = ItemDetails.StaticPort.HooksReady;
+            PortOriginal();
+            if (portActive)
+            {
+                ItemDetails.ItemNameLabel.AfterValidateSelect(this);
+            }
 
-        validateLock = true;
-        try
-        {
-            ValidateSelectLocked(updateBackground);
+            void PortOriginal()
+            {
+                if (validateLock)
+                {
+                    return;
+                }
+
+                validateLock = true;
+                try
+                {
+                    ValidateSelectLocked(updateBackground);
+                }
+                finally
+                {
+                    validateLock = false;
+                }
+            }
         }
         finally
         {
-            validateLock = false;
+            ProbablyStolen.Port.BundledMods.ShowItemNames.Hook.OnValidateSelect(this); // [BUNDLED-MOD-HOOK]
         }
     }
 }
@@ -321,9 +361,7 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 		UpdateMarkOverlay();
 		UpdatePlayingFrameOverlay();
 		int num = 0;
-		List<GameInventory> list = GraphUtils.FindChildrenType<GameInventory>(this);
-		new List<GridShape>();
-		foreach (GameInventory item in list)
+		foreach (GameInventory item in GraphUtils.FindChildrenType<GameInventory>(this))
 		{
 			foreach (GameItem childItem in item.childItems)
 			{
@@ -346,7 +384,7 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 		}
 		if (num > 0 || base.parentInventory?.parentItemSpriteModifierForItemFunc != null || base.parentItemSpriteModifierForItemFunc != null)
 		{
-			GraphUtils.FindParentsType<GameItem>(base.parentInventory)?.ForEach((GameItem n) =>
+			GraphUtils.FindParentsType<GameItem>(base.parentInventory)?.ForEach(delegate(GameItem n)
 			{
 				n.Validate();
 			});
@@ -567,7 +605,7 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 
 	private void UpdateMarkOverlay()
 	{
-		Color? color = (base.isDebugMenu ? ((Color?)null) : AnimalMarkHelper.GetMarkColor(this));
+		Color? color = (base.isDebugMenu ? null : AnimalMarkHelper.GetMarkColor(this));
 		if (!color.HasValue)
 		{
 			if (markOverlayNode != null)
@@ -614,7 +652,7 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 
 	private void UpdatePlayingFrameOverlay()
 	{
-		Color? color = (base.isDebugMenu ? ((Color?)null) : CassetteHelper.GetPlayingFrameColor(this));
+		Color? color = (base.isDebugMenu ? null : CassetteHelper.GetPlayingFrameColor(this));
 		if (!color.HasValue)
 		{
 			SetFrameNodesEnabled(playingFrameNodes, enabled: false);
@@ -943,6 +981,7 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
                 PlayerStore.Instance?.contentWindowPositions?.Remove(base.uniqueId);
             }
 
+            DestroyContentWindow();
             if (fakeMiddle != null)
             {
                 UnityEngine.Object.Destroy(fakeMiddle.gameObject);
@@ -1066,22 +1105,23 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
 
         long value = GetValue(new List<GameCharacterItem>(), OverlayHandler.current.currentBarterCharacter);
         long value2 = GetValue(new List<GameCharacterItem>(), OverlayHandler.current.currentBarterCharacter, singleValue: true);
-        int num2 = GetTagReadonly("BOUGHT_PRICE_TAG").GetInt();
-        if (GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L) != 0L)
+        int @int = GetTagReadonly("BOUGHT_PRICE_TAG").GetInt();
+        long currentValue = GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L);
+        if (currentValue != 0L)
         {
             if (value != value2)
             {
                 richTextBuilder.AddLine(LocHelper.GetLocalizedMechanic("mech_tooltip_unit_barter", value2), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
                 richTextBuilder.AddLine(LocHelper.GetLocalizedMechanic("mech_tooltip_total_barter", value), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
             }
-            else if (GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L) != 0L)
+            else
             {
-                richTextBuilder.AddLine(LocHelper.GetLocalizedMechanic("mech_tooltip_est_value", GetCurrentValue(useRetailMarkup: false, withChild: true, includeEvents: true, forceMarkup: false, 0L), GetBaseValue()), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
+                richTextBuilder.AddLine(LocHelper.GetLocalizedMechanic("mech_tooltip_est_value", currentValue, GetBaseValue()), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
             }
 
-            if (num2 != 0)
+            if (@int != 0)
             {
-                richTextBuilder.AddLine(LocHelper.GetLocalizedMechanic("mech_tooltip_bought_at", num2), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
+                richTextBuilder.AddLine(LocHelper.GetLocalizedMechanic("mech_tooltip_bought_at", @int), ignoreEmpty: true, RenderHandler.ColorPalette.LightTurquoise);
             }
 
             BarterHelper.CreateDiscountedBarteringItemTooltip(richTextBuilder, this);
@@ -1114,6 +1154,7 @@ public class GameItemElement : GameItem, PixelElement, TooltipListener
         StorageExpansionHelper.CreateTooltip(richTextBuilder, this);
         MachineStorageCoordinator.CreateTooltip(richTextBuilder, this);
         HopperHelper.CreateTooltip(richTextBuilder, this);
+        LouOperativeHelper.CreateLockerTooltip(richTextBuilder, this);
         OrganHelper.CreateOrganItemTooltip(richTextBuilder, this);
         MachineDesequencer.CreateMachineDesequencerTooltip(richTextBuilder, this);
         MachineBlender.CreateTooltip(richTextBuilder, this);

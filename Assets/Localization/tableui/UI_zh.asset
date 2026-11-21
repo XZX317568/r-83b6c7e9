@@ -797,7 +797,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97581052319285248
-    m_Localized: "ZHS等离子燃料匣定价更为亲民，同时品质也毫不含糊。\n\n可能的外壳品相：无或加固处理\n可能的颜色：标准\n防伪标：必定带有"
+    m_Localized: "ZHS等离子燃料匣定价更为亲民，同时品质也毫不含糊。\n\n可能的外壳品相：无特殊状况或仅有加固处理\n可能的颜色：标准\n防伪标：必有"
     m_Metadata:
       m_Items: []
   - m_Id: 97581069801144320
@@ -945,11 +945,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97589459784876032
-    m_Localized: "不适合农业灌溉，且饮用非常危险。\n\t<b>可以通过肉眼进行识别。</b>"
+    m_Localized: "不适合农业灌溉，且饮用非常危险。\n\\t<b>可以通过肉眼进行识别。</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 97589471994494976
-    m_Localized: "受到严重污染并带有剧毒。如果不慎饮用，请立即就医。\n\t<b>可以通过肉眼进行识别。</b>"
+    m_Localized: "受到严重污染并带有剧毒。如果不慎饮用，请立即就医。\n\\t<b>可以通过肉眼进行识别。</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 97589767374159872
@@ -3114,6 +3114,126 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 188903740813688840
     m_Localized: '{0}已被游戏在这台电脑上停止，原因：{1}。该版本无法再次启用。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: 卢的谢礼：任选一份。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: 受流行文化启发的角色（如开箱狂人和觅食游客）将不再光顾商店。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: 购买或以物易物得到的物品会直接放进你的库存。关闭时，它们会留在柜台上。放不下的物品总是留在柜台上。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: 并非从Steam创意工坊安装：无法核实其上传日期和评分。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: 正在从创意工坊查询上传日期和评分……
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: 创意工坊没有响应：上传日期和评分未知。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: 首次上传至创意工坊：{0}（{1}）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: 不到一小时前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: 1小时前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: '{0}小时前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: 1天前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: '{0}天前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: '{0}周前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: '{0}个月前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: 1年前
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: '{0}年前'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 评分人数：{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: 无法激活此模组。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: 复制日志并发送给模组作者，或附在错误报告中。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: 复制日志
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: 已复制
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 潜在危险：{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: 商店和电话中对话气泡、名牌和回复选项的大小。100%为正常大小。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: '{0}请求获取以下权限：'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: 具备这些权限的模组，可以在这台电脑上执行你能执行的任何操作。请只激活你信任的作者制作的模组。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: 请只激活你信任的作者制作的模组。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: 当游戏从Alt-Tab切换回来时变成了小窗口而不是全屏，它会切换回你选择的全屏模式。如果Alt-Tab后屏幕一直黑屏（例如在Linux上），请关闭此选项。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: 至少要保留一种允许的物品。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: 店主
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: 向该模组的在线服务证明你拥有本游戏
     m_Metadata:
       m_Items: []
   references:

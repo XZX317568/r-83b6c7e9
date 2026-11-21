@@ -94,8 +94,16 @@ public class MachineHydroponic
 				if (childItem != null)
 				{
 					string harvestItemId = HydroponicHelper.GetHarvestItemId(childItem);
-					string name = ((HydroponicHelper.IsPerennial(childItem) && HydroponicHelper.IsRipening(childItem)) ? (harvestItemId + "_p2") : (harvestItemId + "_p"));
-					list.Add(new ItemSpriteModifier(RenderHandler.LoadFromAtlas("Items/items_hydroponic_plant", name), new Vector2(0f, 0f), 0, isFlipped: false, 0, haveMask: false, Color.white));
+					Sprite sprite = RenderHandler.LoadFromAtlas("Items/items_hydroponic_plant", harvestItemId + "_p");
+					if (HydroponicHelper.IsPerennial(childItem) && HydroponicHelper.IsRipening(childItem))
+					{
+						Sprite sprite2 = RenderHandler.TryLoadFromAtlas("Items/items_hydroponic_plant", harvestItemId + "_p2");
+						if (sprite2 != null)
+						{
+							sprite = sprite2;
+						}
+					}
+					list.Add(new ItemSpriteModifier(sprite, new Vector2(0f, 0f), 0, isFlipped: false, 0, haveMask: false, Color.white));
 				}
 			}
 			return list;

@@ -1967,7 +1967,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 951840641171476
-    m_Localized: Security has temporarily expanded patrols and set up new checkpoints across the Lower Levels. Some Revolutionary and Black Market activities are suppressed, brining back some order in the Lower Levels.
+    m_Localized: Security has temporarily expanded patrols and set up new checkpoints across the Lower Levels. Some Revolutionary and Black Market activities are suppressed, bringing back some order in the Lower Levels.
     m_Metadata:
       m_Items: []
   - m_Id: 951840641171477
@@ -5671,11 +5671,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825985
-    m_Localized: "- Add Alcohol equal to 5 times the volume of Dream Cap Mush\r\n- Heat the mixture to 40-50C to get Dream Cap Extract"
+    m_Localized: "- Add Alcohol equal to 5 times the volume of Dream Cap Mush\n- Heat the mixture to 40-50C to get Dream Cap Extract"
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825986
-    m_Localized: "- Filter with a Kotton Fabric, then use the Evaporator\r\n- (REQUIRED) All water and alcohol are evaporated"
+    m_Localized: "- Filter with a Kotton Fabric, then use the Evaporator\n- (REQUIRED) All water and alcohol are evaporated"
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825987
@@ -5683,7 +5683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825988
-    m_Localized: "- Add Reducing Agent equal to the Dream Cap Extract\r\n- Add Lipobond Agent equal to a quarter of it\r\n- Heat the mixture to 45-55C to get Nomore"
+    m_Localized: "- Add Reducing Agent equal to the Dream Cap Extract\n- Add Lipobond Agent equal to a quarter of it\n- Heat the mixture to 45-55C to get Nomore"
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825989
@@ -5695,7 +5695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825991
-    m_Localized: "- Filter again and evaporate the Lipobond Agent\r\n- Select Nomore Injector in the Chem Finisher"
+    m_Localized: "- Filter again and evaporate the Lipobond Agent\n- Select Nomore Injector in the Chem Finisher"
     m_Metadata:
       m_Items: []
   - m_Id: 87694833510825992
@@ -6264,6 +6264,154 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 89359339031252992
     m_Localized: 'Max Purity: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366424240128
+    m_Localized: 'The food buys Serpico one more day. Nights left to bring the rest: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Localized: Georgio left a crate of Nutrifruits for Serpico at the Dumping Ground.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Localized: 'The security alarm did not arm: its cell cannot supply the {0} kJ it draws per night.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Localized: Your body carries some lasting damage from the disorder. It is not dangerous yet, but it will not go away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Localized: Your body cannot take another missed injection. One more late injection will kill you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Localized: INSUFFICIENT ENERGY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Localized: Color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Localized: Configure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Localized: '{0} Credits has been added to your account. {1} was neutralized at your counter and logged as a capture.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Localized: Nutrifruit. That stung. I'm not mad, I'm IMPRESSED. But a girl has expenses. Fill this locker with {0} Credits' worth of goods and leave it on your front counter when you close. You have {1} nights. The night after that, the whole store goes boom. Kisses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Localized: Nutrifruit! You came through. I knew you had it in you. A little something for the shop. Kisses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Localized: Shootout in the Lower Levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Localized: Residents of the Lower Levels reported sustained gunfire from an abandoned warehouse in the old freight district last night. Security found the building rigged with tripwires and, inside, the bodies of several heavily armed individuals in plain clothes, none carrying station identification. Nobody has come forward to claim them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Localized: '{0} / {1} Credits'' worth Lou asked for.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Localized: 'Nights left: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Localized: 'Nutrifruit. Lost my locker already? Sloppy. Here''s another one, same deal: {0} Credits'' worth of goods, on your front counter when you close, {1} nights. There won''t be a third. Kisses.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Localized: Decrepit Hydroponic System
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800383934464
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849024
+    m_Localized: Are you sure you want to cancel?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849025
+    m_Localized: Are you sure you want to cancel? The materials used for this print are lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849026
+    m_Localized: 'Upgrade points: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849027
+    m_Localized: A node unlocks once a connected node is fully upgraded.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849028
+    m_Localized: Integrity {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849029
+    m_Localized: Each level lowers the integrity loss per night by {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849030
+    m_Localized: Charge {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849031
+    m_Localized: Charges adjacent batteries and machines by {0} more each night.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849032
+    m_Localized: Junk Repair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849033
+    m_Localized: Each level lowers the maximum integrity lost per junk repair by {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849034
+    m_Localized: 'Maximum integrity lost per junk repair: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849035
+    m_Localized: Industrial Power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849036
+    m_Localized: The Recharger and PowerBloc charge {0}% quicker.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849037
+    m_Localized: Generation {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849038
+    m_Localized: Each level raises the stored charge gain per night by {0} kJ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849039
+    m_Localized: 'Stored charge: {0}/{1} kJ'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849040
+    m_Localized: 'Stored charge gain per night: {0} kJ'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849041
+    m_Localized: Your reactor supplied {0} kJ of stored charge to your Current Converters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800451043328
+    m_Localized: 'Burglars left your new shop alone one last time: the grace period is over.'
     m_Metadata:
       m_Items: []
   references:

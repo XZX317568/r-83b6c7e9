@@ -182,6 +182,12 @@ public class StoreUIManager : MonoBehaviour
 
 	private int lastEscapeResolvedFrame = -1;
 
+	private Action pendingSurvivedShot;
+
+	public const int SURVIVED_SHOT_WOUND_FRAMES = 3;
+
+	public const float SURVIVED_SHOT_HOLD = 0.6f;
+
 	public static StoreUIManager Instance { get; private set; }
 
 	private void Awake()
@@ -404,6 +410,7 @@ public class StoreUIManager : MonoBehaviour
 
 	public bool ResolveEscape()
 	{
+		if (ProbablyStolen.Port.BundledMods.ShowItemNames.Hook.OnResolveEscape()) return true; // [BUNDLED-MOD-HOOK]
 		if (lastEscapeResolvedFrame == Time.frameCount)
 		{
 			return true;
@@ -433,6 +440,15 @@ public class StoreUIManager : MonoBehaviour
 			WildNetworkUI.Close();
 			return true;
 		}
+		if (TransitUI.IsOpen && MapUIManager.Instance != null)
+		{
+			bool flag = blackscreen != null && blackscreen.gameObject.activeSelf;
+			if (!MapUIManager.Instance.IsInTransit && !flag)
+			{
+				MapUIManager.Instance.CloseUI();
+			}
+			return true;
+		}
 		if (OverlayHandler.current != null && OverlayHandler.current.Cancel())
 		{
 			return true;
@@ -445,11 +461,11 @@ public class StoreUIManager : MonoBehaviour
 		{
 			return true;
 		}
-		if (CloseTopmostEscapeTarget())
+		if (ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.Cancel())
 		{
 			return true;
 		}
-		if (ItemMouseDragHandler.current != null && ItemMouseDragHandler.current.Cancel())
+		if (CloseTopmostEscapeTarget())
 		{
 			return true;
 		}
@@ -898,6 +914,8 @@ public class StoreUIManager : MonoBehaviour
 			isReportedAug = false;
 			isShot = false;
 			shotClientInstance = null;
+			pendingSurvivedShot = null;
+			DialogUIManager.Instance.ClearPausedConversation();
 			secGameObject.gameObject.SetActive(value: false);
 			secGameObject2.gameObject.SetActive(value: false);
 			StoreGlass.OpenGlassDoor();
@@ -1130,15 +1148,23 @@ public class StoreUIManager : MonoBehaviour
 			body.gameObject.SetActive(value: false);
 			clientGameObject.image.color = Color.white;
 			DialogUIManager.Instance.SetShootingMode();
-			DialogUIManager.Instance.InterruptDialog();
-			DialogUIManager.Instance.RemoveCustomerDialogue();
+			StoreClient storeClient = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
+			if (storeClient != null && storeClient.holsterResumesDialogue)
+			{
+				DialogUIManager.Instance.PauseConversation();
+			}
+			else
+			{
+				DialogUIManager.Instance.InterruptDialog();
+				DialogUIManager.Instance.RemoveCustomerDialogue();
+			}
 			AudioManager.Instance.Play2("shotgun_pump");
 		}, () =>
 		{
 			if (sequence == shootingModeSequence && isShootingMode)
 			{
 				shootingUI.SetActive(value: true);
-				DialogUIManager.Instance.StartDialogue(AugHelper.GetRandomClientReactionUnholster());
+				DialogUIManager.Instance.StartDialogue(AugHelper.GetClientReactionUnholster());
 			}
 		}, 0.25f, 0.1f);
 	}
@@ -1159,10 +1185,19 @@ public class StoreUIManager : MonoBehaviour
 			paperUICanvasObject.gameObject.SetActive(value: true);
 			DialogUIManager.Instance.SetNormalMode();
 			shootingUI.SetActive(value: false);
+			shootingWoundRenderer.gameObject.SetActive(value: false);
+			if (!isShot)
+			{
+				clientGameObject.image.color = Color.white;
+			}
 			AudioManager.Instance.Play2("shotgun_cock");
 			if (!isShot)
 			{
-				PlayerStore.Instance.DismissCurrentClient();
+				bool flag = (PlayerStore.Instance.currentClientInstance?.GetClientBlueprint())?.holsterResumesDialogue ?? false;
+				if (pendingSurvivedShot == null && !DialogUIManager.Instance.ResumeConversation() && !flag)
+				{
+					PlayerStore.Instance.DismissCurrentClient();
+				}
 			}
 		}, () =>
 		{
@@ -1184,7 +1219,7 @@ public class StoreUIManager : MonoBehaviour
 				worldInteractCanvas.SetActive(value: false);
 				magnifyingScreen.SetActive(value: true);
 				magnifyingScreenCollapsed.SetActive(value: false);
-				magnifyBaseOrthoSize = shootingCamera.GetComponent<Camera>().orthographicSize;
+				magnifyBaseOrthoSize = LetterboxManager.GetIntendedOrthographicSize(shootingCamera.GetComponent<Camera>());
 				magnifyBaseCameraX = shootingCamera.transform.position.x;
 				magnifyBaseCameraY = shootingCamera.transform.position.y;
 				magnifyBaseCameraZ = shootingCamera.transform.position.z;
@@ -1213,7 +1248,7 @@ public class StoreUIManager : MonoBehaviour
 				worldInteractCanvas.SetActive(value: true);
 				magnifyingScreen.SetActive(value: false);
 				magnifyingScreenCollapsed.SetActive(value: true);
-				shootingCamera.GetComponent<Camera>().orthographicSize = magnifyBaseOrthoSize;
+				LetterboxManager.SetIntendedOrthographicSize(shootingCamera.GetComponent<Camera>(), magnifyBaseOrthoSize);
 				shootingCamera.transform.position = new Vector3(magnifyBaseCameraX, magnifyBaseCameraY, magnifyBaseCameraZ);
 				magnifyPanCurrent = Vector3.zero;
 				isMagnifyZoomedIn = false;
@@ -1231,7 +1266,7 @@ public class StoreUIManager : MonoBehaviour
 		if (isMagnifyingMode)
 		{
 			isMagnifyZoomedIn = !isMagnifyZoomedIn;
-			shootingCamera.GetComponent<Camera>().orthographicSize = (isMagnifyZoomedIn ? (magnifyBaseOrthoSize / magnifyZoomFactor) : magnifyBaseOrthoSize);
+			LetterboxManager.SetIntendedOrthographicSize(shootingCamera.GetComponent<Camera>(), isMagnifyZoomedIn ? (magnifyBaseOrthoSize / magnifyZoomFactor) : magnifyBaseOrthoSize);
 			AudioManager.Instance.Play2("click_vintage");
 		}
 	}
@@ -1256,6 +1291,13 @@ public class StoreUIManager : MonoBehaviour
 		Arm component = arm.GetComponent<Arm>();
 		component.TriggerMuzzleFlash();
 		component.TriggerRecoil();
+		StoreClient storeClient = PlayerStore.Instance.currentClientInstance?.GetClientBlueprint();
+		if (storeClient != null && storeClient.survivesShot)
+		{
+			ShootSurvivor(storeClient);
+			return;
+		}
+		DialogUIManager.Instance.ClearPausedConversation();
 		DialogUIManager.Instance.InterruptDialog();
 		isShot = true;
 		shotClientInstance = PlayerStore.Instance.currentClientInstance ?? PlayerStore.Instance.lastVisitedClient;
@@ -1324,11 +1366,65 @@ public class StoreUIManager : MonoBehaviour
 
 	public bool CanShoot()
 	{
-		if (isShot)
+		if (isShot || pendingSurvivedShot != null)
 		{
 			return false;
 		}
 		return true;
+	}
+
+	private void ShootSurvivor(StoreClient target)
+	{
+		DialogUIManager.Instance.ClearPausedConversation();
+		DialogUIManager.Instance.InterruptDialog();
+		target.nonShootable = true;
+		if (target.onShotSurvived != null)
+		{
+			target.onShotSurvived();
+		}
+		pendingSurvivedShot = delegate
+		{
+			if (PlayerStore.Instance.currentClientInstance != null && PlayerStore.Instance.currentClientInstance.GetClientBlueprint() == target)
+			{
+				Dialogue dialogue = ((target.shotSurvivedDialogue != null) ? target.shotSurvivedDialogue() : null);
+				if (dialogue == null || !DialogUIManager.Instance.StartDialogue(dialogue, forcedStart: true))
+				{
+					PlayerStore.Instance.DismissCurrentClient();
+				}
+			}
+		};
+		AudioManager.Instance.Play2("shotgun_fire");
+		shootingUI.SetActive(value: false);
+		StartCoroutine(SurvivedShotRoutine());
+	}
+
+	private IEnumerator SurvivedShotRoutine()
+	{
+		clientGameObject.FreezeIdle();
+		clientGameObject.image.color = Color.white;
+		shootingWoundRenderer.gameObject.SetActive(value: true);
+		int frames = Mathf.Min(3, shootingWoundSprites.Count);
+		for (int i = 0; i < frames; i++)
+		{
+			shootingWoundRenderer.sprite = shootingWoundSprites[i];
+			if (i < frames - 1)
+			{
+				yield return new WaitForSeconds(woundFrameDuration);
+			}
+		}
+		yield return new WaitForSeconds(0.6f);
+		if (isShootingMode)
+		{
+			ExitShootingMode();
+		}
+		while (isShootingMode)
+		{
+			yield return null;
+		}
+		yield return new WaitForSeconds(0.3f);
+		Action action = pendingSurvivedShot;
+		pendingSurvivedShot = null;
+		action?.Invoke();
 	}
 
 	public void StartTyping()

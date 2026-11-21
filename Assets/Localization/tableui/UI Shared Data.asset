@@ -3111,6 +3111,250 @@ MonoBehaviour:
     m_Key: ui_mods_enable_stopped
     m_Metadata:
       m_Items: []
+  - m_Id: 189286048303202304
+    m_Key: ui_lou_reward_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Key: ui_tooltip_disable_pop_culture_clients_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Key: ui_tooltip_move_bought_to_inventory_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Key: ui_mods_prompt_local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Key: ui_mods_prompt_checking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Key: ui_mods_prompt_unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Key: ui_mods_prompt_uploaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Key: ui_mods_prompt_ago_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Key: ui_mods_prompt_ago_hour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Key: ui_mods_prompt_ago_hours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Key: ui_mods_prompt_ago_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Key: ui_mods_prompt_ago_days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Key: ui_mods_prompt_ago_weeks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Key: ui_mods_prompt_ago_months
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Key: ui_mods_prompt_ago_year
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Key: ui_mods_prompt_ago_years
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Key: ui_mods_prompt_ratings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Key: ui_mods_refused_heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Key: ui_mods_refused_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Key: ui_mods_refused_copy_log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Key: ui_mods_refused_copied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Key: ui_mods_prompt_dangerous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Key: ui_tooltip_dialogue_bubble_scale_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Key: ui_mods_prompt_header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Key: ui_mods_prompt_warning_severe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Key: ui_mods_prompt_warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Key: ui_tooltip_restore_display_after_focus_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Key: ui_appraisal_items_locked_last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Key: ui_lou_player_name_fallback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Key: ui_mods_cap_steam_auth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843716534272
+    m_Key: ui_mods_enable_refused_capability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031744
+    m_Key: ui_mods_issue_deprecated_capability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031745
+    m_Key: ui_mods_cap_threads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031746
+    m_Key: ui_mods_cap_window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031747
+    m_Key: ui_mods_note_stopped_console
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031748
+    m_Key: ui_nego_row_pinned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031749
+    m_Key: ui_nego_pinned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031750
+    m_Key: ui_out_of_stock_sign_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031751
+    m_Key: ui_out_of_stock_sign_visits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031752
+    m_Key: ui_out_of_stock_sign_scav_general
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031753
+    m_Key: ui_out_of_stock_sign_barter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031754
+    m_Key: ui_out_of_stock_sign_inspectable_seller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031755
+    m_Key: ui_out_of_stock_sign_visits_random
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031756
+    m_Key: ui_out_of_stock_sign_food_buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031757
+    m_Key: ui_out_of_stock_sign_weapon_buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031758
+    m_Key: ui_out_of_stock_sign_household_buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031759
+    m_Key: ui_out_of_stock_sign_section_merchants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031760
+    m_Key: ui_out_of_stock_sign_section_buyers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031761
+    m_Key: ui_out_of_stock_sign_section_sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031762
+    m_Key: ui_out_of_stock_sign_section_special
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031763
+    m_Key: ui_out_of_stock_sign_bulk_food_seller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031764
+    m_Key: ui_out_of_stock_sign_water_sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031765
+    m_Key: ui_out_of_stock_sign_material_sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031766
+    m_Key: ui_out_of_stock_sign_medical_sellers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031767
+    m_Key: ui_mods_prompt_uploader_checking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031768
+    m_Key: ui_mods_prompt_uploader_private
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031769
+    m_Key: ui_mods_prompt_uploader_created
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031770
+    m_Key: ui_mods_prompt_uploader_unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031771
+    m_Key: ui_mods_prompt_ago_today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031772
+    m_Key: ui_out_of_stock_sign_section_items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195426843792031773
+    m_Key: ui_out_of_stock_sign_section_items_tooltip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

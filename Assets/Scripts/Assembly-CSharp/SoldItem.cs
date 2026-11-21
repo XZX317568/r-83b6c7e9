@@ -61,8 +61,21 @@ public class SoldItem
 			soldItem.CanReturnAsBuyer = false;
 		}
 		MarkStolenOrContrabandSale(gameItem);
-		GraphUtils.TryAcceptAll(EmporiumEntry.Instance.soldElement, gameItem);
+		MoveToSoldBag(gameItem);
 		PlayerStore.Instance.soldItemsTracker.Add(soldItem);
+	}
+
+	private static void MoveToSoldBag(GameItem gameItem)
+	{
+		GameGridInventory soldElement = EmporiumEntry.Instance.soldElement;
+		if (gameItem.parentInventory != soldElement)
+		{
+			gameItem.parentInventory?.Expel(gameItem);
+			if (!soldElement.UncheckedAccept(gameItem))
+			{
+				Debug.LogError("DSError: sold item could not be moved to the sold bag: " + gameItem.name);
+			}
+		}
 	}
 
 	public static void MarkStolenOrContrabandSale(GameItem gameItem)

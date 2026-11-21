@@ -155,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916384
-    m_Localized: Votre électricité proviendra d'un panneau solaire appartenant à quelqu'un qui n'en a (sans doute) pas besoin. Le service électricité nocturne deviendra gratuit.
+    m_Localized: Votre électricité proviendra d'un panneau solaire appartenant à quelqu'un qui n'en a (sans doute) pas besoin. Le service électricité nocturne deviendra gratuit. Les convertisseurs de courant restent payants, car le panneau ne produit pas assez pour les alimenter, mais ils coûtent 15 % de moins. Les coupures de courant n'affectent plus votre boutique ni vos convertisseurs de courant.
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916385
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110671
-    m_Localized: Wild vous remettra un permis de vente d'armes réservé aux commerçants des strates inférieures. Vous pourrez acheter et vendre des armes et munitions de contrebande (faible niveau) en toute légalité. Vous obtiendrez ce permis après avoir acquis une réputation de {0} auprès du service de sécurité.
+    m_Localized: Wild vous remettra un permis de vente d'armes réservé aux commerçants des strates inférieures. Vous pourrez acheter et vendre des armes et munitions de contrebande (faible niveau) en toute légalité. Le permis vous sera remis dès que votre réputation auprès du service de sécurité atteindra {0}, et retiré si elle passe sous 0. Le service de sécurité vous laisse garder un fusil à pompe pour vous défendre, une fois que vous l'avez obtenu.
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110672
@@ -476,6 +476,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 93775592042577931
     m_Localized: Wild met sa meilleure équipe sur votre boutique. Les témoins oublient, les preuves disparaissent, et votre niveau de criminalité baisse encore plus vite chaque nuit. Le tarif journalier augmente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291312619520
+    m_Localized: Détournement d'électricité II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Localized: 'L''équipe de Wild branche un plus grand champ de panneaux solaires sur votre ligne. Il assure désormais une partie de la charge de vos convertisseurs de courant : leur fonctionnement coûte {0} % de moins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Localized: Détournement d'électricité III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Localized: L'équipe de Wild vous branche sur tout un toit de panneaux. Le fonctionnement de vos convertisseurs de courant coûte désormais {0} % de moins au total.
     m_Metadata:
       m_Items: []
   references:

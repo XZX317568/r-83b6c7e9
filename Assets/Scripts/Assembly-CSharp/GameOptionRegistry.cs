@@ -6,10 +6,10 @@ public static class GameOptionRegistry
 {
 	public enum Kind
 	{
-		Toggle = 0,
-		Slider = 1,
-		Dropdown = 2,
-		KeyBind = 3
+		Toggle,
+		Slider,
+		Dropdown,
+		KeyBind
 	}
 
 	public interface IPendingValues
@@ -338,7 +338,7 @@ public static class GameOptionRegistry
 			{
 				options = list,
 				index = Mathf.Max(0, divisors.IndexOf(Opt.borderlessDivisor)),
-				apply = (int i) =>
+				apply = delegate(int i)
 				{
 					Opt.borderlessDivisor = divisors[Mathf.Clamp(i, 0, divisors.Count - 1)];
 				}
@@ -374,126 +374,142 @@ public static class GameOptionRegistry
 	private static void RegisterVanilla()
 	{
 		Section orAddSection = GetOrAddSection("gameplay", MainMenu("option_game_setting"));
-		orAddSection.entries.Add(Toggle("auto_call_next", MainMenu("option_auto_call_customer"), () => Opt.autoCallNext, (bool v) =>
+		orAddSection.entries.Add(Toggle("auto_call_next", MainMenu("option_auto_call_customer"), () => Opt.autoCallNext, delegate(bool v)
 		{
 			Opt.autoCallNext = v;
 		}));
 		if (ProbablyStolen.Port.PortPlatform.Analytics)
-		orAddSection.entries.Add(Toggle("data_consent", MainMenu("option_data_consent"), () => Opt.consentAnalytics, (bool v) =>
+		orAddSection.entries.Add(Toggle("data_consent", MainMenu("option_data_consent"), () => Opt.consentAnalytics, delegate(bool v)
 		{
 			Opt.consentAnalytics = v;
 		}));
-		orAddSection.entries.Add(Toggle("fps_cap_background", MainMenu("option_fps_cap_background"), () => Opt.fpsCapWhileMinimized, (bool v) =>
+		orAddSection.entries.Add(Toggle("fps_cap_background", MainMenu("option_fps_cap_background"), () => Opt.fpsCapWhileMinimized, delegate(bool v)
 		{
 			Opt.fpsCapWhileMinimized = v;
 		}));
-		orAddSection.entries.Add(Toggle("instant_dismiss", MainMenu("option_instant_customer"), () => Opt.instantDismissCustomer, (bool v) =>
+		orAddSection.entries.Add(Toggle("instant_dismiss", MainMenu("option_instant_customer"), () => Opt.instantDismissCustomer, delegate(bool v)
 		{
 			Opt.instantDismissCustomer = v;
 		}));
-		orAddSection.entries.Add(Toggle("instant_security", MainMenu("option_instant_security"), () => Opt.instantCallSecurity, (bool v) =>
+		orAddSection.entries.Add(Toggle("instant_security", MainMenu("option_instant_security"), () => Opt.instantCallSecurity, delegate(bool v)
 		{
 			Opt.instantCallSecurity = v;
 		}));
-		orAddSection.entries.Add(Toggle("instant_call_next", MainMenu("option_instant_next_customer"), () => Opt.instantCallNextCustomer, (bool v) =>
+		orAddSection.entries.Add(Toggle("instant_call_next", MainMenu("option_instant_next_customer"), () => Opt.instantCallNextCustomer, delegate(bool v)
 		{
 			Opt.instantCallNextCustomer = v;
 		}));
-		orAddSection.entries.Add(Toggle("disable_sort_menu", MainMenu("option_disable_sort_menu"), () => Opt.disableSortMenu, (bool v) =>
+		orAddSection.entries.Add(Toggle("disable_sort_menu", MainMenu("option_disable_sort_menu"), () => Opt.disableSortMenu, delegate(bool v)
 		{
 			Opt.disableSortMenu = v;
 		}));
-		orAddSection.entries.Add(Toggle("sort_auto_rotate", MainMenu("option_sort_auto_rotate"), () => Opt.sortAutoRotate, (bool v) =>
+		orAddSection.entries.Add(Toggle("sort_auto_rotate", MainMenu("option_sort_auto_rotate"), () => Opt.sortAutoRotate, delegate(bool v)
 		{
 			Opt.sortAutoRotate = v;
 		}));
-		orAddSection.entries.Add(Toggle("single_click_interact", MainMenu("option_single_click_interact"), () => Opt.singleClickInteract, (bool v) =>
+		orAddSection.entries.Add(Toggle("single_click_interact", MainMenu("option_single_click_interact"), () => Opt.singleClickInteract, delegate(bool v)
 		{
 			Opt.singleClickInteract = v;
 		}, UI("ui_tooltip_single_click_interact_info")));
-		orAddSection.entries.Add(Toggle("single_click_activate", MainMenu("option_single_click_activate"), () => Opt.singleClickActivate, (bool v) =>
+		orAddSection.entries.Add(Toggle("single_click_activate", MainMenu("option_single_click_activate"), () => Opt.singleClickActivate, delegate(bool v)
 		{
 			Opt.singleClickActivate = v;
 		}, UI("ui_tooltip_single_click_activate_info")));
-		orAddSection.entries.Add(Toggle("single_click_choice", () => LocHelper.GetLocalizedMainMenu("option_single_click_choice"), () => Opt.singleClickChoice, (bool v) =>
+		orAddSection.entries.Add(Toggle("single_click_choice", () => LocHelper.GetLocalizedMainMenu("option_single_click_choice"), () => Opt.singleClickChoice, delegate(bool v)
 		{
 			Opt.singleClickChoice = v;
 		}, () => LocHelper.GetLocalizedUI("ui_tooltip_single_click_choice_info")));
-		orAddSection.entries.Add(Toggle("auto_open_negotiation", () => LocHelper.GetLocalizedMainMenu("option_auto_open_negotiation"), () => Opt.autoOpenNegotiationUI, (bool v) =>
+		orAddSection.entries.Add(Toggle("auto_open_negotiation", () => LocHelper.GetLocalizedMainMenu("option_auto_open_negotiation"), () => Opt.autoOpenNegotiationUI, delegate(bool v)
 		{
 			Opt.autoOpenNegotiationUI = v;
 		}, () => LocHelper.GetLocalizedUI("ui_tooltip_auto_open_negotiation_info")));
-		orAddSection.entries.Add(Toggle("newspaper_to_trash", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_newspaper_to_trash", "Send Newspaper to Trash Can"), () => Opt.newspaperToTrash, (bool v) =>
+		orAddSection.entries.Add(Toggle("move_bought_to_inventory", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_move_bought_to_inventory", "Move Bought Items to Inventory"), () => Opt.moveBoughtItemsToInventory, delegate(bool v)
+		{
+			Opt.moveBoughtItemsToInventory = v;
+		}, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_move_bought_to_inventory_info", "Items you buy or get in a barter go straight into your inventory. When off, they stay on the counter. Items that do not fit always stay on the counter.")));
+		orAddSection.entries.Add(Toggle("newspaper_to_trash", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_newspaper_to_trash", "Send Newspaper to Trash Can"), () => Opt.newspaperToTrash, delegate(bool v)
 		{
 			Opt.newspaperToTrash = v;
 		}, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_newspaper_to_trash_info", "The morning newspaper is put in the trash can instead of on the counter. You can still take it out to read it.")));
-		orAddSection.entries.Add(Slider("save_history_days", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_save_history_days", "Saved days per run"), () => Opt.saveHistoryDays, (float v) =>
+		orAddSection.entries.Add(Toggle("disable_pop_culture_clients", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_disable_pop_culture_clients", "Disable Pop Culture Characters"), () => Opt.disablePopCultureClients, delegate(bool v)
+		{
+			Opt.disablePopCultureClients = v;
+		}, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_disable_pop_culture_clients_info", "Characters inspired by pop culture, such as the Case Enjoyer and the Foodie Tourist, no longer visit the store.")));
+		orAddSection.entries.Add(Slider("save_history_days", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_save_history_days", "Saved days per run"), () => Opt.saveHistoryDays, delegate(float v)
 		{
 			Opt.saveHistoryDays = Mathf.RoundToInt(v);
 		}, 1f, 10f, wholeNumbers: true, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_save_history_days_info", "How many of the last days each run keeps on disk, the latest included. The earlier days can be loaded from the Load Game screen; the oldest is deleted when a new day is saved.")));
-		orAddSection.entries.Add(Toggle("show_mod_source_tooltip", () => LocHelper.GetLocalizedMainMenu("option_show_mod_source_tooltip"), () => Opt.showModSourceInTooltip, (bool v) =>
+		orAddSection.entries.Add(Toggle("show_mod_source_tooltip", () => LocHelper.GetLocalizedMainMenu("option_show_mod_source_tooltip"), () => Opt.showModSourceInTooltip, delegate(bool v)
 		{
 			Opt.showModSourceInTooltip = v;
 		}, () => LocHelper.GetLocalizedUI("ui_tooltip_show_mod_source_tooltip_info")));
-		orAddSection.entries.Add(Toggle("show_mod_source_recorder", () => LocHelper.GetLocalizedMainMenu("option_show_mod_source_recorder"), () => Opt.showModSourceInRecorder, (bool v) =>
+		orAddSection.entries.Add(Toggle("show_mod_source_recorder", () => LocHelper.GetLocalizedMainMenu("option_show_mod_source_recorder"), () => Opt.showModSourceInRecorder, delegate(bool v)
 		{
 			Opt.showModSourceInRecorder = v;
 		}, () => LocHelper.GetLocalizedUI("ui_tooltip_show_mod_source_recorder_info")));
 		Section orAddSection2 = GetOrAddSection("audio", MainMenu("option_sounds"));
-		orAddSection2.entries.Add(Slider("master_volume", MainMenu("option_master_volume"), () => Opt.masterVolume, (float v) =>
+		orAddSection2.entries.Add(Slider("master_volume", MainMenu("option_master_volume"), () => Opt.masterVolume, delegate(float v)
 		{
 			Opt.masterVolume = v;
 		}));
-		orAddSection2.entries.Add(Slider("music_volume", MainMenu("music_volume"), () => Opt.musicVolume, (float v) =>
+		orAddSection2.entries.Add(Slider("music_volume", MainMenu("music_volume"), () => Opt.musicVolume, delegate(float v)
 		{
 			Opt.musicVolume = v;
 		}));
-		orAddSection2.entries.Add(Slider("background_volume", () => LocHelper.GetLocalizedMainMenu("option_background_volume"), () => Opt.backgroundVolume, (float v) =>
+		orAddSection2.entries.Add(Slider("background_volume", () => LocHelper.GetLocalizedMainMenu("option_background_volume"), () => Opt.backgroundVolume, delegate(float v)
 		{
 			Opt.backgroundVolume = v;
 		}));
-		orAddSection2.entries.Add(Slider("dialogue_volume", MainMenu("option_dialogue_volume"), () => Opt.dialogVolume, (float v) =>
+		orAddSection2.entries.Add(Slider("dialogue_volume", MainMenu("option_dialogue_volume"), () => Opt.dialogVolume, delegate(float v)
 		{
 			Opt.dialogVolume = v;
 		}));
 		Section orAddSection3 = GetOrAddSection("display", MainMenu("option_graphic"));
 		orAddSection3.note = MainMenu("option_note");
 		orAddSection3.noteVisible = FullscreenLetterboxed;
-		Entry entry = Dropdown("resolution", MainMenu("option_resolution"), ResolutionOptions, () => Opt.resolution, (int v) =>
+		Entry entry = Dropdown("resolution", MainMenu("option_resolution"), ResolutionOptions, () => Opt.resolution, delegate(int v)
 		{
 			Opt.resolution = v;
 		});
 		entry.interactable = (IPendingValues pending) => !ResolutionIgnored(pending);
 		entry.overrideOptions = ResolutionOverride;
 		orAddSection3.entries.Add(entry);
-		orAddSection3.entries.Add(Dropdown("fullscreen", MainMenu("option_fullscreen"), FullscreenOptions, () => Opt.fullscreenMode, (int v) =>
+		orAddSection3.entries.Add(Dropdown("fullscreen", MainMenu("option_fullscreen"), FullscreenOptions, () => Opt.fullscreenMode, delegate(int v)
 		{
 			Opt.fullscreenMode = v;
 		}));
-		orAddSection3.entries.Add(Toggle("enable_fps_cap", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_vsync", "VSync"), () => Opt.enableFpsCap, (bool v) =>
+		orAddSection3.entries.Add(Toggle("enable_fps_cap", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_vsync", "VSync"), () => Opt.enableFpsCap, delegate(bool v)
 		{
 			Opt.enableFpsCap = v;
 		}, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_vsync_info", "Draws one frame per refresh of your monitor, so the picture never stutters or tears. Uses less power and keeps your graphics card cooler and quieter. When off, the game draws as many frames as it can.")));
+		orAddSection3.entries.Add(Toggle("restore_display_after_focus", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_restore_display_after_focus", "Restore Display After Alt-Tab"), () => Opt.restoreDisplayAfterFocus, delegate(bool v)
+		{
+			Opt.restoreDisplayAfterFocus = v;
+		}, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_restore_display_after_focus_info", "When the game comes back from Alt-Tab as a small window instead of fullscreen, it switches back to the fullscreen mode you chose. Turn this off if the screen stays black after Alt-Tab, for example on Linux.")));
 		Section orAddSection4 = GetOrAddSection("dialogue", MainMenu("option_dialogue"));
-		orAddSection4.entries.Add(Slider("dialogue_speed", MainMenu("option_dialogue_speed"), () => Opt.dialogSpeed, (float v) =>
+		orAddSection4.entries.Add(Slider("dialogue_speed", MainMenu("option_dialogue_speed"), () => Opt.dialogSpeed, delegate(float v)
 		{
 			Opt.dialogSpeed = v;
 		}));
-		orAddSection4.entries.Add(Toggle("typewriter_effect", MainMenu("option_dialogue_typewriter"), () => Opt.enableTypewriterEffect, (bool v) =>
+		orAddSection4.entries.Add(Toggle("typewriter_effect", MainMenu("option_dialogue_typewriter"), () => Opt.enableTypewriterEffect, delegate(bool v)
 		{
 			Opt.enableTypewriterEffect = v;
 		}, UI("ui_tooltip_typewriter_effect_info")));
-		orAddSection4.entries.Add(Toggle("auto_advance_dialogue", MainMenu("option_dialogue_auto_advance"), () => Opt.autoNextDialog, (bool v) =>
+		orAddSection4.entries.Add(Toggle("auto_advance_dialogue", MainMenu("option_dialogue_auto_advance"), () => Opt.autoNextDialog, delegate(bool v)
 		{
 			Opt.autoNextDialog = v;
 		}, UI("ui_tooltip_typewriter_auto_info")));
+		orAddSection4.entries.Add(Slider("dialogue_bubble_scale", () => LocHelper.GetLocalizedOrDefault("MainMenu", "option_dialogue_bubble_scale", "Dialogue bubble size"), () => Mathf.Round(Opt.dialogBubbleScale / 0.1f), delegate(float v)
+		{
+			Opt.dialogBubbleScale = Mathf.Round(v) * 0.1f;
+		}, Mathf.Round(5f), Mathf.Round(15f), wholeNumbers: true, () => LocHelper.GetLocalizedUIOrDefault("ui_tooltip_dialogue_bubble_scale_info", "Size of the speech bubbles, name tags and reply choices in the store and on the phone. 100% is the normal size."), (float v) => Mathf.RoundToInt(Mathf.Round(v) * 0.1f * 100f) + "%"));
 		Section orAddSection5 = GetOrAddSection("keybind", MainMenu("option_keybind"));
 		orAddSection5.note = () => GameOptionUIManager.KeyBindStatus;
 		orAddSection5.noteVisible = (IPendingValues _) => !string.IsNullOrEmpty(GameOptionUIManager.KeyBindStatus);
 		foreach (KeyBindHelper.Binding binding in KeyBindHelper.Bindings)
 		{
 			string bindingId = binding.id;
-			orAddSection5.entries.Add(KeyBind(KeyBindOptionId(bindingId), binding.label, () => KeyBindHelper.Get(bindingId), (KeyCode v) =>
+			orAddSection5.entries.Add(KeyBind(KeyBindOptionId(bindingId), binding.label, () => KeyBindHelper.Get(bindingId), delegate(KeyCode v)
 			{
 				KeyBindHelper.Set(bindingId, v);
 			}));

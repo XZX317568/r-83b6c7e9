@@ -15,6 +15,7 @@ public static class WaterTankHelper
 
 	private static readonly Dictionary<int, int> INGOT_ML_BY_LEVEL = new Dictionary<int, int>
 	{
+		{ 5, 3000 },
 		{ 6, 4000 },
 		{ 7, 6000 },
 		{ 8, 8000 },

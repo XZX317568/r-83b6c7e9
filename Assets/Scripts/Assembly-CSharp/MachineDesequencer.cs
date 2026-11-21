@@ -176,8 +176,9 @@ public class MachineDesequencer
 		{
 			state.Enable().SetInt(0);
 		});
-		string identifier = item.GetTagReadonly("DESEQUENCER_TARGET_ID_TAG").GetString();
-		GraphUtils.TryAcceptAll(outputSlot, DirectoryMaster.Item(identifier));
+		string @string = item.GetTagReadonly("DESEQUENCER_TARGET_ID_TAG").GetString();
+		GraphUtils.EmporiumTryAdd(outputSlot, DirectoryMaster.Item(@string));
+
 		inputSlot.childItem.mayInventoryRemoveItemFunc = (GameItem _, GameInventory _) => true;
 		inputSlot.childItem.Destroy();
 	}
@@ -224,3 +225,4 @@ public class MachineDesequencer
 		return gameItem;
 	}
 }
+

@@ -394,18 +394,6 @@ MonoBehaviour:
   - resourcePath: items/items_backpack2
     sprite: {fileID: 21300000, guid: a488614866397504ab5ce51ace3faf1f, type: 2}
   - resourcePath: items/items_broken_machine
-    sprite: {fileID: 21300000, guid: a17d23afae668d64b8c156dd5f043fb1, type: 2}
-  - resourcePath: items/items_broken_machine
-    sprite: {fileID: 21300000, guid: 6a4733dc4dd03d147a05b66ccb023d59, type: 2}
-  - resourcePath: items/items_broken_machine
-    sprite: {fileID: 21300000, guid: cea02ffa03319cb4d86d9f0a96ae64c0, type: 2}
-  - resourcePath: items/items_broken_machine
-    sprite: {fileID: 21300000, guid: 7e8181788e458444691388aa68c57ca8, type: 2}
-  - resourcePath: items/items_broken_machine
-    sprite: {fileID: 21300000, guid: 9a008898f271d0d4aa129c026d9dc6ba, type: 2}
-  - resourcePath: items/items_broken_machine
-    sprite: {fileID: 21300000, guid: 76122ddea9d038749bbbd76d622e0f53, type: 2}
-  - resourcePath: items/items_broken_machine
     sprite: {fileID: 21300000, guid: 3143e0b0dc36e5b42824ac4c6acbc0db, type: 2}
   - resourcePath: items/items_broken_machine
     sprite: {fileID: 21300000, guid: de1c42b7d0377d741a0d0547bdf91fd7, type: 2}
@@ -465,6 +453,28 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b27cf73ff5a54a848933c6dc4c079996, type: 2}
   - resourcePath: items/items_broken_machine
     sprite: {fileID: 21300000, guid: 45282636fa17f724e93c0b502266432b, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: cfeea19d5264be14488ce8fbf2569542, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 867f9973ec343a3428014fe59389338d, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: c31bc0e590c6ff74191991ed97df531c, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 98ae55e217c897f4fbf212c90b99d990, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 0657cfdafe7ac7f4e9a8e55d34fc7b9c, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: fde37239f6c7d3946aa228177881653e, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 4670f807808c27048b6da680f3a7ccb1, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 20469301ea8ff1842a06af01a561160d, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: c0803645f336ef646b6c9cf2701d0554, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 8486adf9fe9e98941be43724619ae145, type: 2}
+  - resourcePath: items/items_broken_machine
+    sprite: {fileID: 21300000, guid: 8373bd17998732f41a7bf65a4c64c2b4, type: 2}
   - resourcePath: items/items_construction
     sprite: {fileID: 21300000, guid: 8178c2ba1a684d247a8112c7b9b58bc7, type: 2}
   - resourcePath: items/items_construction
@@ -1096,6 +1106,8 @@ MonoBehaviour:
   - resourcePath: items/items_misc
     sprite: {fileID: 21300000, guid: 29fe5440d9584454c96f58ab1bf89af5, type: 2}
   - resourcePath: items/items_misc
+    sprite: {fileID: 21300000, guid: 5ae0481fec7b2f540b549b0fe0742fd0, type: 2}
+  - resourcePath: items/items_misc
     sprite: {fileID: 21300000, guid: 7fd84495ad514724989f2bc56938d864, type: 2}
   - resourcePath: items/items_misc
     sprite: {fileID: 21300000, guid: 3d2839f173e3d024e96580ce4f10c4d6, type: 2}
@@ -1320,8 +1332,6 @@ MonoBehaviour:
   - resourcePath: items/items_module
     sprite: {fileID: 21300000, guid: e28aa9a269eaa5d44928bad4f3304f14, type: 2}
   - resourcePath: items/items_organ
-    sprite: {fileID: 21300000, guid: 6463921f462037f488b2ff25c1089b56, type: 2}
-  - resourcePath: items/items_organ
     sprite: {fileID: 21300000, guid: 184edbdc0375d754a9cbf9bb7e19c2e8, type: 2}
   - resourcePath: items/items_organ
     sprite: {fileID: 21300000, guid: fafbf3eb4eaa0cd4eb428ca2a978dc48, type: 2}
@@ -1479,6 +1489,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: e5b25f2ce48263f4998ec966701715ef, type: 2}
   - resourcePath: items/items_sign
     sprite: {fileID: 21300000, guid: 7cd83ad499f659c46ac9065fa74cc865, type: 2}
+  - resourcePath: items/items_sign
+    sprite: {fileID: 21300000, guid: fda3c87cb93c1784b9a1c7e4636a7e68, type: 2}
   - resourcePath: items/items_sign
     sprite: {fileID: 21300000, guid: 628a5a32b0d2aff48a6ae33891ec4df5, type: 2}
   - resourcePath: items/items_sign
@@ -1711,6 +1723,38 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 8ddb207448d573a42be996684e7f2193, type: 2}
   - resourcePath: items/items_tool2
     sprite: {fileID: 21300000, guid: 03d2b145a63a9d14bb3fee6f78184595, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: fb99e3f6a67cf4f4382e6630ac394765, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 9e2e427e00b8a514cabbcc46e4d6f7eb, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: a0390e982e25a3140a4bb072c5706929, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: bb267b5ec58c8384a87a3faeb14c6b33, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 83b4761858a0b4f4b8820ef0b01317ed, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 894ef870f38ac2243b07655fd64d738d, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 5593a1339a549cc4b8edad665feffc82, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 9a4c6c5a28670fd45aef0c34d59ea726, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 2363df6c1076136448d0d348f272bcfc, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 65facfad9cd79b948a7919396f8d3473, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: e187009971acfb747aa89ffdc524cfed, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 53c24caf772f37349a63b2cdac3b095d, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: ee0a7d00a706735439d549939a2b38d1, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: f4a2fbc50e6d15e41817cc9cdb37dd7f, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: 25446c76fd1fdd04e81b3a9868e042b4, type: 2}
+  - resourcePath: items/items_tool3
+    sprite: {fileID: 21300000, guid: a6602f8166c16044fbeb234ae32e15fd, type: 2}
   - resourcePath: items/items_vending
     sprite: {fileID: 21300000, guid: 094a99c7e42e23842aa03c76cd6dac6f, type: 2}
   - resourcePath: items/items_vending

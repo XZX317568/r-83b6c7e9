@@ -112,12 +112,12 @@ public class MachineFurnace
 						List<GameItem> range = list.GetRange(list.Count - num2, num2);
 						GameItem gameItem7 = DirectoryMaster.Item("metal_ingot");
 						IngotPurityHelper.SetPurityFromInput(gameItem7, range, num3);
-						GraphUtils.TryAcceptAllOrDestroy(itemInventoryRight, gameItem7, "furnace output full");
+						GraphUtils.EmporiumTryAdd(itemInventoryRight, gameItem7);
 						if (gameItem4 != null)
 						{
 							GameItem gameItem8 = DirectoryMaster.Item("metal_ingot");
 							IngotPurityHelper.SetPurityFromInput(gameItem8, range, num3);
-							GraphUtils.TryAcceptAllOrDestroy(itemInventoryRight, gameItem8, "furnace output full");
+							GraphUtils.EmporiumTryAdd(itemInventoryRight, gameItem8);
 						}
 						foreach (GameItem item5 in range)
 						{
@@ -144,8 +144,9 @@ public class MachineFurnace
 							}
 							for (int num6 = 0; num6 < 4; num6++)
 							{
-								GameItem item4 = DirectoryMaster.Item("scrap_metal");
-								GraphUtils.TryAcceptAllOrDestroy(itemInventoryRight, item4, "furnace output full");
+								GameItem item5 = DirectoryMaster.Item("scrap_metal");
+								GraphUtils.EmporiumTryAdd(itemInventoryRight, item5);
+
 							}
 							MachineHelper.OnMachineActioned(furnace, itemInventoryModule);
 						}
@@ -188,3 +189,4 @@ public class MachineFurnace
 		return GraphUtils.FindChildType(moduleInventory, (GameItem item) => item.identifier == "furnace_module_junk") != null;
 	}
 }
+

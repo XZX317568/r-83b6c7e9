@@ -6266,6 +6266,74 @@ MonoBehaviour:
     m_Localized: 纯度上限：{0}%
     m_Metadata:
       m_Items: []
+  - m_Id: 90521366424240128
+    m_Localized: 这些食物让塞尔皮科多撑一天。剩余送食的夜晚：{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Localized: 乔治奥在垃圾场给塞尔皮科留了一箱营养果。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Localized: 安全警报未能启动：其电池无法提供它每晚消耗的{0}千焦能量。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Localized: 这种病已给你的身体留下了一些永久损伤。目前还不危险，但也不会消失。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Localized: 你的身体再也承受不起错过一次注射了。再有一次注射迟到，你就会死。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Localized: 能量不足
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Localized: 颜色
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Localized: 配置
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Localized: '{0}信用点已入账。{1}已在你的柜台前被击毙，并记录为抓捕。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Localized: 小营养果。那一枪挺疼的。我不生气，我是佩服。可姑娘家总有开销。往这个储物柜里装价值{0}信用点的货，关店时把它留在你的前柜台上。你有{1}个晚上。再过一晚，整家店就要炸上天。么么。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Localized: 小营养果！你做到了。我就知道你行。给店里的一点小心意。么么。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Localized: 下层区发生枪战
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Localized: 昨晚，下层区居民报告称旧货运区一座废弃仓库内传出持续枪声。治安部发现该建筑内布设了绊线，并在里面找到数具身着便衣、全副武装者的尸体，均未携带空间站身份证明。至今无人前来认领。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Localized: '{0} / {1} 信用点，卢要的货值。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Localized: 剩余夜晚：{0}。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Localized: 小营养果。这么快就把我的储物柜弄丢了？真马虎。再给你一个，规矩不变：价值{0}信用点的货，关店时放在你的前柜台上，{1}个晚上。不会有第三个。么么。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Localized: 年久失修的水培系统
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

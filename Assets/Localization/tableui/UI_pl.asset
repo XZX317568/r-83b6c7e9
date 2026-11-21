@@ -3114,6 +3114,126 @@ MonoBehaviour:
     m_Localized: 'Modyfikacja {0} została zatrzymana przez grę na tym komputerze: {1}. Tej wersji nie można włączyć ponownie.'
     m_Metadata:
       m_Items: []
+  - m_Id: 189286048303202304
+    m_Localized: 'Prezent od Lou w podziękowaniu: wybierz jeden.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482432
+    m_Localized: Postacie inspirowane popkulturą, takie jak Fan skrzynek i Turysta smakosz, przestają odwiedzać sklep.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482433
+    m_Localized: Kupione lub wymienione przedmioty trafiają prosto do ekwipunku. Po wyłączeniu zostają na ladzie. Przedmioty, które się nie mieszczą, zawsze zostają na ladzie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482434
+    m_Localized: 'Nie zainstalowano z Warsztatu Steam: nie można sprawdzić daty przesłania ani ocen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482435
+    m_Localized: Sprawdzanie daty przesłania i ocen w Warsztacie...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482436
+    m_Localized: 'Warsztat nie odpowiedział: data przesłania i oceny są nieznane.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482437
+    m_Localized: 'Pierwsze przesłanie do Warsztatu: {0} ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482438
+    m_Localized: niecałą godzinę temu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482439
+    m_Localized: 1 godzinę temu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482440
+    m_Localized: '{0:plural:{} godzinę|{} godziny|{} godzin} temu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482441
+    m_Localized: 1 dzień temu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482442
+    m_Localized: '{0:plural:{} dzień|{} dni|{} dni} temu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482443
+    m_Localized: '{0:plural:{} tydzień|{} tygodnie|{} tygodni} temu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482444
+    m_Localized: '{0:plural:{} miesiąc|{} miesiące|{} miesięcy} temu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482445
+    m_Localized: 1 rok temu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482446
+    m_Localized: '{0:plural:{} rok|{} lata|{} lat} temu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482447
+    m_Localized: 'Liczba użytkowników, którzy ją ocenili: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482448
+    m_Localized: Nie można aktywować tej modyfikacji.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482449
+    m_Localized: Skopiuj dziennik i wyślij go autorowi modyfikacji albo dołącz go do zgłoszenia błędu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482450
+    m_Localized: Kopiuj dziennik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482451
+    m_Localized: Skopiowano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482452
+    m_Localized: 'POTENCJALNIE NIEBEZPIECZNE: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189289306782482453
+    m_Localized: Rozmiar dymków, plakietek z imionami i opcji odpowiedzi w sklepie i w telefonie. 100% to normalny rozmiar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123392
+    m_Localized: 'Modyfikacja {0} żąda następujących możliwości:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123393
+    m_Localized: Modyfikacja o takich możliwościach może robić na tym komputerze to, co ty. Aktywuj wyłącznie modyfikacje od zaufanych autorów.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189702702328123394
+    m_Localized: Aktywuj wyłącznie modyfikacje od zaufanych autorów.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458793009152
+    m_Localized: Gdy gra po Alt-Tab wraca jako małe okno zamiast na pełnym ekranie, przełącza się z powrotem na wybrany przez ciebie tryb pełnoekranowy. Wyłącz, jeśli po Alt-Tab ekran pozostaje czarny, na przykład w systemie Linux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369280
+    m_Localized: Co najmniej jeden przedmiot musi pozostać zezwolony.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190128458822369281
+    m_Localized: Sklepikarz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190788156584148992
+    m_Localized: Potwierdzanie usłudze online tego moda, że posiadasz grę
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

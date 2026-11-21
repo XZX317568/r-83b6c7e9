@@ -57,9 +57,17 @@ public class DialogUIManager : MonoBehaviour
 
 	private float shootingModeYName = 70f;
 
+	private readonly DialogBubbleScaler bubbleScaler = new DialogBubbleScaler();
+
 	public bool isSecMonologuePlaying;
 
+	private Dialogue pausedDialog;
+
+	private bool pausedLineWasDisplayed;
+
 	public static DialogUIManager Instance { get; private set; }
+
+	public bool HasPausedConversation => pausedDialog != null;
 
 	private void Awake()
 	{
@@ -175,10 +183,39 @@ public class DialogUIManager : MonoBehaviour
 		}
 	}
 
+	public void ApplyBubbleScale()
+	{
+		bubbleScaler.Apply();
+	}
+
 	private void Start()
 	{
 		defaultModeY = clientBubble.transform.localPosition.y;
 		defaultModeYName = clientNameBubble.transform.localPosition.y;
+		bubbleScaler.Register(clientBubble);
+		bubbleScaler.Register(clientNameBubble, clientBubble);
+		bubbleScaler.Register(secBubble);
+		bubbleScaler.Register(secNameBubble, secBubble);
+		bubbleScaler.Register(playerBubble);
+		for (int i = 0; i < dialogChoiceBubbles.Count; i++)
+		{
+			bubbleScaler.Register(dialogChoiceBubbles[i], (i == 0) ? null : dialogChoiceBubbles[0]);
+		}
+		ApplyBubbleScale();
+		DialogBubbleClickAdvance.Attach(clientBubble.gameObject, OnBubbleClicked);
+		DialogBubbleClickAdvance.Attach(playerBubble.gameObject, OnBubbleClicked);
+		DialogBubbleClickAdvance.Attach(secBubble.gameObject, OnBubbleClicked);
+		DialogBubbleClickAdvance.Attach(clientNameBubble, OnBubbleClicked);
+		DialogBubbleClickAdvance.Attach(secNameBubble, OnBubbleClicked);
+	}
+
+	private void OnBubbleClicked()
+	{
+		if (TutorialUIManager.Instance != null)
+		{
+			TutorialUIManager.Instance.DismissAdvanceDialogHint();
+		}
+		OnAdvancePressed();
 	}
 
 	private void Update()
@@ -240,6 +277,7 @@ public class DialogUIManager : MonoBehaviour
 		}
 		conversationEpoch++;
 		currentDialog = dialogue;
+		StallWatchdog.Crumb("dialogue " + StallWatchdog.Short(dialogue.plainText));
 		ClearPendingAdvance();
 		if (TutorialUIManager.Instance != null)
 		{
@@ -458,7 +496,11 @@ public class DialogUIManager : MonoBehaviour
 
 	public void DisplayChoice()
 	{
-		for (int i = 0; i < currentDialog.choices.Count; i++)
+		if (currentDialog.choices.Count > dialogChoiceBubbles.Count)
+		{
+			UnityEngine.Debug.LogError("[Dialogue] " + currentDialog.choices.Count + " choices on a line, only " + dialogChoiceBubbles.Count + " choice bubbles in the scene: the last ones are not shown");
+		}
+		for (int i = 0; i < currentDialog.choices.Count && i < dialogChoiceBubbles.Count; i++)
 		{
 			dialogChoiceBubbles[i].gameObject.SetActive(value: true);
 			LocGenderHelper.ResolveDialogueLine(currentDialog.choices[i].Item2);
@@ -693,6 +735,62 @@ public class DialogUIManager : MonoBehaviour
 		CheckOwned();
 	}
 
+	public void PauseConversation()
+	{
+		pausedDialog = currentDialog;
+		pausedLineWasDisplayed = pausedDialog != null && displayingUncompletedDialog != pausedDialog;
+		InterruptDialog();
+		HideChoiceBubble();
+	}
+
+	public void ClearPausedConversation()
+	{
+		pausedDialog = null;
+	}
+
+	public bool ResumeConversation()
+	{
+		Dialogue dialogue = pausedDialog;
+		bool flag = pausedLineWasDisplayed;
+		pausedDialog = null;
+		if (dialogue == null || PlayerStore.Instance.currentClientInstance == null)
+		{
+			return false;
+		}
+		InterruptDialog();
+		conversationEpoch++;
+		currentDialog = dialogue;
+		ClearPendingAdvance();
+		if (flag)
+		{
+			if (dialogue.choices.Count > 0)
+			{
+				DisplayLine(dialogue);
+				return true;
+			}
+			ContinueConversation();
+			return true;
+		}
+		DisplayLine(dialogue);
+		return true;
+	}
+
+	private void DisplayLine(Dialogue line)
+	{
+		if (line.title.Equals("PLAYER"))
+		{
+			DisplayerPlayerText(line);
+		}
+		else if (line.title.Equals("SEC"))
+		{
+			DisplaySecText(line);
+		}
+		else
+		{
+			DisplayClientText(line);
+		}
+	}
+
 	public void InterruptDialog()
 	{
 		conversationEpoch++;
@@ -768,11 +866,15 @@ public class DialogUIManager : MonoBehaviour
 	{
 		clientBubble.transform.localPosition = new Vector3(clientBubble.transform.localPosition.x, defaultModeY, clientBubble.transform.localPosition.z);
 		clientNameBubble.transform.localPosition = new Vector3(clientNameBubble.transform.localPosition.x, defaultModeYName, clientNameBubble.transform.localPosition.z);
-	}
+		ApplyBubbleScale();
+			ProbablyStolen.Port.BundledMods.LowerDialogue.Port.OnSetMode(this, defaultModeY, defaultModeYName); // [BUNDLED-MOD-HOOK]
+}
 
 	public void SetShootingMode()
 	{
 		clientBubble.transform.localPosition = new Vector3(clientBubble.transform.localPosition.x, shootingModeY, clientBubble.transform.localPosition.z);
 		clientNameBubble.transform.localPosition = new Vector3(clientNameBubble.transform.localPosition.x, shootingModeYName, clientNameBubble.transform.localPosition.z);
-	}
+		ApplyBubbleScale();
+			ProbablyStolen.Port.BundledMods.LowerDialogue.Port.OnSetShootingMode(this, shootingModeY, shootingModeYName); // [BUNDLED-MOD-HOOK]
+}
 }

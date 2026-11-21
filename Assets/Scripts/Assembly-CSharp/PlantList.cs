@@ -81,6 +81,7 @@ public static class PlantList
 			.OnGrowTick(TickHydroreed)
 			.OnHarvest(HarvestHydroreed));
 		PlantRegistry.Add(new PlantDefinition("bloomberry_seed", "Bloomberry", "bloomberry", 18, 8).Nutriment(200, 75, 50).Contaminant(1.25).Refruit(10)
+			.ReturnsSeeds()
 			.Innate("perennial")
 			.Innate("edible")
 			.OnHarvest(HarvestBloomberry));
@@ -258,6 +259,7 @@ public static class PlantList
 
 	private static void HarvestBloomberry(PlantHarvestContext ctx)
 	{
+		ctx.OutputById("bloomberry_seed");
 		for (int i = 0; i < Math.Max(1, ctx.harvestCount); i++)
 		{
 			GameItem item = DirectoryMaster.Item("wine_berry");

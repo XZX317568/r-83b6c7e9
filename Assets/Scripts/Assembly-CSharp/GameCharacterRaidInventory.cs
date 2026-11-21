@@ -376,7 +376,7 @@ public class GameCharacterRaidInventory : GameInventory, PixelElement
 			item = item,
 			inventory = this,
 			itemGridShape = item.modifiedShape,
-			index = childItems.IndexOf(item)
+			index = ((item is GameCharacterItem item2) ? characterItems.IndexOf(item2) : (-1))
 		};
 	}
 
@@ -421,9 +421,6 @@ public class GameCharacterRaidInventory : GameInventory, PixelElement
 		base.onSlotAddItemEndFunc?.Invoke(item, this, GetIncompleteItemInventorySlot(item));
 		updatedCharacterPositions = false;
 		item.ValidateShapeState();
-		item.Validate();
-		Validate();
-		OverlayHandler.current.UpdateInventoryStateUI();
 		return true;
 	}
 

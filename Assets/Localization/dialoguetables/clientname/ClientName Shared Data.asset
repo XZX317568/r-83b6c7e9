@@ -779,6 +779,10 @@ MonoBehaviour:
     m_Key: name_hypertech_smuggler
     m_Metadata:
       m_Items: []
+  - m_Id: 189734698179411968
+    m_Key: name_republic_operative
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

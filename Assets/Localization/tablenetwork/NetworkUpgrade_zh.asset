@@ -39,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916355
-    m_Localized: 客源
+    m_Localized: 推荐
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916356
@@ -155,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916384
-    m_Localized: 你的电力将由外面某块太阳能板供应，反正原主人（多半）也不差这点电。每晚的电力服务现在免费。
+    m_Localized: 你的电力将由外面某块太阳能板供应，反正原主人（多半）也不差这点电。每晚的电力服务现在免费。这块面板带不动电流转换器，所以它们仍需付费，但费用降低15%。停电不会再影响你的店铺和电流转换器。
     m_Metadata:
       m_Items: []
   - m_Id: 5617922916385
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110671
-    m_Localized: 王尔德将替你疏通关系，为你争取一张通常仅限下层区商人持有的枪械许可证，允许你合法交易低级违禁枪械和弹药。只有当治安部声望至少达到{0}时，许可证才会下发。
+    m_Localized: 王尔德将替你疏通关系，为你争取一张通常仅限下层区商人持有的枪械许可证，允许你合法交易低级违禁枪械和弹药。治安部声望达到{0}时许可证即会下发，若声望跌破0则会被吊销。获得霰弹枪后，治安部允许你保留它用于自卫。
     m_Metadata:
       m_Items: []
   - m_Id: 5617927110672
@@ -476,6 +476,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 93775592042577931
     m_Localized: 王尔德把他最好的人手派到你的店里。目击者会忘事，证据会消失，你的犯罪嫌疑度每晚降得更快。每晚的费用也会提高。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291312619520
+    m_Localized: 偷接私电 II
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785344
+    m_Localized: 王尔德的人往你的线路里接进了一组更大的太阳能板。它现在能分担电流转换器的部分负载：运行费用降低{0}%。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785345
+    m_Localized: 偷接私电 III
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95679291337785346
+    m_Localized: 王尔德的人为你接上了一整片屋顶的太阳能板。你的电流转换器运行费用现在总共降低{0}%。
     m_Metadata:
       m_Items: []
   references:

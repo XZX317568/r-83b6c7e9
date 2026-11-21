@@ -31,11 +31,11 @@ public class Shotgun : TooltipInterface, IHoldClickable, IClickable
 		{
 			return false;
 		}
-		if (!PlayerStore.Instance.currentClientInstance.GetClientBlueprint().arrestable)
+		if (!PlayerStore.Instance.currentClientInstance.GetClientBlueprint().arrestable && !PlayerStore.Instance.currentClientInstance.GetClientBlueprint().forceShootable)
 		{
 			return false;
 		}
-		if (!PlayerStore.Instance.currentClientInstance.GetClientBlueprint().dismissable)
+		if (!PlayerStore.Instance.currentClientInstance.GetClientBlueprint().dismissable && !PlayerStore.Instance.currentClientInstance.GetClientBlueprint().forceShootable)
 		{
 			return false;
 		}
@@ -64,16 +64,13 @@ public class Shotgun : TooltipInterface, IHoldClickable, IClickable
 
 	public void OnClick()
 	{
-		if (CanPickup())
+		if (StoreUIManager.Instance.isShootingMode)
 		{
-			if (StoreUIManager.Instance.isShootingMode)
-			{
-				StoreUIManager.Instance.ExitShootingMode();
-			}
-			else
-			{
-				StoreUIManager.Instance.EnterShootingMode();
-			}
+			StoreUIManager.Instance.ExitShootingMode();
+		}
+		else if (CanPickup())
+		{
+			StoreUIManager.Instance.EnterShootingMode();
 		}
 	}
 
@@ -114,5 +111,54 @@ public class Shotgun : TooltipInterface, IHoldClickable, IClickable
 		AudioManager.Instance.Play2("shotgun_pump");
 		PlayerStore.Instance.isShootingUnlocked = false;
 		LoadShotgun();
+	}
+
+	public static void OnGunPermitIRevoked()
+	{
+		if (PlayerStore.Instance.isShootingUnlocked && !IsAugThreatActive())
+		{
+			LockShotgun();
+		}
+	}
+
+	public static bool IsAugThreatActive()
+	{
+		if (PlayerStore.Instance.isAugIntroduced)
+		{
+			return !PlayerStore.Instance.isAugEnded;
+		}
+		return false;
+	}
+
+	public static void OnGunPermitIGranted()
+	{
+		ReturnIfLost();
+	}
+
+	public static void ReturnIfLost()
+	{
+		if (!PlayerStore.Instance.isShootingUnlocked && PlayerStore.Instance.isAugIntroduced)
+		{
+			AudioManager.Instance.Play2("shotgun_pump");
+			PlayerStore.Instance.isShootingUnlocked = true;
+			LoadShotgun();
+		}
+	}
+
+	public static void ReturnIfLostWithPermit()
+	{
+		if (PermitHelper.IsGunPermitI() || IsAugThreatActive())
+		{
+			ReturnIfLost();
+		}
+	}
+
+	public static bool WouldPermitRevocationTakeGun()
+	{
+		if (PlayerStore.Instance.isShootingUnlocked && !IsAugThreatActive() && PermitHelper.IsGunPermitI())
+		{
+			return StoreReputation.GetSecReputation() < 0;
+		}
+		return false;
 	}
 }

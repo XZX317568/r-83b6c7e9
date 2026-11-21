@@ -397,6 +397,7 @@ public class CustomUIManager : MonoBehaviour
 
 	public CustomUIBuilder CreateWindow(string id, string title = null, string layerId = "overlay", GameObject windowPrefabOverride = null, Style style = Style.Auto)
 	{
+		StallWatchdog.Crumb("customui " + id);
 		PruneDeadWindows();
 		if (windowsById.TryGetValue(id, out var value))
 		{

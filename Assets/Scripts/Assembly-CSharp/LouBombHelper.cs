@@ -47,7 +47,7 @@ public static class LouBombHelper
 			}
 		}
 		StoreClientData storeClientData = PlayerStore.Instance.storeClientData;
-		if (storeClientData.louMorningDay >= 0 && !storeClientData.isLouBombPlaced && StoreStation.Instance.dayCounter >= storeClientData.louMorningDay + StoreClientData.LouDelay(2) - 1)
+		if (storeClientData.louMorningDay >= 0 && !storeClientData.isLouBombPlaced && !LouOperativeHelper.IsLouGamesStopped() && StoreStation.Instance.dayCounter >= storeClientData.louMorningDay + StoreClientData.LouDelay(2) - 1)
 		{
 			PlantBomb();
 		}
@@ -112,7 +112,7 @@ public static class LouBombHelper
 
 	public static void QueueVisit(StoreClientManager manager)
 	{
-		if (PlayerStore.Instance.storeClientData.isLouBombVisitPending)
+		if (PlayerStore.Instance.storeClientData.isLouBombVisitPending && !LouOperativeHelper.IsLouGamesStopped())
 		{
 			manager.AddNextClient(StoreClientListWanted.CreateLouBombVisit());
 		}

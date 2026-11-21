@@ -381,7 +381,7 @@ public class WaterFeatureHelper
 		int num = 0;
 		foreach (Liquid liquid in Liquid.Liquids)
 		{
-			num += gameItem.GetTagReadonly(liquid.currentPart).GetInt();
+			num += gameItem.ReadTagInt(liquid.currentPart);
 		}
 		return GetWaterPrice(num);
 	}

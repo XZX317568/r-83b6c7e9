@@ -1,0 +1,24 @@
+{
+    "unity": "2021.3.45f2",
+    "scene": "InventoryScene",
+    "company": "ProbablyStolenPortTests",
+    "product": "ProbablyStolen-WindowsSmoke",
+    "savePath": "C:/Users/28198/AppData/LocalLow/ProbablyStolenPortTests/ProbablyStolen-WindowsSmoke",
+    "stage": "workshop-production",
+    "offline": true,
+    "steamInitialized": false,
+    "analyticsInitialized": false,
+    "touchMode": true,
+    "touchBridgeRunning": true,
+    "loadedMods": 7,
+    "guardedMethods": 0,
+    "errorCount": 0,
+    "hotReloadAssemblies": [],
+    "errors": [
+        "System.Exception: Smart arrange smoke: Touch-selected solver actually changes fixture layout\r\n  at ProbablyStolen.Port.OfflineSmartArrangeSmoke.Require (System.Boolean condition, System.String message) [0x0000e] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 \r\n  at ProbablyStolen.Port.OfflineSmartArrangeSmoke+<Run>d__8.MoveNext () [0x00341] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 \r\n  at ProbablyStolen.Port.OfflinePlayerSmoke+<Start>d__9.MoveNext () [0x000e6] in <bb24d23a789b48d79a76ac0bee45a6d3>:0 "
+    ],
+    "warnings": [
+        "Invalid sprite entry. Ensure all keys and sprites are assigned.",
+        "Duplicate key detected: retired_farmer. Entry skipped."
+    ]
+}

@@ -6263,6 +6263,154 @@ MonoBehaviour:
     m_Key: mech_purifier_tooltip_max_purity
     m_Metadata:
       m_Items: []
+  - m_Id: 90521366424240128
+    m_Key: mech_nightlog_serpico_food_extra_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90521366449405952
+    m_Key: mech_nightlog_serpico_food_georgio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90934939390533632
+    m_Key: mech_nightlog_alarm_no_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522599710720
+    m_Key: health_sentinel_collapse_light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070848
+    m_Key: health_sentinel_collapse_lethal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070849
+    m_Key: mech_machinery_power_insufficient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070850
+    m_Key: mech_hopper_label_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070851
+    m_Key: handler_btn_configure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070852
+    m_Key: mech_report_shot_wanted_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070853
+    m_Key: note_lou_locker_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070854
+    m_Key: note_lou_thank_you_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070855
+    m_Key: event_lou_warehouse_news
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91360522629070856
+    m_Key: event_lou_warehouse_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230687866880
+    m_Key: mech_lou_locker_value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92020230721421312
+    m_Key: mech_lou_locker_nights
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93331566923399168
+    m_Key: note_lou_locker_again_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96623541547274240
+    m_Key: mech_item_decrepit_hydroponic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800383934464
+    m_Key: handler_btn_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849024
+    m_Key: mech_machine_cancel_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849025
+    m_Key: mech_printer_cancel_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849026
+    m_Key: mech_reactor_points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849027
+    m_Key: mech_reactor_unlock_rule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849028
+    m_Key: mech_reactor_node_integrity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849029
+    m_Key: mech_reactor_node_integrity_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849030
+    m_Key: mech_reactor_node_charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849031
+    m_Key: mech_reactor_node_charge_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849032
+    m_Key: mech_reactor_node_junk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849033
+    m_Key: mech_reactor_node_junk_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849034
+    m_Key: mech_reactor_tooltip_junk_loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849035
+    m_Key: mech_reactor_node_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849036
+    m_Key: mech_reactor_node_power_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849037
+    m_Key: mech_reactor_node_generation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849038
+    m_Key: mech_reactor_node_generation_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849039
+    m_Key: mech_reactor_tooltip_energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849040
+    m_Key: mech_reactor_tooltip_generation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800446849041
+    m_Key: mech_nightlog_reactor_converter_supply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96658800451043328
+    m_Key: mech_nightlog_burglary_grace_over
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

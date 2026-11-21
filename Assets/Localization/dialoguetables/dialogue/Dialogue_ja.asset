@@ -4731,7 +4731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736949
-    m_Localized: ご協力いただいた際の報酬は400クレジットです。
+    m_Localized: ご協力いただいた際の報酬は300クレジットです。
     m_Metadata:
       m_Items: []
   - m_Id: 420216463736950
@@ -9808,6 +9808,390 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 91851101476384768
     m_Localized: 先にそのろ過器を取り出してください。欲しいのは水だけです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491328
+    m_Localized: いい子のニュートリフルーツさんには、ごほうびだよ。ほら、ひとつ選んで。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491329
+    m_Localized: おっ、いいの選んだね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491330
+    m_Localized: '[頼みを聞いてもらう（下層世界の評判{0}以上）]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491331
+    m_Localized: 下層世界でそれほど顔が利くとはな？皆まで言うな。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491332
+    m_Localized: '[{0}クレジットをあげる]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491333
+    m_Localized: 店主さん。こちらで連行した娘、エレノアの件でお話が。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491334
+    m_Localized: 誰かにはめられたと言い張っていましてね。あなたなら保釈金を出してくれるかもしれない、と。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491335
+    m_Localized: 保釈金は{0}クレジットです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491336
+    m_Localized: '[保釈金を払う（{0}クレジット）]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491337
+    m_Localized: '[彼女の身元を保証する（警察の評判{0}以上）]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491338
+    m_Localized: 全額、確かに。明日には出てきますよ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491339
+    m_Localized: まあいいでしょう、あなたには何度か借りがある。今回は大目に見ますよ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491340
+    m_Localized: ご自由に。では、彼女はそのまま留置です。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491341
+    m_Localized: 警察が私を釈放してくれたの。あなたのおかげだって。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491342
+    m_Localized: あの箱は私のじゃないし、私におじなんていないわ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491343
+    m_Localized: 誰かが私を牢屋に入れたかったのよ。お母様と同じように。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92499267755491344
+    m_Localized: この恩は忘れないわ。ありがとう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341568
+    m_Localized: あの若いのは腹ペコなんじゃろう？ちょうどジョルジオの手元にニュートリフルーツが一箱あるのだ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341569
+    m_Localized: '{0}クレジットで、ジョルジオが代わりに届けてやろう。君は一口分も持っていかんでいいぞ！'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341570
+    m_Localized: ふむ……だが、君はこのところゴミ捨て場に行けんと聞いたぞ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341571
+    m_Localized: 心配いらん！ちょうどジョルジオの手元にニュートリフルーツが一箱あるのだ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341572
+    m_Localized: '{0}クレジットで、ジョルジオが代わりに届けてやろう。さもないと、あの若いのはもたんかもしれんぞ。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341573
+    m_Localized: よしきた！今夜、あの若いのは王様のようなごちそうにありつけるぞ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341574
+    m_Localized: 君の友はジョルジオの友だからな！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341575
+    m_Localized: 構わんよ、友よ。君が自分で食わせてやると信じておるぞ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92502523311341576
+    m_Localized: わかった。あの若いのが自分で食べ物を見つけられるよう祈るとしよう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676211060736
+    m_Localized: うわっ、何ですか？ それをしまってください！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420864
+    m_Localized: '<i>*遺体をひっくり返す*</i> 待て。警備見習いのセルピコか。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420865
+    m_Localized: '<i>*くすくす笑う*</i> 口を閉じておけなかった坊やか。仲間が喜びますよ。'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420866
+    m_Localized: ただ、厳密に言えば、あなたの銃はAI人間専用なんですがね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420867
+    m_Localized: でも、ここだけの話。あなたのおかげで部署の書類仕事が山ほど減りました。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420868
+    m_Localized: 逮捕として処理しておきます。懸賞金はあなたのものです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420869
+    m_Localized: 待ってください。通報するんですか？ 今になって？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420870
+    m_Localized: おやおや、誰かと思えば。革命家に転向した警備見習いじゃないか。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420871
+    m_Localized: もう世に出ています。全員の名前が。僕を捕まえても何も変わらない。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420872
+    m_Localized: 誰が捕まえると言った？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420873
+    m_Localized: 袋に詰めろ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420874
+    m_Localized: そんな……今夜発つはずだったのに。家族が港で待っているんです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420875
+    m_Localized: なら、長く待つことになるな。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420876
+    m_Localized: いい判断でした。これで気がかりがひとつ減った。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420877
+    m_Localized: こいつはAI人間じゃない……待て。リー・ベイウェン？ あの化学者か？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420878
+    m_Localized: いや、お手柄です。あの男は危険でした。それはもう、とても危険だった。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420879
+    m_Localized: へへ、この件を片づけたんだから、企業の代表からボーナスが出るでしょうね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420880
+    m_Localized: 懸賞金はあなたのものです。遺体はこちらで運びます。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420881
+    m_Localized: 待て。この顔には見覚えがある。{0}、指名手配書に載っていたな。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420882
+    m_Localized: その銃はAI人間用です、店主さん。今度また市民に向けたら、まったく別の話になりますよ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420883
+    m_Localized: とはいえ、危険な犯罪者のことで眠れなくなる者はいません。逮捕として処理しておきます。懸賞金はあなたのものです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420884
+    m_Localized: ぐあっ！ ただじゃおきませんよ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420885
+    m_Localized: ちょっと、怖いんだけど……
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420886
+    m_Localized: 落ち着いてください。お願いします。落ち……着いて。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420887
+    m_Localized: これは通常の検査です。通常の。ごくごく通常の。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420888
+    m_Localized: 今回は……特別です。上からの命令で。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420889
+    m_Localized: では、その。荷物を開けて、脇に寄ってください。早く、私の勤務が……いや、勤務が終わる前に。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420890
+    m_Localized: ショットガンも含みます。渡してください。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420891
+    m_Localized: あなたの武器許可証はショットガンも対象です。護身用に持っていてください。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420892
+    m_Localized: あらあら。気をつけてね、ニュートリフルーツさん。わたしを撃てるチャンスは一度きりだよ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420893
+    m_Localized: うあっ！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420894
+    m_Localized: ……それ、どこで手に入れたの？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420895
+    m_Localized: その小さなおもちゃ、知ってる。共和国の支給品だよね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420896
+    m_Localized: わたしの荷物に隠すこともできたのに。代わりに見せてくれたんだね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420897
+    m_Localized: もうすぐ、やつらが来る。いいよ。来させればいい。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420898
+    m_Localized: これまでのこと、ごめんね。今度はわたしから、助けをお願いしなくちゃ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420899
+    m_Localized: 武器と弾薬と薬が要る。出せるものは全部。お願い。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420900
+    m_Localized: カウンターに置いて。出せる分だけでいいから。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420901
+    m_Localized: '[これで全部だ]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420902
+    m_Localized: いいね。まだあるなら、もっと。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420903
+    m_Localized: これで十分。十分すぎるくらい。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420904
+    m_Localized: ありがとう、ニュートリフルーツさん。また連絡するね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420905
+    m_Localized: これじゃ足りないかも。恩知らずに聞こえたらごめんね。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420906
+    m_Localized: まあ、これでやるしかないね。幸運を祈っててね、ニュートリフルーツさん。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420907
+    m_Localized: 店主さん。私たちのチームは、ルーという女を少し前から追っています。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420908
+    m_Localized: あなたはつい先ほど彼女に会ったはずです。彼女は共和国への反逆者であり、テロリストです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420909
+    m_Localized: そこらの警察官に、彼女を閉じ込めておくことはできません。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420910
+    m_Localized: 彼女はここに戻ってきます。そして、ゲームを仕掛けてくるでしょう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420911
+    m_Localized: 彼女は異常者ですが、行動は読めます。辛抱強く。調子を合わせてください。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420912
+    m_Localized: この発信機を受け取ってください。彼女が持ち去る物の中に隠すのです。箱でも、木箱でも、彼女と一緒に出ていく物なら何でも。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420913
+    m_Localized: それが彼女の隠れ家に届いたら、突入します。そこには共和国が回収すべき情報があるのです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420914
+    m_Localized: 彼女の捕獲に協力すれば、{0}クレジットはあなたのものです。このことは誰にも口外しないように。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420915
+    m_Localized: 昨日あなたが撃った女です。彼女に風穴を開けた人間は、ここ何年もいませんでした。おめでとうございます。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420916
+    m_Localized: 彼女は共和国への反逆者であり、テロリストです。そして、決して許さない。あなたに付きまとうでしょう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420917
+    m_Localized: あなたにとって最善の道は、我々に協力することです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420918
+    m_Localized: この発信機を受け取ってください。彼女は仕返しに来ます。彼女が差し出させる物が何であれ、その中に隠すのです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420919
+    m_Localized: まずは{0}クレジット、お礼です。彼女を捕らえたら、さらに{1}。このことは誰にも口外しないように。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420920
+    m_Localized: 終わりました。彼女は我々の手の中です。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420921
+    m_Localized: 共和国はあなたに感謝しています。約束の{0}クレジットです。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420922
+    m_Localized: 彼女は一生、秘密収容所で朽ち果てることになります。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420923
+    m_Localized: 終わりました。彼女は我々の手の中です。優秀な仲間を二人失いましたが。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420924
+    m_Localized: どういうわけか、彼女は我々が来ることを知っていました。妙な話です。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420925
+    m_Localized: 約束どおり、{0}クレジットです。共和国は約束を守ります。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420926
+    m_Localized: 今後、警察がこの店を注意深く見張ることになります。念のために。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420927
+    m_Localized: ニュースは読んだでしょう。共和国の提督が、このステーションで死んだ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420928
+    m_Localized: 彼女の仕業です。我々には止められたはずだった。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420929
+    m_Localized: 彼女のことでは、お互いに理解し合えていると思っていたのですが。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93341676240420930
+    m_Localized: 我々がすぐに彼女を追いに発たねばならないのは、あなたにとって幸運でした。さもなければ、あなたの関与をもっと詳しく調べていたでしょう。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378955673600
+    m_Localized: この辺に武器商人の知り合いがいるの。あと{0}クレジットあれば足りる。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94001378997616640
+    m_Localized: '[{0}クレジットを渡す]'
     m_Metadata:
       m_Items: []
   references:

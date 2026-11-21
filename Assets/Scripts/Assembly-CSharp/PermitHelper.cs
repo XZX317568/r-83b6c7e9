@@ -10,6 +10,8 @@ public class PermitHelper
 
 	public const string PERMIT_ITEM_COUNT = "PERMIT_ITEM_COUNT";
 
+	public const string RESTRICTED_MARKUP_CATEGORY = "restritedMarkUp";
+
 	public static void OnPermitGranted(int contrabandLevel, string itemType)
 	{
 		foreach (GameItem allOwnedItem in EmporiumEntry.Instance.GetAllOwnedItems())
@@ -21,6 +23,10 @@ public class PermitHelper
 			}
 		}
 		PlayerStore.Instance.ActivePermits.Add((itemType, contrabandLevel));
+		if (itemType == "FIREARM" && contrabandLevel == 1)
+		{
+			Shotgun.OnGunPermitIGranted();
+		}
 	}
 
 	public static bool IsCoveredType(GameItem gameItem, string itemType)
@@ -69,6 +75,11 @@ public class PermitHelper
 				}
 			}
 			PlayerStore.Instance.ActivePermits.Add((text, num));
+			if (text == "FIREARM" && num == 1)
+			{
+				Shotgun.OnGunPermitIGranted();
+			}
+
 		}
 	}
 
@@ -83,10 +94,15 @@ public class PermitHelper
 		}
 		PlayerStore.Instance.ActivePermits.RemoveAll(((string, int) permit) => permit.Item1 == itemType && permit.Item2 == contrabandLevel);
 		FindAndDeletePermitItem(contrabandLevel, itemType);
+		if (itemType == "FIREARM" && contrabandLevel == 1)
+		{
+			Shotgun.OnGunPermitIRevoked();
+		}
 	}
 
 	public static void RemoveRestrictedClass(GameItem gameItem)
 	{
+		gameItem.RemoveRestrictedFeature();
 		if (gameItem.IsGameItemType("RESTRICTED_1"))
 		{
 			ContrabandHelper.InitContrabandItem(gameItem, 1);
@@ -224,3 +240,4 @@ public class PermitHelper
 		return false;
 	}
 }
+

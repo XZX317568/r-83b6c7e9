@@ -17,6 +17,8 @@ public static class ModWarningUI
 
 	private static bool dontShowAgain;
 
+	private static bool previewing;
+
 	public static bool IsAccepted
 	{
 		get
@@ -33,58 +35,82 @@ public static class ModWarningUI
 
 	public static void ShowIfNeeded(Transform canvasRoot)
 	{
-		if (IsOpen || IsAccepted)
+		if (!IsOpen && !IsAccepted)
 		{
-			return;
+			Show(canvasRoot, preview: false);
 		}
+	}
+
+	public static bool ShowPreview(Transform canvasRoot)
+	{
+		Close();
+		return Show(canvasRoot, preview: true);
+	}
+
+	private static bool Show(Transform canvasRoot, bool preview)
+	{
+		backdrop = CreateDialog(canvasRoot, "mod_warning", 760f, out var builder);
+		if (backdrop == null)
+		{
+			return false;
+		}
+		dontShowAgain = false;
+		previewing = preview;
+		builder.BeginPanel(760f, -1f, TextAnchor.UpperLeft, 24f, 12f, "frame");
+		builder.AddHeader(LocHelper.GetLocalizedUIOrDefault("ui_mods_warning_title", "WARNING"), "title");
+		builder.AddWarning(LocHelper.GetLocalizedUI("ui_mods_dll_warning"), "body");
+		builder.AddSpace(8f);
+		builder.AddToggle(LocHelper.GetLocalizedUIOrDefault("ui_mods_warning_dont_show", "Don't show this again"), initial: false, delegate(bool v)
+		{
+			dontShowAgain = v;
+		}, "dont_show");
+		builder.BeginRow(0f, TextAnchor.MiddleCenter);
+		builder.AddFlexibleSpace();
+		builder.AddButton(LocHelper.GetLocalizedUIOrDefault("ui_mods_warning_confirm", "I understand"), Confirm, "confirm");
+		builder.Last.SetFixedWidth(260f);
+		builder.AddFlexibleSpace();
+		builder.End();
+		builder.End();
+		return true;
+	}
+
+	internal static GameObject CreateDialog(Transform canvasRoot, string id, float width, out CustomUIBuilder builder)
+	{
+		builder = null;
 		CustomUIManager instance = CustomUIManager.Instance;
 		if (instance == null || canvasRoot == null)
 		{
-			Debug.LogWarning("[ModWarningUI] Cannot show the mod disclaimer: no CustomUIManager or canvas");
-			return;
+			Debug.LogWarning("[ModWarningUI] Cannot show the " + id + " dialog: no CustomUIManager or canvas");
+			return null;
 		}
-		dontShowAgain = false;
-		backdrop = new GameObject("mod_warning_backdrop", typeof(RectTransform), typeof(Image));
-		RectTransform rectTransform = (RectTransform)backdrop.transform;
+		GameObject gameObject = new GameObject(id + "_backdrop", typeof(RectTransform), typeof(Image));
+		RectTransform rectTransform = (RectTransform)gameObject.transform;
 		rectTransform.SetParent(canvasRoot, worldPositionStays: false);
 		rectTransform.anchorMin = Vector2.zero;
 		rectTransform.anchorMax = Vector2.one;
 		rectTransform.offsetMin = Vector2.zero;
 		rectTransform.offsetMax = Vector2.zero;
 		rectTransform.SetAsLastSibling();
-		Image component = backdrop.GetComponent<Image>();
+		Image component = gameObject.GetComponent<Image>();
 		component.color = BACKDROP_COLOR;
 		component.raycastTarget = true;
-		GameObject gameObject = new GameObject("content", typeof(RectTransform));
-		RectTransform rectTransform2 = (RectTransform)gameObject.transform;
+		GameObject gameObject2 = new GameObject("content", typeof(RectTransform));
+		RectTransform rectTransform2 = (RectTransform)gameObject2.transform;
 		rectTransform2.SetParent(rectTransform, worldPositionStays: false);
 		rectTransform2.anchorMin = new Vector2(0.5f, 0.5f);
 		rectTransform2.anchorMax = new Vector2(0.5f, 0.5f);
 		rectTransform2.pivot = new Vector2(0.5f, 0.5f);
 		rectTransform2.anchoredPosition = Vector2.zero;
-		rectTransform2.sizeDelta = new Vector2(760f, 0f);
-		gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-		CustomUIBuilder customUIBuilder = instance.BuildInto(rectTransform2, useMetaPrefabs: true, "mod_warning");
-		customUIBuilder.BeginPanel(760f, -1f, TextAnchor.UpperLeft, 24f, 12f, "frame");
-		customUIBuilder.AddHeader(LocHelper.GetLocalizedUIOrDefault("ui_mods_warning_title", "WARNING"), "title");
-		customUIBuilder.AddWarning(LocHelper.GetLocalizedUI("ui_mods_dll_warning"), "body");
-		customUIBuilder.AddSpace(8f);
-		customUIBuilder.AddToggle(LocHelper.GetLocalizedUIOrDefault("ui_mods_warning_dont_show", "Don't show this again"), initial: false, (bool v) =>
-		{
-			dontShowAgain = v;
-		}, "dont_show");
-		customUIBuilder.BeginRow(0f, TextAnchor.MiddleCenter);
-		customUIBuilder.AddFlexibleSpace();
-		customUIBuilder.AddButton(LocHelper.GetLocalizedUIOrDefault("ui_mods_warning_confirm", "I understand"), Confirm, "confirm");
-		customUIBuilder.Last.SetFixedWidth(260f);
-		customUIBuilder.AddFlexibleSpace();
-		customUIBuilder.End();
-		customUIBuilder.End();
+		rectTransform2.sizeDelta = new Vector2(width, 0f);
+		gameObject2.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+		builder = instance.BuildInto(rectTransform2, useMetaPrefabs: true, id);
+		return gameObject;
+
 	}
 
 	private static void Confirm()
 	{
-		if (dontShowAgain)
+		if (dontShowAgain && !previewing)
 		{
 			ES3.Save("modUiWarningAcceptedVersion", 2);
 		}
@@ -100,3 +126,4 @@ public static class ModWarningUI
 		backdrop = null;
 	}
 }
+

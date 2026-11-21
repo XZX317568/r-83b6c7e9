@@ -61,6 +61,35 @@ public static class HopperHelper
 
 	public const string SPRITE_OUTLET = "hopper_out";
 
+	public const string COLOR_INT = "HOPPER_COLOR_INT";
+
+	public const string ATLAS_COLORS = "Items/items_tool3";
+
+	public const int COLOR_COUNT = 8;
+
+	private static readonly Color[] SWATCHES = new Color[9]
+	{
+		Swatch("767674"),
+		Swatch("a55f44"),
+		Swatch("96599b"),
+		Swatch("748389"),
+		Swatch("4c3f47"),
+		Swatch("428d87"),
+		Swatch("4f9993"),
+		Swatch("777d4e"),
+		Swatch("c37352")
+	};
+
+	private const float SWATCH_SIZE = 28f;
+
+	private const float SWATCH_BORDER = 2f;
+
+	private const float SWATCH_GAP = 8f;
+
+	private static readonly Color SWATCH_SELECTED = MachineryStyle.VALUE_TEXT;
+
+	private static readonly Color SWATCH_IDLE = new Color(1f, 1f, 1f, 0.12f);
+
 	private const string WINDOW_ID = "intake_hopper";
 
 	private const float WINDOW_WIDTH = 700f;
@@ -131,11 +160,31 @@ public static class HopperHelper
 
 	private static bool silentRebuild;
 
+	private const string OUTLET_WINDOW_ID = "outlet_hopper";
+
+	private const float OUTLET_WINDOW_HEIGHT = 240f;
+
+	private static GameItem openOutlet;
+
 	private static readonly Dictionary<string, (string name, Sprite sprite)> describeCache = new Dictionary<string, (string, Sprite)>();
 
 	public static bool HasClipboard => hasClipboard;
 
 	public static bool IsBusy => picking != Pick.None;
+
+	private static Color Swatch(string hex)
+	{
+		if (!ColorUtility.TryParseHtmlString("#" + hex, out var color))
+		{
+			return Color.white;
+		}
+		return color;
+	}
+
+	private static string ColorSwatchId(int index)
+	{
+		return "color_" + index;
+	}
 
 	private static string FilterToggleId(int mode)
 	{
@@ -297,17 +346,101 @@ public static class HopperHelper
 		gameItem.canActivateSlotItemFunc = (GameItem self, GameInventory _, SlotMarker _) => GeneralHelper.IsItemOwned(self) && FindIntakesOf(self).Count > 0;
 		gameItem.onActivateSlotItemFunc = (GameItem self, GameInventory _, SlotMarker _) =>
 		{
-			int num = 0;
-			foreach (GameItem item in FindIntakesOf(self))
-			{
-				num += RunAndRecord(item);
-			}
-			if (num > 0)
-			{
-				PlayTransfer();
-			}
+			RunOutlet(self);
 		};
+		gameItem.EnableTag("CONFIGURE_TAG");
+		gameItem.onConfigureSlotItemFunc = delegate(GameItem self, GameInventory _, SlotMarker _)
+		{
+			OpenOutletWindow(self);
+		};
+		gameItem.onSlotAddItemFunc = (Action<GameItem, GameInventory, SlotMarker>)Delegate.Combine(gameItem.onSlotAddItemFunc, (Action<GameItem, GameInventory, SlotMarker>)delegate(GameItem self, GameInventory _, SlotMarker _)
+		{
+			self.EnableTag("CONFIGURE_TAG");
+		});
 		return gameItem;
+	}
+
+	private static void RunOutlet(GameItem outlet)
+	{
+		int num = 0;
+		foreach (GameItem item in FindIntakesOf(outlet))
+		{
+			num += RunAndRecord(item);
+		}
+		if (num > 0)
+		{
+			PlayTransfer();
+		}
+	}
+
+	public static int GetColor(GameItem hopper)
+	{
+		if (hopper == null || !hopper.IsTag("HOPPER_COLOR_INT"))
+		{
+			return 0;
+		}
+		return Mathf.Clamp(hopper.GetTagReadonly("HOPPER_COLOR_INT").GetInt(), 0, 8);
+	}
+
+	public static void SetColor(GameItem hopper, int index)
+	{
+		if (IsHopper(hopper))
+		{
+			index = Mathf.Clamp(index, 0, 8);
+			hopper.ModifyTag("HOPPER_COLOR_INT", delegate(TagState state)
+			{
+				state.Enable().SetInt(index);
+			});
+			string text = (IsIntake(hopper) ? "hopper_in" : "hopper_out");
+			if (index == 0)
+			{
+				hopper.SetSpriteQuick("Items/items_tool", text);
+			}
+			else
+			{
+				hopper.SetSpriteQuick("Items/items_tool3", text + "_" + index);
+			}
+		}
+	}
+
+	private static void AddColorRow(CustomUIBuilder builder, GameItem hopper, Func<CustomUIWindow> window)
+	{
+		builder.AddLabel(LocHelper.GetLocalizedMechanicOrDefault("mech_hopper_label_color", "Color"));
+		builder.BeginRow(8f, TextAnchor.MiddleLeft);
+		int color = GetColor(hopper);
+		for (int i = 0; i <= 8; i++)
+		{
+			int index = i;
+			builder.AddImage((Sprite)null, 28f, 28f, ColorSwatchId(index));
+			CustomUIElement last = builder.Last;
+			builder.AddImage((Sprite)null, 24f, 24f, (string)null);
+			CustomUIElement last2 = builder.Last;
+			if (last?.root == null || last.image == null || last2?.Rect == null)
+			{
+				continue;
+			}
+			last2.SetImageColor(SWATCHES[index]);
+			MachineStorageCoordinator.NestInPlate(last2, last);
+			last2.Rect.anchorMin = Vector2.zero;
+			last2.Rect.anchorMax = Vector2.one;
+			last2.Rect.offsetMin = new Vector2(2f, 2f);
+			last2.Rect.offsetMax = new Vector2(-2f, -2f);
+			last.SetImageColor((index == color) ? SWATCH_SELECTED : SWATCH_IDLE);
+			last.image.raycastTarget = true;
+			Button button = last.root.AddComponent<Button>();
+			button.transition = Selectable.Transition.None;
+			button.onClick.AddListener(delegate
+			{
+				PlayClick();
+				SetColor(hopper, index);
+				CustomUIWindow customUIWindow = window();
+				for (int j = 0; j <= 8; j++)
+				{
+					customUIWindow?.Get(ColorSwatchId(j))?.SetImageColor((j == index) ? SWATCH_SELECTED : SWATCH_IDLE);
+				}
+			});
+		}
+		builder.End();
 	}
 
 	private static GameItem CreateCommon(string sprite, string name, string description)
@@ -619,7 +752,7 @@ public static class HopperHelper
 		HashSet<string> list = new HashSet<string>(GetFilterList(intake));
 		int num = 0;
 		int num2 = 0;
-		foreach (IGrouping<string, GameItem> item in from i in parentInventory.childItems.Where((GameItem i) => i != intake && !IsHopper(i) && GeneralHelper.IsItemOwned(i) && !string.IsNullOrEmpty(i.identifier) && i.MayRemove() && Passes(mode, list, i)).ToList()
+		foreach (IGrouping<string, GameItem> item in from i in parentInventory.childItems.Where((GameItem i) => i != intake && !IsHopper(i) && GeneralHelper.IsItemOwned(i) && !string.IsNullOrEmpty(i.identifier) && i.MayRemove() && !ItemPinHelper.IsPinned(i) && Passes(mode, list, i)).ToList()
 			group i by i.identifier)
 		{
 			int num3 = ((IEnumerable<GameItem>)item).Sum((Func<GameItem, int>)Units) - keep;
@@ -630,6 +763,7 @@ public static class HopperHelper
 					break;
 				}
 				int num4 = Mathf.Min(Units(item2), num3);
+				MachineFeedDispenser.FlushPendingAutoBlend(gameInventory);
 				if (!GraphUtils.CanAccept(gameInventory, item2))
 				{
 					num2 += num4;
@@ -642,12 +776,55 @@ public static class HopperHelper
 				num3 -= num5;
 			}
 		}
+		if (num > 0)
+		{
+			MachineFeedDispenser.FlushPendingAutoBlend(gameInventory);
+		}
 		return (moved: num, stuck: num2);
 	}
 
 	private static int Units(GameItem item)
 	{
 		return Mathf.Max(1, item.unitCount);
+	}
+
+	public static bool TryRouteOverflow(GameInventory grid, GameItem item)
+	{
+		if (grid == null || item == null || transferring || IsAway())
+		{
+			return false;
+		}
+		transferring = true;
+		try
+		{
+			foreach (GameItem item2 in grid.childItems.Where((GameItem i) => IsIntake(i) && GeneralHelper.IsItemOwned(i)).OrderBy(GetOrder).ThenBy((GameItem i) => i.uniqueId)
+				.ToList())
+			{
+				if (!Passes(GetFilterMode(item2), new HashSet<string>(GetFilterList(item2)), item))
+				{
+					continue;
+				}
+				GameInventory gameInventory = FindOutlet(item2)?.parentInventory;
+				if (gameInventory == null || gameInventory == grid)
+				{
+					continue;
+				}
+				MachineFeedDispenser.FlushPendingAutoBlend(gameInventory);
+				if (GraphUtils.CanAccept(gameInventory, item) && GraphUtils.TryAcceptAll(gameInventory, item) <= 0)
+				{
+					if (item.parentInventory == null)
+					{
+						GraphUtils.DestroyIfUnplaced(item);
+					}
+					return true;
+				}
+			}
+			return false;
+		}
+		finally
+		{
+			transferring = false;
+		}
 	}
 
 	public static void RunWindow(int window)
@@ -795,7 +972,7 @@ public static class HopperHelper
 			StopPick();
 			return;
 		}
-		if (Input.GetMouseButtonDown(1))
+		if (KeyBindHelper.GetKeyDown("secondary_click"))
 		{
 			StopPick();
 			return;
@@ -939,6 +1116,8 @@ public static class HopperHelper
 			.SetCloseOnEscape()
 			.OnClose(ResetWindowState);
 		List<CustomUIElement> list = new List<CustomUIElement>();
+		AddColorRow(customUIBuilder, intake, Window);
+		customUIBuilder.AddSeparator();
 		customUIBuilder.BeginRow(6f, TextAnchor.MiddleLeft);
 		customUIBuilder.AddButton(LocHelper.GetLocalizedMechanic("mech_hopper_btn_transfer_now"), () =>
 		{
@@ -1089,7 +1268,7 @@ public static class HopperHelper
 			customUIBuilder.Center();
 		}
 		customUIBuilder.Show();
-		SizeButtonsToCloseButton(list);
+		SizeButtonsToCloseButton(Window(), list);
 		if (!silentRebuild && AudioManager.Instance != null)
 		{
 			AudioManager.Instance.TryPlayOne(intake.soundContainerOpen);
@@ -1098,9 +1277,9 @@ public static class HopperHelper
 		RebuildList();
 	}
 
-	private static void SizeButtonsToCloseButton(List<CustomUIElement> buttons)
+	private static void SizeButtonsToCloseButton(CustomUIWindow window, List<CustomUIElement> buttons)
 	{
-		RectTransform rectTransform = Window()?.frame?.closeButton?.transform as RectTransform;
+		RectTransform rectTransform = window?.frame?.closeButton?.transform as RectTransform;
 		if (rectTransform == null)
 		{
 			return;
@@ -1124,6 +1303,70 @@ public static class HopperHelper
 			return null;
 		}
 		return customUIWindow;
+	}
+
+	private static CustomUIWindow OutletWindow()
+	{
+		CustomUIWindow customUIWindow = ((CustomUIManager.Instance != null) ? CustomUIManager.Instance.GetWindow("outlet_hopper") : null);
+		if (customUIWindow == null || !customUIWindow.IsAlive)
+		{
+			return null;
+		}
+		return customUIWindow;
+	}
+
+	public static void OpenOutletWindow(GameItem outlet)
+	{
+		if (CustomUIManager.Instance == null)
+		{
+			Debug.LogError("[Hopper] No CustomUIManager, cannot open the outlet window");
+			return;
+		}
+		CustomUIWindow customUIWindow = OutletWindow();
+		if (customUIWindow != null && openOutlet == outlet)
+		{
+			customUIWindow.Close();
+			return;
+		}
+		Vector2? vector = customUIWindow?.Rect.anchoredPosition;
+		customUIWindow?.Close();
+		openOutlet = outlet;
+		CustomUIBuilder customUIBuilder = CustomUIManager.Instance.CreateWindow("outlet_hopper", WindowTitle(outlet), "paper", null, CustomUIManager.Style.Machinery).SetSize(700f, 240f).SetDraggable(draggable: true)
+			.SetCloseOnEscape()
+			.OnClose(delegate
+			{
+				if (openOutlet != null && AudioManager.Instance != null)
+				{
+					AudioManager.Instance.TryPlayOne(openOutlet.soundContainerClose);
+				}
+				openOutlet = null;
+			});
+		AddColorRow(customUIBuilder, outlet, OutletWindow);
+		customUIBuilder.AddSeparator();
+		customUIBuilder.BeginRow(6f, TextAnchor.MiddleLeft);
+		customUIBuilder.AddButton(LocHelper.GetLocalizedMechanic("mech_hopper_btn_transfer_now"), delegate
+		{
+			PlayClick();
+			RunOutlet(outlet);
+		});
+		CustomUIElement last = customUIBuilder.Last;
+		last?.SetInteractable(FindIntakesOf(outlet).Count > 0);
+		customUIBuilder.End();
+		if (vector.HasValue)
+		{
+			customUIBuilder.SetPosition(vector.Value);
+		}
+		else
+		{
+			customUIBuilder.Center();
+		}
+		CustomUIWindow window = customUIBuilder.Show();
+		SizeButtonsToCloseButton(window, new List<CustomUIElement> { last });
+		FitWindowHeight(window);
+		if (AudioManager.Instance != null)
+		{
+			AudioManager.Instance.TryPlayOne(outlet.soundContainerOpen);
+		}
 	}
 
 	private static void ResetWindowState()
@@ -1178,20 +1421,24 @@ public static class HopperHelper
 
 	private static void FitWindowHeight()
 	{
-		CustomUIWindow customUIWindow = Window();
-		RectTransform rectTransform = customUIWindow?.frame?.contentRoot;
-		if (customUIWindow != null && !(customUIWindow.Rect == null) && !(rectTransform == null))
+		FitWindowHeight(Window());
+	}
+
+	private static void FitWindowHeight(CustomUIWindow window)
+	{
+		RectTransform rectTransform = window?.frame?.contentRoot;
+		if (window != null && !(window.Rect == null) && !(rectTransform == null))
 		{
-			float height = customUIWindow.Rect.rect.height;
+			float height = window.Rect.rect.height;
 			LayoutRebuilder.ForceRebuildLayoutImmediate(rectTransform);
 			float num = height - rectTransform.rect.height;
 			float num2 = Mathf.Ceil(LayoutUtility.GetPreferredHeight(rectTransform) + num);
 			if (!Mathf.Approximately(num2, height))
 			{
-				customUIWindow.SetSize(700f, num2);
-				Vector2 anchoredPosition = customUIWindow.Rect.anchoredPosition;
-				anchoredPosition.y += (1f - customUIWindow.Rect.pivot.y) * (height - num2);
-				customUIWindow.Rect.anchoredPosition = anchoredPosition;
+				window.SetSize(700f, num2);
+				Vector2 anchoredPosition = window.Rect.anchoredPosition;
+				anchoredPosition.y += (1f - window.Rect.pivot.y) * (height - num2);
+				window.Rect.anchoredPosition = anchoredPosition;
 			}
 		}
 	}

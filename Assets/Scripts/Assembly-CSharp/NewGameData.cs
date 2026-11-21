@@ -195,7 +195,7 @@ public class NewGameData : MonoBehaviour
 				GraphUtils.EmporiumTryAdd(invElement, ItemFeatureHelper.SetShabby(PreBuiltItemHelper.CreateOldHydroponic1()));
 				GameItem gameItem6 = ItemFeatureHelper.SetShabby(PreBuiltItemHelper.CreateHydroponic());
 				GraphUtils.TryAcceptAll(gameItem6, PreBuiltItemHelper.EnergyCredit(100));
-				gameItem6.name = "Decrepit Hydroponic System";
+				gameItem6.name = LocHelper.GetLocalizedMechanicOrDefault("mech_item_decrepit_hydroponic", "Decrepit Hydroponic System");
 				GraphUtils.EmporiumTryAdd(invElement, gameItem6);
 				GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.invElement, DirectoryMaster.Item("water_ration_small"));
 				GraphUtils.EmporiumTryAdd(EmporiumEntry.Instance.invElement, DirectoryMaster.Item("water_ration_small"));

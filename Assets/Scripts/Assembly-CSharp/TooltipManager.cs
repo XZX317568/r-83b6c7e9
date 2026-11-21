@@ -79,7 +79,8 @@ public class TooltipManager : MonoBehaviour
 				UpdateTooltipPosition();
 			}
 		}
-	}
+			ProbablyStolen.Port.BundledMods.TradeDisplay.Hook.OnTooltipUpdate(); // [BUNDLED-MOD-HOOK]
+}
 
 	private bool IsOwnerGone()
 	{

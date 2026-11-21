@@ -5,13 +5,15 @@ using UnityEngine;
 
 public class SaveManager
 {
-	private static long currentUUID;
+	private static readonly HashSet<string> FACTORY_FLAVOR_TEXT_WINS = new HashSet<string> { "kitchen_knife" };
+
+	private static long currentUUID = 0L;
 
 	private static Dictionary<GameItem, long> itemHeap;
 
 	private static Dictionary<long, GameItem> itemDict;
 
-	public static string saveJson;
+	public static string saveJson = null;
 
 	public static bool IsDecoding { get; private set; }
 
@@ -167,7 +169,10 @@ public class SaveManager
 				gameItem2.name = LocHelper.RelocalizeIfMissing(savedItem.name);
 			}
 			gameItem2.shortDescription = LocHelper.RelocalizeIfMissing(savedItem.shortDescription);
-			gameItem2.flavorText = LocHelper.RelocalizeIfMissing(savedItem.flavorText);
+			if (!FACTORY_FLAVOR_TEXT_WINS.Contains(savedItem.identifier))
+			{
+				gameItem2.flavorText = LocHelper.RelocalizeIfMissing(savedItem.flavorText);
+			}
 			gameItem2.uniqueId = savedItem.uniqueId;
 			gameItem2.unitBaseValue = savedItem.unitBaseValue;
 			gameItem2.unitValue = savedItem.unitValue;
@@ -237,8 +242,47 @@ public class SaveManager
 					Debug.LogWarning("Warning, GameInventory is invalid, Item ID:" + key + ", Inv ID:" + key2 + ", Parent ID:" + savedItem2.identifier + "(" + savedItem2.uuid + ")");
 				}
 			}
+			RestoreShapeOrigin(savedItem2);
 		}
 		return gameItem;
+	}
+
+	private static void RestoreShapeOrigin(SaveItemNode savedItem)
+	{
+		try
+		{
+			GameItem tempLink = savedItem.tempLink;
+			if (tempLink == null || savedItem.itemModifiedShape == null)
+			{
+				return;
+			}
+			bool flag = false;
+			foreach (long childItem in savedItem.childItems)
+			{
+				if (itemDict.TryGetValue(childItem, out var value) && value.MayParentShapeModifier())
+				{
+					flag = true;
+					break;
+				}
+			}
+			if (flag)
+			{
+				(GridShape, int, int, TagSystem) tuple = tempLink.ComputeModifiedShapeState(null, null, null, null, null);
+				int item = tuple.Item2;
+				int item2 = tuple.Item3;
+				if (item != 0 || item2 != 0)
+				{
+					tempLink.modifiedShape = savedItem.itemModifiedShape.Build();
+					tempLink.modifiedXOrigin = item;
+					tempLink.modifiedYOrigin = item2;
+					tempLink.ValidateShapeState();
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning("Warning, shape origin restore failure, Item: " + savedItem.identifier + "(" + savedItem.uuid + "): " + ex.Message);
+		}
 	}
 
 	public static bool HasSave()
@@ -248,6 +292,7 @@ public class SaveManager
 
 	public static void Save()
 	{
+		StallWatchdog.Crumb("save");
 		saveJson = JsonUtility.ToJson(new SaveState
 		{
 			saveItems = EncodeNodes(EmporiumEntry.Instance.invElement)
@@ -258,6 +303,7 @@ public class SaveManager
 	{
 		if (HasSave())
 		{
+			StallWatchdog.Crumb("load");
 			GameItem ship = DecodeNodes(JsonUtility.FromJson<SaveState>(saveJson).saveItems);
 			GameMaster.current.shipManager.ship = ship;
 		}
