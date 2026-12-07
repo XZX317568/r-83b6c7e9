@@ -1,0 +1,46 @@
+name: Native build
+run-name: Native build 57
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Draft release containing the verified native input
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: native-build
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: xcode-27
+    timeout-minutes: 70
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      NATIVE_WORK: ${{ runner.temp }}/native57
+      RELEASE_ID: ${{ inputs.release_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/native57
+      - name: Read draft input and check transfer
+        run: python3 tools/native57/io.py receive
+      - name: Check Xcode and device SDK
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = 27.1
+          xcodebuild -checkFirstLaunchStatus
+          df -h "$NATIVE_WORK"
+      - name: Compile and verify arm64 application
+        run: |
+          set -euo pipefail
+          python3 tools/native57/build.py > "$NATIVE_WORK/build.log" 2>&1
+      - name: Return signed files to draft release
+        run: python3 tools/native57/io.py send
+      - name: Retain build log in draft release
+        if: always()
+        run: python3 tools/native57/io.py logs
