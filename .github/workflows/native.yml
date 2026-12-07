@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 70
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
-      NATIVE_WORK: ${{ runner.temp }}/native57
+      NATIVE_WORK: ${{ github.workspace }}/.native57
       RELEASE_ID: ${{ inputs.release_id }}
       GH_TOKEN: ${{ github.token }}
     steps:
