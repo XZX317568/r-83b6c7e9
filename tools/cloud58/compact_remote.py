@@ -6,6 +6,9 @@ import os
 import subprocess
 import tarfile
 import tempfile
+import ctypes as ct
+import io
+import shutil
 
 assert os.environ.get('GITHUB_ACTIONS') == 'true'
 repo = os.environ['GITHUB_REPOSITORY']
@@ -21,9 +24,9 @@ def digest(stream):
         value.update(data)
     return value.hexdigest()
 
-def download(name):
-    asset, = [a for a in info['assets'] if a['name'] == name]
-    path = Path(name)
+def download(name, release=info, prefix=''):
+    asset, = [a for a in release['assets'] if a['name'] == name]
+    path = Path(prefix + name)
     with path.open('wb') as out:
         subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream',
                         f'repos/{repo}/releases/assets/{asset["id"]}'], stdout=out, check=True)
@@ -35,6 +38,44 @@ receipt = json.loads(download('formal58-' + patch + '.tar.json').read_text())
 with archive.open('rb') as stream:
     assert digest(stream) == receipt['sha256']
 base = {r['path']: r for r in json.loads(download('formal57-signed-inventory.json').read_text())}
+previous = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/472084293']))
+assert previous['draft']
+base_folder = Path('formal57-base')
+base_folder.mkdir()
+for name, prefix in (('input.tar.gz', 'UnityProject-custom/Data/'), ('signed-files.tar.gz', '')):
+    prior = download(name, previous, 'formal57-')
+    with tarfile.open(prior) as saved:
+        for member in saved:
+            if not member.isfile() or not member.name.startswith(prefix):
+                continue
+            rel = ('Data/' + member.name[len(prefix):]) if prefix else member.name
+            if rel not in base:
+                continue
+            dest = base_folder / rel
+            assert dest.resolve().is_relative_to(base_folder.resolve())
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with saved.extractfile(member) as source, dest.open('wb') as out:
+                shutil.copyfileobj(source, out)
+lib = ct.CDLL('libzstd.so.1')
+ptr, size = ct.c_void_p, ct.c_size_t
+lib.ZSTD_createCCtx.restype = ptr
+lib.ZSTD_compressBound.argtypes = [size]
+lib.ZSTD_compressBound.restype = size
+lib.ZSTD_compress_usingDict.argtypes = [ptr, ptr, size, ptr, size, ptr, size, ct.c_int]
+lib.ZSTD_compress_usingDict.restype = size
+lib.ZSTD_freeCCtx.argtypes = [ptr]
+lib.ZSTD_isError.argtypes = [size]
+lib.ZSTD_isError.restype = ct.c_uint
+
+def encode(old, current):
+    context = lib.ZSTD_createCCtx()
+    output = ct.create_string_buffer(lib.ZSTD_compressBound(len(current)))
+    try:
+        count = lib.ZSTD_compress_usingDict(context, output, len(output), current, len(current), old, len(old), 4)
+        assert not lib.ZSTD_isError(count)
+        return output[:count]
+    finally:
+        lib.ZSTD_freeCCtx(context)
 delta = Path('formal58-' + patch + '-delta.tar.gz')
 inventory = []
 reused = 0
@@ -63,11 +104,25 @@ with tarfile.open(archive) as source, tarfile.open(delta, 'w:gz', compresslevel=
                 reused += member.size
             else:
                 staged.seek(0)
-                output.addfile(member, staged)
+                if old and member.size > 48 * 1024:
+                    prior = (base_folder / rel).read_bytes()
+                    assert len(prior) == old['size'] and hashlib.sha256(prior).hexdigest() == old['sha256']
+                    encoded = encode(prior, staged.read())
+                    del prior
+                    if len(encoded) < member.size * .7:
+                        row.update(patch='patch/' + rel + '.zst', baseSha256=old['sha256'], baseSize=old['size'])
+                        packed = tarfile.TarInfo(row['patch'])
+                        packed.size = len(encoded)
+                        output.addfile(packed, io.BytesIO(encoded))
+                    else:
+                        staged.seek(0)
+                        output.addfile(member, staged)
+                else:
+                    output.addfile(member, staged)
         inventory.append(row)
 manifest = Path('formal58-' + patch + '-manifest.json')
 manifest.write_text(json.dumps(dict(appName=app_name, files=inventory, proof=proof,
-                                   fullArchive=receipt, reusedBytes=reused), indent=2))
+                                   fullArchive=receipt, reusedBytes=reused, nativeTransferRun=os.environ['GITHUB_RUN_ID']), indent=2))
 with delta.open('rb') as stream:
     transfer = dict(bytes=delta.stat().st_size, sha256=digest(stream))
 delta_receipt = Path('formal58-' + patch + '-delta.json')
