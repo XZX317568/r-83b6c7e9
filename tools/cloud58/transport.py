@@ -14,7 +14,14 @@ def download(name,target):
     with target.open('wb') as out:subprocess.run(['gh','api','-H','Accept: application/octet-stream',f'repos/{repo}/releases/assets/{asset["id"]}'],stdout=out,check=True)
     assert target.stat().st_size==asset['size']
 suffix=os.environ.get('INPUT_PATCH') or os.environ['INPUT_REVISION']
-if sys.argv[1] in ('receive','source'):
+if sys.argv[1]=='inspect':
+    target=Path(os.environ['INPUT_REVISION']+'.zip');assert target.name==str(target)
+    download(target.name,target)
+    with zipfile.ZipFile(target) as z:
+        for name in z.namelist():
+            if name.endswith(('failure.txt','signed-out-state.txt','display.txt','passed.txt')):
+                print(name,z.read(name).decode('utf-8-sig')[:3000],flush=True)
+elif sys.argv[1] in ('receive','source'):
     names=(['desktop-base.zip'] if sys.argv[1]=='receive' else [])+[os.environ['INPUT_REVISION']+'.zip']+([os.environ['INPUT_PATCH']+'.zip'] if os.environ.get('INPUT_PATCH') else [])
     for name in names:
         assert Path(name).name==name
