@@ -42,7 +42,7 @@ jobs:
         run: python candidate/tests/run_remote.py compile
       - name: Exercise cloud save recovery
         if: ${{ !inputs.inspect }}
-        run: python candidate/tests/run_remote.py test audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-validation backup final empty
+        run: python candidate/tests/run_remote.py test audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-validation backup backup-restart final empty
       - name: Read selected diagnostic
         if: inputs.inspect
         run: python tools/cloud58/transport.py inspect
