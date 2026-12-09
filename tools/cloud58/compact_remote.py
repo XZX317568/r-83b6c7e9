@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import tarfile
+import tempfile
 
 assert os.environ.get('GITHUB_ACTIONS') == 'true'
 repo = os.environ['GITHUB_REPOSITORY']
@@ -49,16 +50,20 @@ with tarfile.open(archive) as source, tarfile.open(delta, 'w:gz', compresslevel=
         if not member.name.startswith(app_name + '/'):
             continue
         rel = member.name[len(app_name) + 1:]
-        with source.extractfile(member) as stream:
-            sha = digest(stream)
-        row = dict(path=rel, size=member.size, mode=member.mode, sha256=sha)
-        old = base.get(rel)
-        if old and old['size'] == member.size and old['sha256'] == sha:
-            row['base'] = rel
-            reused += member.size
-        else:
-            with source.extractfile(member) as stream:
-                output.addfile(member, stream)
+        with source.extractfile(member) as stream, tempfile.TemporaryFile() as staged:
+            checksum = hashlib.sha256()
+            for data in iter(lambda: stream.read(1 << 20), b''):
+                checksum.update(data)
+                staged.write(data)
+            sha = checksum.hexdigest()
+            row = dict(path=rel, size=member.size, mode=member.mode, sha256=sha)
+            old = base.get(rel)
+            if old and old['size'] == member.size and old['sha256'] == sha:
+                row['base'] = rel
+                reused += member.size
+            else:
+                staged.seek(0)
+                output.addfile(member, staged)
         inventory.append(row)
 manifest = Path('formal58-' + patch + '-manifest.json')
 manifest.write_text(json.dumps(dict(appName=app_name, files=inventory, proof=proof,
