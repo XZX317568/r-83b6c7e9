@@ -1,6 +1,7 @@
 """GitHub CLI keeps credentials; source, logs and screenshots stay in a draft release."""
 from pathlib import Path
 import json, os, subprocess, sys, zipfile, tarfile, hashlib
+sys.stdout.reconfigure(encoding='utf-8')
 
 repo=os.environ['GITHUB_REPOSITORY']
 release=os.environ['INPUT_RELEASE'];assert release.isdecimal()
