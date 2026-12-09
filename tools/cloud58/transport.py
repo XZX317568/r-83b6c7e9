@@ -19,7 +19,7 @@ if sys.argv[1]=='inspect':
     job=os.environ.get('INPUT_JOB_LOG')
     if job:
         assert job.isdecimal()
-        text=subprocess.check_output(['gh','api',f'repos/{repo}/actions/jobs/{job}/logs']).decode('utf8')
+        text=subprocess.check_output(['gh','api','--allow-escape-sequences',f'repos/{repo}/actions/jobs/{job}/logs']).decode('utf8')
         lines=text.splitlines()
         selected=[line for line in lines if any(term in line for term in ('Traceback','Error:','Error]','Error(','File "','upload failed','gh release','transport.py','No space','Validation Failed','422','413'))]
         print('\n'.join(selected[-60:]),flush=True)
