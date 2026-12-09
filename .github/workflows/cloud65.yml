@@ -10,7 +10,7 @@ on:
         required: true
         type: string
       cases:
-        default: 'audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-history-backup audit-validation polish'
+        default: 'audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-history-backup audit-validation audit-stale-history audit-invalid-history polish'
         type: string
 permissions:
   contents: write

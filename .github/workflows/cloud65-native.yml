@@ -1,0 +1,49 @@
+name: Independent Workshop native candidate
+run-name: Workshop 100065 signed app · ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+      verified_run:
+        required: true
+        type: string
+      tools:
+        default: 'native-tools1.zip'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: workshop65-native
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RELEASE: ${{ inputs.release_id }}
+      INPUT_REVISION: ${{ inputs.revision }}
+      VERIFIED_RUN: ${{ inputs.verified_run }}
+      NATIVE_TOOLS: ${{ inputs.tools }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cloud65
+      - name: Receive tested candidate and independent baseline
+        run: python3 tools/cloud65/native_transport.py receive
+      - name: Prepare asset editor
+        run: |
+          python3 -m venv native-env
+          native-env/bin/pip install UnityPy==1.23.0
+      - name: Update interpreted runtime and sign app
+        run: native-env/bin/python candidate/native_build.py
+      - name: Return private app and diagnostics
+        if: always()
+        run: python3 tools/cloud65/native_transport.py results
