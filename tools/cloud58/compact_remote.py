@@ -61,22 +61,41 @@ ptr, size = ct.c_void_p, ct.c_size_t
 lib.ZSTD_createCCtx.restype = ptr
 lib.ZSTD_compressBound.argtypes = [size]
 lib.ZSTD_compressBound.restype = size
-lib.ZSTD_compress_usingDict.argtypes = [ptr, ptr, size, ptr, size, ptr, size, ct.c_int]
-lib.ZSTD_compress_usingDict.restype = size
+lib.ZSTD_CCtx_setParameter.argtypes = [ptr, ct.c_int, ct.c_int]
+lib.ZSTD_CCtx_setParameter.restype = size
+lib.ZSTD_CCtx_refPrefix.argtypes = [ptr, ptr, size]
+lib.ZSTD_CCtx_refPrefix.restype = size
+lib.ZSTD_compress2.argtypes = [ptr, ptr, size, ptr, size]
+lib.ZSTD_compress2.restype = size
 lib.ZSTD_freeCCtx.argtypes = [ptr]
 lib.ZSTD_isError.argtypes = [size]
 lib.ZSTD_isError.restype = ct.c_uint
+lib.ZSTD_createDCtx.restype = ptr
+lib.ZSTD_decompress_usingDict.argtypes = [ptr, ptr, size, ptr, size, ptr, size]
+lib.ZSTD_decompress_usingDict.restype = size
+lib.ZSTD_freeDCtx.argtypes = [ptr]
 
 def encode(old, current):
     context = lib.ZSTD_createCCtx()
     output = ct.create_string_buffer(lib.ZSTD_compressBound(len(current)))
     try:
-        count = lib.ZSTD_compress_usingDict(context, output, len(output), current, len(current), old, len(old), 4)
+        for parameter, value in ((100, 3), (101, 29), (160, 1)):
+            assert not lib.ZSTD_isError(lib.ZSTD_CCtx_setParameter(context, parameter, value))
+        assert not lib.ZSTD_isError(lib.ZSTD_CCtx_refPrefix(context, old, len(old)))
+        count = lib.ZSTD_compress2(context, output, len(output), current, len(current))
         assert not lib.ZSTD_isError(count)
-        return output[:count]
+        encoded = output[:count]
+        decoder = lib.ZSTD_createDCtx()
+        restored = ct.create_string_buffer(len(current))
+        try:
+            assert lib.ZSTD_decompress_usingDict(decoder, restored, len(current), encoded, len(encoded), old, len(old)) == len(current)
+            assert restored.raw == current, 'Signed transfer delta does not reproduce source bytes'
+        finally:
+            lib.ZSTD_freeDCtx(decoder)
+        return encoded
     finally:
         lib.ZSTD_freeCCtx(context)
-delta = Path('formal58-' + patch + '-delta.tar.gz')
+delta = Path('formal58-' + patch + '-delta-v2.tar.gz')
 inventory = []
 reused = 0
 with tarfile.open(archive) as source, tarfile.open(delta, 'w:gz', compresslevel=1) as output:
@@ -120,12 +139,12 @@ with tarfile.open(archive) as source, tarfile.open(delta, 'w:gz', compresslevel=
                 else:
                     output.addfile(member, staged)
         inventory.append(row)
-manifest = Path('formal58-' + patch + '-manifest.json')
+manifest = Path('formal58-' + patch + '-manifest-v2.json')
 manifest.write_text(json.dumps(dict(appName=app_name, files=inventory, proof=proof,
                                    fullArchive=receipt, reusedBytes=reused, nativeTransferRun=os.environ['GITHUB_RUN_ID']), indent=2))
 with delta.open('rb') as stream:
     transfer = dict(bytes=delta.stat().st_size, sha256=digest(stream))
-delta_receipt = Path('formal58-' + patch + '-delta.json')
+delta_receipt = Path('formal58-' + patch + '-delta-v2.json')
 delta_receipt.write_text(json.dumps(transfer))
 for path in (delta, manifest, delta_receipt):
     subprocess.run(['gh', 'release', 'upload', info['tag_name'], str(path), '--repo', repo], check=True)
