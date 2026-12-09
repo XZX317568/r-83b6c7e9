@@ -1,0 +1,88 @@
+name: Formal release build
+run-name: Formal 58 native · ${{ inputs.revision }} · ${{ inputs.patch }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+      patch:
+        default: ''
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: ipad-unity-license
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RELEASE: ${{ inputs.release_id }}
+      INPUT_REVISION: ${{ inputs.revision }}
+      INPUT_PATCH: ${{ inputs.patch }}
+      UNITY_IMAGE: unityci/editor:ubuntu-2021.3.45f2-ios-3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cloud58
+      - name: Receive frozen production candidate
+        run: python3 tools/cloud58/transport.py source
+      - name: Prepare hosted Unity environment
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          for sdk in /usr/local/lib/android /usr/share/dotnet /usr/share/swift /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL; do
+            if [[ -d "$sdk" ]]; then sudo rm -rf -- "$sdk"; fi
+          done
+          mkdir -p candidate/Project/Logs
+          docker pull "$UNITY_IMAGE" > candidate/Project/Logs/image.log 2>&1
+      - name: Export exact Unity iOS player
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: unityci/editor:ubuntu-2021.3.45f2-ios-3
+          projectPath: candidate/Project
+          targetPlatform: iOS
+          buildMethod: IOSBuildSetup.BuildIOS
+          versioning: None
+          allowDirtyBuild: true
+          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 58
+      - name: Stage native export in draft
+        run: python3 tools/cloud58/transport.py export
+      - name: Preserve export diagnostics
+        if: always()
+        run: python3 tools/cloud58/transport.py export-logs
+  native:
+    needs: export
+    runs-on: xcode-27
+    timeout-minutes: 70
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RELEASE: ${{ inputs.release_id }}
+      INPUT_REVISION: ${{ inputs.revision }}
+      INPUT_PATCH: ${{ inputs.patch }}
+      NATIVE_WORK: ${{ github.workspace }}/candidate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cloud58
+      - name: Receive export
+        run: python3 tools/cloud58/transport.py native-input
+      - name: Compile sign and verify
+        run: python3 tools/cloud58/transport.py native-build
+      - name: Preserve native diagnostics
+        if: always()
+        run: python3 tools/cloud58/transport.py native-logs

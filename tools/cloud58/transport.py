@@ -1,19 +1,25 @@
 """GitHub CLI keeps credentials; source, logs and screenshots stay in a draft release."""
 from pathlib import Path
-import json, os, subprocess, sys, zipfile
+import json, os, subprocess, sys, zipfile, tarfile, hashlib
 
 repo=os.environ['GITHUB_REPOSITORY']
 release=os.environ['INPUT_RELEASE'];assert release.isdecimal()
 info=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/releases/{release}']))
 assert info['draft']
 root=Path('candidate');root.mkdir(exist_ok=True)
-if sys.argv[1]=='receive':
-    for name in ['desktop-base.zip',os.environ['INPUT_REVISION']+'.zip']+([os.environ['INPUT_PATCH']+'.zip'] if os.environ.get('INPUT_PATCH') else []):
+def upload(target):
+    subprocess.run(['gh','release','upload',info['tag_name'],str(target),'--repo',repo],check=True)
+def download(name,target):
+    asset,=[a for a in info['assets'] if a['name']==name]
+    with target.open('wb') as out:subprocess.run(['gh','api','-H','Accept: application/octet-stream',f'repos/{repo}/releases/assets/{asset["id"]}'],stdout=out,check=True)
+    assert target.stat().st_size==asset['size']
+suffix=os.environ.get('INPUT_PATCH') or os.environ['INPUT_REVISION']
+if sys.argv[1] in ('receive','source'):
+    names=(['desktop-base.zip'] if sys.argv[1]=='receive' else [])+[os.environ['INPUT_REVISION']+'.zip']+([os.environ['INPUT_PATCH']+'.zip'] if os.environ.get('INPUT_PATCH') else [])
+    for name in names:
         assert Path(name).name==name
-        asset,=[a for a in info['assets'] if a['name']==name]
         target=Path(name)
-        with target.open('wb') as out:subprocess.run(['gh','api','-H','Accept: application/octet-stream',f'repos/{repo}/releases/assets/{asset["id"]}'],stdout=out,check=True)
-        assert target.stat().st_size==asset['size']
+        download(name,target)
         with zipfile.ZipFile(target) as z:
             for n in z.namelist():assert (root/n).resolve().is_relative_to(root.resolve())
             z.extractall(root)
@@ -24,4 +30,37 @@ elif sys.argv[1]=='results':
         for scope in ('tests/evidence','tests/compiled'):
             for p in (root/scope).rglob('*'):
                 if p.is_file() and p.suffix not in ('.dll','.pdb','.rsp'):z.write(p,p.relative_to(root))
-    subprocess.run(['gh','release','upload',info['tag_name'],str(target),'--repo',repo],check=True)
+    upload(target)
+elif sys.argv[1]=='export':
+    export=root/'Project/build/ios/UnityProject-custom'
+    assert (export/'Unity-iPhone.xcodeproj/project.pbxproj').is_file()
+    target=Path('export-'+suffix+'.tar.gz')
+    with tarfile.open(target,'w:gz',compresslevel=1) as tar:
+        tar.add(export,arcname='UnityProject-custom')
+        tar.add(root/'tests/native_build.py',arcname='native_build.py')
+    receipt=target.with_suffix('.json')
+    with target.open('rb') as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
+    receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':digest,'revision':suffix}))
+    upload(target);upload(receipt)
+elif sys.argv[1]=='native-input':
+    target=Path('export-'+suffix+'.tar.gz');receipt=target.with_suffix('.json')
+    download(target.name,target);download(receipt.name,receipt)
+    value=json.loads(receipt.read_text())
+    with target.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==value['sha256']
+    with tarfile.open(target) as tar:tar.extractall(root,filter='data')
+elif sys.argv[1]=='native-build':
+    with (root/'build.log').open('wb') as log:subprocess.run(['python3',str(root/'native_build.py')],stdout=log,stderr=log,check=True)
+    proof=json.loads((root/'formal-release/build-proof.json').read_text());assert proof['strictSignature']
+    app=Path(proof['app']);target=Path('formal58-'+suffix+'.tar.gz')
+    with tarfile.open(target,'w:gz',compresslevel=1) as tar:tar.add(app,arcname=app.name);tar.add(root/'formal-release/build-proof.json',arcname='build-proof.json')
+    receipt=target.with_suffix('.json')
+    with target.open('rb') as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
+    receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':digest,'revision':suffix}))
+    upload(target);upload(receipt)
+elif sys.argv[1] in ('export-logs','native-logs'):
+    target=Path(sys.argv[1]+'-'+os.environ['GITHUB_RUN_ID']+'.zip')
+    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+        logs=list((root/'Project/Logs').rglob('*')) if sys.argv[1]=='export-logs' else [root/'build.log',root/'formal-release/build-proof.json']
+        for path in logs:
+            if path.is_file():z.write(path,path.relative_to(root))
+    upload(target)
