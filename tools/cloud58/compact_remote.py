@@ -14,6 +14,12 @@ assert release_id.isdecimal() and patch.isalnum()
 info = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
 assert info['draft']
 
+def digest(stream):
+    value = hashlib.sha256()
+    for data in iter(lambda: stream.read(1 << 20), b''):
+        value.update(data)
+    return value.hexdigest()
+
 def download(name):
     asset, = [a for a in info['assets'] if a['name'] == name]
     path = Path(name)
@@ -26,7 +32,7 @@ def download(name):
 archive = download('formal58-' + patch + '.tar.gz')
 receipt = json.loads(download('formal58-' + patch + '.tar.json').read_text())
 with archive.open('rb') as stream:
-    assert hashlib.file_digest(stream, 'sha256').hexdigest() == receipt['sha256']
+    assert digest(stream) == receipt['sha256']
 base = {r['path']: r for r in json.loads(download('formal57-signed-inventory.json').read_text())}
 delta = Path('formal58-' + patch + '-delta.tar.gz')
 inventory = []
@@ -44,7 +50,7 @@ with tarfile.open(archive) as source, tarfile.open(delta, 'w:gz', compresslevel=
             continue
         rel = member.name[len(app_name) + 1:]
         with source.extractfile(member) as stream:
-            sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+            sha = digest(stream)
         row = dict(path=rel, size=member.size, mode=member.mode, sha256=sha)
         old = base.get(rel)
         if old and old['size'] == member.size and old['sha256'] == sha:
@@ -58,7 +64,7 @@ manifest = Path('formal58-' + patch + '-manifest.json')
 manifest.write_text(json.dumps(dict(appName=app_name, files=inventory, proof=proof,
                                    fullArchive=receipt, reusedBytes=reused), indent=2))
 with delta.open('rb') as stream:
-    transfer = dict(bytes=delta.stat().st_size, sha256=hashlib.file_digest(stream, 'sha256').hexdigest())
+    transfer = dict(bytes=delta.stat().st_size, sha256=digest(stream))
 delta_receipt = Path('formal58-' + patch + '-delta.json')
 delta_receipt.write_text(json.dumps(transfer))
 for path in (delta, manifest, delta_receipt):

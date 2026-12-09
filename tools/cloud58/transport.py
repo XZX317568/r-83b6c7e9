@@ -8,6 +8,10 @@ release=os.environ['INPUT_RELEASE'];assert release.isdecimal()
 info=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/releases/{release}']))
 assert info['draft']
 root=Path('candidate');root.mkdir(exist_ok=True)
+def digest(stream):
+    value=hashlib.sha256()
+    for block in iter(lambda:stream.read(1<<20),b''):value.update(block)
+    return value.hexdigest()
 def upload(target):
     subprocess.run(['gh','release','upload',info['tag_name'],str(target),'--repo',repo],check=True)
 def download(name,target):
@@ -55,14 +59,14 @@ elif sys.argv[1]=='export':
         tar.add(export,arcname='UnityProject-custom')
         tar.add(root/'tests/native_build.py',arcname='native_build.py')
     receipt=target.with_suffix('.json')
-    with target.open('rb') as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
-    receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':digest,'revision':suffix}))
+    with target.open('rb') as f:checksum=digest(f)
+    receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':checksum,'revision':suffix}))
     upload(target);upload(receipt)
 elif sys.argv[1]=='native-input':
     target=Path('export-'+suffix+'.tar.gz');receipt=target.with_suffix('.json')
     download(target.name,target);download(receipt.name,receipt)
     value=json.loads(receipt.read_text())
-    with target.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==value['sha256']
+    with target.open('rb') as f:assert digest(f)==value['sha256']
     with tarfile.open(target) as tar:tar.extractall(root,filter='data')
 elif sys.argv[1]=='native-build':
     with (root/'build.log').open('wb') as log:subprocess.run(['python3',str(root/'native_build.py')],stdout=log,stderr=log,check=True)
@@ -70,8 +74,8 @@ elif sys.argv[1]=='native-build':
     app=Path(proof['app']);target=Path('formal58-'+suffix+'.tar.gz')
     with tarfile.open(target,'w:gz',compresslevel=1) as tar:tar.add(app,arcname=app.name);tar.add(root/'formal-release/build-proof.json',arcname='build-proof.json')
     receipt=target.with_suffix('.json')
-    with target.open('rb') as f:digest=hashlib.file_digest(f,'sha256').hexdigest()
-    receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':digest,'revision':suffix}))
+    with target.open('rb') as f:checksum=digest(f)
+    receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':checksum,'revision':suffix}))
     upload(target);upload(receipt)
 elif sys.argv[1] in ('export-logs','native-logs'):
     target=Path(sys.argv[1]+'-'+os.environ['GITHUB_RUN_ID']+'.zip')
