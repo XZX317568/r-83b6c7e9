@@ -1,0 +1,42 @@
+name: Formal cloud recovery
+run-name: Formal 58 · ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+      patch:
+        default: ''
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: formal58-desktop
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RELEASE: ${{ inputs.release_id }}
+      INPUT_REVISION: ${{ inputs.revision }}
+      INPUT_PATCH: ${{ inputs.patch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cloud58
+      - name: Receive unpublished inputs
+        run: python tools/cloud58/transport.py receive
+      - name: Compile production and isolated tests
+        run: python candidate/tests/run_remote.py compile
+      - name: Exercise cloud save recovery
+        run: python candidate/tests/run_remote.py test audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-validation backup final empty
+      - name: Return private diagnostics
+        if: always()
+        run: python tools/cloud58/transport.py results
