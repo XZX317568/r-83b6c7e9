@@ -69,7 +69,7 @@ elif sys.argv[1]=='native-input':
     with target.open('rb') as f:assert digest(f)==value['sha256']
     with tarfile.open(target) as tar:tar.extractall(root,filter='data')
 elif sys.argv[1]=='native-build':
-    with (root/'build.log').open('wb') as log:subprocess.run(['python3',str(root/'native_build.py')],stdout=log,stderr=log,check=True)
+    with (root/'build.log').open('ab') as log:subprocess.run(['python3',str(root/'native-tools/native_build.py')],stdout=log,stderr=log,check=True)
     proof=json.loads((root/'formal-release/build-proof.json').read_text());assert proof['strictSignature']
     app=Path(proof['app']);target=Path('formal58-'+suffix+'.tar.gz')
     with tarfile.open(target,'w:gz',compresslevel=1) as tar:tar.add(app,arcname=app.name);tar.add(root/'formal-release/build-proof.json',arcname='build-proof.json')
@@ -77,10 +77,18 @@ elif sys.argv[1]=='native-build':
     with target.open('rb') as f:checksum=digest(f)
     receipt.write_text(json.dumps({'bytes':target.stat().st_size,'sha256':checksum,'revision':suffix}))
     upload(target);upload(receipt)
+elif sys.argv[1]=='native-finish':
+    name=os.environ['INPUT_NATIVE_TOOLS'];assert Path(name).name==name
+    target=Path(name);download(name,target)
+    tools=root/'native-tools';tools.mkdir()
+    with zipfile.ZipFile(target) as z:
+        for name in z.namelist():assert (tools/name).resolve().is_relative_to(tools.resolve())
+        z.extractall(tools)
+    with (root/'build.log').open('wb') as log:subprocess.run(['python3',str(tools/'finish_native.py')],stdout=log,stderr=log,check=True)
 elif sys.argv[1] in ('export-logs','native-logs'):
     target=Path(sys.argv[1]+'-'+os.environ['GITHUB_RUN_ID']+'.zip')
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
-        logs=list((root/'Project/Logs').rglob('*')) if sys.argv[1]=='export-logs' else [root/'build.log',root/'formal-release/build-proof.json']
+        logs=list((root/'Project/Logs').rglob('*')) if sys.argv[1]=='export-logs' else [root/'build.log',root/'formal-release/build-proof.json',root/'native-export-proof.json']
         for path in logs:
             if path.is_file():z.write(path,path.relative_to(root))
     upload(target)

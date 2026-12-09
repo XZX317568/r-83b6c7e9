@@ -12,6 +12,12 @@ on:
       patch:
         default: ''
         type: string
+      export_ready:
+        default: false
+        type: boolean
+      native_tools:
+        default: 'native-finish-r1.zip'
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -19,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   export:
+    if: ${{ !inputs.export_ready }}
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     env:
@@ -65,6 +72,7 @@ jobs:
         run: python3 tools/cloud58/transport.py export-logs
   native:
     needs: export
+    if: ${{ always() && (needs.export.result == 'success' || inputs.export_ready) }}
     runs-on: xcode-27
     timeout-minutes: 70
     env:
@@ -73,6 +81,7 @@ jobs:
       INPUT_RELEASE: ${{ inputs.release_id }}
       INPUT_REVISION: ${{ inputs.revision }}
       INPUT_PATCH: ${{ inputs.patch }}
+      INPUT_NATIVE_TOOLS: ${{ inputs.native_tools }}
       NATIVE_WORK: ${{ github.workspace }}/candidate
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -81,6 +90,8 @@ jobs:
           sparse-checkout: tools/cloud58
       - name: Receive export
         run: python3 tools/cloud58/transport.py native-input
+      - name: Prepare formal native compatibility
+        run: python3 tools/cloud58/transport.py native-finish
       - name: Compile sign and verify
         run: python3 tools/cloud58/transport.py native-build
       - name: Preserve native diagnostics
