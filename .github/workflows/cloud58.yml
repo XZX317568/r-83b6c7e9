@@ -18,6 +18,9 @@ on:
       cases:
         default: 'audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-history-backup audit-validation backup backup-restart final empty'
         type: string
+      job_log:
+        default: ''
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -32,6 +35,7 @@ jobs:
       INPUT_RELEASE: ${{ inputs.release_id }}
       INPUT_REVISION: ${{ inputs.revision }}
       INPUT_PATCH: ${{ inputs.patch }}
+      INPUT_JOB_LOG: ${{ inputs.job_log }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

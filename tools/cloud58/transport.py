@@ -16,12 +16,20 @@ def download(name,target):
     assert target.stat().st_size==asset['size']
 suffix=os.environ.get('INPUT_PATCH') or os.environ['INPUT_REVISION']
 if sys.argv[1]=='inspect':
-    target=Path(os.environ['INPUT_REVISION']+'.zip');assert target.name==str(target)
-    download(target.name,target)
-    with zipfile.ZipFile(target) as z:
-        for name in z.namelist():
-            if name.endswith(('failure.txt','signed-out-state.txt','display.txt','passed.txt')):
-                print(name,z.read(name).decode('utf-8-sig')[:3000],flush=True)
+    job=os.environ.get('INPUT_JOB_LOG')
+    if job:
+        assert job.isdecimal()
+        text=subprocess.check_output(['gh','api',f'repos/{repo}/actions/jobs/{job}/logs']).decode('utf8')
+        lines=text.splitlines()
+        selected=[line for line in lines if any(term in line for term in ('Traceback','Error:','Error]','Error(','File "','upload failed','gh release','transport.py','No space','Validation Failed','422','413'))]
+        print('\n'.join(selected[-60:]),flush=True)
+    else:
+        target=Path(os.environ['INPUT_REVISION']+'.zip');assert target.name==str(target)
+        download(target.name,target)
+        with zipfile.ZipFile(target) as z:
+            for name in z.namelist():
+                if name.endswith(('failure.txt','signed-out-state.txt','display.txt','passed.txt')):
+                    print(name,z.read(name).decode('utf-8-sig')[:3000],flush=True)
 elif sys.argv[1] in ('receive','source'):
     names=(['desktop-base.zip'] if sys.argv[1]=='receive' else [])+[os.environ['INPUT_REVISION']+'.zip']+([os.environ['INPUT_PATCH']+'.zip'] if os.environ.get('INPUT_PATCH') else [])
     for name in names:
