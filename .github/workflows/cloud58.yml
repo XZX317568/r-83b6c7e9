@@ -15,6 +15,9 @@ on:
       inspect:
         default: false
         type: boolean
+      cases:
+        default: 'audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-history-backup audit-validation backup backup-restart final empty'
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -42,7 +45,9 @@ jobs:
         run: python candidate/tests/run_remote.py compile
       - name: Exercise cloud save recovery
         if: ${{ !inputs.inspect }}
-        run: python candidate/tests/run_remote.py test audit-invalid audit-history-upload audit-history-download audit-preview audit-history-failure audit-history-conflict audit-history-backup audit-validation backup backup-restart final empty
+        env:
+          TEST_CASES: ${{ inputs.cases }}
+        run: python candidate/tests/run_remote.py test
       - name: Read selected diagnostic
         if: inputs.inspect
         run: python tools/cloud58/transport.py inspect
