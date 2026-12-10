@@ -38,10 +38,15 @@ jobs:
           sparse-checkout: tools/cloud65
       - name: Receive tested candidate and independent baseline
         run: python3 tools/cloud65/native_transport.py receive
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          architecture: arm64
       - name: Prepare asset editor
         run: |
-          python3 -m venv native-env
-          native-env/bin/pip install UnityPy==1.23.0
+          python --version
+          python -m venv native-env
+          native-env/bin/python -m pip install --disable-pip-version-check UnityPy==1.23.0
       - name: Update interpreted runtime and sign app
         run: native-env/bin/python candidate/native_build.py
       - name: Return private app and diagnostics
