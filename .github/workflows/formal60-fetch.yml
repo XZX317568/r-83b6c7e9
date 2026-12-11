@@ -1,0 +1,33 @@
+name: Formal 60 signed app transfer
+run-name: Formal 60 signed transfer · ${{ inputs.patch }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        required: true
+        type: string
+      base_release_id:
+        description: Existing private release holding the formal57 signed inventory
+        required: true
+        type: string
+      patch:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  compact:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RELEASE: ${{ inputs.release_id }}
+      INPUT_BASE_RELEASE: ${{ inputs.base_release_id }}
+      INPUT_PATCH: ${{ inputs.patch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cloud60
+      - name: Reuse identical signed resources
+        run: python3 tools/cloud60/compact_remote.py
