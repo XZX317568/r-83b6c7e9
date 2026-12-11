@@ -38,7 +38,7 @@ def download(name, release=info, prefix=''):
     assert path.stat().st_size == asset['size']
     return path
 
-asset_prefix = 'formal' + build + '-'
+asset_prefix = 'formal59-'
 archive = download(asset_prefix + patch + '.tar.gz')
 receipt = json.loads(download(asset_prefix + patch + '.tar.json').read_text())
 with archive.open('rb') as stream:
