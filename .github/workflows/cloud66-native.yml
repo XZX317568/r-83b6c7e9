@@ -1,0 +1,58 @@
+name: Independent Workshop 100066 native (101-Rev5)
+run-name: Workshop 100066 signed app · ${{ inputs.revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        required: true
+        type: string
+      base_release_id:
+        default: '475513443'
+        type: string
+      bundles_release_id:
+        default: '479279527'
+        type: string
+      bundles_asset:
+        default: 'beta66-bundles-p1.tar.gz'
+        type: string
+      revision:
+        default: 'r1'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: workshop66-native
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      GH_TOKEN: ${{ github.token }}
+      INPUT_RELEASE: ${{ inputs.release_id }}
+      BASE_RELEASE: ${{ inputs.base_release_id }}
+      BUNDLES_RELEASE: ${{ inputs.bundles_release_id }}
+      BUNDLES_ASSET: ${{ inputs.bundles_asset }}
+      INPUT_REVISION: ${{ inputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/cloud66
+      - name: Receive 101-Rev5 hot assembly, bundles, aa, and baseline
+        run: python3 tools/cloud66/native_transport.py receive
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+          architecture: arm64
+      - name: Prepare UnityPy asset editor
+        run: |
+          python --version
+          python -m venv native-env
+          native-env/bin/python -m pip install --disable-pip-version-check UnityPy==1.23.0
+      - name: Patch 101-Rev5 runtime/bundles/aa and sign app strictly
+        run: native-env/bin/python candidate/native_build.py
+      - name: Return signed delta and diagnostics
+        if: always()
+        run: python3 tools/cloud66/native_transport.py results
