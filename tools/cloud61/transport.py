@@ -108,7 +108,7 @@ elif sys.argv[1] == 'native-build':
     with (root / 'build.log').open('ab') as log:
         subprocess.run(['python3', str(root / 'native-tools/native_build.py')], stdout=log, stderr=log, check=True)
     proof = json.loads((root / 'formal-release/build-proof.json').read_text()); assert proof['strictSignature']
-    app = Path(proof['app']); target = Path('formal61-' + suffix + '.tar.gz')
+    app = Path(proof['app']); target = Path('formal62-' + suffix + '.tar.gz')
     with tarfile.open(target, 'w:gz', compresslevel=1) as tar:
         tar.add(app, arcname=app.name)
         tar.add(root / 'formal-release/build-proof.json', arcname='build-proof.json')
