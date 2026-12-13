@@ -1,5 +1,5 @@
-name: Formal 64 signed app transfer
-run-name: Formal 64 signed transfer · ${{ inputs.patch }}
+name: Formal 64 signed IPA packaging
+run-name: Formal 64 signed IPA · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:
@@ -29,5 +29,5 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools/cloud61
-      - name: Reuse identical signed resources
-        run: python3 tools/cloud61/compact_remote.py
+      - name: Package and verify signed IPA in draft
+        run: python3 tools/cloud61/package_ipa.py
