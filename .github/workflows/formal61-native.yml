@@ -1,5 +1,5 @@
-name: Formal 61 native build (101-Rev5)
-run-name: Formal 61 native · ${{ inputs.revision }} · ${{ inputs.patch }}
+name: Formal 64 native build (101-Rev5)
+run-name: Formal 64 native · ${{ inputs.revision }} · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:
@@ -20,7 +20,7 @@ on:
         default: false
         type: boolean
       native_tools:
-        default: 'formal61-native-tools-r1.zip'
+        default: 'formal64-native-tools-r1.zip'
         type: string
 permissions:
   contents: write
@@ -39,9 +39,9 @@ jobs:
       INPUT_REVISION: ${{ inputs.revision }}
       INPUT_PATCH: ${{ inputs.patch }}
       UNITY_IMAGE: unityci/editor:ubuntu-2021.3.45f2-ios-3
-      PORT_BUILD_NUMBER: '61'
-      PORT_BUILD_MARK: '20261212-mod121-v101rev5-61'
-      PORT_UPDATE_DATE: '2026-12-12'
+      PORT_BUILD_NUMBER: '64'
+      PORT_BUILD_MARK: '20261213-mod122-clean64'
+      PORT_UPDATE_DATE: '2026-12-13'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -58,7 +58,7 @@ jobs:
           done
           mkdir -p candidate/Project/Logs
           docker pull "$UNITY_IMAGE" > candidate/Project/Logs/image.log 2>&1
-      - name: Prep 101-Rev5 + Export Unity iOS player + Beta 100066 vanilla bundles
+      - name: Prep 101-Rev5 + Export Unity iOS player
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -72,8 +72,8 @@ jobs:
           buildMethod: IOSPrep61.PrepareAndBuildIOS
           versioning: None
           allowDirtyBuild: true
-          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 61
-      - name: Stage native export and beta bundles in draft
+          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 64
+      - name: Stage native export in draft
         run: python3 tools/cloud61/transport.py export
       - name: Preserve export diagnostics
         if: always()
@@ -92,9 +92,9 @@ jobs:
       INPUT_PATCH: ${{ inputs.patch }}
       INPUT_NATIVE_TOOLS: ${{ inputs.native_tools }}
       NATIVE_WORK: ${{ github.workspace }}/candidate
-      PORT_BUILD_NUMBER: '61'
-      PORT_BUILD_MARK: '20261212-mod121-v101rev5-61'
-      PORT_UPDATE_DATE: '2026-12-12'
+      PORT_BUILD_NUMBER: '64'
+      PORT_BUILD_MARK: '20261213-mod122-clean64'
+      PORT_UPDATE_DATE: '2026-12-13'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
