@@ -1,5 +1,5 @@
-name: Formal 61 signed app transfer
-run-name: Formal 61 signed transfer · ${{ inputs.patch }}
+name: Formal 63 signed app transfer
+run-name: Formal 63 signed transfer · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:

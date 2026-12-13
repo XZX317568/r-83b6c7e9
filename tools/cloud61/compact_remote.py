@@ -15,8 +15,8 @@ repo = os.environ['GITHUB_REPOSITORY']
 release_id = os.environ['INPUT_RELEASE']
 base_release_id = os.environ['INPUT_BASE_RELEASE']
 patch = os.environ['INPUT_PATCH']
-build = '61'
-mark = '20261212-mod121-v101rev5-61'
+build = '63'
+mark = '20261213-mod122-menu63'
 assert release_id.isdecimal() and base_release_id.isdecimal() and patch.isalnum()
 info = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
 assert info['draft']
@@ -38,7 +38,7 @@ def download(name, release=info, prefix=''):
     assert path.stat().st_size == asset['size']
     return path
 
-asset_prefix = 'formal61-'
+asset_prefix = 'formal63-'
 archive = download(asset_prefix + patch + '.tar.gz')
 receipt = json.loads(download(asset_prefix + patch + '.tar.json').read_text())
 with archive.open('rb') as stream:
