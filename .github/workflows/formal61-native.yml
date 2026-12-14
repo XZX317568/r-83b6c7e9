@@ -1,5 +1,5 @@
-name: Formal 65 native build (101-Rev5)
-run-name: Formal 65 native · ${{ inputs.revision }} · ${{ inputs.patch }}
+name: Formal 66 native build (101-Rev5)
+run-name: Formal 66 native · ${{ inputs.revision }} · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:
@@ -20,7 +20,7 @@ on:
         default: false
         type: boolean
       native_tools:
-        default: 'formal65-native-tools-r1.zip'
+        default: 'formal66-native-tools-r1.zip'
         type: string
 permissions:
   contents: write
@@ -39,8 +39,8 @@ jobs:
       INPUT_REVISION: ${{ inputs.revision }}
       INPUT_PATCH: ${{ inputs.patch }}
       UNITY_IMAGE: unityci/editor:ubuntu-2021.3.45f2-ios-3
-      PORT_BUILD_NUMBER: '65'
-      PORT_BUILD_MARK: '20261214-mod122-footer65'
+      PORT_BUILD_NUMBER: '66'
+      PORT_BUILD_MARK: '20261214-mod122-crashfix66'
       PORT_UPDATE_DATE: '2026-12-14'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -72,7 +72,7 @@ jobs:
           buildMethod: IOSPrep61.PrepareAndBuildIOS
           versioning: None
           allowDirtyBuild: true
-          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 65
+          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 66
       - name: Stage native export in draft
         run: python3 tools/cloud61/transport.py export
       - name: Preserve export diagnostics
@@ -92,8 +92,8 @@ jobs:
       INPUT_PATCH: ${{ inputs.patch }}
       INPUT_NATIVE_TOOLS: ${{ inputs.native_tools }}
       NATIVE_WORK: ${{ github.workspace }}/candidate
-      PORT_BUILD_NUMBER: '65'
-      PORT_BUILD_MARK: '20261214-mod122-footer65'
+      PORT_BUILD_NUMBER: '66'
+      PORT_BUILD_MARK: '20261214-mod122-crashfix66'
       PORT_UPDATE_DATE: '2026-12-14'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

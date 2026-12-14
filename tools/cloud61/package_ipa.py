@@ -13,14 +13,14 @@ repo = os.environ['GITHUB_REPOSITORY']
 release_id = os.environ['INPUT_RELEASE']
 assert release_id.isdecimal() and os.environ['INPUT_PATCH'] == 'p1'
 expected_sha = ''
-mark = '20261214-mod122-footer65'
-ipa = Path('Probably-Stolen-formal65.ipa')
+mark = '20261214-mod122-crashfix66'
+ipa = Path('Probably-Stolen-formal66.ipa')
 receipt = ipa.with_suffix('.ipa.json')
 
 
 def draft():
     r = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
-    assert r['draft'] and r['tag_name'] == 'formal-65-input'
+    assert r['draft'] and r['tag_name'] == 'formal-66-input'
     return r
 
 
@@ -50,10 +50,10 @@ def download(name):
     return path
 
 
-expected_sha = json.loads(download('formal65-p1.tar.json').read_text())['sha256']
-assert assets['formal65-p1.tar.gz']['digest'] == 'sha256:' + expected_sha
-archive = download('formal65-p1.tar.gz')
-with zipfile.ZipFile(download('formal65-native-tools-r1.zip')) as tools:
+expected_sha = json.loads(download('formal66-p1.tar.json').read_text())['sha256']
+assert assets['formal66-p1.tar.gz']['digest'] == 'sha256:' + expected_sha
+archive = download('formal66-p1.tar.gz')
+with zipfile.ZipFile(download('formal66-native-tools-r1.zip')) as tools:
     ids = json.loads(tools.read('ids.json'))
     assert len(ids) == len(set(ids)) == 122
 
@@ -100,7 +100,7 @@ with tarfile.open(archive, 'r|gz') as src, zipfile.ZipFile(ipa, 'x', zipfile.ZIP
         with src.extractfile(m) as source, out.open(entry(name, m.mode), 'w') as dest:
             files[name] = (m.size, m.mode, digest(source, dest))
 
-assert proof['build'] == '65' and proof['strictSignature'] and proof['mark'] == mark
+assert proof['build'] == '66' and proof['strictSignature'] and proof['mark'] == mark
 assert proof['mods'] == len(ids) and proof['mode'] == 'formal-release'
 print('Reading every file back and checking content, CRC and permissions', flush=True)
 with zipfile.ZipFile(ipa) as z:
@@ -112,10 +112,12 @@ with zipfile.ZipFile(ipa) as z:
         with z.open(item) as f:
             assert digest(f) == sha
     info = plistlib.loads(z.read(prefix + 'Info.plist'))
-    assert info['CFBundleVersion'] == '65' and info['PortNativeBuildMark'] == mark
+    assert info['CFBundleVersion'] == '66' and info['PortNativeBuildMark'] == mark
     assert info['CFBundleIdentifier'] == 'com.qqg.probablystolen.custom'
     assert info['MinimumOSVersion'] == '15.0' and info['UIDeviceFamily'] == [1, 2]
     assert info['UIFileSharingEnabled'] and info['LSSupportsOpeningDocumentsInPlace']
+    assert info['UIApplicationSceneManifest']['UISceneConfigurations']['UIWindowSceneSessionRoleApplication'][0].get('UISceneClassName') == 'UIWindowScene'
+    assert files[prefix + 'Frameworks/UnityFramework.framework/UnityFramework'][0] < 160 * 1024 * 1024
     for binary in (info['CFBundleExecutable'], 'Frameworks/UnityFramework.framework/UnityFramework'):
         assert files[prefix + binary][1] & 0o111
     assert prefix + '_CodeSignature/CodeResources' in files
@@ -130,7 +132,7 @@ with zipfile.ZipFile(ipa) as z:
 
 with ipa.open('rb') as f:
     sha = digest(f)
-report = dict(build='65', mark=mark, ipa=ipa.name, size=ipa.stat().st_size, sha256=sha,
+report = dict(build='66', mark=mark, ipa=ipa.name, size=ipa.stat().st_size, sha256=sha,
               sourceSha256=expected_sha, filesVerified=len(files), mods=len(ids),
               strictSignature=proof['strictSignature'], deviceTested=proof['deviceTested'],
               bundle=info['CFBundleIdentifier'], run=os.environ['GITHUB_RUN_ID'])
