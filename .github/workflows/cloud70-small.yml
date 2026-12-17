@@ -1,0 +1,85 @@
+name: Independent Workshop 100070 small signed files export (Info.plist, executable, CodeResources)
+run-name: Workshop 100070 small export
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        default: '486519588'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: workshop70-small
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Export Info.plist, ProductName and CodeResources from the signed tar
+        run: |
+          python3 - <<'PY'
+          import os, json, subprocess, tarfile, hashlib, zipfile
+
+          repo = os.environ['REPO']
+          rid = os.environ['RELEASE_ID']
+          info = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{rid}']))
+          assets = {a['name']: a for a in info['assets']}
+          tag = info['tag_name']
+
+          def dl(name, target):
+              a = assets[name]
+              with open(target, 'wb') as f:
+                  subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream',
+                                  f'repos/{repo}/releases/assets/{a["id"]}'], stdout=f, check=True)
+              assert os.path.getsize(target) == a['size'], (name, os.path.getsize(target), a['size'])
+
+          tar_name = 'workshop70-r1-signed.tar.gz'
+          manifest_name = 'workshop70-r1-manifest.json'
+          receipt_name = 'workshop70-r1-signed.json'
+          dl(tar_name, 'signed.tar.gz')
+          dl(manifest_name, 'manifest.json')
+          dl(receipt_name, 'signed.json')
+
+          receipt = json.load(open('signed.json'))
+          h = hashlib.sha256()
+          with open('signed.tar.gz', 'rb') as f:
+              for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                  h.update(chunk)
+          assert h.hexdigest() == receipt['sha256'], 'signed tar sha256 mismatch'
+          assert os.path.getsize('signed.tar.gz') == receipt['bytes'], 'signed tar size mismatch'
+          print('signed tar verified', receipt, flush=True)
+
+          manifest = json.load(open('manifest.json'))
+          app_name = manifest['appName']
+          rowmap = {f['path']: f for f in manifest['files']}
+          wanted = ['Info.plist', 'ProductName', '_CodeSignature/CodeResources']
+          targets = {app_name + '/' + rel: rel for rel in wanted}
+          found = {}
+          with tarfile.open('signed.tar.gz', 'r:gz') as tar:
+              for m in tar:
+                  if m.isfile() and m.name in targets:
+                      rel = targets[m.name]
+                      data = tar.extractfile(m).read()
+                      row = rowmap[rel]
+                      assert len(data) == row['size'], (rel, len(data), row['size'])
+                      assert hashlib.sha256(data).hexdigest() == row['sha256'], rel
+                      found[rel] = data
+                      print('extracted', rel, len(data), flush=True)
+          assert sorted(found) == sorted(wanted), sorted(found)
+
+          with zipfile.ZipFile('workshop70-small.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+              for rel in wanted:
+                  z.writestr(rel, found[rel])
+          print('small zip bytes', os.path.getsize('workshop70-small.zip'), flush=True)
+          subprocess.run(['gh', 'release', 'upload', tag, 'workshop70-small.zip', '--repo', repo, '--clobber'], check=True)
+          print('SMALL_EXPORT_OK', flush=True)
+          PY
+      - name: Upload export log
+        if: always()
+        run: |
+          echo "done" > small-export-log.txt
