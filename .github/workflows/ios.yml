@@ -170,6 +170,8 @@ jobs:
           mkdir -p "$XCODE_PROJECT_DIR"
           tar -xzf incoming/xcode-project.tar.gz -C "$XCODE_PROJECT_DIR"
           python3 tools/ci/ios_artifact.py export "$XCODE_PROJECT_DIR"
+      - name: Initialize fixed toolchain and preflight actual launch storyboard
+        run: bash tools/ci/prepare-xcode.sh
       - name: Compile device ARM64 Release without Apple developer signing
         run: bash tools/ci/build-xcode.sh
       - name: Validate, ad-hoc sign and package
