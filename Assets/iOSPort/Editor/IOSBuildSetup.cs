@@ -198,13 +198,28 @@ public static class IOSBuildSetup
         File.WriteAllText("Logs/build-" + target + ".json", JsonUtility.ToJson(evidence, true));
         if (report == null || report.summary.result != BuildResult.Succeeded)
             throw new BuildFailedException("BuildPlayer failed; inspect the Unity log and build report");
-        if (target == BuildTarget.StandaloneWindows64) IOSOfflinePlugins.ValidateWindowsOutput(output);
+'        // Offline players must not ship Unity Services startup configuration. It can
+        // register a background UnityWebRequest transport even when game analytics is disabled.
+        if (target == BuildTarget.iOS || target == BuildTarget.StandaloneWindows64)
+            StripOfflineUnityServicesConfig(target == BuildTarget.iOS ? output : Path.GetDirectoryName(output));
+'        if (target == BuildTarget.StandaloneWindows64) IOSOfflinePlugins.ValidateWindowsOutput(output);
         // TMP's pre-build callbacks can mutate atlas assets. Check the resulting project too.
         IOSFontRecovery.Validate();
         Debug.Log("[iOSPort] BuildPlayer succeeded: " + output + " (not device acceptance)");
     }
 
-    private static void RunBuild(Action action)
+'    private static void StripOfflineUnityServicesConfig(string output)
+    {
+        if (string.IsNullOrEmpty(output) || !IO.Directory.Exists(output))
+            throw new BuildFailedException("Offline build output does not exist: " + output);
+        string[] configs = IO.Directory.GetFiles(output, "UnityServicesProjectConfiguration.json", SearchOption.AllDirectories);
+        foreach (string config in configs) IO.File.Delete(config);
+        if (IO.Directory.GetFiles(output, "UnityServicesProjectConfiguration.json", SearchOption.AllDirectories).Length != 0)
+            throw new BuildFailedException("Offline player still contains Unity Services configuration");
+        Debug.Log("[iOSPort] Offline build stripped UnityServicesProjectConfiguration.json (" + configs.Length + " file(s))");
+    }
+
+'    private static void RunBuild(Action action)
     {
         try { action(); }
         catch (Exception error)
