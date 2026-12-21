@@ -173,7 +173,7 @@ public static class ModTrustList
 	{
 		get
 		{
-			if (!IsConfigured)
+			if (ProbablyStolen.Port.PortPlatform.Offline || !IsConfigured)
 			{
 				return false;
 			}
@@ -195,7 +195,7 @@ public static class ModTrustList
 			return;
 		}
 		cacheLoaded = true;
-		if (!IsConfigured)
+		if (ProbablyStolen.Port.PortPlatform.Offline || !IsConfigured)
 		{
 			UnityEngine.Debug.Log("[ModTrustList] No public key configured; the remote list is disabled.");
 			return;
@@ -404,7 +404,7 @@ public static class ModTrustList
 	public static bool TryFetchBlocking(int timeoutMilliseconds)
 	{
 		ModLoader.RequireNoMod("fetch the trust list synchronously");
-		if (!IsConfigured)
+		if (ProbablyStolen.Port.PortPlatform.Offline || !IsConfigured)
 		{
 			return false;
 		}
@@ -623,7 +623,7 @@ public static class ModTrustList
 
 	public static string Describe()
 	{
-		if (!IsConfigured)
+		if (ProbablyStolen.Port.PortPlatform.Offline || !IsConfigured)
 		{
 			return "remote list disabled (no public key)";
 		}
