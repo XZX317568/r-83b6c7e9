@@ -196,10 +196,31 @@ public static class IOSBuildSetup
         File.WriteAllText("Logs/build-" + target + ".json", JsonUtility.ToJson(evidence, true));
         if (report == null || report.summary.result != BuildResult.Succeeded)
             throw new BuildFailedException("BuildPlayer failed; inspect the Unity log and build report");
+        // Unity Services packages can auto-register their transport from this
+        // StreamingAssets file even when the game's analytics entry point is a
+        // no-op. Offline players must not ship that initializer/configuration:
+        // the crash report showed the resulting UnityWebRequest backend abort.
+        if (target == BuildTarget.iOS || target == BuildTarget.StandaloneWindows64)
+            StripOfflineUnityServicesConfig(target == BuildTarget.iOS ? output : Path.GetDirectoryName(output));
         if (target == BuildTarget.StandaloneWindows64) IOSOfflinePlugins.ValidateWindowsOutput(output);
         // TMP's pre-build callbacks can mutate atlas assets. Check the resulting project too.
         IOSFontRecovery.Validate();
         Debug.Log("[iOSPort] BuildPlayer succeeded: " + output + " (not device acceptance)");
+    }
+
+    private static void StripOfflineUnityServicesConfig(string output)
+    {
+        if (string.IsNullOrEmpty(output) || !IO.Directory.Exists(output))
+            throw new BuildFailedException("Offline build output does not exist: " + output);
+
+        string[] configs = IO.Directory.GetFiles(output, "UnityServicesProjectConfiguration.json", SearchOption.AllDirectories);
+        foreach (string config in configs)
+            IO.File.Delete(config);
+
+        string[] remaining = IO.Directory.GetFiles(output, "UnityServicesProjectConfiguration.json", SearchOption.AllDirectories);
+        if (remaining.Length != 0)
+            throw new BuildFailedException("Offline player still contains Unity Services configuration: " + remaining[0]);
+        Debug.Log("[iOSPort] Offline build stripped UnityServicesProjectConfiguration.json (" + configs.Length + " file(s))");
     }
 
     private static void RunBuild(Action action)

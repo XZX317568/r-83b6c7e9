@@ -193,7 +193,7 @@ public static class ModTrustList
 
 	public static IEnumerator Fetch()
 	{
-		if (!IsConfigured || fetching)
+		if (ProbablyStolen.Port.PortPlatform.Offline || !IsConfigured || fetching)
 		{
 			yield break;
 		}
