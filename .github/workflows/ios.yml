@@ -30,14 +30,18 @@ jobs:
     outputs:
       license_ready: ${{ steps.license.outputs.ready }}
     steps:
-      - name: Require private repository and confirmed allowance
+      - name: Require confirmed Actions allowance
         env:
           PRIVATE: ${{ github.event.repository.private }}
           BUDGET: ${{ inputs.budget_confirmed }}
         run: |
           set -euo pipefail
-          test "$PRIVATE" = true
           test "$BUDGET" = true
+          if [[ "$PRIVATE" = true ]]; then
+            echo 'Private repository: using the included Actions allowance.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Public repository: GitHub-hosted public-runner allowance applies.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check fixed image manifest
         run: |
           set -euo pipefail
