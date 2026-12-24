@@ -74,7 +74,7 @@ elif sys.argv[1] == 'export':
     # Also upload updated beta 100066 vanilla 101-Rev5 AssetBundles if built
     bundles = root / 'Project/build/hybrid-bundles'
     if (bundles / 'port_scenes').is_file() and (bundles / 'port_resources').is_file():
-        bt = Path('beta67-bundles-' + suffix + '.tar.gz')
+        bt = Path('beta68-bundles-' + suffix + '.tar.gz')
         with tarfile.open(bt, 'w:gz', compresslevel=1) as tar:
             tar.add(bundles / 'port_scenes', arcname='port_scenes')
             tar.add(bundles / 'port_resources', arcname='port_resources')
@@ -85,7 +85,7 @@ elif sys.argv[1] == 'export':
             bsha = digest(f)
         breceipt.write_text(json.dumps({'bytes': bt.stat().st_size, 'sha256': bsha, 'revision': suffix}))
         upload(bt); upload(breceipt)
-        print('Uploaded beta67 bundles:', bt.stat().st_size, flush=True)
+        print('Uploaded beta68 bundles:', bt.stat().st_size, flush=True)
 elif sys.argv[1] == 'native-input':
     target = Path('export-' + suffix + '.tar.gz'); receipt = target.with_suffix('.json')
     download(target.name, target); download(receipt.name, receipt)
@@ -108,7 +108,7 @@ elif sys.argv[1] == 'native-build':
     with (root / 'build.log').open('ab') as log:
         subprocess.run(['python3', str(root / 'native-tools/native_build.py')], stdout=log, stderr=log, check=True)
     proof = json.loads((root / 'formal-release/build-proof.json').read_text()); assert proof['strictSignature']
-    app = Path(proof['app']); target = Path('formal67-' + suffix + '.tar.gz')
+    app = Path(proof['app']); target = Path('formal68-' + suffix + '.tar.gz')
     with tarfile.open(target, 'w:gz', compresslevel=1) as tar:
         tar.add(app, arcname=app.name)
         tar.add(root / 'formal-release/build-proof.json', arcname='build-proof.json')

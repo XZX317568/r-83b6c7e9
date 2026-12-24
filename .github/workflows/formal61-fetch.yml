@@ -1,5 +1,5 @@
-name: Formal 67 signed IPA packaging
-run-name: Formal 67 signed IPA · ${{ inputs.patch }}
+name: Formal 68 signed IPA packaging
+run-name: Formal 68 signed IPA · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:

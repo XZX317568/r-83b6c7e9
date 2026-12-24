@@ -13,14 +13,14 @@ repo = os.environ['GITHUB_REPOSITORY']
 release_id = os.environ['INPUT_RELEASE']
 assert release_id.isdecimal() and os.environ['INPUT_PATCH'] == 'p1'
 expected_sha = ''
-mark = '20261216-mod122-wingheart-readable67'
-ipa = Path('Probably-Stolen-formal67.ipa')
+mark = '20261224-mod122-memory68'
+ipa = Path('Probably-Stolen-formal68.ipa')
 receipt = ipa.with_suffix('.ipa.json')
 
 
 def draft():
     r = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
-    assert r['draft'] and r['tag_name'] == 'formal-67-input'
+    assert r['draft'] and r['tag_name'] == 'formal-68-input'
     return r
 
 
@@ -50,16 +50,16 @@ def download(name):
     return path
 
 
-expected_sha = json.loads(download('formal67-p1.tar.json').read_text())['sha256']
-assert assets['formal67-p1.tar.gz']['digest'] == 'sha256:' + expected_sha
-archive = download('formal67-p1.tar.gz')
-with zipfile.ZipFile(download('formal67-native-tools-r1.zip')) as tools:
+expected_sha = json.loads(download('formal68-p1.tar.json').read_text())['sha256']
+assert assets['formal68-p1.tar.gz']['digest'] == 'sha256:' + expected_sha
+archive = download('formal68-p1.tar.gz')
+with zipfile.ZipFile(download('formal68-native-tools-r1.zip')) as tools:
     ids = json.loads(tools.read('ids.json'))
     assert len(ids) == len(set(ids)) == 122
 
 
 def entry(name, mode, folder=False):
-    z = zipfile.ZipInfo(name, (2026, 12, 16, 0, 0, 0))
+    z = zipfile.ZipInfo(name, (2026, 12, 24, 0, 0, 0))
     z.create_system = 3
     z.external_attr = ((stat.S_IFDIR if folder else stat.S_IFREG) | mode) << 16
     if folder:
@@ -100,7 +100,7 @@ with tarfile.open(archive, 'r|gz') as src, zipfile.ZipFile(ipa, 'x', zipfile.ZIP
         with src.extractfile(m) as source, out.open(entry(name, m.mode), 'w') as dest:
             files[name] = (m.size, m.mode, digest(source, dest))
 
-assert proof['build'] == '67' and proof['strictSignature'] and proof['mark'] == mark
+assert proof['build'] == '68' and proof['strictSignature'] and proof['mark'] == mark
 assert proof['mods'] == len(ids) and proof['mode'] == 'formal-release'
 print('Reading every file back and checking content, CRC and permissions', flush=True)
 with zipfile.ZipFile(ipa) as z:
@@ -112,7 +112,7 @@ with zipfile.ZipFile(ipa) as z:
         with z.open(item) as f:
             assert digest(f) == sha
     info = plistlib.loads(z.read(prefix + 'Info.plist'))
-    assert info['CFBundleVersion'] == '67' and info['PortNativeBuildMark'] == mark
+    assert info['CFBundleVersion'] == '68' and info['PortNativeBuildMark'] == mark
     assert info['CFBundleIdentifier'] == 'com.qqg.probablystolen.custom'
     assert info['MinimumOSVersion'] == '15.0' and info['UIDeviceFamily'] == [1, 2]
     assert info['UIFileSharingEnabled'] and info['LSSupportsOpeningDocumentsInPlace']
@@ -122,7 +122,7 @@ with zipfile.ZipFile(ipa) as z:
         assert files[prefix + binary][1] & 0o111
     assert prefix + '_CodeSignature/CodeResources' in files
     meta = z.read(prefix + 'Data/Managed/Metadata/global-metadata.dat')
-    for text in [*ids, mark, 'VERSION 101-Rev5', '1.0.1.5', 'PortTitleMenuLayout', 'PortMenuSkin',
+    for text in [*ids, mark, 'PortMemoryGuard', 'DownscaleLarge', 'DownscaleIfNeeded', 'VERSION 101-Rev5', '1.0.1.5', 'PortTitleMenuLayout', 'PortMenuSkin',
                  'SteamSaveSync', 'PortCloudSync', 'saves_steam_import', 'saves_cloud', 'saves_backups']:
         assert text.encode() in meta
     for text in ('WorkshopPlay', 'QuickReplace', 'SteamAccountButton', 'ascetic_home_storage',
@@ -132,7 +132,7 @@ with zipfile.ZipFile(ipa) as z:
 
 with ipa.open('rb') as f:
     sha = digest(f)
-report = dict(build='67', mark=mark, ipa=ipa.name, size=ipa.stat().st_size, sha256=sha,
+report = dict(build='68', mark=mark, ipa=ipa.name, size=ipa.stat().st_size, sha256=sha,
               sourceSha256=expected_sha, filesVerified=len(files), mods=len(ids),
               strictSignature=proof['strictSignature'], deviceTested=proof['deviceTested'],
               bundle=info['CFBundleIdentifier'], run=os.environ['GITHUB_RUN_ID'])
