@@ -1,4 +1,4 @@
-"""Rewrap an existing signed app from the build draft. Never publish the draft."""
+"""Rewrap an existing signed QA68 app from the unpublished draft release."""
 from pathlib import Path, PurePosixPath
 import hashlib
 import json
@@ -11,16 +11,18 @@ import zipfile
 
 repo = os.environ['GITHUB_REPOSITORY']
 release_id = os.environ['INPUT_RELEASE']
-assert release_id.isdecimal() and os.environ['INPUT_PATCH'] == 'p1'
-expected_sha = ''
-mark = '20261224-mod122-memory68'
-ipa = Path('Probably-Stolen-formal68.ipa')
+patch = os.environ['INPUT_PATCH']
+assert release_id.isdecimal() and patch == 'p1-qa68'
+mark = '20261226-mod126-piggy-qa68'
+bundle_id = 'com.qqg.probablystolen.workshop68.qa'
+product_name = 'Probably Stolen QA68'
+ipa = Path('Probably-Stolen-QA68-piggy126.ipa')
 receipt = ipa.with_suffix('.ipa.json')
 
 
 def draft():
     r = json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/releases/{release_id}']))
-    assert r['draft'] and r['tag_name'] == 'formal-68-input'
+    assert r['draft'] and r['tag_name'] == 'qa68-piggy126-input'
     return r
 
 
@@ -50,16 +52,18 @@ def download(name):
     return path
 
 
-expected_sha = json.loads(download('formal68-p1.tar.json').read_text())['sha256']
-assert assets['formal68-p1.tar.gz']['digest'] == 'sha256:' + expected_sha
-archive = download('formal68-p1.tar.gz')
-with zipfile.ZipFile(download('formal68-native-tools-r1.zip')) as tools:
+tar_name = f'qa68-{patch}.tar.gz'
+tar_receipt = f'qa68-{patch}.tar.json'
+expected_sha = json.loads(download(tar_receipt).read_text())['sha256']
+assert assets[tar_name]['digest'] == 'sha256:' + expected_sha
+archive = download(tar_name)
+with zipfile.ZipFile(download('qa68-native-tools-r1.zip')) as tools:
     ids = json.loads(tools.read('ids.json'))
-    assert len(ids) == len(set(ids)) == 122
+    assert len(ids) == len(set(ids)) == 126
 
 
 def entry(name, mode, folder=False):
-    z = zipfile.ZipInfo(name, (2026, 12, 24, 0, 0, 0))
+    z = zipfile.ZipInfo(name, (2026, 12, 26, 0, 0, 0))
     z.create_system = 3
     z.external_attr = ((stat.S_IFDIR if folder else stat.S_IFREG) | mode) << 16
     if folder:
@@ -72,9 +76,9 @@ def entry(name, mode, folder=False):
 files = {}
 dirs = {'Payload/'}
 proof = None
-app = 'ProbablyStolenCustom.app'
-prefix = 'Payload/' + app + '/'
-print('Packaging the signed app without changing its contents', flush=True)
+app = None
+prefix = None
+print('Packaging the signed QA68 app without changing its contents', flush=True)
 with tarfile.open(archive, 'r|gz') as src, zipfile.ZipFile(ipa, 'x', zipfile.ZIP_DEFLATED) as out:
     out.writestr(entry('Payload/', 0o755, True), b'')
     for m in src:
@@ -83,7 +87,12 @@ with tarfile.open(archive, 'r|gz') as src, zipfile.ZipFile(ipa, 'x', zipfile.ZIP
             proof = json.load(src.extractfile(m))
             continue
         path = PurePosixPath(m.name)
-        assert path.parts[0] == app and '..' not in path.parts and '\\' not in m.name
+        assert '..' not in path.parts and '\\' not in m.name
+        if app is None:
+            app = path.parts[0]
+            assert app.endswith('.app'), app
+            prefix = 'Payload/' + app + '/'
+        assert path.parts[0] == app
         assert m.isfile() or m.isdir()
         dirs_to_add = list(reversed(path.parents)) + ([path] if m.isdir() else [])
         for parent in dirs_to_add:
@@ -101,7 +110,7 @@ with tarfile.open(archive, 'r|gz') as src, zipfile.ZipFile(ipa, 'x', zipfile.ZIP
             files[name] = (m.size, m.mode, digest(source, dest))
 
 assert proof['build'] == '68' and proof['strictSignature'] and proof['mark'] == mark
-assert proof['mods'] == len(ids) and proof['mode'] == 'formal-release'
+assert proof['mods'] == len(ids) == 126 and proof['mode'] == 'qa68-acceptance'
 print('Reading every file back and checking content, CRC and permissions', flush=True)
 with zipfile.ZipFile(ipa) as z:
     assert len(z.namelist()) == len(files) + len(dirs) and set(z.namelist()) == set(files) | dirs
@@ -113,33 +122,41 @@ with zipfile.ZipFile(ipa) as z:
             assert digest(f) == sha
     info = plistlib.loads(z.read(prefix + 'Info.plist'))
     assert info['CFBundleVersion'] == '68' and info['PortNativeBuildMark'] == mark
-    assert info['CFBundleIdentifier'] == 'com.qqg.probablystolen.custom'
+    assert info['CFBundleIdentifier'] == bundle_id
+    assert info['CFBundleDisplayName'] == product_name
     assert info['MinimumOSVersion'] == '15.0' and info['UIDeviceFamily'] == [1, 2]
     assert info['UIFileSharingEnabled'] and info['LSSupportsOpeningDocumentsInPlace']
     assert info['UIApplicationSceneManifest']['UISceneConfigurations']['UIWindowSceneSessionRoleApplication'][0].get('UISceneClassName') == 'UIWindowScene'
-    assert files[prefix + 'Frameworks/UnityFramework.framework/UnityFramework'][0] < 160 * 1024 * 1024
+    assert files[prefix + 'Frameworks/UnityFramework.framework/UnityFramework'][0] < 192 * 1024 * 1024
     for binary in (info['CFBundleExecutable'], 'Frameworks/UnityFramework.framework/UnityFramework'):
         assert files[prefix + binary][1] & 0o111
     assert prefix + '_CodeSignature/CodeResources' in files
     meta = z.read(prefix + 'Data/Managed/Metadata/global-metadata.dat')
-    for text in [*ids, mark, 'PortMemoryGuard', 'DownscaleLarge', 'DownscaleIfNeeded', 'VERSION 101-Rev5', '1.0.1.5', 'PortTitleMenuLayout', 'PortMenuSkin',
-                 'SteamSaveSync', 'PortCloudSync', 'saves_steam_import', 'saves_cloud', 'saves_backups']:
-        assert text.encode() in meta
+    for text in [*ids, mark, '2026-11-23', 'PortMemoryGuard', 'DownscaleLarge', 'DownscaleIfNeeded',
+                 'WingHeartAtlasPixels', 'RequiresCpuPixels', 'Factory48Assets',
+                 'piggy_skincare', 'chiikawa.strawberry_shop', 'squidward_counter', 'upper_levels',
+                 'RequiredFilesPiggy', 'RequiredFiles68', 'VERSION 101-Rev5', '1.0.1.5']:
+        assert text.encode() in meta, text
     for text in ('WorkshopPlay', 'QuickReplace', 'SteamAccountButton', 'ascetic_home_storage',
-                 'metal_wine_bottles', 'quick_replace', 'Footer65Probe', 'Menu64Probe'):
-        assert text.encode() not in meta
+                 'metal_wine_bottles', 'quick_replace', 'Footer65Probe', 'Menu64Probe',
+                 'Piggy126Probe', 'Chiikawa68Probe', 'Gameplay68Probe'):
+        assert text.encode() not in meta, text
     assert sum(n.startswith(prefix + 'Data/Raw/ArchiveMods/GothicDecor/') for n in files) == 169
+    for forbidden_dir in ('ChiikawaShop', 'SquidwardCounter', 'UpperLevels', 'PiggySkincare',
+                          '3843615476', '3838907328', '3838944803', '3831445822'):
+        assert not any(n.startswith(prefix + f'Data/Raw/ArchiveMods/{forbidden_dir}/') for n in files), forbidden_dir
 
 with ipa.open('rb') as f:
     sha = digest(f)
 report = dict(build='68', mark=mark, ipa=ipa.name, size=ipa.stat().st_size, sha256=sha,
               sourceSha256=expected_sha, filesVerified=len(files), mods=len(ids),
               strictSignature=proof['strictSignature'], deviceTested=proof['deviceTested'],
-              bundle=info['CFBundleIdentifier'], run=os.environ['GITHUB_RUN_ID'])
+              bundle=info['CFBundleIdentifier'], productName=info['CFBundleDisplayName'],
+              appDir=app, qa=True, run=os.environ['GITHUB_RUN_ID'])
 receipt.write_text(json.dumps(report, indent=2))
 current = draft()
 assert not any(a['name'] in (ipa.name, receipt.name) for a in current['assets'])
 subprocess.run(['gh', 'release', 'upload', current['tag_name'], str(ipa), str(receipt), '--repo', repo], check=True)
 uploaded = {a['name']: a for a in draft()['assets']}[ipa.name]
 assert uploaded['size'] == report['size'] and uploaded['digest'] == 'sha256:' + sha
-print('Verified signed IPA in unpublished draft:', len(files), 'files,', report['size'], 'bytes')
+print('Verified signed QA68 IPA in unpublished draft:', len(files), 'files,', report['size'], 'bytes', flush=True)

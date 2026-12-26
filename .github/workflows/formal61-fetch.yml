@@ -1,5 +1,5 @@
-name: Formal 68 signed IPA packaging
-run-name: Formal 68 signed IPA · ${{ inputs.patch }}
+name: QA68 Piggy126 signed IPA packaging
+run-name: QA68 Piggy126 signed IPA · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:
@@ -29,5 +29,5 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools/cloud61
-      - name: Package and verify signed IPA in draft
+      - name: Package and verify signed QA68 IPA in draft
         run: python3 tools/cloud61/package_ipa.py

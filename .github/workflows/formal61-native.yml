@@ -1,5 +1,5 @@
-name: Formal 68 native build (101-Rev5)
-run-name: Formal 68 native · ${{ inputs.revision }} · ${{ inputs.patch }}
+name: QA68 Piggy126 native build (101-Rev5)
+run-name: QA68 Piggy126 native · ${{ inputs.revision }} · ${{ inputs.patch }}
 on:
   workflow_dispatch:
     inputs:
@@ -20,7 +20,7 @@ on:
         default: false
         type: boolean
       native_tools:
-        default: 'formal68-native-tools-r1.zip'
+        default: 'qa68-native-tools-r1.zip'
         type: string
 permissions:
   contents: write
@@ -40,14 +40,14 @@ jobs:
       INPUT_PATCH: ${{ inputs.patch }}
       UNITY_IMAGE: unityci/editor:ubuntu-2021.3.45f2-ios-3
       PORT_BUILD_NUMBER: '68'
-      PORT_BUILD_MARK: '20261224-mod122-memory68'
-      PORT_UPDATE_DATE: '2026-12-24'
+      PORT_BUILD_MARK: '20261226-mod126-piggy-qa68'
+      PORT_UPDATE_DATE: '2026-12-26'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout: tools/cloud61
-      - name: Receive frozen production candidate
+      - name: Receive frozen QA68 candidate
         run: python3 tools/cloud61/transport.py source
       - name: Prepare hosted Unity environment
         run: |
@@ -58,7 +58,7 @@ jobs:
           done
           mkdir -p candidate/Project/Logs
           docker pull "$UNITY_IMAGE" > candidate/Project/Logs/image.log 2>&1
-      - name: Prep 101-Rev5 + Export Unity iOS player
+      - name: Prep 101-Rev5 + Export QA68 Unity iOS player
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -72,8 +72,8 @@ jobs:
           buildMethod: IOSPrep61.PrepareAndBuildIOS
           versioning: None
           allowDirtyBuild: true
-          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 68
-      - name: Stage native export in draft
+          customParameters: -logFile /github/workspace/candidate/Project/Logs/unity-export.log -portEdition custom -portBuildNumber 68 -portWorkshop68QA
+      - name: Stage QA68 native export in draft
         run: python3 tools/cloud61/transport.py export
       - name: Preserve export diagnostics
         if: always()
@@ -93,8 +93,8 @@ jobs:
       INPUT_NATIVE_TOOLS: ${{ inputs.native_tools }}
       NATIVE_WORK: ${{ github.workspace }}/candidate
       PORT_BUILD_NUMBER: '68'
-      PORT_BUILD_MARK: '20261224-mod122-memory68'
-      PORT_UPDATE_DATE: '2026-12-24'
+      PORT_BUILD_MARK: '20261226-mod126-piggy-qa68'
+      PORT_UPDATE_DATE: '2026-12-26'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -102,7 +102,7 @@ jobs:
           sparse-checkout: tools/cloud61
       - name: Receive export
         run: python3 tools/cloud61/transport.py native-input
-      - name: Prepare formal native compatibility
+      - name: Prepare QA68 native compatibility
         run: python3 tools/cloud61/transport.py native-finish
       - name: Compile sign and verify
         run: python3 tools/cloud61/transport.py native-build
