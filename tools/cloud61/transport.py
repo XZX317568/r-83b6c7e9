@@ -60,11 +60,11 @@ if sys.argv[1] in ('receive', 'source'):
         deleted_file.unlink()
         print(f'Removed {removed} obsolete files from deleted.json', flush=True)
 elif sys.argv[1] == 'export':
-    export = root / 'Project/build/ios/UnityProject-custom'
+    export = root / 'Project/build/ios/UnityProject-qa68'
     assert (export / 'Unity-iPhone.xcodeproj/project.pbxproj').is_file()
     target = Path('export-' + suffix + '.tar.gz')
     with tarfile.open(target, 'w:gz', compresslevel=1) as tar:
-        tar.add(export, arcname='UnityProject-custom')
+        tar.add(export, arcname='UnityProject-qa68')
         tar.add(root / 'tests/native_build.py', arcname='native_build.py')
     receipt = target.with_suffix('.json')
     with target.open('rb') as f:
@@ -108,7 +108,7 @@ elif sys.argv[1] == 'native-build':
     with (root / 'build.log').open('ab') as log:
         subprocess.run(['python3', str(root / 'native-tools/native_build.py')], stdout=log, stderr=log, check=True)
     proof = json.loads((root / 'formal-release/build-proof.json').read_text()); assert proof['strictSignature']
-    app = Path(proof['app']); target = Path('formal68-' + suffix + '.tar.gz')
+    app = Path(proof['app']); target = Path('qa68-' + suffix + '.tar.gz')
     with tarfile.open(target, 'w:gz', compresslevel=1) as tar:
         tar.add(app, arcname=app.name)
         tar.add(root / 'formal-release/build-proof.json', arcname='build-proof.json')
