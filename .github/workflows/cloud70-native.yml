@@ -1,5 +1,5 @@
 name: Independent Workshop 100070 native (101-Rev5 no bundled mods, iOS targetPlatform=9 localization bundles + B70 diagnostics)
-run-name: Workshop 100070 signed app · ${{ inputs.revision }}
+run-name: Workshop 100076 signed app · ${{ inputs.revision }}
 on:
   workflow_dispatch:
     inputs:
@@ -25,10 +25,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   package:
-    runs-on: xcode-27
+    runs-on: macos-15
     timeout-minutes: 40
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
       GH_TOKEN: ${{ github.token }}
       INPUT_RELEASE: ${{ inputs.release_id }}
       BASE_RELEASE: ${{ inputs.base_release_id }}
